@@ -1,0 +1,186 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap");
+
+:root {
+  --soft-blue: hsl(215, 51%, 70%);
+  --cyan: hsl(306, 100%, 86%);
+  --bg-main: hsl(0, 0%, 100%);
+  --bg-card: hsl(290, 100%, 86%);
+  --white: hsl(0, 0%, 0%);
+  --blue-line: hsl(215, 32%, 27%);
+}
+
+html {
+  font-size: 18px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+.main_class{
+  display: flex;
+}
+
+
+.container_p {
+  max-width: 350px;
+  display: flex;
+  margin: 0 auto;
+}
+
+.wrapper_p {
+  margin: 2rem 1rem;
+  padding: 20px;
+  background-color: var(--borderColor);
+  border-radius: 15px;
+  /* box-shadow: 0px 0px 30px 5px rgba(0, 0, 0, 0.5); */
+}
+
+.card-img {
+  height: 200px;
+  display: flex;
+  border-radius: 12px;
+  overflow: hidden;
+  /* position: relative; */
+}
+
+.card-img img {
+  width: 100%;
+  /* display: block; */
+}
+
+
+.text-container h1 a {
+  color: black;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.1rem;
+  /* padding: 20px 0; */
+  display: inline-block;
+  transition: 0.3s ease;
+}
+
+.text-container a{
+  color:black !important;
+}
+
+.text-container a:hover {
+  color:black;
+}
+
+.text-container p {
+  color:color(srgb red green blue);
+  font-size: 0.9rem;
+}
+
+.flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* padding: 25px 0; */
+}
+
+.eth,
+.days {
+  /* background-color: black; */
+  display: flex;
+  align-items: center;
+}
+
+.eth p {
+  color: var(--cyan);
+  font-weight: 600;
+  padding-left: 7px;
+}
+
+.days p {
+  padding-left: 7px;
+}
+
+hr {
+  border: 1px solid var(--blue-line);
+}
+
+
+.creator {
+  display: flex;
+  align-items: center;
+  padding-top: 15px;
+}
+
+.creator img {
+  height: 30px;
+  width: 30px;
+  border-radius: 50%;
+  border: 1.5px solid var(--white);
+  margin-right: 15px;
+}
+
+.creator p{
+  margin-top: 1rem;
+}
+
+.creator p a {
+  color: var(#D1AEF9);
+  font-weight: 400;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.creator p a:hover {
+  color: var(--cyan);
+}
+
+.p_button{
+margin-left: 2rem;
+width: 200px;
+}
+
+/* Existing CSS */
+
+/* Add media query for mobile devices */
+@media screen and (max-width: 600px) {
+  html {
+    font-size: 16px; /* Adjust font size for smaller screens */
+  }
+
+  .container_p {
+    max-width: 100%; /* Adjust max-width for smaller screens */
+  }
+
+  .wrapper_p {
+    margin: 1rem 0.5rem; /* Adjust margin for smaller screens */
+    padding: 15px; /* Adjust padding for smaller screens */
+  }
+
+  .text-container h1 a {
+    font-size: 1rem; /* Adjust font size for smaller screens */
+  }
+
+  .text-container p {
+    font-size: 0.8rem; /* Adjust font size for smaller screens */
+  }
+
+  .flex {
+    flex-direction: column; /* Adjust flex direction for smaller screens */
+    align-items: flex-start; /* Align items to start for smaller screens */
+  }
+
+  .eth,
+  .days {
+    margin-top: 0.5rem; /* Adjust margin for smaller screens */
+  }
+
+  .creator {
+    flex-direction: column; /* Adjust flex direction for smaller screens */
+    align-items: flex-start; /* Align items to start for smaller screens */
+  }
+
+  .creator img {
+    margin-bottom: 0.5rem; /* Adjust margin for smaller screens */
+  }
+}

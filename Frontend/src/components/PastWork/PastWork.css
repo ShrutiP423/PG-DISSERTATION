@@ -1,0 +1,33 @@
+/* PastWork.css */
+
+/* Existing CSS */
+
+.main-bobwork {
+  width: 100%;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.main-bobwork h2 {
+  margin-bottom: 2rem;
+}
+
+.main_class_p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  max-width: 1200px; /* Adjust max-width as needed */
+  width: 100%; /* Ensure the container takes full width */
+}
+
+.student-card {
+  flex-basis: calc(25% - 1rem); /* Set each card to occupy 25% of the container width with margins */
+  margin-bottom: 1rem; /* Add bottom margin to create space between rows */
+}
+
+/* Additional Styles */
+.student-card img {
+  width: 100%; /* Ensure images fill their container */
+}
