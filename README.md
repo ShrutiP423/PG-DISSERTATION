@@ -22,90 +22,90 @@ The main objective of ThesisHub (PG Dissertation Management System) is to optimi
 
 1. User Management:
 
-- Authentication: Use JWT (JSON Web Tokens) for secure user authentication.
+    - Authentication: Use JWT (JSON Web Tokens) for secure user authentication.
 
-- Routes and Controllers: Create routes and controllers for user registration, login, and logout.
+    - Routes and Controllers: Create routes and controllers for user registration, login, and logout.
 
-- Security: Hash and salt passwords before storing them in the database.
+    - Security: Hash and salt passwords before storing them in the database.
 
-- Role Management: Define user roles (student, guide) and restrict access based on role permissions. 
+    - Role Management: Define user roles (student, guide) and restrict access based on role permissions. 
 
 2. Project Management:
 
-- CRUD Operations: Develop CRUD functionalities for dissertation projects.
+    - CRUD Operations: Develop CRUD functionalities for dissertation projects.
 
-- Routes and Controllers: Create routes and controllers for creating, editing, and deleting dissertations.
+    - Routes and Controllers: Create routes and controllers for creating, editing, and deleting dissertations.
 
-- Supervisor Assignment: Implement logic to assign guides to students.
+    - Supervisor Assignment: Implement logic to assign guides to students.
 
-- Project Status: Include features for setting project statuses (e.g., proposal, literature review, data collection, analysis, defense) and tracking progress.
+    - Project Status: Include features for setting project statuses (e.g., proposal, literature review, data collection, analysis, defense) and tracking progress.
 
-- Template Repository: Create a repository of dissertation templates with various formatting styles.
+    - Template Repository: Create a repository of dissertation templates with various formatting styles.
 
-- Validation: Implement validation checks to ensure authorized access and modification of projects. 
+    - Validation: Implement validation checks to ensure authorized access and modification of projects. 
 
-- File Upload: Integrate file upload functionality for users to upload project-related documents.
+    - File Upload: Integrate file upload functionality for users to upload project-related documents.
 
-- File Download: Implement file download functionality for users to access and download documents.
+    - File Download: Implement file download functionality for users to access and download documents.
 
-- Form Integration: Embed or link Google Forms within the system to collect survey responses.
+    - Form Integration: Embed or link Google Forms within the system to collect survey responses.
 
 3. AI Recommendations:
 
-- Define Criteria: Set clear criteria and input data for topic generation based on your interests and field.
+     - Define Criteria: Set clear criteria and input data for topic generation based on your interests and field.
 
-- Generate Topics: Use AI tools to generate and refine potential dissertation topics.
+     - Generate Topics: Use AI tools to generate and refine potential dissertation topics.
 
-- Validate: Research and seek feedback to ensure topics are relevant and feasible.
+     - Validate: Research and seek feedback to ensure topics are relevant and feasible.
 
 
 4. Plagiarism Checker:
 
-- Integration: Integrate a plagiarism checking API or service (e.g., Turnitin, Grammarly) into the system.
+    - Integration: Integrate a plagiarism checking API or service (e.g., Turnitin, Grammarly) into the system.
 
-- Functionality: Provide a user interface for submitting documents for plagiarism checks and display results.
+    - Functionality: Provide a user interface for submitting documents for plagiarism checks and display results.
 
-- Report Generation: Generate and present plagiarism reports to users with suggestions for revisions.
+    - Report Generation: Generate and present plagiarism reports to users with suggestions for revisions.
 
 5. Notification System:
 
-- Real-Time Alerts: Develop a real-time notification system for important updates and actions.
+    - Real-Time Alerts: Develop a real-time notification system for important updates and actions.
 
-- Event Notifications: Implement notifications for events such as new project assignments, document uploads, comments, and status changes.
-
-- Preferences: Allow users to configure notification preferences and settings. 
+    - Event Notifications: Implement notifications for events such as new project assignments, document uploads, comments, and status changes.
+   
+    - Preferences: Allow users to configure notification preferences and settings. 
 
 
 6. Chat System:
 
-- Chat System: Implemented a chat system using Node.js with RESTful endpoints for sending and retrieving messages, a simple in-memory store, and a frontend interface.
+    - Chat System: Implemented a chat system using Node.js with RESTful endpoints for sending and retrieving messages, a simple in-memory store, and a frontend interface.
 
-- UI/UX: Develop a chat interface with features like message history, notifications.
+    - UI/UX: Develop a chat interface with features like message history, notifications.
 
 7. Schedule Video Meetings:
 
-- Integration: Integrate video conferencing APIs (e.g., Zoom, Google Meet) for scheduling and managing meetings.
+    - Integration: Integrate video conferencing APIs (e.g., Zoom, Google Meet) for scheduling and managing meetings.
 
-- Calendar Integration: Allow users to sync meetings with their calendar applications.
+    - Calendar Integration: Allow users to sync meetings with their calendar applications.
 
-- Notifications: Send reminders and notifications for scheduled meetings.
+    - Notifications: Send reminders and notifications for scheduled meetings.
 
 
 8. Reporting and Analytics:
 
-- Reports and Dashboards: Create reports and analytics dashboards for project progress and performance insights.
+    - Reports and Dashboards: Create reports and analytics dashboards for project progress and performance insights.
 
-- Data Retrieval and Visualization: Develop queries to retrieve data from the database and generate visualizations using libraries like Chart.js or D3.js.
+    - Data Retrieval and Visualization: Develop queries to retrieve data from the database and generate visualizations using libraries like Chart.js or D3.js.
 
 9. Integration:
 
-- Frontend-Backend Communication: Integrate the frontend and backend components to ensure seamless communication.
+    - Frontend-Backend Communication: Integrate the frontend and backend components to ensure seamless communication.
 
 
 10. Testing:
 
-- Unit Testing: Write unit tests for each component to ensure functionality.
+    - Unit Testing: Write unit tests for each component to ensure functionality.
 
-- Integration Testing: Perform integration tests to verify interactions between different modules and components.
+    - Integration Testing: Perform integration tests to verify interactions between different modules and components.
 
-- End-to-End Testing: Conduct end-to-end testing to validate the entire workflow, from user authentication to project management and document handling.
+    - End-to-End Testing: Conduct end-to-end testing to validate the entire workflow, from user authentication to project management and document handling.
