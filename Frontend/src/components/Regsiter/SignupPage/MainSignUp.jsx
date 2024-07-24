@@ -26,10 +26,11 @@ const MainSignUp = () => {
 
     try {
       // Make a POST request to your backend API to save user data
-      const response = await axios.post('http://localhost:8080/api/auth/signup', {
+      const response = await axios.post('http://localhost:5000/signup', {
         username: values.username,
         email:values.email,
         password: values.password,
+        confirm_password: values.confirmPassword,
         roles: [role], // Roles passed as array
       });
 
