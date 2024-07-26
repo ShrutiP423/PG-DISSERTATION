@@ -61,17 +61,14 @@ const Template = () => {
         {researchData.map((research) => (
           <div className="trContent" key={research.id}>
             <img src={research.image} alt={`Research ${research.id}`} className="research-image" />
-            <p>-By {research.author}</p>
-            <p>-Guided by {research.guide}</p>
-            <button>
-            <a download=""  href="/src/assests/sampleTemplate">Download</a>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. </p>
+            <button className='trButton'>
+              <a download="" href="/src/assests/sampleTemplate">Download</a>
             </button>
-              
+
           </div>
         ))}
       </div>
-      <h5>For more knowledge about templates and topic please visit this website</h5>
-      <span className='pg-msu'><a href="https://about.proquest.com/en/dissertations/" target='_blank'>www.proquest.com</a></span>
     </div>
   );
 };

@@ -51,15 +51,9 @@ const MainSignUp = () => {
 
   return (
     <div className="form-main-signup">
-      <div className="form-left">
-        <div className="anim-div">
-          <Lottie animationData={HeadAnim} />
-        </div>
-      </div>
-
       <div className="form-right">
         <div className="form-content">
-          <h3>Welcome...</h3>
+          <h3>Sign Up</h3>
           <Form form={form} onFinish={handleSignUp}>
 
           <Form.Item

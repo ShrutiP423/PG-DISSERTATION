@@ -1,0 +1,26 @@
+.trContents{
+    padding: 1rem;
+}
+
+.trContent{
+    box-shadow: 1px 1px 3px black;
+    border: none;
+}
+
+.trContent:hover{
+    border: 1px solid black;
+    box-shadow: 1px 1px 10px black inset;
+    transform: scale(1.1);
+}
+
+.trContent p{
+    font-size: 0.7em;
+}
+
+.trButton a{
+    font-size: 1em;
+}
+
+.trButton:hover{
+    box-shadow: 1px 1px 2px black inset;
+}
