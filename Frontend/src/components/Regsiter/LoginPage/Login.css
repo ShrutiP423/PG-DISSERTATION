@@ -1,5 +1,8 @@
 
-
+/* .login-heading
+{
+  margin-left : 4rem;
+} */
 
 .form-main-login {
   max-width: 100%;
@@ -32,8 +35,14 @@
   padding-left: 7rem;
   /* border: 1px solid blue; */
 }
+.form-main-content{
+  flex-direction: row;
+  align-items: center;
+  text-align: center;
 
+}
 .form-content {
+  
   width: 85%;
   padding: 2rem 0; /* Changed padding-top to 3rem */
   /* border: 1px solid green; */

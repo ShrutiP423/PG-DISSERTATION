@@ -97,7 +97,10 @@ const Login = () => {
 
         <div className="form-righttt">
           <div className="form-content">
-            <h3>Login to your account</h3>
+            <div className="form-main-content">
+              <div className="login-heading">
+                <h3>Login Here</h3></div>
+              </div>
             <Form onFinish={handleSubmit}>
 
               <Form.Item
