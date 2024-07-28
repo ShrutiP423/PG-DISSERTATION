@@ -1,5 +1,5 @@
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif, 'Times New Roman', Times, serif;;
   line-height: 1.5;
   font-weight: 400;
   color-scheme: light dark;
@@ -9,11 +9,11 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  --primary-color:#B691D2;
-  --secondary-color-1:#8230C6;
-  --secondary-color-2: #D1AEF9;
+  --primary-color:#1F2F98;
+  --secondary-color-1:#1CA7EC;
+  --secondary-color-2: #6bfdf1;
+  --secondary-color-3: rgb(27, 43, 189);
   --bg-color: #e6d3fc;
-  --secondary-color-3: #EBFF00;
   --text-color-black: black;
   --text-color-white:white;
   --background-color:white;

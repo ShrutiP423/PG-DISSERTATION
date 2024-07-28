@@ -32,6 +32,8 @@ import OurGuideData from "./components/PastWork/OurGuideData";
 import PastPage from "./components/PastWork/PastPage";
 import Template from "./components/Template/Template"
 import Experts from "./components/PastWork/Experts";
+import StudentSignUp from "./components/Regsiter/SignupPage/StudentSignUp";
+import ReferenceBooks from "./components/LandingPage/ReferenceBooks/ReferenceBooks";
 const App = () => {
   const [user, setUser] = useState();
   const { authenticated, userRole, useremail } = useAuth();
@@ -80,7 +82,7 @@ const App = () => {
         <Route path=":studentId/studentguide/*" element={< StuGuideDashboard />}></Route>
         <Route path=":studentId/studentguide" element={<StuGuideDashboard />} />
         <Route path="/signup/guide" element={<GuideSignUp />} />
-        <Route path="/signup/student" element={<Signup />} />
+        <Route path="/signup/student" element={<StudentSignUp />} />
         <Route path="/studentguide/*" element={<StuGuideDashboard />} />
         <Route path="/faqs" element={<Faqs />} />
         <Route path="/trending" element={<MainLayout />} />
@@ -90,7 +92,7 @@ const App = () => {
         <Route exact path="/showguide" element={<GuideCard />}></Route>
         {/* <Route exact path="/chatroom" element={<ChatRoom />}></Route> */}
 
-
+<Route exact path="/referenceBooks" element={<ReferenceBooks/>}></Route>
         <Route exact path="/webteam" element={<WebTeamMain />} ></Route>
         <Route exact path="/requestguidepage" element={<RequestGuide />} ></Route>
         <Route exact path="/rdfActions/viewrdf/:studentId" element={<ViewRDF />} ></Route>
