@@ -3,7 +3,7 @@ import MSUDescription from '../components/LandingPage/MSUdescription/MSUDescript
 import Head from '../components/LandingPage/Head/Head'
 import Footer from '../components/Layout/Footer'
 import Faqs from '../components/LandingPage/FAQS/Faqs'
-import TopResearcher from '../components/LandingPage/TopResearches/TopResearcher'
+import Template from '../components/LandingPage/Templates/template'
 import StudentCardList from '../components/PastWork/PastWork'
 import FaqsMain from '../components/LandingPage/FAQS/FaqsMain'
 import GuideCard from '../CommonCard/GuideCard'
@@ -56,7 +56,7 @@ const Home = () => {
         <MSUDescription />
       </div>
       <div ref={(el) => sectionsRef.current[3] = el} className="section">
-        <TopResearcher />
+        <Template />
       </div>
       <div ref={(el) => sectionsRef.current[4] = el} className="section">
         <StudentCardList />

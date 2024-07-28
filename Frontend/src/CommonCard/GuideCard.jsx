@@ -171,19 +171,16 @@ const GuideCard = () => {
   ];
 
   return (
-    <div className="topResearches">
+    <div className="top-guides">
       <h2>Our Experts</h2>
-      <div className="trContents">
+      <div className="top-guides-contents">
         {researchData.map((research) => (
-          <div className="trContent expert-main" key={research.id}>
-            <img src={research.image} alt={`Research ${research.id}`} className="research-image" />
+          <div className="top-guides-content expert-main" key={research.id}>
+            <img src={research.image} alt={`Research ${research.id}`} className="top-guide-image" />
             <p> {research.author}</p>
             <p>{research.guide}</p>
           </div>
         ))}
-      </div>
-      <div className='trview_more'>
-      <Link to="/requestguidepage"><button className='trview_more'>View More</button></Link>
       </div>
     </div>
   );

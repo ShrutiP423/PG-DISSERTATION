@@ -1,0 +1,116 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+.student_sign_main{
+    max-width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    background: linear-gradient(130deg,var(--secondary-color-1),var(--secondary-color-2),var(--secondary-color-1));
+}
+.student_sign_right{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 55%;
+    height: 100%;
+    padding: 1rem;
+    background-color: var(--surface-color);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    box-shadow: 1px 1px 5px var(--surface-color);
+}
+.student_signup_form{
+    padding: 50px;
+    border: 2px solid var(--primary-color);
+    border-radius: 5px;
+}
+
+.student_signup_form h2 {
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+    color: var(--primary-color);
+  }
+  
+  .student_signup_form h2::after {
+    content: '';
+    position: absolute;
+    width: 50%;
+    border-bottom: 3px solid var(--primary-color);
+    top: 3rem;
+    bottom: 0;
+    left: 25%;
+  }
+
+  .student_signup_form Button{
+    background: var(--primary-color);
+    width: 100%;
+  }
+
+  .student_signup_form Input, .student_signup_form Select{
+    border:1px solid var(--primary-color);
+    background: #f0f2f5de;
+  }
+
+  .student_signup_form Input:hover{
+    background: #f0f2f5de;
+  }
+
+  .student_signup_form .ant-form-item-label {
+    text-align: left;
+    font-size: 18px;
+    font-weight: 500;
+  }
+  .student_signup_form .ant-select{
+    border: 1px solid var(--primary-color);
+    border-radius: 7px;
+  }
+  .student_signup_form .ant-select:hover{
+    border: none;
+  }
+  .student_signup_form .ant-form-item-label>label {
+    color: black !important;
+  }
+  
+  .student_signup_form .ant-checkbox-inner {
+    border: 2px solid var(--primary-color) !important;
+  }
+
+  @media (max-width: 950px) {
+    .student_sign_main {
+      /* grid-template-columns: 100%; */
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 5rem;
+    }
+  
+    .student_sign_right {
+      margin-top: 3rem;
+      width: 100%;
+      /* Adjust width to fit the entire screen */
+    }
+  
+    .student_signup_form {
+      padding: 20px;
+      /* Reduce padding for smaller screens */
+    }
+  
+    .student_signup_form .ant-form-item {
+      margin-bottom: 20px;
+      /* Increase spacing between form items */
+    }
+  
+    .student_signup_form .ant-form-item-label {
+      text-align: left;
+      /* Align labels to the left for better readability */
+    }
+  
+    .student_signup_form .ant-form-item-control-input .ant-select-selector {
+      width: 100%;
+      /* Make the select field full width */
+    }
+  }
