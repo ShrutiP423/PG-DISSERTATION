@@ -13,7 +13,7 @@ exports.signup = async (req, res) => {
 
     try {
         let errors = [];
-       
+          
         // Check if there are any errors
         if (errors.length > 0) {
             console.log(errors);
