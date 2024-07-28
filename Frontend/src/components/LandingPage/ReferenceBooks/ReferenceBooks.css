@@ -15,8 +15,8 @@
   align-items: center;
   justify-content: center;
   background-color: #fff;
-  background: linear-gradient(130deg,var(--secondary-color-1),var(--secondary-color-2),var(--secondary-color-1));
-
+  /* background: linear-gradient(130deg,var(--secondary-color-1),var(--secondary-color-2),var(--secondary-color-1)); */
+margin-bottom: 3rem;
 }
 .refBooks_info {
   font-family: 'Open Sans', sans-serif;
@@ -46,6 +46,7 @@
   background-color: var(--primary-color);
   border: 1px solid transparent;
   box-shadow: 36px 36px 50px 15px #eed7d1 d1;
+  margin-right: 1rem;
 }
 .refBooks_main{
   display: flex;
