@@ -13,6 +13,9 @@
   --secondary-color-1:#1CA7EC;
   --secondary-color-2: #b2fff9;
   --secondary-color-3: rgb(27, 43, 189);
+
+  --bg-color: #1F2F98;
+  /* --bg-color: #e6d3fc; */
   --text-color-black: black;
   --text-color-white:white;
   --text-color-gray: rgb(78, 78, 78);
@@ -20,6 +23,7 @@
   --surface-color: rgb(172, 172, 172);
   --borderColor: #D1AEF9;
   --bg-co:#ebdafe;
+  --color-lavender: white;
 }
 *{
   margin: 0;
