@@ -8,7 +8,6 @@ import Navbar from './components/Layout/Navbar/navbar';
 import Home from './screens/home';
 import ChatRoom from "./components/ChatBot/ChatBox";
 import MainSignUp from './components/Regsiter/SignupPage/MainSignUp';
-import Signup from './components/Regsiter/SignupPage/Signup';
 import Login from './components/Regsiter/LoginPage/Login';
 import GuideSignUp from './components/Regsiter/SignupPage/GuideSignUp';
 import StuGuideDashboard from './components/CommonPage/StuGuideDashboard';

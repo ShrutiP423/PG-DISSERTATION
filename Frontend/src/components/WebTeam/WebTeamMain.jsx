@@ -68,7 +68,7 @@ const WebTeamMain = () => {
     <h2 class="team-heading">Meet Our Team</h2>
     <div class="team-members">
         <div class="team-member">
-            <img src="https://miro.medium.com/v2/resize:fit:828/format:webp/1*I6InrVksctU3wn14LAsHAA@2x.jpeg" alt="Member Name" class="member-image"/>
+            <img src="https://tse3.mm.bing.net/th?id=OIP.Mp2MXKZymaWo71aYiJSXLQHaDt&pid=Api&P=0&h=180" alt="Member Name" class="member-image"/>
             <h3 class="member-name">Shruti Patel</h3>
             <p class="member-role">Lead Developer</p>
             <p class="member-description">Shruti is the mastermind behind our codebase, ensuring everything runs smoothly.</p>
@@ -79,7 +79,7 @@ const WebTeamMain = () => {
             </div>
         </div>
         <div class="team-member">
-            <img src="https://miro.medium.com/v2/resize:fit:828/format:webp/1*I6InrVksctU3wn14LAsHAA@2x.jpeg" alt="Member Name" class="member-image"/>
+            <img src="https://tse1.mm.bing.net/th?id=OIP.L--ejAMtEYclobboenz2FgHaE8&pid=Api&P=0&h=180" alt="Member Name" class="member-image"/>
             <h3 class="member-name">Dhrumi Patel</h3>
             <p class="member-role">UI/UX Designer</p>
             <p class="member-description">Dhrumi creates intuitive and beautiful designs that enhance user experience.</p>
@@ -90,7 +90,7 @@ const WebTeamMain = () => {
             </div>
         </div>
         <div class="team-member">
-            <img src="https://miro.medium.com/v2/resize:fit:828/format:webp/1*I6InrVksctU3wn14LAsHAA@2x.jpeg" alt="Member Name" class="member-image"/>
+            <img src="https://tse4.mm.bing.net/th?id=OIP.arpN1vONDB6c3TxGVj-G7gHaFJ&pid=Api&P=0&h=180" alt="Member Name" class="member-image"/>
             <h3 class="member-name">Krisha Desai</h3>
             <p class="member-role">Backend Developer</p>
             <p class="member-description">Krisha ensures our servers are fast, reliable, and secure.</p>
