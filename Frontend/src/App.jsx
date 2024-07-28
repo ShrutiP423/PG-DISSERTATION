@@ -30,7 +30,8 @@ import ProfilePage from "./components/Student/ProfilePage";
 import PastStudentData from "./components/PastWork/PastStudentData";
 import OurGuideData from "./components/PastWork/OurGuideData";
 import PastPage from "./components/PastWork/PastPage";
-import Template from "./components/Template/Template"
+import Template from "./components/Template/Template";
+import Document from "./components/Template/Document";
 import Experts from "./components/PastWork/Experts";
 const App = () => {
   const [user, setUser] = useState();
@@ -100,6 +101,7 @@ const App = () => {
         <Route exact path="/ourguidedata" element={<OurGuideData />} ></Route>
         <Route exact path="/pastpage" element={<PastPage />} ></Route>
         <Route exact path="/templates" element={<Template />} ></Route>
+        <Route exact path="/document" element={<Document />} ></Route>
 
         <Route exact path="/experts" element={<Experts />} ></Route>
 

@@ -1,6 +1,4 @@
 import React from 'react'
-import ThesisHub_bg from './ThesisHub_bg.jpg';
-
 import './head.css';
 
 const Head = () => {
@@ -14,6 +12,10 @@ const Head = () => {
             <button className='banner-get-start'>Get Started</button>
           </div>
         </div>
+        <div className="image">
+          <div className="box"></div>
+        </div>
+        
       </div>
     </div>
   )

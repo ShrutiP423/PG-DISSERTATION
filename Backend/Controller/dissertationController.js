@@ -7,24 +7,11 @@ exports.homepage = async (req, res) => {
 }
 
 exports.signup = async (req, res) => {
-    const { username, email, password, confirm_password, roles } = req.body;
+    const { username, email, password, roles } = req.body;
 
     try {
         let errors = [];
-        if (!username || !email || !password || !confirm_password || !roles) {
-            errors.push('Please fill in all required fields');
-        }
-
-        const reg_pwd = /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$^&*()_-]).{8,}$/;
-
-        if (!reg_pwd.test(password)) {
-            errors.push('Password should contain at least 8 characters including one lowercase letter, one uppercase letter, one digit, and one special character.');
-        }
-
-        if (password !== confirm_password) {
-            errors.push('Password and confirm password do not match.');
-        }
-
+       
         // Check if there are any errors
         if (errors.length > 0) {
             console.log(errors);
