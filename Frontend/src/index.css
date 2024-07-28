@@ -11,14 +11,16 @@
   -moz-osx-font-smoothing: grayscale;
   --primary-color:#1F2F98;
   --secondary-color-1:#1CA7EC;
-  --secondary-color-2: #6bfdf1;
+  --secondary-color-2: #b2fff9;
   --secondary-color-3: rgb(27, 43, 189);
+
   --bg-color: #1F2F98;
   /* --bg-color: #e6d3fc; */
   --text-color-black: black;
   --text-color-white:white;
+  --text-color-gray: rgb(78, 78, 78);
   --background-color:white;
-  --surface-color: white;
+  --surface-color: rgb(172, 172, 172);
   --borderColor: #D1AEF9;
   --bg-co:#ebdafe;
   --color-lavender: white;
@@ -46,7 +48,7 @@ h1 {
   line-height: 1.1;
 }
 
-button {
+/* button {
   border-radius: 8px;
   border: 1px solid transparent;
   padding: 0.6em 1.2em;
@@ -61,11 +63,11 @@ button {
 button:hover {
   border-color: var(--secondary-color-2);
   color: #213547;
-}
-button:focus,
+} */
+/* button:focus,
 button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
-}
+} */
 
 @media (prefers-color-scheme: light) {
   :root {
@@ -97,10 +99,11 @@ input {
   padding: 10px;
   font-size: 1.2em;
 }
+
 button{
   border: none;
   padding: 10px;
-  background: green;
+  /* background: green; */
   color:#fff;
   font-size: 1.2em;
   font-weight: bold;

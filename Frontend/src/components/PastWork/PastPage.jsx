@@ -57,7 +57,7 @@ const DummyData = [
 const StudentCardList = () => {
   return (
     <div className='main-bobworkkk'>
-    <h2>Past Works</h2>
+    <h2>PAST WORK</h2>
     <div className='main_class_p'>
       {DummyData.map((data, index) => (
         <StudentCard

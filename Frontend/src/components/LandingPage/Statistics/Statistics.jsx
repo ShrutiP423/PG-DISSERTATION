@@ -17,7 +17,7 @@ const Statistics = () => {
 
   return (
     <div className='stat-main'>
-      <h3 className='heading-expert'>Our Statistics</h3>
+      <h3 className='heading-expert'>Statistics</h3>
 
       <div className='stat-bg'>
       {/* {showConfetti && <Confetti />}  */}

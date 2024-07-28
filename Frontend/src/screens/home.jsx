@@ -3,11 +3,13 @@ import MSUDescription from '../components/LandingPage/MSUdescription/MSUDescript
 import Head from '../components/LandingPage/Head/Head'
 import Footer from '../components/Layout/Footer'
 import Faqs from '../components/LandingPage/FAQS/Faqs'
-import TopResearcher from '../components/LandingPage/TopResearches/TopResearcher'
+import Template from '../components/LandingPage/Templates/template'
 import StudentCardList from '../components/PastWork/PastWork'
 import FaqsMain from '../components/LandingPage/FAQS/FaqsMain'
 import GuideCard from '../CommonCard/GuideCard'
 import Statistics from '../components/LandingPage/Statistics/Statistics'
+import WebTeam from '../components/WebTeam/WebTeamMain'
+import ReferenceBooks from '../components/LandingPage/ReferenceBooks/ReferenceBooks';
 
 const Home = () => {
   const sectionsRef = useRef([]);
@@ -50,13 +52,13 @@ const Home = () => {
         <Head />
       </div>
       <div ref={(el) => sectionsRef.current[1] = el} className="section">
-        <Statistics />
-      </div>
-      <div ref={(el) => sectionsRef.current[2] = el} className="section">
         <MSUDescription />
       </div>
+      <div ref={(el) => sectionsRef.current[2] = el} className="section">
+        <Statistics />
+      </div>
       <div ref={(el) => sectionsRef.current[3] = el} className="section">
-        <TopResearcher />
+        <Template />
       </div>
       <div ref={(el) => sectionsRef.current[4] = el} className="section">
         <StudentCardList />
@@ -65,9 +67,15 @@ const Home = () => {
         <GuideCard />
       </div>
       <div ref={(el) => sectionsRef.current[6] = el} className="section">
-        <FaqsMain />
+        <ReferenceBooks />
       </div>
       <div ref={(el) => sectionsRef.current[7] = el} className="section">
+        <FaqsMain />
+      </div>
+      <div ref={(el) => sectionsRef.current[8] = el} className="section">
+        <WebTeam />
+      </div>
+      <div ref={(el) => sectionsRef.current[9] = el} className="section">
         <Footer />
       </div>
     </div>
