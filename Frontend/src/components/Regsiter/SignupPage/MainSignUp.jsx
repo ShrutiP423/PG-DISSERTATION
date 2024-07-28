@@ -21,27 +21,38 @@ const MainSignUp = () => {
 
   const handleSignUp = async (values) => {
     console.log('Received values:', values);
-     console.log(role);
-    
+    console.log(role);
+
 
     try {
       // Make a POST request to your backend API to save user data
-      const response = await axios.post('http://localhost:5000/signup', {
-        username: values.username,
-        email:values.email,
-        password: values.password,
-        confirm_password: values.confirmPassword,
-        roles: [role], // Roles passed as array
-      });
+      const reg_pwd = /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$^&*()_-]).{8,}$/;
 
-      // Check if the signup was successful
-      if (response.status === 200) {
-        console.log('User signed up successfully');
-        navigate('/login');
-        // You can add additional logic here, such as redirecting to another page
-      } else {
-        console.error('Error signing up user');
-        // Handle error scenario
+      if (!reg_pwd.test(values.password)) {
+        console.error('Password should contain at least 8 characters including one lowercase letter, one uppercase letter, one digit, and one special character.');
+      }
+
+      else if (values.password !== values.confirmPassword) {
+        console.error('Password and confirm password do not match.');
+      }
+
+      else {
+        const response = await axios.post('http://localhost:5000/signup', {
+          username: values.username,
+          email: values.email,
+          password: values.password,
+          roles: [role], // Roles passed as array
+        });
+
+        // Check if the signup was successful
+        if (response.status === 200) {
+          console.log('User signed up successfully');
+          navigate('/login');
+          // You can add additional logic here, such as redirecting to another page
+        } else {
+          console.error('Error signing up user');
+          // Handle error scenario
+        }
       }
     } catch (error) {
       console.error('Error:', error);
@@ -52,11 +63,11 @@ const MainSignUp = () => {
   return (
     <div className="form-main-signup">
       <div className="form-right">
-        <div className="form-content">
+        <div className="signup-form-content">
           <h3>Sign Up</h3>
           <Form form={form} onFinish={handleSignUp}>
 
-          <Form.Item
+            <Form.Item
               className='input-field'
               hasFeedback
               name="username"
@@ -70,7 +81,7 @@ const MainSignUp = () => {
               ]}
             >
               <Input
-                size='large'
+                size='medium'
                 prefix={<UserOutlined className="site-form-item-icon" />}
                 placeholder="Username"
                 style={inputStyle}
@@ -91,7 +102,7 @@ const MainSignUp = () => {
               ]}
             >
               <Input
-                size='large'
+                size='medium'
                 prefix={<UserOutlined className="site-form-item-icon" />}
                 placeholder="Email"
                 style={inputStyle}
@@ -111,7 +122,7 @@ const MainSignUp = () => {
               ]}
             >
               <Input
-                size='large'
+                size='medium'
                 prefix={<LockOutlined className="site-form-item-icon" />}
                 type="password"
                 placeholder="Password"
@@ -140,7 +151,7 @@ const MainSignUp = () => {
               ]}
             >
               <Input
-                size='large'
+                size='medium'
                 prefix={<LockOutlined className="site-form-item-icon" />}
                 type="password"
                 placeholder="Confirm Password"
@@ -158,17 +169,24 @@ const MainSignUp = () => {
               </div>
             </Form.Item>
 
-            <Form.Item>
+            <Form.Item className='signup-remember-me'>
               <Form.Item name="remember" valuePropName="checked" noStyle>
                 <Checkbox className='remember' style={{ color: '#8230C6', fontWeight: '500' }}>Remember me</Checkbox>
               </Form.Item>
             </Form.Item>
 
-            <Form.Item>
+            <Form.Item className='signup-btn'>
               <Button type="primary" htmlType="submit" className="signup-button">
                 Sign Up
               </Button>
             </Form.Item>
+            <span className='signup-or'>- OR -</span>
+            <Form.Item className='signup-btn'>
+              <Button type="primary" htmlType="submit" className="google-button">
+                Continue with Google
+              </Button>
+            </Form.Item>
+
 
           </Form>
         </div>

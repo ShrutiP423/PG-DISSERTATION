@@ -1,10 +1,13 @@
  .banner-jumbotron {
-    background: url('./ThesisHub_bg.jpg');
+  /* background: linear-gradient(60deg, var(--secondary-color-3) 29%,  var(--secondary-color-1) 50%, var(--secondary-color-3) 70%); */
+    background: url('../../../assests/ThesisHub_bg.jpg');
     background-size:cover;
     background-position:center center;
     background-repeat:no-repeat;
     height: 90vh;
     margin-bottom: 5rem;
+    display: grid;
+    grid-template-columns: 55% 45%;
   }
   
   
@@ -15,7 +18,7 @@
   }
   
   .banner-main h1 {
-    background: linear-gradient(-60deg, var(--secondary-color-2) 29%, var(--primary-color) 20%, var(--secondary-color-1) 40%);
+    background: linear-gradient(60deg, var(--secondary-color-1) 30%, var(--secondary-color-2) 70%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     font-family: 'Times New Roman', Times, serif;
@@ -31,16 +34,49 @@
   }
 
   .banner-get-start{
-    background: var(--primary-color);
+    background: var(--secondary-color-1);
     font-family: 'Times New Roman', Times, serif;
     font-size: 0.9em;
     margin-top: 3rem;
     padding: 0.5rem;
-    color: var(--text-color-white);
+    color: var(--text-color-black);
+    box-shadow: 1px 1px 2px black;
   }
 
   .banner-get-start:hover{
-    color: var(--text-color-white);
-    box-shadow: 1px 1px 3px var(--secondary-color-2) inset;
+    color: var(--text-color-black);
     transform: scale(1.1);
+    box-shadow: 1px 1px 3px black inset;
+  }
+
+  .image{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .box{
+    background: url('../../../assests/ThesisHub_bg3.jpg');
+    background-position: center center;
+    background-size: cover;
+    --webkit-background-size: cover;
+    height: 80%;
+    width: 80%;
+    box-shadow: 0 10px 5px 5px black;
+    animation: animate 5s ease-in-out infinite;
+    transition: all 1s ease-in-out;
+  }
+
+  @keyframes animate{
+    0%{
+      border-radius: 60% 40% 30% 70%/60% 30% 70% 40%;
+     
+    }
+    50%{
+      border-radius: 30% 60% 70% 40%/50% 80% 30% 60%;
+    }
+    100%{
+     border-radius: 60% 40% 30% 40%/50% 60% 30% 60%;
+     background: url('../../../assests/ThesisHub_bg3.jpg');
+    }
   }
