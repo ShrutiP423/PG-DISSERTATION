@@ -1,14 +1,8 @@
-
-/* .login-heading
-{
-  margin-left : 4rem;
-} */
-
 .form-main-login {
   max-width: 100%;
   height: 700px;
   /* height: auto; */
-
+  
   display: grid;
   grid-template-columns: 50% 50%; /* Changed 70% to 50% */
   /* border: 1px solid black; */
@@ -35,39 +29,36 @@
   padding-left: 7rem;
   /* border: 1px solid blue; */
 }
-.form-main-content{
-  flex-direction: row;
-  align-items: center;
-  text-align: center;
 
-}
 .form-content {
-  
-  width: 85%;
+  width: 100%;
   padding: 2rem 0; /* Changed padding-top to 3rem */
   /* border: 1px solid green; */
   height: 80%;
   /* height: auto; */
   /* box-shadow: rgba(17, 12, 46, 0.15) 0px 48px 100px 0px; */
   box-shadow: rgba(0, 0, 0, 0.16) 0px 10px 36px 0px, rgba(0, 0, 0, 0.06) 0px 0px 0px 1px;
+  border-radius: 20px;
 
 }
 
 .form-content h3 {
-  margin-bottom: 3.5rem;
-  margin-left: 2rem;
-  text-align: left;
+  display: flex;
+  margin: 0 0 65px 0;
+  /* margin-left: 2rem; */
+  text-align: center;
   color: var(--secondary-color-1);
-  position: relative;
+  justify-content: center;
+  /* justify-content: center; */
 
 }
 
 .form-content h3::after {
   content: "";
   position: absolute;
-  /* left: 3.2rem; */
+  left: 55px;
   bottom: -8px; /* Adjust as needed */
-  width: 80%;
+  width: 75%;
   height: 3px; /* Thickness of the underline */
   background-color: var(--secondary-color-1) /* Color of the underline */
 }
@@ -75,7 +66,8 @@
 .input-field {
   margin-bottom: 2rem;
   margin-left: 2rem;
-  width: calc(100% - 5rem); /* Adjusted width calculation */
+  width: calc(100% - 4rem); /* Adjusted width calculation */
+
 }
 
 .remember-forgot {
@@ -83,15 +75,20 @@
   justify-content: space-between;
   align-items: center;
 }
-
+.site-form-item-icon{
+  height: 35px;
+}
 .login-form-button {
   width: calc(100% - 5rem); /* Adjusted width calculation */
   background-color: var(--secondary-color-1);
   float: left;
-  margin-left: 2rem;
 
 }
-
+.login_set{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 .register-link,
 .login-form-forgot {
   color: var(--secondary-color-1);
@@ -107,6 +104,10 @@
   font-size: 15px;
 }
 
+.last_option{
+  align-items: center;
+  justify-content: center;
+}
 @media screen and (max-width: 786px) {
   .form-main-login {
     grid-template-columns: 100%;

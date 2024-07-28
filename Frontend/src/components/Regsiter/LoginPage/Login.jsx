@@ -97,10 +97,7 @@ const Login = () => {
 
         <div className="form-righttt">
           <div className="form-content">
-            <div className="form-main-content">
-              <div className="login-heading">
-                <h3>Login Here</h3></div>
-              </div>
+            <h3 className="login_h1">Login here</h3>
             <Form onFinish={handleSubmit}>
 
               <Form.Item
@@ -155,14 +152,17 @@ const Login = () => {
               </Form.Item>
 
               <Form.Item>
+                <div className="login_set">
                 <Button type="primary" htmlType="submit" className="login-form-button">
                   Log in
                 </Button>
+                </div>
               </Form.Item>
+              <div className="last_option">
               <span onClick={handlesignupnavigation}>
                 or <a href="/signup" className='register-link'> Sign up</a>
               </span>
-
+              </div>
             </Form>
           </div>
         </div>
