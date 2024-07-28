@@ -192,7 +192,7 @@ const GuideCard = () => {
   ];
   return (
     <div className="top-guides">
-      <h2>Our Experts</h2>
+      <h2>Experts</h2>
       <div className="top-guides-contents">
         {researchData.map((research) => (
           <div className="top-guides-content" key={research.id}>

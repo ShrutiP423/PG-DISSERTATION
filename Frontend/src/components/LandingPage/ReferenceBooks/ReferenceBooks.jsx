@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import './ReferenceBooks.css';
 import { Form, Input, Button, Upload, message, Row, Col, Select, Checkbox } from 'antd';
 
@@ -40,43 +41,48 @@ const books = [
 
 const ReferenceBooks = () => {
   return (
-   <div className="refBooks">
-     <div class="refBooks_container">
-    <div class="refBooks_info">
-     Reference Books
-    </div>
-   <div className="refBooks_main">
-   {books.map((book, index) => (
-   <div class="refBooks_layout" key={index}>
-      
-      <div class="refBooks_cover">
-       <div className="refBooks_top">
-       <img  src={book.imgSrc} alt={book.title} />
-       </div> <img class="refBooks_side" src="https://raw.githubusercontent.com/atomic-variable/images-repo/e37f432405904a280858e5437ce1960753bc78a3/book-side.svg" alt="book-side" /> 
-      </div>
-      <div class="refBooks_preface">
-        <div class="refBooks_content">
-          <div class="refBooks_header">
-            <div class="refBooks_title">{book.title}</div>
-           </div>
-          <div class="refBooks_author">by {book.author}</div>
-          <div class="refBooks_body">
-            <p>
-            {book.description}
-            </p>
-            <p>
-            Published: {book.publicationDate}
-             </p>
-             <p>Publisher: {book.publisher}</p>
-          </div>
+    <div className="refBooks">
+      <div class="refBooks_container">
+        <div class="refBooks_info">
+          <h2>Reference Books</h2>
+        </div>
+        <div className="refBooks_main">
+          {books.map((book, index) => (
+            <div class="refBooks_layout" key={index}>
+
+              <div class="refBooks_cover">
+                <div className="refBooks_top">
+                  <img src={book.imgSrc} alt={book.title} />
+                </div> <img class="refBooks_side" src="https://raw.githubusercontent.com/atomic-variable/images-repo/e37f432405904a280858e5437ce1960753bc78a3/book-side.svg" alt="book-side" />
+              </div>
+              <div class="refBooks_preface">
+                <div class="refBooks_content">
+                  <div class="refBooks_header">
+                    <div class="refBooks_title">{book.title}</div>
+                  </div>
+                  <div class="refBooks_author">by {book.author}</div>
+                  <div class="refBooks_body">
+                    <p>
+                      {book.description}
+                    </p>
+                    <p>
+                      Published: {book.publicationDate}
+                    </p>
+                    <p>Publisher: {book.publisher}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div style={{alignSelf: 'flex-end', width: '100%'}}>
+          <button className="faqs-more-faqs">
+            <Link to="/">View More</Link>
+          </button>
         </div>
       </div>
     </div>
-   ))}
-   </div>
-  </div>
-   </div>
-  
+
   );
 };
 

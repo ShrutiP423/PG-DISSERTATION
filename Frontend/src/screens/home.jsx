@@ -9,6 +9,7 @@ import FaqsMain from '../components/LandingPage/FAQS/FaqsMain'
 import GuideCard from '../CommonCard/GuideCard'
 import Statistics from '../components/LandingPage/Statistics/Statistics'
 import WebTeam from '../components/WebTeam/WebTeamMain'
+import ReferenceBooks from '../components/LandingPage/ReferenceBooks/ReferenceBooks';
 
 const Home = () => {
   const sectionsRef = useRef([]);
@@ -66,12 +67,15 @@ const Home = () => {
         <GuideCard />
       </div>
       <div ref={(el) => sectionsRef.current[6] = el} className="section">
-        <FaqsMain />
+        <ReferenceBooks />
       </div>
       <div ref={(el) => sectionsRef.current[7] = el} className="section">
-        <WebTeam />
+        <FaqsMain />
       </div>
       <div ref={(el) => sectionsRef.current[8] = el} className="section">
+        <WebTeam />
+      </div>
+      <div ref={(el) => sectionsRef.current[9] = el} className="section">
         <Footer />
       </div>
     </div>
