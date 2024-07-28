@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import "./RequestGuide.css";
+import "../../CommonCard/Guidecard.css";
 import img1 from "../../assests/techo-home.png";
 import axios from "axios";
 import { useNavigate, Link } from "react-router-dom";
@@ -192,8 +192,10 @@ const RequestGuide = () => {
                     <div className="top-guides-contents">
                         {researchData.map((research) => (
                             <div className="top-guides-content expert-main" key={research.id}>
-                               
-                                <img src={research.image} alt={`Research ${research.id}`} className="top-guide-image" />
+
+                                <div className='req-guides-img'>
+                                    <img src={research.image} alt={`Research ${research.id}`} className="top-guide-image" />
+                                </div>
                                 <div className="req-guides-details">
                                     <h6> {research.author}</h6>
                                     <p><span className="req-guides-detail">Designation: </span> <span>{research.designation}</span></p>
@@ -208,9 +210,9 @@ const RequestGuide = () => {
                                         <button className="req-guides-connect">Connect</button>
                                     </div>
                                 ) : (
-                                    <div style={{textAlign: 'center'}}>
+                                    <div style={{ textAlign: 'center' }}>
                                         <button className="req-guides-disconnect">Connect</button>
-                                        <span style={{color: 'red', fontSize: 'small', margin: '0'}}>Not available</span>
+                                        <span style={{ color: 'red', fontSize: 'small', margin: '0' }}>Not available</span>
                                     </div>
                                 )}
 
