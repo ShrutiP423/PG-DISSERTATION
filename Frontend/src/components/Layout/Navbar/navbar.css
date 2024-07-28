@@ -6,9 +6,13 @@ header {
   /*Color mode HSL(hue, saturation, lightness)*/
   --first-color: hsl(220, 68%, 54%);
   --first-color-lighten: hsl(220, 68%, 97%);
-  --title-color: #8230C6;
-  --text-color: #8230C6;
+  /* --title-color: #8230C6; */
+  --title-color:#1CA7EC;
+  --text-color:#1CA7EC;
+  /* --text-color: rgb(27, 43, 189); */
+  /* --text-color: #8230C6; */
   --body-color: #fff;
+  /* --body-color: #fff; */
   /*========== Font and typography ==========*/
   /*.5rem = 8px | 1rem = 16px ...*/
   --body-font: 'DM Sans', sans-serif;

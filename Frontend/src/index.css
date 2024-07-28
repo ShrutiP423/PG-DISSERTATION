@@ -13,13 +13,15 @@
   --secondary-color-1:#1CA7EC;
   --secondary-color-2: #6bfdf1;
   --secondary-color-3: rgb(27, 43, 189);
-  --bg-color: #e6d3fc;
+  --bg-color: #1F2F98;
+  /* --bg-color: #e6d3fc; */
   --text-color-black: black;
   --text-color-white:white;
   --background-color:white;
   --surface-color: white;
   --borderColor: #D1AEF9;
   --bg-co:#ebdafe;
+  --color-lavender: white;
 }
 *{
   margin: 0;
