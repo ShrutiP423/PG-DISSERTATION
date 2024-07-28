@@ -2,13 +2,14 @@
 
 .heading-expert{
 /* margin-top: 5%; */
-color: var(--secondary-color-1);
+color: var(--primary-color);
 font-size: 40px;
 font-family: Nunito;
 margin-bottom: 2rem;
 text-align: center;
 }
 .stat-main{
+    margin-top: 5rem;
     max-width: 100% !important;
     /* background-color: var(--secondary-color-1); */
     margin-bottom: 1rem;

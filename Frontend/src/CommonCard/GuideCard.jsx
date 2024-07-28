@@ -15,7 +15,7 @@
 //                 <img src={img1} alt="name" className='guide-img'></img>
 //                 <div className="content">
 //                   <h4>MSU Teacher</h4>
-                  
+
 //                   <div className='pcss'>
 //                     <p>Expertise in AI and ML </p>
 //                     <p>with experience of 3+ years</p>
@@ -75,7 +75,7 @@
 //              </div>
 //         </div>
 //             <button class="trview_more">View More</button>
-        
+
 //     </div>
 //     </div>
 //   )
@@ -115,7 +115,7 @@
 //   ];
 
 //   return (
-    
+
 //       <div className="topResearches">
 //         <h2>Templates</h2>
 //         <div className="trContents">
@@ -130,58 +130,103 @@
 //         </div>
 //         <button className="trview_more">View More</button>
 //       </div>
-    
+
 //   );
 // };
 
 // export default TopResearcher;
 
 import React from 'react';
+import  face from '../components/RequestConnection/face.jpg'
 import './Guidecard.css';
 
-import  { Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 const GuideCard = () => {
   // Sample data for demonstration
   const researchData = [
     {
       id: 1,
-      image: "https://msu-new-2023-ec2-ubuntu-unzip.s3.ap-south-1.amazonaws.com/asset/storage/staff_pic/913ams.jpg",
-      author: "Prof. (Dr.) Apurva M. Shah",
-      guide: "Professor"
+      image: face,
+      author: "Prof. (Dr.) Aaravi Shah",
+      designation: "Professor",
+      college: "MSU",
+      studentGuided: '100+',
+      department: 'CSE',
+      speciality: 'Web development',
+      availability: 0,
     },
     {
       id: 2,
-      image: "https://msu-new-2023-ec2-ubuntu-unzip.s3.ap-south-1.amazonaws.com/asset/storage/staff_pic/701mcp.jpg",
-      author: "Dr. Mamta C. Padole",
-      guide: "Associate Professor"
+      image: face,
+      author: "Prof. (Dr.) Aaravi Shah",
+      designation: "Professor",
+      college: "MSU",
+      studentGuided: '100+',
+      department: 'CSE',
+      speciality: 'Web development',
+      availability: 2,
     },
     {
       id: 3,
-      image: "https://msu-new-2023-ec2-ubuntu-unzip.s3.ap-south-1.amazonaws.com/asset/storage/staff_pic/Dr._Viral_Kapadia-removebg-preview.png",
-      author: "Dr. Viral V. Kapadia",
-      guide: "Associate Professor"
+      image: face,
+      author: "Prof. (Dr.) Aaravi Shah",
+      designation: "Professor",
+      college: "MSU",
+      studentGuided: '100+',
+      department: 'CSE',
+      speciality: 'Web development',
+      availability: 3,
     },
     {
       id: 4,
-      image: "https://msu-new-2023-ec2-ubuntu-unzip.s3.ap-south-1.amazonaws.com/asset/storage/staff_pic/764kshitij.jpg",
-      author: "Mr. Kshitij U Gupte",
-      guide: "Assistant Professor"
+      image: face,
+      author: "Prof. (Dr.) Aaravi Shah",
+      designation: "Professor",
+      college: "MSU",
+      studentGuided: '100+',
+      department: 'CSE',
+      speciality: 'Web development',
+      availability: 0,
     }
   ];
-
   return (
     <div className="top-guides">
       <h2>Our Experts</h2>
       <div className="top-guides-contents">
         {researchData.map((research) => (
-          <div className="top-guides-content expert-main" key={research.id}>
-            <img src={research.image} alt={`Research ${research.id}`} className="top-guide-image" />
-            <p> {research.author}</p>
-            <p>{research.guide}</p>
+          <div className="top-guides-content" key={research.id}>
+
+            <div className='req-guides-img'><img src={research.image} alt={`Research ${research.id}`} className="top-guide-image" /></div>
+            <div className="req-guides-details">
+              <h6> {research.author}</h6>
+              <p><span className="req-guides-detail">Designation: </span> <span>{research.designation}</span></p>
+              <p><span className="req-guides-detail">College:</span> <span>{research.college}</span></p>
+              <p><span className="req-guides-detail">Department: </span><span>{research.department}</span></p>
+              <p><span className="req-guides-detail">Speciality: </span><span>{research.speciality}</span></p>
+              <p><span className="req-guides-detail">Guided: </span><span>{research.studentGuided}</span></p>
+
+            </div>
+            {research.availability > 0 ? (
+              <div>
+                <button className="req-guides-connect">Connect</button>
+              </div>
+            ) : (
+              <div style={{ textAlign: 'center' }}>
+                <button className="req-guides-disconnect">Connect</button>
+                <span style={{ color: 'red', fontSize: 'small', margin: '0' }}>Not available</span>
+              </div>
+            )}
+
           </div>
         ))}
+
       </div>
+      <div>
+                <button className="faqs-more-faqs">
+                    <Link to="/requestguidepage">View More</Link>
+                </button>
+            </div>
     </div>
   );
 };

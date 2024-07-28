@@ -8,6 +8,7 @@ import StudentCardList from '../components/PastWork/PastWork'
 import FaqsMain from '../components/LandingPage/FAQS/FaqsMain'
 import GuideCard from '../CommonCard/GuideCard'
 import Statistics from '../components/LandingPage/Statistics/Statistics'
+import WebTeam from '../components/WebTeam/WebTeamMain'
 
 const Home = () => {
   const sectionsRef = useRef([]);
@@ -50,10 +51,10 @@ const Home = () => {
         <Head />
       </div>
       <div ref={(el) => sectionsRef.current[1] = el} className="section">
-        <Statistics />
+        <MSUDescription />
       </div>
       <div ref={(el) => sectionsRef.current[2] = el} className="section">
-        <MSUDescription />
+        <Statistics />
       </div>
       <div ref={(el) => sectionsRef.current[3] = el} className="section">
         <Template />
@@ -68,6 +69,9 @@ const Home = () => {
         <FaqsMain />
       </div>
       <div ref={(el) => sectionsRef.current[7] = el} className="section">
+        <WebTeam />
+      </div>
+      <div ref={(el) => sectionsRef.current[8] = el} className="section">
         <Footer />
       </div>
     </div>

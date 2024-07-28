@@ -9,6 +9,12 @@
   margin-bottom: 3rem;
 }
 
+.top-guides h2{
+  color: var(--primary-color);
+  margin-bottom: 3rem;
+}
+
+
 .top-guides-contents {
   display: flex;
   flex-wrap: wrap;
@@ -18,7 +24,8 @@
 }
 
 .top-guides-content {
-  width: calc(30% - 1em); 
+  width: calc(30% - 5em); 
+  max-height: 20rem;
   background: #d9bff7;
   background: none;
   position: relative;
@@ -26,13 +33,24 @@
   padding: 1em;
   box-shadow: 1px 1px 3px 3px rgba(0, 0, 0, 0.384);
   border-radius: 10px;
-  margin: 2rem 1rem 1rem 2rem
+  margin: 1rem;
+  display: flex;
+  flex-direction: column;
+  grid-template-rows: 50% 50%;
+}
+
+.req-guides-img{
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .top-guide-image {
-  width: 100%;
+  position: relative;
+  max-width: 7rem;
   border-radius: 10px; 
-  height: 240px;
+  max-height: 9rem;
+  border-radius: 100%;
 }
 
 .req-guides-details{
@@ -41,6 +59,18 @@
   padding: 0.5rem;
   margin-top: 1em;
   color: var(--text-color-gray);
+}
+
+.req-guides-details h6::after{
+  content: "";
+  position: absolute;
+  left: 1.5rem;
+  right: 1.5rem;
+  top: 8.5rem;
+  width: calc(100% - 3rem);
+  height: 1px;
+  color: var(--primary-color);
+  background-color: var(--primary-color);
 }
 
 .req-guides-detail{
@@ -93,15 +123,6 @@
   }
 }
 
-
-.expert-main{
-  border: none;
-}
-
-.expert-main img{
-  height: 250px;
-}
-
 .req-guides{
   width: 100%;
   padding-top: 1rem;
@@ -116,7 +137,12 @@
   width: 70%;
 }
 
-.req-guides-connect{
+.req-guides-connect, 
+.req-guides-disconnect{
+  max-height: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   background: var(--secondary-color-2) !important;
   border: 1px solid var(--surface-color) !important;
   color: var(--text-color-black) !important;
