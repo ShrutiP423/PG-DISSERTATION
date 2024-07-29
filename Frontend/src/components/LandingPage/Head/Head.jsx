@@ -1,4 +1,5 @@
 import React from 'react'
+import {Link} from 'react-router-dom'
 import './head.css';
 
 const Head = () => {
@@ -9,7 +10,7 @@ const Head = () => {
           <div class="banner-main">
             <h1>ThesisHub</h1>
             <p>Your Partner in Crafting Exceptional Dissertations</p>
-            <button className='banner-get-start'>Get Started</button>
+            <Link to={'/signup'}><button className='banner-get-start'>Get Started</button></Link>
           </div>
         </div>
         <div className="image">

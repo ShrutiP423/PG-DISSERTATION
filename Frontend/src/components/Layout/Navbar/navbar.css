@@ -122,7 +122,6 @@ header {
 /* =============== Navbar Menu =============== */
 .navbar_menu {
   background-color: var(--body-color);
-  position: absolute;
   left: 0;
   top: 2.5rem;
   width: 100%;

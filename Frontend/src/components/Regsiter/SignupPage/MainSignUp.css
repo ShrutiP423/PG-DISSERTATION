@@ -1,11 +1,10 @@
 /* MainSignUp.css */
 .form-main-signup {
   max-width: 100%;
-  height: 88.5vh;
+  height: 89.8vh;
   display: flex;
   justify-content: center;
   align-items: center;
-  border-radius: 10px;
   background: url('../../../assests/ThesisHub_bg.jpg');
   background-size: cover;
   background-position: center center;
@@ -36,8 +35,9 @@
   max-height: 100%;
   padding: 1rem 0;
   text-align: center;
-  background: var(--secondary-color-2);
-  border-radius: 5px;
+  /* background: linear-gradient(-160deg, var(--secondary-color-1) 20%, var(--secondary-color-2) 70%); */
+  background: #ffffff7e;
+  border-radius: 20px;
   /* justify-content: center;
   align-items: center;
   display: flex;
@@ -46,7 +46,7 @@
 }
 
 .signup-form-content h3 {
-  margin: 0 0 1rem 2rem;
+  margin: 0 0 2rem 2rem;
   display: flex;
   text-align: center;
   color: var(--primary-color);
@@ -75,7 +75,7 @@
   width: calc(100% - 4.7rem);
   float: left;
   margin-left: 1.96rem;
-
+margin-bottom: 0.3rem;
 }
 
 .signup-btn{
@@ -99,7 +99,7 @@
   margin-right: 2rem;
   color: var(--primary-color);
   font-size: 16px;
-  font-weight: 400;
+  font-weight: 500;
 
 }
 
@@ -111,9 +111,9 @@
 .role-label {
   margin-right: 2rem;
   /* Adjust spacing between label and radio group */
-  color: var(--secondary-color-3);
+  color: var(--primary-color);
   font-size: 16px;
-  font-weight: 400;
+  font-weight: 500;
 
 }
 
@@ -135,5 +135,6 @@
 }
 
 .google-button {
-  background: var(--surface-color)
+  background: var(--background-color);
+  color: var(--text-color-black)
 }

@@ -14,7 +14,7 @@
 }
 
 .guide_sign_right {
-  display: flex;
+  display: flex; 
   justify-content: center;
   align-items: center;
   width: 55%;

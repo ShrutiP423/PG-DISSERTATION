@@ -3,6 +3,7 @@ import './navbar.css';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../../AuthContext';
+import ThesisHub_logo from '../../../assests/T.png'
 
 const Navbar = () => {
     const { authenticated, userRole, login, logout,useremail,token } = useAuth();
@@ -115,7 +116,7 @@ const Navbar = () => {
                         <i className="material-symbols-rounded navbar_toggle_close"> close </i>
                     </div>
                     <a href="/" className="navbar_logo">
-                        <span className="material-symbols-rounded"> eco </span> PGWORLD
+                        <span className="material-symbols-rounded"> eco </span> <img src={ThesisHub_logo} alt="" width={40} height={40}/>
                     </a>
                 </div>
 
@@ -124,21 +125,21 @@ const Navbar = () => {
                         <li class="dropdown__item">
                         <Link 
                                 to="/trending"> <span class="nav__link dropdown__button">
-                              Trending Topic 
+                              Trending Topics 
                             </span></Link>
 
 
                         </li>
                         <li class="dropdown__item">
                         <Link to="/pastpage">  <span class="nav__link dropdown__button">
-                                Pastwork 
+                                Pastworks
 
                             </span></Link>
 
                         </li>
                         <li class="dropdown__item">
                         <Link to="/requestguidepage">   <span class="nav__link dropdown__button">
-                                View Expert 
+                                Experts
                             </span></Link>
 
                         </li>
@@ -209,7 +210,7 @@ const Navbar = () => {
                             <span className="navbar_profile_name">Profile</span>
                         </div>
                         <div id="navbar_account_dropdown" className={`${accountDropdownVisible ? 'visible_dropdown' : 'hide_dropdown'}`}>
-                            <Link to="/login" id="navbar_account_dropdown_login" class="dropList">LOGIN-</Link>
+                            <Link to="/login" id="navbar_account_dropdown_login" class="dropList">LOGIN</Link>
                             <Link to="/signup" id="navbar_account_dropdown_login" class="dropList">SIGNUP</Link>
                             <Link to="/mentorprofile" id="navbar_account_dropdown_login" class="dropList">Dashboard</Link>
                             <span onClick={handleLogout} id="navbar_account_dropdown_login" class="dropList">Logout</span>

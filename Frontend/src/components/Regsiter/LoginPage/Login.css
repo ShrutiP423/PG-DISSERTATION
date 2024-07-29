@@ -1,13 +1,13 @@
 .form-main-login {
   max-width: 100%;
-  height: 700px;
+  height: 89vh;
   /* height: auto; */
   
   display: grid;
   grid-template-columns: 50% 50%; /* Changed 70% to 50% */
   /* border: 1px solid black; */
   border-radius: 10px; /* Added border-radius */
-  padding: 2rem;
+  /* padding: 2rem; */
 }
 
 .form-lefttt {
@@ -34,7 +34,7 @@
   width: 100%;
   padding: 2rem 0; /* Changed padding-top to 3rem */
   /* border: 1px solid green; */
-  height: 80%;
+  height: fit-content;
   /* height: auto; */
   /* box-shadow: rgba(17, 12, 46, 0.15) 0px 48px 100px 0px; */
   box-shadow: rgba(0, 0, 0, 0.16) 0px 10px 36px 0px, rgba(0, 0, 0, 0.06) 0px 0px 0px 1px;
@@ -56,9 +56,9 @@
 .form-content h3::after {
   content: "";
   position: absolute;
-  left: 55px;
-  bottom: -8px; /* Adjust as needed */
-  width: 75%;
+  right: 70px;
+  top: 200px; /* Adjust as needed */
+  width: 34%;
   height: 3px; /* Thickness of the underline */
   background-color: var(--secondary-color-1) /* Color of the underline */
 }

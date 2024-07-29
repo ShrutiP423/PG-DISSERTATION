@@ -1,7 +1,7 @@
 /* *************   Styling in Footer(Contact) *************** */
 
 #footer {
-    background-color: var(--bg-color);
+    background-color: rgb(34, 34, 34);
     border: 1px solid #3a343461;
     margin-top: 2rem;
   color: var(--color-lavender);

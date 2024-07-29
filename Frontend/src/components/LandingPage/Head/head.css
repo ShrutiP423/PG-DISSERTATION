@@ -23,7 +23,7 @@
     -webkit-text-fill-color: transparent;
     font-family: 'Times New Roman', Times, serif;
     font-weight: 600;
-    font-size: 90px;
+    font-size: 5rem;
     margin-top: 0;
     margin-bottom: 10px;
   }
@@ -78,5 +78,11 @@
     100%{
      border-radius: 60% 40% 30% 40%/50% 60% 30% 60%;
      background: url('../../../assests/ThesisHub_bg3.jpg');
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    .banner-main h1{
+      font-size: 3rem;
     }
   }
