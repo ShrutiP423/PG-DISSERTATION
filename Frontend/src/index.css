@@ -9,17 +9,19 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  --primary-color:#1f2469;
-  --secondary-color-1:#1CA7EC;
-  --secondary-color-2: #b2fff9;
+  --primary-color:rgb(207, 226, 250);
+  --secondary-color-1:#0044ff;
+  --secondary-color-2: #bce7fd;
   --secondary-color-3: rgb(27, 43, 189);
+  --head-color-1: rgb(0, 180, 216);
+  --head-color-2: rgb(202, 240, 248);
 
   --bg-color: #1F2F98;
   /* --bg-color: #e6d3fc; */
   --text-color-black: black;
-  --text-color-white:white;
+  --text-color-white:rgb(199, 199, 199);;
   --text-color-gray: rgb(78, 78, 78);
-  --background-color:rgb(255, 255, 255);
+  --background-color:rgb(0, 0, 0);
   --surface-color: rgb(172, 172, 172);
   --borderColor: #D1AEF9;
   --bg-co:#ebdafe;

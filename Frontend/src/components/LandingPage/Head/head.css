@@ -4,7 +4,8 @@
     background-size:cover;
     background-position:center center;
     background-repeat:no-repeat;
-    height: 90vh;
+    height: 100vh;
+    top: 0;
     margin-bottom: 5rem;
     display: grid;
     grid-template-columns: 55% 45%;
@@ -13,12 +14,12 @@
   
   .banner-main {
     position: relative;
-    top: 150px;
+    top: 250px;
     text-align: center;
   }
   
   .banner-main h1 {
-    background: linear-gradient(60deg, var(--secondary-color-1) 30%, var(--secondary-color-2) 70%);
+    background: linear-gradient(60deg, var(--head-color-2) 30%, var(--head-color-1) 70%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     font-family: 'Times New Roman', Times, serif;
@@ -34,7 +35,7 @@
   }
 
   .banner-get-start{
-    background: var(--secondary-color-1);
+    background: var(--head-color-1);
     font-family: 'Times New Roman', Times, serif;
     font-size: 0.9em;
     margin-top: 3rem;
@@ -53,6 +54,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    padding-top: 2rem;
   }
 
   .box{

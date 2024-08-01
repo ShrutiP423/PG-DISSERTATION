@@ -71,7 +71,7 @@
 }
 
 .social-icon {
-    color:var(--secondary-color-3);
+    color:var(--secondary-color-1);
     font-size: 1.2rem;
     transition: color 0.3s;
 }

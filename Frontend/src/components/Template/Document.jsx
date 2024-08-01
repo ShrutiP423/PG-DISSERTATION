@@ -9,10 +9,7 @@ function Document() {
                 <h2>Lorem ipsum dolor sit amet.</h2>
                 <div>
                     <button className="template-document-btn">
-                        <Link to="/templates">Open editor</Link>
-                    </button>
-                    <button className="template-document-btn">
-                        <Link to="/templates">View Source</Link>
+                        <Link to="/templates">Preview</Link>
                     </button>
                     <button className="template-document-btn">
                         <Link to="/templates">Download</Link>

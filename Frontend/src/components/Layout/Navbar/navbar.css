@@ -54,12 +54,14 @@ header {
 
 /*=============== HEADER ===============*/
 .header_main {
-  /* position: fixed; */
+  position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  box-shadow: 0 2px 8px hsla(220, 68%, 12%, 0.1);
-  background-color: var(--body-color);
+  /* box-shadow: 0 2px 8px hsla(220, 68%, 12%, 0.1); */
+  box-shadow: 1px 1px 3px var(--primary-color);
+  /* background-color: var(--body-color); */
+  background: rgba(160, 160, 160, 0.507);
   z-index: var(--z-fixed);
 }
 /* stop text selection*/
@@ -121,7 +123,8 @@ header {
 
 /* =============== Navbar Menu =============== */
 .navbar_menu {
-  background-color: var(--body-color);
+  /* background-color: var(--body-color); */
+  background: transparent;
   left: 0;
   top: 2.5rem;
   width: 100%;
@@ -447,7 +450,7 @@ header {
 
   /* === Navbar Menu === */
   .navbar_menu {
-    background-color: var(--body-color);
+    background: transparent;
     position: static;
     width: auto;
     height: auto;
@@ -463,6 +466,10 @@ header {
   }
   .navbar_main li {
     display: flex;
+  }
+
+  .navbar_logo img{
+    background: transparent;
   }
   .nav__link {
     padding: 0;

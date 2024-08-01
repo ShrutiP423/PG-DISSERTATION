@@ -1,7 +1,7 @@
 /* MainSignUp.css */
 .form-main-signup {
   max-width: 100%;
-  height: 89.8vh;
+  height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -27,6 +27,7 @@
   justify-content: center;
   padding: 0 2rem;
   padding-left: 7rem;
+  margin-top: 5%;
   width: 50%;
 }
 
@@ -36,7 +37,7 @@
   padding: 1rem 0;
   text-align: center;
   /* background: linear-gradient(-160deg, var(--secondary-color-1) 20%, var(--secondary-color-2) 70%); */
-  background: #ffffff7e;
+  background: #6d6d6d98;
   border-radius: 20px;
   /* justify-content: center;
   align-items: center;
@@ -75,15 +76,15 @@
   width: calc(100% - 4.7rem);
   float: left;
   margin-left: 1.96rem;
-margin-bottom: 0.3rem;
+  margin-bottom: 0.3rem;
 }
 
-.signup-btn{
-   margin: 0.1rem !important;
+.signup-btn {
+  margin: 0.1rem !important;
 }
 
 .signup-button {
-  background-color: var(--primary-color);
+  background-color: var(--secondary-color-1);
 }
 
 .register-link,
@@ -117,7 +118,7 @@ margin-bottom: 0.3rem;
 
 }
 
-.signup-remember-me{
+.signup-remember-me {
   margin-bottom: 0.5rem !important;
 }
 
@@ -130,11 +131,11 @@ margin-bottom: 0.3rem;
   float: left;
 }
 
-.remember span{
+.remember span {
   color: var(--primary-color);
 }
 
 .google-button {
-  background: var(--background-color);
+  background: var(--surface-color);
   color: var(--text-color-black)
 }

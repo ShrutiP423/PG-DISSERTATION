@@ -36,19 +36,20 @@
 
 .faqs-more-faqs{
   margin: 0% 2% 1% 87%;
-  border: 1px solid var(--secondary-color-1);
+  border: 1px solid var(--secondary-color-2);
   border-radius: 15px;
   padding: 0.5%;
   font-size: 12px;
-  color: var(--text-color-black);
+  color: var(--text-color-white);
   background: var(--background-color);
   text-decoration: none;
 }
 
 .faqs-more-faqs:hover{
   transform: scale(1.1);
-  background: var(--secondary-color-2);
+  /* background: var(--primary-color); */
   box-shadow: 1px 1px 3px var(--secondary-color-1);
+  color: var(--text-color-white);
 }
 
 .faqs-container h1{
@@ -113,10 +114,11 @@
 
 .faqs-details{
     width: 100%;
-    background: var(--surface-color);
+    /* background: var(--surface-color); */
     padding: 5%;
-    box-shadow: 1px 1px 3px 1px var(--secondary-color-3);
+    box-shadow: 1px -1px 3px 2px var(--secondary-color-2);
     border-radius: 5px;
+    color: rgb(199, 199, 199);
 }
 
 .faqs-details p{

@@ -136,7 +136,7 @@
   #head_CI{
     margin-top: 16px;
     /* margin-right: 1em; */
-    color: rgb(255, 255, 255);
+    /* color: rgb(255, 255, 255); */
     letter-spacing: 1px;
   }
   /* .header h2::after{
@@ -219,15 +219,15 @@
   }
 
   .header_ft{
-    background-color: var(--bg-color);
+    /* background-color: var(--bg-color); */
   }
   
   .footer_header {
-    color: rgb(255, 255, 255);
+    color: var(--secondary-color-1);
     font-size: 1.8em;
     letter-spacing: 1px;
     /* padding-bottom: 5px; */
-    background-color: var(--bg-color);
+    /* background-color: var(--bg-color); */
     /* text-decoration-line: underline; */
   }
   

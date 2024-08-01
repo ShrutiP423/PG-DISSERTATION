@@ -43,7 +43,7 @@ html {
   margin: 2rem 1rem;
   padding: 20px;
   /* background-color: var(--borderColor); */
-  background-color: #d1e0fc;
+  background-color: var(--primary-color);
   color: var(--text-color-black);
   border-radius: 15px;
   /* box-shadow: 0px 0px 30px 5px rgba(0, 0, 0, 0.5); */

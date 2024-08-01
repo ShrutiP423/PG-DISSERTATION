@@ -46,11 +46,11 @@ text-align: center;
 .statfont{
     font-size: 40px;
     /* color: white; */
-    color: black;
+    color: var(--text-color-white);
 
 }
 .statfont1{
     /* color: white; */
-    color: black;
+    color: var(--text-color-white);
 
 }

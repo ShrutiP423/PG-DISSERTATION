@@ -44,9 +44,9 @@ const Template = () => {
                 ))}
             </div>
             <div>
-                <button className="faqs-more-faqs">
-                    <Link to="/templates">View More</Link>
-                </button>
+
+                <Link to="/templates" className='faqs-more-faqs'>View More</Link>
+
             </div>
         </div>
     );

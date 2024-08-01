@@ -14,7 +14,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background-color: #fff;
+  /* background-color: #fff; */
   /* background: linear-gradient(130deg,var(--secondary-color-1),var(--secondary-color-2),var(--secondary-color-1)); */
   margin-bottom: 3rem;
 }
@@ -113,7 +113,7 @@
   padding: 50px;
   transition: transform 0.7s ease-in-out;
   background: var(--primary-color);
-  color: rgb(196, 217, 219);
+  color: var(--text-color-black);
   text-align: center;
 }
 

@@ -1,8 +1,8 @@
-*{
+/* *{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-  }
+  } */
 .student_sign_main{
     max-width: 100%;
     display: flex;
@@ -12,6 +12,7 @@
     background: linear-gradient(130deg,var(--secondary-color-1),var(--secondary-color-2),var(--secondary-color-1));
 }
 .student_sign_right{
+  margin-top: 5%;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -33,7 +34,7 @@
     text-align: center;
     margin-bottom: 50px;
     position: relative;
-    color: var(--primary-color);
+    color: var(--secondary-color-1);
   }
   
   .student_signup_form h2::after {
@@ -47,7 +48,7 @@
   }
 
   .student_signup_form Button{
-    background: var(--primary-color);
+    background: var(--secondary-color-1);
     width: 100%;
   }
 

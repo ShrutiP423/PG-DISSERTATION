@@ -1,8 +1,8 @@
-* {
+/* * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-}
+} */
 
 .guide_sign_main {
   max-width: 100%;
@@ -10,10 +10,12 @@
   justify-content: center;
   align-items: center;
   padding: 2rem;
-  background: linear-gradient(130deg, var(--secondary-color-1), var(--secondary-color-2), var(--secondary-color-1));
+  /* background: linear-gradient(130deg, var(--secondary-color-1), var(--secondary-color-2), var(--secondary-color-1)); */
+
 }
 
 .guide_sign_right {
+  margin-top: 5%;
   display: flex; 
   justify-content: center;
   align-items: center;
@@ -35,7 +37,7 @@
   text-align: center;
   margin-bottom: 50px;
   position: relative;
-  color: var(--primary-color);
+  color: var(--secondary-color-1);
 }
 
 .guide_signup_form h2::after {
@@ -79,7 +81,7 @@
 
 .guide_signup_form Button {
   width: 100%;
-  Background: var(--primary-color);
+  background: var(--secondary-color-1);
 }
 
 /* Add media query for screens smaller than 768px */

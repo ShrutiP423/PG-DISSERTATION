@@ -137,7 +137,7 @@
 // export default TopResearcher;
 
 import React from 'react';
-import  face from '../components/RequestConnection/face.jpg'
+import face from '../components/RequestConnection/face.jpg'
 import './Guidecard.css';
 
 import { Link } from "react-router-dom";
@@ -223,10 +223,8 @@ const GuideCard = () => {
 
       </div>
       <div>
-                <button className="faqs-more-faqs">
-                    <Link to="/requestguidepage">View More</Link>
-                </button>
-            </div>
+        <Link to="/requestguidepage"  className='faqs-more-faqs'>View More</Link>
+      </div>
     </div>
   );
 };

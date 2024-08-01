@@ -97,7 +97,7 @@ const Login = () => {
 
         <div className="form-righttt">
           <div className="form-content">
-            <h3 className="login_h1">Login here</h3>
+            <h3 className="login_h1">Login</h3>
             <Form onFinish={handleSubmit}>
 
               <Form.Item
@@ -160,7 +160,7 @@ const Login = () => {
               </Form.Item>
               <div className="last_option">
               <span onClick={handlesignupnavigation}>
-                or <a href="/signup" className='register-link'> Sign up</a>
+                or  &nbsp;<a href="/signup" className='register-link'> Sign up</a>
               </span>
               </div>
             </Form>
