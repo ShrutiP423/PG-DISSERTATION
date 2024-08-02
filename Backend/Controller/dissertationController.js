@@ -25,7 +25,7 @@ exports.signup = async (req, res) => {
     const final_password = await bcrypt.hash(password, salt);
 
     // Insert data into the database
-    const sql = 'INSERT INTO User (userId,username, email, password, role) VALUES (?, ?, ?, ?)';
+    const sql = 'INSERT INTO User (userId,username, email, password, role) VALUES (?, ?, ?, ?,?)';
     pool.query(sql, [userId,username, email, final_password, roles], (err, result) => {
       if (err) {
         console.error(err);
@@ -89,11 +89,11 @@ exports.login = async (req, res) => {
 };
 
 exports.guideRegistration = (req, res) => {
-  const {userId, name, uid, gender, number, qualification, experience, specialization, about } = req.body;
+  const {userId, name, uid, gender, number, qualification,department, experience, specialization, about } = req.body;
   const image = req.file ? req.file.path : '';
   try {
-    const sql = 'INSERT INTO Guide (userId,name,image,uid,gender,number,qualification,experience,specialization,about) VALUES (?,?,?,?,?,?,?,?,?,?)';
-    pool.query(sql, [userId,name, image, uid, gender, number, qualification, experience, specialization, about], (err, result) => {
+    const sql = 'INSERT INTO Guide (userId,name,image,uid,gender,number,qualification,department,experience,specialization,about) VALUES (?,?,?,?,?,?,?,?,?,?,?)';
+    pool.query(sql, [userId,name, image, uid, gender, number, qualification,department, experience, specialization, about], (err, result) => {
 
       if (err) {
         console.error('Error inserting data: ', err);

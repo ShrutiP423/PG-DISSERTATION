@@ -128,7 +128,17 @@ const GuideSignUp = () => {
                     <Input />
                   </Form.Item>
                 </Col>
-
+                <Col xs={24} sm={12}>
+                <Form.Item
+                    label="Department :"
+                    name="department"
+                    rules={[
+                      { required: true, message: 'Please input your department!' },
+                    ]}
+                  >
+                    <Input/>
+                    </Form.Item>
+                    </Col>
                 <Col xs={24} sm={12}>
                   <Form.Item
                     label="Year of Experience :"
