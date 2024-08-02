@@ -65,7 +65,7 @@ const App = () => {
         <Route path="/faqs" element={<Faqs />} />
         <Route path="/trending" element={<MainLayout />} />
         {authenticated && userRole === 'guide' && useremail? (
-          <Route path={`/mentorprofile/*`} element={<MainGuideDashboard />} />
+          <Route path={`/mentorprofile/:userId`} element={<MainGuideDashboard />} />
         ) : (
           <Route path="/mentorprofile" element={<Navigate to="/" />} />
         )}
@@ -81,8 +81,8 @@ const App = () => {
 {/* 
         <Route path=":studentId/studentguide/*" element={< StuGuideDashboard />}></Route>
         <Route path=":studentId/studentguide" element={<StuGuideDashboard />} /> */}
-        <Route path="/signup/guide" element={<GuideSignUp />} />
-        <Route path="/signup/student" element={<StudentSignUp />} />
+        <Route path="/signup/guide/:userId" element={<GuideSignUp />} />
+        <Route path="/signup/student/:userId" element={<StudentSignUp />} />
         {/* <Route path="/studentguide/*" element={<StuGuideDashboard />} />
         <Route path="/faqs" element={<Faqs />} /> */}
         <Route path="/trending" element={<MainLayout />} />

@@ -37,7 +37,15 @@ const MainSignUp = () => {
       }
 
       else {
+        var userId=0;
+        console.log(role);
+        if(role=='guide'){
+          userId='G'+Math.floor(Math.random() * 90) ;
+        }else{
+          userId='S'+Math.floor(Math.random() * 90) ;
+        }
         const response = await axios.post('http://localhost:5000/signup', {
+          userId:userId,
           username: values.username,
           email: values.email,
           password: values.password,
@@ -47,8 +55,11 @@ const MainSignUp = () => {
         // Check if the signup was successful
         if (response.status === 200) {
           console.log('User signed up successfully');
-          navigate('/login');
-          // You can add additional logic here, such as redirecting to another page
+          if(role.match('guide')){
+            navigate(`/signup/guide/${userId}`);
+          }else{
+            navigate(`/signup/student/${userId}`);
+          }
         } else {
           console.error('Error signing up user');
           // Handle error scenario

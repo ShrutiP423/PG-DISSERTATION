@@ -5,7 +5,7 @@ import { useAuth } from '../../../AuthContext';
 import Lottie from 'lottie-react';
 import HeadAnim from '../../../assests/HeadAnimation.json';
 import axios from 'axios';
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import './GuideSignUp.css';
 
 const { Option } = Select;
@@ -16,14 +16,20 @@ const GuideSignUp = () => {
   const [form] = Form.useForm();
   const [loading, setLoading] = useState(false);
   //const [imageFile, setImageFile] = useState(null);
-
+  const navigate=useNavigate();
+  const {userId}=useParams();
   const onFinish = async (values) => {
     setLoading(true);
     try {
       console.log(values);
-      const response= await axios.post('http://localhost:5000/signup/guide',values);
+      const requestData={
+        ...values,
+        userId:userId
+      }
+      const response= await axios.post('http://localhost:5000/signup/guide',requestData);
       if(response.status==200){
         console.log('Guide Register succesfully!');
+        /**navigate(`/mentorprofile/${userId}`) */
       }
     } catch (err) {
       console.error('Error: ',err);
