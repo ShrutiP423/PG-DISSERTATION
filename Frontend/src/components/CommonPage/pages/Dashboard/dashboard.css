@@ -1,27 +1,46 @@
-.common-pg-dashboard-content {
-    display: flex;
-    flex-direction: column;
+.common-pg-contents{
+    width: 90vw;
+    margin-left: 7%;
+}
+
+.common-pg-dashboard-content{
+    width: 100%;
+    padding: 1%;
+    display: grid;
+    grid-template-columns: 70% 30%;
+    gap: 1%;
+    /* flex-direction: column; */
     justify-content: center;
     align-items: center;
+    /* border: 1px solid white; */
+}
+
+.common-pg-dashboard-nav {
+    padding: 1%;
 }
 
 .common-pg-project-div {
     display: flex;
+    flex-direction: column;
     padding: 1%;
     width: 100%;
+    height: 100%;
+    /* border: 1px solid white; */
 }
 
 
 .common-pg-student-name {
-    background: var(--surface-color);
+    background: rgb(46, 46, 46);
+    width: 100%;
     border-radius: 25px;
     padding: 2%;
     align-items: center;
     justify-content: center;
     margin-bottom: 3%;
-    max-width: 50%;
+    /* max-width: 50%; */
     display: flex;
-    box-shadow: 1px 1px 10px var(--secondary-color-1) inset;
+    /* border: 1px solid var(--text-color-white); */
+    /* box-shadow: 1px 1px 1px 2px var(--secondary-color-2); */
 }
 
 .common-pg-profile-detail {
@@ -51,8 +70,12 @@
 }
 
 .common-pg-profile-img {
-    width: 50%;
-    height: 100%;
+    width: 15%;
+    height: 90%;
+    border-radius: 100%;
+}
+.common-pg-profile-img  img{
+    border-radius: 100%;
 }
 
 .common-pg-profile-pic {
@@ -67,8 +90,8 @@
 }
 
 .common-pg-project-overviews {
-    background: var(--surface-color);
-    box-shadow: 1px 1px 10px var(--primary-color);
+    /* background: var(--surface-color); */
+    border: 1px solid var(--text-color-white);
     border-radius: 25px;
     margin-bottom: 3%;
     max-width: 20%;
@@ -163,17 +186,21 @@
 }
 
 .common-pg-additional-div {
-    width: 90%;
+    width: 100%;
     display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
 }
 
 .common-pg-project-details {
     padding: 1rem;
     width: 100%;
-    background: var(--surface-color);
-    box-shadow: -1px 2px 6px var(--secondary-color-2);
-    border-radius: 23px;
-    margin-bottom: 0.7rem;
+    /* background: var(--surface-color); */
+    color: var(--text-color-white);
+    box-shadow: 1px 1px 3px var(--surface-color);
+    border-radius: 10px;
+    margin-bottom: 3rem;
     margin-right: 5%;
 }
 
@@ -187,6 +214,26 @@
     justify-content: center;
 }
 
+.common-pg-progress-block{
+    border: 1px solid white;
+    width: 70%;
+    height: 50%;
+    margin-block: 1rem;
+    border-radius: 10px;
+} 
+
+#common-pg-progress-block-1{
+    background: #c9ff97;
+}
+
+#common-pg-progress-block-2{
+    background: #909af8;
+}
+#common-pg-progress-block-3{
+    background: #f8e48a;
+}
+
+/* 
 .common-pg-overall-progress {
     padding: 5% 1% 5% 0.5%;
     min-width: 100%;
@@ -198,16 +245,16 @@
     flex-direction: column;
 }
 
-/* 
+
 #common-pg-overall-progress {
     border: 10px solid green;
     clip: rect(0px, 100px, 100px, 50px);
-} */
+}
 
 .common-pg-wrapper {
     height: 150px;
     width: 300px;
-    background-color: var(--secondary-color-1);
+    background-color: var(--secondary-color-2);
     position: relative;
     display: flex;
     justify-content: center;
@@ -228,7 +275,7 @@
     transition: transform 0.25s linear;
 }
 
-/* Lid when closed */
+Lid when closed
 .common-pg-lid.one {
     border-top: 80px solid var(--secondary-color-1);
     transform: rotateX(0deg);
@@ -236,7 +283,7 @@
     transition-delay: 0.75s;
 }
 
-/* Lid when opened */
+Lid when opened
 .common-pg-lid.two {
     border-top: 80px solid var(--secondary-color-1);
     transform: rotateX(90deg);
@@ -295,19 +342,20 @@
 .common-pg-todays-task h6 {
     text-align: center;
 }
-
+*/
 .common-pg-todays-task {
-    padding: 5%;
+    padding: 3%;
     border: 1px solid black;
     text-align: justify;
     min-width: 100%;
-    background: rgb(231, 231, 231);
+    background: rgba(53, 53, 53, 0.342);
     border-top: 7px solid var(--secondary-color-1);
-    box-shadow: 0px 4px 17px #623a9060;
+    /* box-shadow: 0px 4px 17px #623a9060; */
     justify-content: center;
     display: flex;
     flex-direction: column;
     align-items: center;
+    color: var(--text-color-white);
 }
 
 .common-pg-today-task-ul {
@@ -326,6 +374,7 @@
     color: var(--text-color-black);
 }
 
+
 @media (max-width: 768px) {
     .common-pg-dashboard-content {
         flex-direction: column;
@@ -336,6 +385,11 @@
     }
 
     .common-pg-additional-div {
+        flex-direction: column;
+    }
+
+    .common-pg-dashboard-content{
+        display: flex;
         flex-direction: column;
     }
 }

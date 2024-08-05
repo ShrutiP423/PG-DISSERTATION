@@ -9,7 +9,7 @@
     justify-content: center;
     align-items: center;
     padding: 2rem;
-    background: linear-gradient(130deg,var(--secondary-color-1),var(--secondary-color-2),var(--secondary-color-1));
+    /* background: linear-gradient(130deg,var(--secondary-color-1),var(--secondary-color-2),var(--secondary-color-1)); */
 }
 .student_sign_right{
   margin-top: 5%;
@@ -21,6 +21,7 @@
     height: 100%;
     padding: 1rem;
     background-color: var(--surface-color);
+    background: linear-gradient(130deg, var(--secondary-color-1), var(--secondary-color-2) 5%, var(--secondary-color-1)); 
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     box-shadow: 1px 1px 5px var(--surface-color);
 }

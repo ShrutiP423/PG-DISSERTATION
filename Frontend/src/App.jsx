@@ -6,7 +6,7 @@ import './App.css'
 import { useState } from "react";
 import Navbar from './components/Layout/Navbar/navbar';
 import Home from './screens/home';
-import ChatRoom from "./components/ChatBot/ChatBox";
+// import Chatbox from "./components/CommonPage/pages/Chat/chatbox";
 import MainSignUp from './components/Regsiter/SignupPage/MainSignUp';
 import Login from './components/Regsiter/LoginPage/Login';
 import GuideSignUp from './components/Regsiter/SignupPage/GuideSignUp';
@@ -46,7 +46,7 @@ const App = () => {
         <Route path="/" element={<Home />} />
         {/* <Route path="/chatlogin" element={<AuthPage onAuth={(user) => setUser(user)} />} /> */}
         {/* <Route path="/chatroom" element={<ChatsPage/>} /> */}
-        <Route path="/chatroom" element={<ChatRoom />} />
+        {/* <Route path="/chatroom" element={<Chatbox />} /> */}
         <Route path="/signup" element={<MainSignUp />} />
         <Route path="/login" element={<Login />} />
 
@@ -85,7 +85,7 @@ const App = () => {
         <Route path="/signup/student" element={<StudentSignUp />} />
         {/* <Route path="/studentguide/*" element={<StuGuideDashboard />} />
         <Route path="/faqs" element={<Faqs />} /> */}
-        <Route path="/trending" element={<MainLayout />} />
+        {/* <Route path="/trending" element={<MainLayout />} /> */}
         {/* <Route exact path="/studentdashboard/:studentId" element={<StudentDashBoard />} ></Route>
         <Route exact path="/requestform/:studentId" element={<RequestForm />}></Route> */}
         <Route exact path="/statistics" element={<Statistics />}></Route>
@@ -94,15 +94,15 @@ const App = () => {
 
         <Route exact path="/referenceBooks" element={<ReferenceBooks />}></Route>
         <Route exact path="/webteam" element={<WebTeamMain />} ></Route>
-        <Route exact path="/requestguidepage" element={<RequestGuide />} ></Route>
+        {/* <Route exact path="/requestguidepage" element={<RequestGuide />} ></Route> */}
         {/* <Route exact path="/rdfActions/viewrdf/:studentId" element={<ViewRDF />} ></Route>
         <Route exact path="/editprofilepage" element={<ProfilePage />} ></Route> */}
 
         {/* <Route exact path="/paststudentdata" element={<PastStudentData />} ></Route>
         <Route exact path="/ourguidedata" element={<OurGuideData />} ></Route>
         <Route exact path="/pastpage" element={<PastPage />} ></Route> */}
-        <Route exact path="/templates" element={<Template />} ></Route>
-        <Route exact path="/document" element={<Document />} ></Route>
+        {/* <Route exact path="/templates" element={<Template />} ></Route>
+        <Route exact path="/document" element={<Document />} ></Route> */}
 
         <Route exact path="/experts" element={<Experts />} ></Route>
 

@@ -2,15 +2,17 @@
 import * as FaIcons from 'react-icons/fa'
 import { SiGoogleforms } from "react-icons/si";
 import { FaLaptopFile } from "react-icons/fa6";
+import {  IoMdMenu, IoMdClose, IoMdCalendar, IoMdBook, IoIosArrowDropright, IoIosArrowDropleftCircle, IoIosChatbubbles, IoIosPodium, IoIosStats } from "react-icons/io";
+import { MdDashboard } from 'react-icons/md'
 
 export const sidebardata = [
-  { path: "", text: "Dashboard", icon: <FaIcons.FaFoursquare /> },
-  { path: "submissions", text: "Submissions", icon: <FaIcons.FaBook /> },
+  { path: "", text: "Dashboard", icon: <MdDashboard /> },
+  { path: "submissions", text: "Submissions", icon: <IoMdBook /> },
   {
-    path: '/chatroom', text: "Chat", icon: <FaIcons.FaUser />
+    path: 'chatroom', text: "Chat", icon: <IoIosChatbubbles />
   },
-  { path: "progress", text: "Progress", icon: <FaIcons.FaChartBar /> },
-  { path: "schedule", text: "Schedule", icon: <FaIcons.FaCalendar /> }
+  { path: "progress", text: "Progress", icon: <IoIosStats /> },
+  { path: "schedule", text: "Schedule", icon: <IoMdCalendar /> }
 ];
 
 

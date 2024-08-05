@@ -12,7 +12,7 @@ import {Link} from 'react-router-dom';
 import { useParams } from "react-router-dom";
 
 
-import NewSBar from "../CommonPage/UI/Sidebar/NewSBar";
+import Sidebar from "../CommonPage/UI/Sidebar/Sidebar";
 import { studentbardata } from "../CommonPage/UI/Sidebar/sidebardata";
 
 const StudentDashboard = () => {
@@ -361,7 +361,7 @@ setT4(1);
 
   return (
     <div className="sd-main-bg">
-      <NewSBar sidebarData={studentbardata.map(item => {
+      <Sidebar sidebarData={studentbardata.map(item => {
         if (item.text === "Request Dissertation Form") {
           return {
             ...item,
