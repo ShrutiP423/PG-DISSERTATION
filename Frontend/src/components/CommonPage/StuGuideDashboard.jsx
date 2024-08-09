@@ -24,7 +24,7 @@ const StuGuideDashboard = () => {
     <div>
       {/* <Header /> */}
 
-      <div className='d-flex'>
+      <div className='d-flex'> 
         <Sidebar sidebarData={sidebardata} />
         <div>
           <Routes>

@@ -34,7 +34,7 @@ const MainGuideDashboard = () => {
         <div className='d-flex'>
         {/* <SidebarOm sidebarData={GuideSidebar} /> */}
         {/* <SidebarG/> */}
-        <NewSBar sidebarData={guidebardata}/>
+        <Sidebar sidebarData={guidebardata}/>
         <div>
           <Routes>
           <Route path="/" element={<GuideDashboard />} />

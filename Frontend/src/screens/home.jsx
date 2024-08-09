@@ -58,13 +58,13 @@ const Home = () => {
         <Statistics />
       </div>
       <div ref={(el) => sectionsRef.current[3] = el} className="section">
-        <Template />
-      </div>
-      <div ref={(el) => sectionsRef.current[4] = el} className="section">
         <StudentCardList />
       </div>
-      <div ref={(el) => sectionsRef.current[5] = el} className="section">
+      <div ref={(el) => sectionsRef.current[4] = el} className="section">
         <GuideCard />
+      </div>
+      <div ref={(el) => sectionsRef.current[5] = el} className="section">
+        <Template />
       </div>
       <div ref={(el) => sectionsRef.current[6] = el} className="section">
         <ReferenceBooks />

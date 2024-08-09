@@ -23,6 +23,7 @@
   height: 100%;
   padding: 1rem;
   background-color: var(--surface-color);
+  background: linear-gradient(130deg, var(--secondary-color-1), var(--secondary-color-2) 5%, var(--secondary-color-1)); 
   border-radius: 5px;
   box-shadow: 1px 1px 5px var(--surface-color);
 }
