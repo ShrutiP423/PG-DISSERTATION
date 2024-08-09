@@ -46,7 +46,7 @@
 
 .member-name {
     font-size: 1.2rem;
-    color: var(--primary-color);
+    color: var(--secondary-color-3);
 	font-weight: bold;
     margin-bottom: 5px;
 }

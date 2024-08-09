@@ -27,7 +27,7 @@ import NewSBar from '../CommonPage/UI/Sidebar/NewSBar';
 
 const MainGuideDashboard = () => {
 
-  const {authenticated, useremail}=useAuth();
+  //const {authenticated, useremail}=useAuth();
   
   return (
     <div>

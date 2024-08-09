@@ -94,7 +94,6 @@ const OngoingGuideDissertation = () => {
     // const {mailid} = useParams();
     // console.log("MAIL RECEIVED HERE : ",mailid);
 
-    console.log("AUTH MAIL : ",useremail);
     useEffect(()=>{
         const fetchData=async()=>{
             setLoading(true)
@@ -139,53 +138,7 @@ const OngoingGuideDissertation = () => {
         fetchData();
     },[useremail]);
 
-    // Dummy data representing ongoing dissertations
-    // const ongoingDissertationsData = [
-    //     {
-    //         topic: 'Lorem ipsum dolor sit amet',
-    //         name: 'ABC XYZ',
-    //         email: 'abc@gmail.com'
-    //     },
-    //     {
-    //         topic: 'Lorem ipsum dolor sit amet',
-    //         name: 'ABC XYZ',
-    //         email: 'abc@gmail.com'
-    //     },
-    //     {
-    //         topic: 'Lorem ipsum dolor sit amet',
-    //         name: 'ABC XYZ',
-    //         email: 'abc@gmail.com'
-    //     },
-    //     {
-    //         topic: 'Lorem ipsum dolor sit amet',
-    //         name: 'ABC XYZ',
-    //         email: 'abc@gmail.com'
-    //     },
-    //     {
-    //         topic: 'Lorem ipsum dolor sit amet',
-    //         name: 'ABC XYZ',
-    //         email: 'abc@gmail.com'
-    //     },
-    //     {
-    //         topic: 'Lorem ipsum dolor sit amet',
-    //         name: 'ABC XYZ',
-    //         email: 'abc@gmail.com'
-    //     },
-    //     {
-    //         topic: 'Lorem ipsum dolor sit amet',
-    //         name: 'ABC XYZ',
-    //         email: 'abc@gmail.com'
-    //     },
-    //     // Add more ongoing dissertation objects as needed
-    // ];
-
-    const dataToSend = { receiver: 'xyz' };
-   
-    if (loading) {
-        return <div>Loading...</div>;
-    
-    }
-    return (
+   /** return (
         <div id="New_request">
             {/* <div className="guidereq_head">
                 <div className="guidereq_img">
@@ -195,7 +148,7 @@ const OngoingGuideDissertation = () => {
                     <h2>Abc </h2>
                     <p>Phd in Phycology</p>
                 </div>
-            </div> */}
+            </div> }
             <h2>Ongoing Dissertations</h2>
             <div className="new_requests">
                 {/* {ongoingDissertationsData.map((dissertation, index) => (
@@ -216,9 +169,9 @@ const OngoingGuideDissertation = () => {
 
                         </div>
                     </div>
-                ))} */}
+                ))} }
 
-{/*{dissertation.map((diss, index) => (
+{{dissertation.map((diss, index) => (
                     <div className="new_request" key={index}>
                         <div className="student_img">
                             <img src="https://tse1.mm.bing.net/th?id=OIP.6h97cyJOLha0BuEZSM6RgwHaE8&pid=Api&rs=1&c=1&qlt=95&w=145&h=97" alt="" />
@@ -233,7 +186,7 @@ const OngoingGuideDissertation = () => {
                             <Link to={`/${diss.studentId}/studentguide/`}><button>View More</button></Link>
                         </div>
                     </div>
-                ))}*/}
+                ))}}
 
 {dissertation ? (
     dissertation.map((diss, index) => (
@@ -258,7 +211,39 @@ const OngoingGuideDissertation = () => {
 
             </div>
         </div>
-    );
+    ); */
+
+    const students = [
+        { name: 'Student 1', thesis: 'Thesis Topic 1',email:'stu1@gmail.com',img:'https://thumbs.dreamstime.com/b/portrait-female-student-standing-college-building-portrait-female-student-standing-college-building-104866088.jpg' },
+        { name: 'Student 2', thesis: 'Thesis Topic 2',email:'stu2@gmail.com',img:'https://offertabs.s3.amazonaws.com/offer/qy9s4z/large/810_1920_6095afa41d80b-SeniorPic.JPG' },
+        { name: 'Student 3', thesis: 'Thesis Topic 3',email:'stu3@gmail.com',img:'https://purepng.com/public/uploads/large/purepng.com-female-studentstudenteducationalinstitutionstudentsuniversity-studentschoolfemale-student-142152692239821ad6.png' },
+        { name: 'Student 1', thesis: 'Thesis Topic 1',email:'stu1@gmail.com',img:'https://thumbs.dreamstime.com/b/portrait-female-student-standing-college-building-portrait-female-student-standing-college-building-104866088.jpg' },
+        { name: 'Student 2', thesis: 'Thesis Topic 2',email:'stu2@gmail.com',img:'https://offertabs.s3.amazonaws.com/offer/qy9s4z/large/810_1920_6095afa41d80b-SeniorPic.JPG' },
+        { name: 'Student 3', thesis: 'Thesis Topic 3',email:'stu3@gmail.com',img:'https://purepng.com/public/uploads/large/purepng.com-female-studentstudenteducationalinstitutionstudentsuniversity-studentschoolfemale-student-142152692239821ad6.png' },
+       
+    ];
+
+    return(
+    <div className="guide_ongoing">
+    <h2>Ongoing Dissertations</h2>
+    <div className="guide_ongoing_container">
+        {students.map((student,index)=>(
+            <div className="guide_ongoing_card" key={index}>
+            <div className="guide_ongoing_img">
+                <img src={student.img} alt="" />
+            </div>
+            <div className="guide_ongoing_content">
+                <p>Topic: {student.thesis}</p>
+                <p>Name: {student.name}</p>
+                <p>Email: {student.email}</p>
+                <button>View More</button>
+                <button>Add Task</button>
+            </div>
+        </div>
+        ))}
+    </div>
+</div>
+    )
 }
 
 export default OngoingGuideDissertation;

@@ -90,106 +90,74 @@
 
  /* StudentMentored.css */
 
-#Stu_Mentored {
-    position: absolute;
-    left: 16.6%;
-    top: 4rem;
+.student_mentored {
     background: var(--background-color);
-    width: 83%;
-    height: max-content;
-    padding-bottom: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-top: 3.7rem;
+    color: var(--primary-color);
+    font-family: 'Open Sans', sans-serif;
+    margin: 4.2em auto;
 }
-
-#Stu_Mentored .stumentored_img {
-    text-align-last: left;
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    border: 3px solid var(--primary-color);
-    z-index: 15;
+.student_mentored h2{
+    font-size: 35px;
+    color:var(--primary-color)
 }
-
-.stumentored_img img {
+.student_mentored_container{
+    display: flex;
+    flex-direction: row;
     width: 100%;
-    height: 100%;
-    border-radius: 50%;
+    align-items:start;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 20px 0;
+}
+.student_mentored_card{
+    background: var(--secondary-color-2);
+    border: 1px solid var(--primary-color);
+     box-shadow: 0 0 2px 2px var(--primary-color);
+    border-radius: 10px;
+    text-align: center;
+    padding: 10px;
+    width: 300px;
+    margin: 15px;
+    color: var(--text-color-black);
+}
+.student_mentored .student_mentored_img {
+    position: relative;
+    margin: 5px auto;
+    background: var(--primary-color);
+    border-radius: 10%;
+    width: 200px;
+    height: 200px;
+    text-align: center;
 }
 
-.stumentored_head {
-    text-align-last: left;
+.student_mentored_img img {
+    width: 99%;
+    height: 99%;
+    border-radius: 10%;
+    
+    border: 1px solid var(--secondary-color-2);
+    box-shadow: 0 0 2px 2px var(--secondary-color-2);
+    
+}
+
+.student_mentored_detail {
+    margin: 5px auto;
+    text-align: center;
     top: 6.5em;
     left: 28.2%;
     width: max-content;
     display: flex;
-    flex-direction: row;
-    z-index: 15;
+    flex-direction: column;
 }
-
-#Stu_Mentored h2 {
-    padding-top: 25px;
-}
-
-.stumentored_head h2,
-.stumentored_head p {
-    margin: 0;
-    padding: 0;
-}
-
-.studentm_img {
-    width: 70px;
-    height: 70px;
-    border-radius: 50%;
-    margin: 5px auto;
-    box-shadow: 0 0 1px 1px var(--secondary-color-1);
-}
-
-.studentm_img img {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-}
-
-.stu_mentored {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    width: 100%;
-    align-items: center;
-    justify-content: center;
-    padding-bottom: 25px;
-}
-
-.student_mentored {
-    background: #d9bff7;
-    border: 1px solid #d9bff7;
-    box-shadow: 2px 2px 2px 2px var(--secondary-color-2);
-    border-radius: 10px;
-    text-align: center;
+.student_mentored_button button{
+    background: var(--secondary-color-3);
     padding: 10px;
-    width: max-content;
-    margin: 10px;
-    padding-bottom: 20px;
+    box-shadow: 0 0 1.5px 1.5px var(--secondary-color-1);
 }
-
-.greq_head h3,
-.greq_head p {
-    margin: 0;
-    padding: 0;
-}
-
-.greq_contact {
-    border-radius: 20px;
-    margin: 5px;
-}
-
-.greq_contact p {
-    padding: 2px;
-    margin: 0;
-    font-size: 0.9em;
-}
-
-.student_mentored button {
-    margin-top: 10px;
+.student_mentored_button button:hover{
     background: var(--secondary-color-1);
 }
-

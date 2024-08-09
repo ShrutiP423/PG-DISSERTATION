@@ -34,6 +34,10 @@ import Document from "./components/Template/Document";
 import Experts from "./components/PastWork/Experts";
 import StudentSignUp from "./components/Regsiter/SignupPage/StudentSignUp";
 import ReferenceBooks from "./components/LandingPage/ReferenceBooks/ReferenceBooks";
+import OngoingGuideDissertation from "./components/Guide/OngoingGuideDissertation/OngoingGuideDissertation";
+import NewRequest from "./components/Guide/NewGuideRequest/NewRequest";
+import ReferenceBookPage from "./components/LandingPage/ReferenceBooks/ReferenceBookPage";
+import StudentMentored from "./components/Guide/StudentMentored/StudentMentored";
 const App = () => {
   const [user, setUser] = useState();
   const { authenticated, userRole, useremail } = useAuth();
@@ -49,8 +53,10 @@ const App = () => {
         <Route path="/chatroom" element={<ChatRoom />} />
         <Route path="/signup" element={<MainSignUp />} />
         <Route path="/login" element={<Login />} />
-
-
+        <Route path="/ongoing" element={<OngoingGuideDissertation/>}/>
+        <Route path="/newrequest" element={<NewRequest/>}/>
+        <Route path="/refBooks" element={<ReferenceBookPage/>}/>
+        <Route path="/studentMentored" element={<StudentMentored/>}/>
         {/* {authenticated && userRole === 'guide' ? (
           <Route path="/signup/guide" element={<GuideSignUp />} />
         ) : (
@@ -75,8 +81,8 @@ const App = () => {
           <Route path="/studentdashboard" element={<Navigate to="/" />} />
         )}  */}
 
-        {/* <Route exact path={`/mentorprofile/*`} element={<MainGuideDashboard />} />
-        <Route exact path="/studentdashboard" element={<StudentDashBoard />} ></Route> */}
+        { <Route exact path={`/mentorprofile/*`} element={<MainGuideDashboard />} />
+        /*<Route exact path="/studentdashboard" element={<StudentDashBoard />} ></Route> */}
 
 {/* 
         <Route path=":studentId/studentguide/*" element={< StuGuideDashboard />}></Route>
