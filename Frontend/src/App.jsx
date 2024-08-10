@@ -53,10 +53,7 @@ const App = () => {
         {/* <Route path="/chatroom" element={<Chatbox />} /> */}
         <Route path="/signup" element={<MainSignUp />} />
         <Route path="/login" element={<Login />} />
-        <Route path="/ongoing" element={<OngoingGuideDissertation/>}/>
-        <Route path="/newrequest" element={<NewRequest/>}/>
         <Route path="/refBooks" element={<ReferenceBookPage/>}/>
-        <Route path="/studentMentored" element={<StudentMentored/>}/>
         {/* {authenticated && userRole === 'guide' ? (
           <Route path="/signup/guide" element={<GuideSignUp />} />
         ) : (

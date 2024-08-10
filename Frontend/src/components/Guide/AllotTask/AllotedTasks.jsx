@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { FaEdit, FaMinusCircle } from 'react-icons/fa';
 import { Link, useParams } from 'react-router-dom';
+import './AllotTask.css';
 
 
 const getPriorityColor = (priority) => {
@@ -61,9 +62,19 @@ const AllotedTasks = () => {
             setShowDeleteErrorAlert(true);
         }
     };
-
+    const task = [
+        { name: 'Student 1', thesis: 'Thesis Topic 1',email:'stu1@gmail.com',img:'https://thumbs.dreamstime.com/b/portrait-female-student-standing-college-building-portrait-female-student-standing-college-building-104866088.jpg' },
+        { name: 'Student 2', thesis: 'Thesis Topic 2',email:'stu2@gmail.com',img:'https://offertabs.s3.amazonaws.com/offer/qy9s4z/large/810_1920_6095afa41d80b-SeniorPic.JPG' },
+        { name: 'Student 3', thesis: 'Thesis Topic 3',email:'stu3@gmail.com',img:'https://purepng.com/public/uploads/large/purepng.com-female-studentstudenteducationalinstitutionstudentsuniversity-studentschoolfemale-student-142152692239821ad6.png' },
+        { name: 'Student 1', thesis: 'Thesis Topic 1',email:'stu1@gmail.com',img:'https://thumbs.dreamstime.com/b/portrait-female-student-standing-college-building-portrait-female-student-standing-college-building-104866088.jpg' },
+        { name: 'Student 2', thesis: 'Thesis Topic 2',email:'stu2@gmail.com',img:'https://offertabs.s3.amazonaws.com/offer/qy9s4z/large/810_1920_6095afa41d80b-SeniorPic.JPG' },
+        { name: 'Student 3', thesis: 'Thesis Topic 3',email:'stu3@gmail.com',img:'https://purepng.com/public/uploads/large/purepng.com-female-studentstudenteducationalinstitutionstudentsuniversity-studentschoolfemale-student-142152692239821ad6.png' },
+       
+    ];
     return (
-        <div className="common-pg-contents">
+        
+        <div className="alloted_Task">
+            <h2>Task Alloted</h2>
             {showDeleteSuccessAlert && (
                 <div className="alert alert-success" role="alert">
                     Task deleted successfully!
@@ -75,10 +86,13 @@ const AllotedTasks = () => {
                 </div>
             )}
 
-            <div className="common-pg-progress-section row container-fluid">
-                <Link to={`/mentorprofile/ongoing/allottask/${studentid}`}><button id='common-pg-allot-task-btn'>Add Task</button></Link>
-                <div className="common-pg-progress-table-div col-sm-12">
-                    <table className='common-pg-progress-table'>
+            <div className="alloted_task_conatiner row container-fluid">
+                <div className="alloted_task_button">
+                <Link to={`/mentorprofile`}><button >Back</button></Link>
+                <Link to={`/mentorprofile/ongoing/allottask/${studentid}`}><button >Add Task</button></Link>
+                </div>
+                <div className="alloted_task_main col-sm-11">
+                    <table className='alloted_task_table'>
                         <thead>
                             <tr>
                                 <th>Task</th>
@@ -91,7 +105,7 @@ const AllotedTasks = () => {
                             </tr>
                         </thead>
                         <tbody>
-                            {tasks && tasks.map((task) => (
+                            {task && task.map((task) => (
                                 <tr key={task.id}>
                                     <td>{task.taskName}</td>
                                     <td>{task.taskDescription}</td>

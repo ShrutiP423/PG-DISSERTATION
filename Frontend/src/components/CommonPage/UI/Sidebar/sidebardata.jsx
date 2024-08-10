@@ -32,9 +32,9 @@ export const guidebardata = [
   //     },
   //   ],
   // },
-  { path: "/mentorprofile/pastStudents", text: "Student Mentored", icon: <FaIcons.FaUsers /> },
+  { path: "/mentorprofile/studentMentored", text: "Student Mentored", icon: <FaIcons.FaUsers /> },
   { path: "/mentorprofile/request", text: "New Request", icon: <FaIcons.FaUser /> },
-  { path: "/mentorprofile/ongoing", text: "Ongoing ", icon: <FaIcons.FaChartBar /> },
+ // { path: "/mentorprofile/ongoing", text: "Ongoing ", icon: <FaIcons.FaChartBar /> },
   // { path: "/studentguide/edit", text: "edit", icon: <FaIcons.FaCalendar /> }
 
 ];

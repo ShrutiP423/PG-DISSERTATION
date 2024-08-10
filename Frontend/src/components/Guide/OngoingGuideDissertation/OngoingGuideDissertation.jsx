@@ -237,7 +237,7 @@ const OngoingGuideDissertation = () => {
                 <p>Name: {student.name}</p>
                 <p>Email: {student.email}</p>
                 <button>View More</button>
-                <button>Add Task</button>
+                <Link to="/ongoing/allottask"><button>Add Task</button></Link>
             </div>
         </div>
         ))}
