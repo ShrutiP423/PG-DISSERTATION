@@ -88,7 +88,7 @@ const Login = () => {
   return (
     <>
       <div className="form-main-login">
-
+       <div className='login-form-inside-main'>
         <div className="form-lefttt">
           <div className="anim-div">
             <Lottie animationData={HeadAnim} />
@@ -166,7 +166,7 @@ const Login = () => {
             </Form>
           </div>
         </div>
-      </div>
+      </div></div>
     </>
   )
 }

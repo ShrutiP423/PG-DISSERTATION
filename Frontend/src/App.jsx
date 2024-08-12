@@ -75,12 +75,12 @@ const App = () => {
           <Route path="/studentdashboard" element={<Navigate to="/" />} />
         )}  */}
 
-        {/* <Route exact path={`/mentorprofile/*`} element={<MainGuideDashboard />} />
-        <Route exact path="/studentdashboard" element={<StudentDashBoard />} ></Route> */}
+        <Route exact path={`/mentorprofile/*`} element={<MainGuideDashboard />} />
+        <Route exact path="/studentdashboard" element={<StudentDashBoard />} ></Route>
 
-{/* 
+
         <Route path=":studentId/studentguide/*" element={< StuGuideDashboard />}></Route>
-        <Route path=":studentId/studentguide" element={<StuGuideDashboard />} /> */}
+        <Route path=":studentId/studentguide" element={<StuGuideDashboard />} />
         <Route path="/signup/guide" element={<GuideSignUp />} />
         <Route path="/signup/student" element={<StudentSignUp />} />
         {/* <Route path="/studentguide/*" element={<StuGuideDashboard />} />

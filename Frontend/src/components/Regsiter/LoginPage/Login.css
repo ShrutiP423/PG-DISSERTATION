@@ -1,14 +1,31 @@
 .form-main-login {
-  margin-top: 5%;
+  /* margin-top: 5%; */
   max-width: 100%;
-  height: 80vh;
+  height: 100vh;
   /* height: auto; */
-  
-  display: grid;
-  grid-template-columns: 50% 50%; /* Changed 70% to 50% */
+
+  /* display: grid;
+  grid-template-columns: 50% 50%; Changed 70% to 50% */
   /* border: 1px solid black; */
-  border-radius: 10px; /* Added border-radius */
+  border-radius: 10px;
+  /* Added border-radius */
   /* padding: 2rem; */
+  background: url('../../../assests/ThesisHub_bg.jpg');
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-form-inside-main {
+  margin-top: 5%;
+  display: grid;
+  grid-template-columns: 50% 50%;
+  /* Changed 70% to 50% */
+  background: rgba(94, 94, 94, 0.753);
+  border-radius: 10px;
 }
 
 .form-lefttt {
@@ -19,28 +36,31 @@
   /* border: 1px solid red; */
   padding: 2rem;
   padding-top: 4rem;
+  border-right: 3px solid rgba(128, 128, 128, 0.253);
 }
 
 .form-righttt {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  
-  padding: 0 2rem; /* Simplified padding */
+
+  padding: 0 2rem;
+  /* Simplified padding */
   padding-left: 7rem;
   /* border: 1px solid blue; */
 }
 
 .form-content {
   width: 100%;
-  padding: 2rem 0; /* Changed padding-top to 3rem */
+  padding: 2rem 0;
+  /* Changed padding-top to 3rem */
   /* border: 1px solid green; */
   height: fit-content;
   /* height: auto; */
   /* box-shadow: rgba(17, 12, 46, 0.15) 0px 48px 100px 0px; */
-  box-shadow: rgba(0, 0, 0, 0.16) 0px 10px 36px 0px, rgba(0, 0, 0, 0.06) 0px 0px 0px 1px;
+  /* box-shadow: rgba(0, 0, 0, 0.16) 0px 10px 36px 0px, rgba(0, 0, 0, 0.06) 0px 0px 0px 1px; */
   border-radius: 20px;
-background: rgba(95, 95, 95, 0.418);
+  /* background: rgba(95, 95, 95, 0.575); */
 }
 
 .form-content h3 {
@@ -48,7 +68,7 @@ background: rgba(95, 95, 95, 0.418);
   margin: 0 0 65px 0;
   /* margin-left: 2rem; */
   text-align: center;
-  color: var(--secondary-color-1);
+  color: var(--secondary-color-2);
   justify-content: center;
   /* justify-content: center; */
 
@@ -57,17 +77,21 @@ background: rgba(95, 95, 95, 0.418);
 .form-content h3::after {
   content: "";
   position: absolute;
-  right: 70px;
-  top: 200px; /* Adjust as needed */
-  width: 34%;
-  height: 3px; /* Thickness of the underline */
-  background-color: var(--secondary-color-1) /* Color of the underline */
+  right: 10%;
+  top: 200px;
+  /* Adjust as needed */
+  width: 30%;
+  height: 3px;
+  /* Thickness of the underline */
+  background-color: var(--secondary-color-2)
+    /* Color of the underline */
 }
 
 .input-field {
   margin-bottom: 2rem;
   margin-left: 2rem;
-  width: calc(100% - 4rem); /* Adjusted width calculation */
+  width: calc(100% - 4rem);
+  /* Adjusted width calculation */
 
 }
 
@@ -76,31 +100,39 @@ background: rgba(95, 95, 95, 0.418);
   justify-content: space-between;
   align-items: center;
 }
-.site-form-item-icon{
+
+.site-form-item-icon {
   height: 35px;
 }
+
 .login-form-button {
-  width: calc(100% - 5rem); /* Adjusted width calculation */
-  background-color: var(--secondary-color-1);
+  width: calc(100% - 5rem);
+  /* Adjusted width calculation */
+  background-color: var(--secondary-color-2);
   float: left;
+  color: var(--secondary-color-1);
 
 }
-.login_set{
+
+.login_set {
   display: flex;
   align-items: center;
   justify-content: center;
 }
+
 .register-link,
 .login-form-forgot {
   color: var(--secondary-color-1);
 }
 
-.register-link{
+.register-link {
   color: var(--secondary-color-2);
 }
+
 .login-form-forgot {
-  margin-left: 9rem; /* Align to the right */
-  
+  margin-left: 9rem;
+  /* Align to the right */
+
 }
 
 .ant-input-affix-wrapper-lg {
@@ -108,10 +140,11 @@ background: rgba(95, 95, 95, 0.418);
   font-size: 15px;
 }
 
-.last_option{
+.last_option {
   align-items: center;
   justify-content: center;
 }
+
 @media screen and (max-width: 786px) {
   .form-main-login {
     grid-template-columns: 100%;

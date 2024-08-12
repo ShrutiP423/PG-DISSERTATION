@@ -3,6 +3,7 @@ const bcrypt = require('bcryptjs');
 const { validationResult } = require('express-validator');
 const multer = require('multer');
 const path = require('path');
+const uniqid = require('uniqid'); 
 
 exports.homepage = async (req, res) => {
   res.send("Hello")
@@ -117,3 +118,198 @@ exports.studentRegistration=(req,res)=>{
     res.status(200).send('Student Registered successfully!');
   });
 };
+
+exports.schedule = (req, res) =>{
+  const {userId} = req.params;
+
+  const sql1 = 'SELECT * FROM Notes WHERE userId = ?';
+  const sql2 = 'SELECT * FROM Events WHERE userId = ?';
+  
+  pool.query(sql1, [userId], (err, notesResult) => {
+    if (err) {
+      console.error('Error retrieving data from Notes:', err);
+      res.status(500).send('Server error');
+      return;
+    }
+  
+    pool.query(sql2, [userId], (err, eventsResult) => {
+      if (err) {
+        console.error('Error retrieving data from Events:', err);
+        res.status(500).send('Server error');
+        return;
+      }
+  
+      console.log('Notes:', notesResult);
+      console.log('Events:', eventsResult);
+  
+      res.status(200).json({
+        notes: notesResult,
+        events: eventsResult
+      });
+    });
+  });
+  
+
+}
+
+exports.scheduleForDate = (req, res) =>{
+  const {userId, date} = req.params;
+
+  const sql1 = 'SELECT * FROM Notes WHERE userId = ? AND date = ?';
+  const sql2 = 'SELECT * FROM Events WHERE userId = ? AND ? BETWEEN DATE(startDate) AND DATE(endDate)';
+
+  pool.query(sql1, [userId, date], (err, notesResult) => {
+    if (err) {
+      console.error('Error retrieving data from Notes:', err);
+      res.status(500).send('Server error');
+      return;
+    }
+  
+    pool.query(sql2, [userId, date], (err, eventsResult) => {
+      if (err) {
+        console.error('Error retrieving data from Events:', err);
+        res.status(500).send('Server error');
+        return;
+      }
+  
+      console.log('Notes:', notesResult);
+      console.log('Events:', eventsResult);
+  
+      res.status(200).json({
+        notes: notesResult,
+        events: eventsResult
+      });
+    });
+  });
+
+
+  
+}
+
+exports.addNote = (req, res) => {
+  const { note, date }=req.body;
+  const {userId} = req.params;
+  const noteId = uniqid()
+  const sql='INSERT INTO Notes (noteId, userId, date, note) VALUES (?,?,?,?)';
+  pool.query(sql, [noteId, userId, date, note],(err,result)=>{
+    if(err){
+      console.error('Error inserting data: ',err);
+      res.status(500).send('Server error');
+      return;
+    }
+    res.status(200).send('Note added successfully!');
+  });
+}
+
+exports.updateNote= (req, res)=>{
+  const {userId, noteId } = req.params;
+  const {note} = req.body;
+
+  const sql = 'UPDATE Notes SET note = ? WHERE userId = ? AND noteId = ?';
+
+  pool.query(sql, [ note, userId, noteId], (err, result) => {
+    if (err) {
+      console.error('Error updating note:', err);
+      res.status(500).send('Server error');
+      return;
+    }
+
+    if (result.affectedRows === 0) {
+      res.status(404).send('Note not found');
+      return;
+    }
+
+    res.status(200).send('Note updated successfully');
+  });
+}
+
+exports.deleteNote = (req, res) => {
+  const { userId, noteId } = req.params;
+
+  const sql = 'DELETE FROM Notes WHERE userId = ? AND noteId = ?';
+
+  pool.query(sql, [userId, noteId], (err, result) => {
+    if (err) {
+      console.error('Error deleting note:', err);
+      res.status(500).send('Server error');
+      return;
+    }
+
+    if (result.affectedRows === 0) {
+      res.status(404).send('Note not found');
+      return;
+    }
+
+    res.status(200).send('Note deleted successfully');
+  });
+};
+
+exports.checkNote= (req, res)=>{
+  
+}
+
+exports.addEvent = (req, res) =>{
+  const { event, from, to, description, notify }=req.body;
+  const {userId} = req.params;
+  const eventId = uniqid()
+  
+  const sql='INSERT INTO Events (eventId, userId, eventName, startDate, endDate, description, notify) VALUES (?,?,?,?,?,?,?)';
+  pool.query(sql, [eventId, userId, event, from, to, description, notify],(err,result)=>{
+    if(err){
+      console.error('Error inserting data: ',err);
+      res.status(500).send('Server error');
+      return;
+    }
+    res.status(200).send('Event added successfully!');
+  });
+}
+
+
+exports.updateEvent= (req, res)=>{
+  const {userId, noteId } = req.params;
+  const {event, from, to} = req.body;
+
+  const sql = 'UPDATE Events SET note = ? WHERE userId = ? AND eventId = ?';
+
+  pool.query(sql, [ note, userId, eventId], (err, result) => {
+    if (err) {
+      console.error('Error updating note:', err);
+      res.status(500).send('Server error');
+      return;
+    }
+
+    if (result.affectedRows === 0) {
+      res.status(404).send('Note not found');
+      return;
+    }
+
+    res.status(200).send('Note updated successfully');
+  });
+}
+
+exports.deleteEvent = (req, res) => {
+  const { userId, eventId } = req.params;
+
+  const sql = 'DELETE FROM Events WHERE userId = ? AND eventId = ?';
+
+  pool.query(sql, [userId, eventId], (err, result) => {
+    if (err) {
+      console.error('Error deleting note:', err);
+      res.status(500).send('Server error');
+      return;
+    }
+
+    if (result.affectedRows === 0) {
+      res.status(404).send('Note not found');
+      return;
+    }
+
+    res.status(200).send('Event deleted successfully');
+  });
+};
+
+exports.checkEvent= (req, res)=>{
+  
+}
+
+
