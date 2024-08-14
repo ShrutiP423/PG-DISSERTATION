@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { useAuth } from '../../../AuthContext';
 import axios from 'axios';
+
 
 function UpdateAllotedTask() {
   const [formData, setFormData] = useState({
@@ -118,10 +119,11 @@ function UpdateAllotedTask() {
 
  
   return (
-    <div className="common-pg-contents">
-     <div className="common-pg-forms">
-        <form onSubmit={onSubmitForm} className='common-pg-add-work-form'>
-          <h4 style={{ alignSelf: 'center', color: 'purple' }}>Task Updating Form</h4>
+    <div className="allot_task row container-fluid">
+      
+      <h2>Task Updating Form</h2>
+     <div className="allot_task_main">
+        <form onSubmit={onSubmitForm} className='allot_task_form'>
           {showSuccessAlert && (
             <div className="alert alert-success" role="alert">
               Updated successfully!
@@ -203,8 +205,11 @@ function UpdateAllotedTask() {
 
 
 
+<div className="allot_task_button">
+  
+<Link to="/ongoing/allottask"><button type="reset" className='back'>Back</button></Link>
           <button type="submit" className='submit'>Submit</button>
-        </form>
+</div>        </form>
       </div>
     </div>
   );

@@ -31,4 +31,64 @@ router.post('/:userId/schedule/:eventId/checkEvent', dissertationController.chec
 router.get('/:userId/schedule/:date',dissertationController.scheduleForDate);
 router.get('/:userId/schedule',dissertationController.schedule);
 
+
+/*Add Dissertation */
+//router.post('/addDissertation',dissertationController.addDissertation);
+//router.put('/addGuideIdToDissertation',dissertationController.addGuideId);
+
+/*Send Request */
+//router.post('/addRequest',dissertationController.addRequest);
+//router.put('/requestApproval',diisertation.requestApproval);
+
+/*Add Task */
+//router.post('/allottask/:userId',dissertationController.addTask);
+//router.put('/allottask/:userId/update/:userId',dissertationController.editTask);
+
+/*Add Submissions*/
+//router.post('/addSubmission',dissertationController.addSubmission);
+//router.put('/editSubmission',dissertationController.editSubmission);
+
+/*Add Events*/
+//router.post('/addEvents',dissertationController.addEvents);
+
+/*Add Notes*/
+//router.post('/addNotes',dissertationController.addNotes);
+
+/*Get User email*/
+//router.get('/user:email',dissertationController.getUserEmail);
+
+/*Get Guide*/
+router.get('/guides',dissertationController.getGuides);
+router.get('/guide/:userId',dissertationController.getGuideById);
+
+/*Get Student*/
+router.get('/students',dissertationController.getStudents);
+router.get('/student/:userId',dissertationController.getStudentById);
+
+/*Get Dissertations 
+router.get('/dissertations',dissertationController.getDissertations);
+router.get('/dissertation/:dissertationId',dissertationController.getDissertationById);
+router.get('/dissertation/:studentId',dissertationController.getDissertationByStudentId);
+*/
+/*Get Request*/
+//router.get('/requests/:guideId',dissertationController.getRequestByGuideId);
+
+/*Get Tasks 
+router.get('/tasks',dissertationController.getTasks);
+router.get('/task/:taskId',dissertationController.getTaskById);
+router.get('/task/:dissertationId',dissertationController.getAllTaskByDissertationId);
+*/
+/*Get Submissions*/
+//router.get('submissions/:taskId',dissertationController.getSubmissions);
+
+/*Get Events
+router.get('/events/:studentId',dissertationController.getEventByStudentId);
+*/
+/*Get Note*/
+//router.get('/notes/:studentId',dissertationController.getNoteByStudentId);
+
+
+  /*Delete Task*/
+  //router.delete('allottask/:userId/delete/:taskId',dissertationController.deleteTask);
+ 
 module.exports = router;

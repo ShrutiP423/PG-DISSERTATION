@@ -43,14 +43,13 @@ const Login = () => {
       if (roles === "guide") {
         try {
 
-          const checkResponse = await axios.get(`http://localhost:5000/api/auth/guide/${userId}`);
+          const checkResponse = await axios.get(`http://localhost:5000/guide/${userId}`);
+          if (checkResponse.status === 200 ) {
 
-          if (checkResponse.status === 200 && checkResponse.data.exists) {
-
-            navigate(`/mentorprofile`);
+            navigate(`/mentorprofile/${userId}`);
           } else {
 
-            navigate('/signup/guide');
+            navigate('/signup/guides');
           }
         } catch (error) {
           console.error('Error checking email:', error);
@@ -58,14 +57,14 @@ const Login = () => {
       } else if (roles === "student") {
         try {
 
-          const checkResponse = await axios.get(`http://localhost:5000/api/auth/student/${userId}`);
+          const checkResponse = await axios.get(`http://localhost:5000/student/${userId}`);
 
           if (checkResponse.status === 200 && checkResponse.data.exists) {
 
             navigate(`/studentdashboard/${userId}`);
           } else {
 
-            navigate('/signup/student');
+            navigate('/signup/students');
           }
         } catch (error) {
           console.error('Error checking email:', error);

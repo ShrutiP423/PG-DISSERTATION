@@ -4,7 +4,7 @@ import { UserOutlined, UploadOutlined } from '@ant-design/icons';
 import { useAuth } from '../../../AuthContext';
 import Lottie from 'lottie-react';
 import HeadAnim from '../../../assests/HeadAnimation.json';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate,useParams } from 'react-router-dom';
 import axios from 'axios';
 import './StudentSignUp.css';
 
@@ -16,17 +16,22 @@ const StudentSignUp = () => {
     const [form] = Form.useForm();
     const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
-
+    const {userId}=useParams();
     const [imageFile, setImageFile] = useState(null);
 
     const onFinish = async (values) => {
         setLoading(true);
     try {
       console.log(values);
-      const response= await axios.post('http://localhost:5000/signup/student',values);
+      const requestData = {
+        ...values,
+        userId: userId
+    };
+      const response= await axios.post('http://localhost:5000/signup/student',requestData);
       if(response.status==200){
         console.log('Student Register succesfully!');
-      }
+    /**        navigate(`/studentdashboard/${userId}`); */
+    }
     } catch (err) {
       console.error('Error: ',err);
     }

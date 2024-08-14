@@ -34,6 +34,10 @@ import Document from "./components/Template/Document";
 import Experts from "./components/PastWork/Experts";
 import StudentSignUp from "./components/Regsiter/SignupPage/StudentSignUp";
 import ReferenceBooks from "./components/LandingPage/ReferenceBooks/ReferenceBooks";
+import OngoingGuideDissertation from "./components/Guide/OngoingGuideDissertation/OngoingGuideDissertation";
+import NewRequest from "./components/Guide/NewGuideRequest/NewRequest";
+import ReferenceBookPage from "./components/LandingPage/ReferenceBooks/ReferenceBookPage";
+import StudentMentored from "./components/Guide/StudentMentored/StudentMentored";
 const App = () => {
   const [user, setUser] = useState();
   const { authenticated, userRole, useremail } = useAuth();
@@ -49,8 +53,7 @@ const App = () => {
         {/* <Route path="/chatroom" element={<Chatbox />} /> */}
         <Route path="/signup" element={<MainSignUp />} />
         <Route path="/login" element={<Login />} />
-
-
+        <Route path="/refBooks" element={<ReferenceBookPage/>}/>
         {/* {authenticated && userRole === 'guide' ? (
           <Route path="/signup/guide" element={<GuideSignUp />} />
         ) : (
@@ -65,7 +68,7 @@ const App = () => {
         <Route path="/faqs" element={<Faqs />} />
         <Route path="/trending" element={<MainLayout />} />
         {authenticated && userRole === 'guide' && useremail? (
-          <Route path={`/mentorprofile/*`} element={<MainGuideDashboard />} />
+          <Route path={`/mentorprofile/:userId`} element={<MainGuideDashboard />} />
         ) : (
           <Route path="/mentorprofile" element={<Navigate to="/" />} />
         )}
@@ -80,9 +83,9 @@ const App = () => {
 
 
         <Route path=":studentId/studentguide/*" element={< StuGuideDashboard />}></Route>
-        <Route path=":studentId/studentguide" element={<StuGuideDashboard />} />
-        <Route path="/signup/guide" element={<GuideSignUp />} />
-        <Route path="/signup/student" element={<StudentSignUp />} />
+        <Route path=":studentId/studentguide" element={<StuGuideDashboard />} /> */}
+        <Route path="/signup/guide/:userId" element={<GuideSignUp />} />
+        <Route path="/signup/student/:userId" element={<StudentSignUp />} />
         {/* <Route path="/studentguide/*" element={<StuGuideDashboard />} />
         <Route path="/faqs" element={<Faqs />} /> */}
         {/* <Route path="/trending" element={<MainLayout />} /> */}

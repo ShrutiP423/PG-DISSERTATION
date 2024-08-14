@@ -10,7 +10,7 @@ exports.homepage = async (req, res) => {
 }
 
 exports.signup = async (req, res) => {
-    const { username, email, password, roles } = req.body;
+    const {userId, username, email, password, roles } = req.body;
 
     try {
         let errors = [];
@@ -26,8 +26,8 @@ exports.signup = async (req, res) => {
     const final_password = await bcrypt.hash(password, salt);
 
     // Insert data into the database
-    const sql = 'INSERT INTO User (username, email, password, role) VALUES (?, ?, ?, ?)';
-    pool.query(sql, [username, email, final_password, roles], (err, result) => {
+    const sql = 'INSERT INTO User (userId,username, email, password, role) VALUES (?, ?, ?, ?,?)';
+    pool.query(sql, [userId,username, email, final_password, roles], (err, result) => {
       if (err) {
         console.error(err);
         return res.status(500).send('Error inserting data.');
@@ -89,35 +89,116 @@ exports.login = async (req, res) => {
   }
 };
 
-exports.guideRegistration=(req,res)=>{
-  const {name,uid,gender,number,qualification,experience,specialization,about}=req.body;
-  const image=req.file ? req.file.path : '';
-  
-  const sql='INSERT INTO Guide (name,image,uid,gender,number,qualification,experience,specialization,about) VALUES (?,?,?,?,?,?,?,?,?)';
-  pool.query(sql, [name,image,uid,gender,number,qualification,experience,specialization,about],(err,result)=>{
-    if(err){
-      console.error('Error inserting data: ',err);
-      res.status(500).send('Server error');
-      return;
-    }
-    res.status(200).send('Guide Registered successfully!');
-  });
+exports.guideRegistration = (req, res) => {
+  const {userId, name, uid, gender, number, qualification,department, experience, specialization, about } = req.body;
+  const image = req.file ? req.file.path : '';
+  try {
+    const sql = 'INSERT INTO Guide (userId,name,image,uid,gender,number,qualification,department,experience,specialization,about) VALUES (?,?,?,?,?,?,?,?,?,?,?)';
+    pool.query(sql, [userId,name, image, uid, gender, number, qualification,department, experience, specialization, about], (err, result) => {
+
+      if (err) {
+        console.error('Error inserting data: ', err);
+        res.status(500).send('Server error');
+        return;
+      }
+      res.status(200).send('Guide Registered successfully!');
+    });
+  } catch (error) {
+    console.log("Error! ", error)
+    res.status(500).send('Error!')
+  }
+
 };
 
-exports.studentRegistration=(req,res)=>{
-  const {name,gender,prn,degree,branch,number,passingYear}=req.body;
-  const image=req.file ? req.file.path : '';
-  
-  const sql='INSERT INTO Student (name,image,gender,prn,degree,branch,number,passingYear) VALUES (?,?,?,?,?,?,?,?)';
-  pool.query(sql, [name,image,gender,prn,degree,branch,number,passingYear],(err,result)=>{
-    if(err){
-      console.error('Error inserting data: ',err);
+exports.studentRegistration = (req, res) => {
+  const {userId, name, gender, prn, degree, branch, number, passingYear } = req.body;
+  const image = req.file ? req.file.path : '';
+
+  try {
+    const sql = 'INSERT INTO Student (userId,name,image,gender,prn,degree,branch,number,passingYear) VALUES (?,?,?,?,?,?,?,?,?)';
+  pool.query(sql, [userId,name, image, gender, prn, degree, branch, number, passingYear], (err, result) => {
+    if (err) {
+      console.error('Error inserting data: ', err);
       res.status(500).send('Server error');
       return;
     }
     res.status(200).send('Student Registered successfully!');
   });
+  } catch (error) {
+    console.log("Error! ",error);
+    res.status(500).send('Error');
+  }
 };
+
+exports.getGuides =(req,res)=>{
+  try {
+    const sql='SELECT * FROM Guide';
+    pool.query(sql,(err,result)=>{
+      if(err){
+        console.error('Error getting guide data ',err);
+        res.status(500).send('Server Error');
+        return;
+      }
+      res.json(result);
+    });
+  } catch (error) {
+    console.error('Error ',error);
+    res.status(500).send("Error");
+  }
+}
+
+exports.getStudents =(req,res)=>{
+  try {
+    const sql='SELECT * FROM Student';
+    pool.query(sql,(err,result)=>{
+      if(err){
+        console.error('Error getting student data ',err);
+        res.status(500).send('Server Error');
+        return;
+      }
+      res.json(result);
+    });
+  } catch (error) {
+    console.error('Error ',error);
+    res.status(500).send("Error");
+  }
+}
+
+exports.getGuideById= (req,res)=>{
+  try {
+    const {userId} = req.params;
+    const sql='SELECT * FROM Guide where userId=?';
+    pool.query(sql,[userId],(err,result)=>{
+      if(err){
+        console.log('Error getting Guide by id',err);
+        res.status(500).send('Server error');
+        return;
+      }
+      res.json(result);
+    });
+  } catch (error) {
+    console.error('Error ',error);
+    res.status(500).send('Error');
+  }
+}
+
+exports.getStudentById= (req,res)=>{
+  try {
+    const {userId} = req.params;
+    const sql='SELECT * FROM Student where userId=?';
+    pool.query(sql,[userId],(err,result)=>{
+      if(err){
+        console.log('Error getting student by id',err);
+        res.status(500).send('Server error');
+        return;
+      }
+      res.json(result);
+    });
+  } catch (error) {
+    console.error('Error ',error);
+    res.status(500).send('Error');
+  }
+}
 
 exports.schedule = (req, res) =>{
   const {userId} = req.params;
