@@ -4,6 +4,7 @@ const { validationResult } = require('express-validator');
 const multer = require('multer');
 const path = require('path');
 const uniqid = require('uniqid');
+const cloudinary = require('cloudinary').v2;
 const util = require('util')
 
 const query = util.promisify(pool.query).bind(pool);
@@ -12,35 +13,49 @@ exports.homepage = async (req, res) => {
 }
 
 exports.signup = async (req, res) => {
-  const { userId, username, email, password, roles } = req.body;
 
-  try {
-    let errors = [];
-
-    // Check if there are any errors
-    if (errors.length > 0) {
-      console.log(errors);
-      return res.status(400).json({ errors });
+  const { username, email, password, roles } = req.body;
+  // Hash the password
+  bcrypt.genSalt(10, (err, salt) => {
+    if (err) {
+      console.error('Error generating salt:', err);
+      return res.status(500).json({ message: 'Server error while generating salt.' });
     }
 
-    // Hash the password
-    const salt = await bcrypt.genSalt(10);
-    const final_password = await bcrypt.hash(password, salt);
-
-    // Insert data into the database
-    const sql = 'INSERT INTO User (userId,username, email, password, role) VALUES (?, ?, ?, ?,?)';
-    pool.query(sql, [userId, username, email, final_password, roles], (err, result) => {
+    bcrypt.hash(password, salt, (err, final_password) => {
       if (err) {
-        console.error(err);
-        return res.status(500).send('Error inserting data.');
+        console.error('Error hashing password:', err);
+        return res.status(500).json({ message: 'Server error while hashing password.' });
       }
-      return res.status(200).send('Data added successfully.');
-    });
 
-  } catch (err) {
-    console.error(err);
-    return res.status(500).send('Server error.');
-  }
+      let userId = roles === 'guide' ? 'g' + uniqid() : 's' + uniqid();
+
+      // Check if username or email already exists
+      const checkUserExistence = 'SELECT * FROM User WHERE username = ? OR email = ?';
+      pool.query(checkUserExistence, [username, email], (err, results) => {
+        if (err) {
+          console.error('Error checking user existence:', err);
+          return res.status(500).json({ message: 'Error checking user existence.' });
+        }
+        if (results.length > 0) {
+          return res.status(400).json({
+            success: false,
+            message: 'Username or email already exists.'
+          });
+        }
+
+        // Insert data into the database
+        const sql = 'INSERT INTO User (userId, username, email, password, role) VALUES (?, ?, ?, ?, ?)';
+        pool.query(sql, [userId, username, email, final_password, roles], (err, result) => {
+          if (err) {
+            console.error('Error inserting data:', err);
+            return res.status(500).json({ message: 'Error inserting data.' });
+          }
+          return res.status(200).json({ success: true, userId: userId });
+        });
+      });
+    });
+  });
 };
 
 exports.login = async (req, res) => {
@@ -91,12 +106,27 @@ exports.login = async (req, res) => {
   }
 };
 
-exports.guideRegistration = (req, res) => {
-  const { userId, name, uid, gender, number, qualification, department, experience, specialization, about } = req.body;
-  const image = req.file ? req.file.path : '';
+
+exports.guideRegistration = async (req, res) => {
+  const { userId, name, uid, gender, number, qualification, department, experience, specialization, about, image } = req.body;
+
   try {
+    await cloudinary.uploader.upload(
+      image, {
+      upload_preset: 'pic_upload',
+      public_id: `${userId}_avatar`,
+      allowed_formats: ['jpg', 'png', 'webp', 'jpeg', 'svg', 'ico']
+    }
+    )
+      .catch((error) => {
+        console.log(error);
+      });
+    const image_id = `${userId}_avatar`
+
     const sql = 'INSERT INTO Guide (userId,name,image,uid,gender,number,qualification,department,experience,specialization,about) VALUES (?,?,?,?,?,?,?,?,?,?,?)';
-    pool.query(sql, [userId, name, image, uid, gender, number, qualification, department, experience, specialization, about], (err, result) => {
+
+    pool.query(sql, [userId, name, image_id, uid, gender, number, qualification, department, experience, specialization, about], (err, result) => {
+
 
       if (err) {
         console.error('Error inserting data: ', err);
@@ -112,19 +142,36 @@ exports.guideRegistration = (req, res) => {
 
 };
 
-exports.studentRegistration = (req, res) => {
-  const { userId, name, gender, prn, degree, branch, number, passingYear } = req.body;
-  const image = req.file ? req.file.path : '';
+
+exports.studentRegistration = async (req, res) => {
+  const { userId, name, gender, prn, degree, branch, number, passingYear, image } = req.body;
+  // const image = req.file ? req.file.path : '';
 
   try {
+
+    await cloudinary.uploader.upload(
+      image, {
+      upload_preset: 'pic_upload',
+      public_id: `${userId}_avatar`,
+      allowed_formats: ['jpg', 'png', 'webp', 'jpeg', 'svg', 'ico']
+    }
+    )
+      .catch((error) => {
+        console.log(error);
+      });
+    const image_id = `${userId}_avatar`
+
     const sql = 'INSERT INTO Student (userId,name,image,gender,prn,degree,branch,number,passingYear) VALUES (?,?,?,?,?,?,?,?,?)';
-    pool.query(sql, [userId, name, image, gender, prn, degree, branch, number, passingYear], (err, result) => {
+    pool.query(sql, [userId, name, image_id, gender, prn, degree, branch, number, passingYear], (err, result) => {
+
       if (err) {
         console.error('Error inserting data: ', err);
         res.status(500).send('Server error');
         return;
       }
-      res.status(200).send('Student Registered successfully!');
+
+      res.status(200).send("Sucessfully signed up!");
+
     });
   } catch (error) {
     console.log("Error! ", error);
@@ -132,8 +179,44 @@ exports.studentRegistration = (req, res) => {
   }
 };
 
+
+exports.getUser = async (req, res) => {
+  const { userId } = req.params;
+
+  try {
+    let result;
+    if (userId.startsWith('g')) {
+      const sql = 'SELECT * FROM Guide where userId=?';
+      pool.query(sql, [userId], (err, result) => {
+        if (err) {
+          console.log('Error getting Guide by id', err);
+          res.status(500).send('Server error');
+          return;
+        }
+        res.json(result);
+      });
+    } else if (userId.startsWith('s')) {
+      const sql = 'SELECT * FROM Student where userId=?';
+      pool.query(sql, [userId], (err, result) => {
+        if (err) {
+          console.log('Error getting student by id', err);
+          res.status(500).send('Server error');
+          return;
+        }
+        res.json(result);
+      })
+    } else {
+      return res.status(400).json({ error: 'Invalid userId format' });
+    }
+  } catch (error) {
+    console.error('Error fetching user image:', error);
+    res.status(500).json({ error: 'Internal server error' });
+  }
+}
+
 exports.getGuides = (req, res) => {
   try {
+
     const sql = 'SELECT * FROM Guide';
     pool.query(sql, (err, result) => {
       if (err) {

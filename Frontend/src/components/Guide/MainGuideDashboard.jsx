@@ -24,40 +24,56 @@ import { useAuth } from '../../AuthContext';
 import Navbar from '../Layout/Navbar/navbar';
 import '../Layout/Navbar/navbar.css'
 import NewSBar from '../CommonPage/UI/Sidebar/NewSBar';
+import { Cloudinary } from '@cloudinary/url-gen';
+import { auto } from '@cloudinary/url-gen/actions/resize';
+import { autoGravity } from '@cloudinary/url-gen/qualifiers/gravity';
+import { AdvancedImage } from '@cloudinary/react';
 
 const MainGuideDashboard = () => {
-  const userId = localStorage.getItem('userId')
-  console.log(userId)
+
   const [guides, setGuides] = useState(null);
+  const [image, setImage] = useState()
+  const { guideId } = useParams();
   //const {authenticated, useremail}=useAuth();
   useEffect(() => {
     const fetchData = async () => {
-      setLoading(true)
+      // setLoading(true)
       try {
-        const response = await axios.get(`http://localhost:8080/api/auth/guide/guideEmail/${useremail}`)
-        setGuides(response.data);
-        console.log(response);
+        const response = await axios.get(`http://localhost:5000/guide/${guideId}`)
+        setImage(response.data[0].image)
       } catch (error) {
         console.log(error)
       }
-      setLoading(false);
+      // setLoading(false);
     };
     fetchData();
   }, []);
+
+  const cld = new Cloudinary({ cloud: { cloudName: 'dc9vb6msz' } });
+
+  const img = cld
+    .image(`${image}`)
+    .format('auto') 
+    .quality('auto')
+    .resize(auto().gravity(autoGravity()).width(500).height(500)); 
+
+
   return (
     <div>
+      <div className='d-flex'>
         {/* <SidebarOm sidebarData={GuideSidebar} /> */}
         {/* <SidebarG/> */}
         <Sidebar sidebarData={guidebardata} />
 
         <div>
-          {/*<div className="profile_guide">
+          <div className="profile_guide">
             <div className="img_guide">
-              <img src="https://tse4.mm.bing.net/th?id=OIP.mKLX1KVGstNfbArqJQLh9gHaHa&pid=Api&P=0&h=180" alt="" />
+              {/* <img src="https://tse4.mm.bing.net/th?id=OIP.mKLX1KVGstNfbArqJQLh9gHaHa&pid=Api&P=0&h=180" alt="" /> */}
+              <AdvancedImage cldImg={img}/>
             </div>
             <div className="name_guide"><h3>{userId}</h3></div>
           </div>
-          */}<Routes>
+          <Routes>
             <Route path="/" element={<GuideDashboard />} />
 
             <Route path={`/request/${userId}`} element={<NewRequest />} />
@@ -69,8 +85,7 @@ const MainGuideDashboard = () => {
             <Route path={`/ongoing/allottask/:studentId/update/:taskId`} element={<UpdateAllotedTask />}></Route>
           </Routes>
         </div>
-      
-
+      </div>
     </div>
   )
 }

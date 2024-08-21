@@ -1,7 +1,7 @@
 
 // MainSignUp.js
 import React, { useState } from 'react';
-import { Button, Checkbox, Form, Input, Radio } from 'antd';
+import { Button, Checkbox, Form, Input, Radio, message } from 'antd';
 import Lottie from 'lottie-react';
 import { LockOutlined, UserOutlined } from '@ant-design/icons';
 import HeadAnim from '../../../assests/HeadAnimation.json';
@@ -20,190 +20,190 @@ const MainSignUp = () => {
   };
 
   const handleSignUp = async (values) => {
-    console.log('Received values:', values);
-    console.log(role);
-
-
     try {
-      // Make a POST request to your backend API to save user data
       const reg_pwd = /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$^&*()_-]).{8,}$/;
 
       if (!reg_pwd.test(values.password)) {
         console.error('Password should contain at least 8 characters including one lowercase letter, one uppercase letter, one digit, and one special character.');
+        message.error('Password should contain at least 8 characters including one lowercase letter, one uppercase letter, one digit, and one special character.');
+        return; 
       }
 
-      else if (values.password !== values.confirmPassword) {
+      if (values.password !== values.confirmPassword) {
         console.error('Password and confirm password do not match.');
+        message.error('Password and confirm password do not match.');
+        return;
       }
 
-      else {
-        var userId=0;
-        console.log(role);
-        if(role=='guide'){
-          userId='G'+Math.floor(Math.random() * 90) ;
-        }else{
-          userId='S'+Math.floor(Math.random() * 90) ;
-        }
-        const response = await axios.post('http://localhost:5000/signup', {
-          userId:userId,
-          username: values.username,
-          email: values.email,
-          password: values.password,
-          roles: [role], // Roles passed as array
-        });
+      const response = await axios.post('http://localhost:5000/signup', {
+        username: values.username,
+        email: values.email,
+        password: values.password,
+        roles: role, 
+      });
 
-        // Check if the signup was successful
-        if (response.status === 200) {
-          console.log('User signed up successfully');
-          if(role.match('guide')){
-            navigate(`/signup/guide/${userId}`);
-          }else{
-            navigate(`/signup/student/${userId}`);
-          }
+      if (response.status === 200) {
+        console.log('User signed up successfully');
+        if (role.match('guide')) {
+          navigate(`/signup/guide/${response.data.userId}`);
         } else {
-          console.error('Error signing up user');
-          // Handle error scenario
+          navigate(`/signup/student/${response.data.userId}`);
         }
+      } else {
+        console.log('Unexpected error status:', response.status);
+        message.error('Unexpected error occurred. Please try again.');
       }
+
+      console.log('Response data:', response.data);
+
     } catch (error) {
-      console.error('Error:', error);
-      // Handle error scenario
+      if (error.response) {
+        console.error('Server responded with error:', error.response.data.message);
+        message.error(error.response.data.message || 'An unexpected error occurred. Please try again.');
+      } else if (error.request) {
+        console.error('No response received:', error.request);
+        message.error('No response received from server. Please try again.');
+      } else {
+        console.error('Error setting up request:', error.message);
+        message.error('An unexpected error occurred. Please try again.');
+      }
+    
     }
-  };
+};
 
-  return (
-    <div className="form-main-signup">
-      <div className="form-right">
-        <div className="signup-form-content">
-          <h3>Sign Up</h3>
-          <Form form={form} onFinish={handleSignUp}>
+return (
+  <div className="form-main-signup">
+    <div className="form-right">
+      <div className="signup-form-content">
+        <h3>Sign Up</h3>
+        <Form form={form} onFinish={handleSignUp}>
 
-            <Form.Item
-              className='input-field'
-              hasFeedback
-              name="username"
-              validateTrigger="onBlur"
-              rules={[
-                {
-                  required: true,
-                  type: 'username',
-                  message: 'Please input your username!',
+          <Form.Item
+            className='input-field'
+            hasFeedback
+            name="username"
+            validateTrigger="onBlur"
+            rules={[
+              {
+                required: true,
+                type: 'username',
+                message: 'Please input your username!',
+              },
+            ]}
+          >
+            <Input
+              size='medium'
+              prefix={<UserOutlined className="site-form-item-icon" />}
+              placeholder="Username"
+              style={inputStyle}
+            />
+          </Form.Item>
+
+          <Form.Item
+            className='input-field'
+            hasFeedback
+            name="email"
+            validateTrigger="onBlur"
+            rules={[
+              {
+                required: true,
+                type: 'email',
+                message: 'Please input your Email!',
+              },
+            ]}
+          >
+            <Input
+              size='medium'
+              prefix={<UserOutlined className="site-form-item-icon" />}
+              placeholder="Email"
+              style={inputStyle}
+            />
+          </Form.Item>
+
+          <Form.Item
+            className='input-field'
+            hasFeedback
+            name="password"
+            validateTrigger="onBlur"
+            rules={[
+              {
+                required: true,
+                message: 'Please input your Password!',
+              },
+            ]}
+          >
+            <Input
+              size='medium'
+              prefix={<LockOutlined className="site-form-item-icon" />}
+              type="password"
+              placeholder="Password"
+              style={inputStyle}
+            />
+          </Form.Item>
+
+          <Form.Item
+            className='input-field'
+            hasFeedback
+            name="confirmPassword"
+            validateTrigger="onBlur"
+            rules={[
+              {
+                required: true,
+                message: 'Please confirm your Password!',
+              },
+              ({ getFieldValue }) => ({
+                validator(_, value) {
+                  if (!value || getFieldValue('password') === value) {
+                    return Promise.resolve();
+                  }
+                  return Promise.reject(new Error('The two passwords that you entered do not match!'));
                 },
-              ]}
-            >
-              <Input
-                size='medium'
-                prefix={<UserOutlined className="site-form-item-icon" />}
-                placeholder="Username"
-                style={inputStyle}
-              />
-            </Form.Item>
+              }),
+            ]}
+          >
+            <Input
+              size='medium'
+              prefix={<LockOutlined className="site-form-item-icon" />}
+              type="password"
+              placeholder="Confirm Password"
+              style={inputStyle}
+            />
+          </Form.Item>
 
-            <Form.Item
-              className='input-field'
-              hasFeedback
-              name="email"
-              validateTrigger="onBlur"
-              rules={[
-                {
-                  required: true,
-                  type: 'email',
-                  message: 'Please input your Email!',
-                },
-              ]}
-            >
-              <Input
-                size='medium'
-                prefix={<UserOutlined className="site-form-item-icon" />}
-                placeholder="Email"
-                style={inputStyle}
-              />
-            </Form.Item>
+          <Form.Item className='input-field'>
+            <div className="role-container">
+              <div className="role-label" >Role :</div>
+              <Radio.Group onChange={(e) => setRole(e.target.value)} value={role}>
+                <Radio className="radio-item" value="student">Student</Radio>
+                <Radio className="radio-item" value="guide">Guide</Radio>
+              </Radio.Group>
+            </div>
+          </Form.Item>
 
-            <Form.Item
-              className='input-field'
-              hasFeedback
-              name="password"
-              validateTrigger="onBlur"
-              rules={[
-                {
-                  required: true,
-                  message: 'Please input your Password!',
-                },
-              ]}
-            >
-              <Input
-                size='medium'
-                prefix={<LockOutlined className="site-form-item-icon" />}
-                type="password"
-                placeholder="Password"
-                style={inputStyle}
-              />
+          <Form.Item className='signup-remember-me'>
+            <Form.Item name="remember" valuePropName="checked" noStyle>
+              <Checkbox className='remember' style={{ color: '#8230C6', fontWeight: '500' }}>Remember me</Checkbox>
             </Form.Item>
+          </Form.Item>
 
-            <Form.Item
-              className='input-field'
-              hasFeedback
-              name="confirmPassword"
-              validateTrigger="onBlur"
-              rules={[
-                {
-                  required: true,
-                  message: 'Please confirm your Password!',
-                },
-                ({ getFieldValue }) => ({
-                  validator(_, value) {
-                    if (!value || getFieldValue('password') === value) {
-                      return Promise.resolve();
-                    }
-                    return Promise.reject(new Error('The two passwords that you entered do not match!'));
-                  },
-                }),
-              ]}
-            >
-              <Input
-                size='medium'
-                prefix={<LockOutlined className="site-form-item-icon" />}
-                type="password"
-                placeholder="Confirm Password"
-                style={inputStyle}
-              />
-            </Form.Item>
-
-            <Form.Item className='input-field'>
-              <div className="role-container">
-                <div className="role-label" >Role :</div>
-                <Radio.Group onChange={(e) => setRole(e.target.value)} value={role}>
-                  <Radio className="radio-item" value="student">Student</Radio>
-                  <Radio className="radio-item" value="guide">Guide</Radio>
-                </Radio.Group>
-              </div>
-            </Form.Item>
-
-            <Form.Item className='signup-remember-me'>
-              <Form.Item name="remember" valuePropName="checked" noStyle>
-                <Checkbox className='remember' style={{ color: '#8230C6', fontWeight: '500' }}>Remember me</Checkbox>
-              </Form.Item>
-            </Form.Item>
-
-            <Form.Item className='signup-btn'>
-              <Button type="primary" htmlType="submit" className="signup-button">
-                Sign Up
-              </Button>
-            </Form.Item>
-            <span className='signup-or'>- OR -</span>
-            <Form.Item className='signup-btn'>
-              <Button type="primary" htmlType="submit" className="google-button">
-                Continue with Google
-              </Button>
-            </Form.Item>
+          <Form.Item className='signup-btn'>
+            <Button type="primary" htmlType="submit" className="signup-button">
+              Sign Up
+            </Button>
+          </Form.Item>
+          <span className='signup-or'>- OR -</span>
+          <Form.Item className='signup-btn'>
+            <Button type="primary" htmlType="submit" className="google-button">
+              Continue with Google
+            </Button>
+          </Form.Item>
 
 
-          </Form>
-        </div>
+        </Form>
       </div>
     </div>
-  );
+  </div>
+);
 };
 
 export default MainSignUp;

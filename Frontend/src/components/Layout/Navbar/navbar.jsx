@@ -1,13 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import './navbar.css';
 import axios from 'axios';
-import { Link } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { useAuth } from '../../../AuthContext';
 import ThesisHub_logo from '../../../assests/T.png'
+import { Cloudinary } from '@cloudinary/url-gen';
+import { auto } from '@cloudinary/url-gen/actions/resize';
+import { autoGravity } from '@cloudinary/url-gen/qualifiers/gravity';
+import { AdvancedImage } from '@cloudinary/react'
+import {byRadius} from "@cloudinary/url-gen/actions/roundCorners";
 
 const Navbar = () => {
-    const { authenticated, userRole, login, logout,useremail,token } = useAuth();
-
+    const { authenticated, userRole, login, logout, useremail, token, userid } = useAuth();
+    const [image, setImage] = useState()
     const [menuVisible, setMenuVisible] = useState(false);
     const [searchDropdownVisible, setSearchDropdownVisible] = useState(false);
     const [accountDropdownVisible, setAccountDropdownVisible] = useState(false);
@@ -16,48 +21,87 @@ const Navbar = () => {
     const [notification, setNotification] = useState(null);
     const [read, setRead] = useState();
 
+    // const fetchNotifications = async () => {
+    //     try {
+    //         const response = await axios.get(`http://localhost:8080/api/auth/notification/receiverId/${useremail}`);
+    //         console.log(response)
+    //         setNotification(response.data);
+    //         console.log(useremail + notification);
+    //         const unreadNotifications = response.data.filter(notification => !notification.read);
+    //         setUnreadCount(unreadNotifications.length);
 
-    const fetchNotifications = async () => {
-        try {
-            const response = await axios.get(`http://localhost:8080/api/auth/notification/receiverId/${useremail}`);
-            console.log(response)
-            setNotification(response.data);
-            console.log(useremail + notification);
-            const unreadNotifications = response.data.filter(notification => !notification.read);
-            setUnreadCount(unreadNotifications.length);
+    //     }
+    //     catch (error) {
+    //         console.error('Error fetching notifications:', error);
+    //     }
+    // };
+    // useEffect(() => {
+    //     if (useremail && !notification) {
+    //         fetchNotifications();
+    //     };
+    //     const intervalId = setInterval(() => {
+    //         fetchNotifications();
+    //         console.log('refresh');
+    //     }, 2 * 60 * 1000); // Refresh every 2 minutes
 
-        }
-        catch (error) {
-            console.error('Error fetching notifications:', error);
-        }
-    };
+    //     // Clean up interval when component unmounts
+    //     return () => clearInterval(intervalId);
+    // }, [useremail, notification]);
+
     useEffect(() => {
-        if(useremail && !notification){
-        fetchNotifications();
-    }; 
-    const intervalId = setInterval(() => {
-        fetchNotifications();
-        console.log('refresh');
-      }, 2 * 60 * 1000); // Refresh every 2 minutes
-  
-      // Clean up interval when component unmounts
-      return () => clearInterval(intervalId);
-    }, [useremail, notification]);
-    const markAsRead =async (id,notification) => {
-        // Update the notifications array to mark the notification as read
-        await axios.put(`http://localhost:8080/api/auth/notification/${id}`, notification)
+        if (!userid) {
+            console.error('User ID is missing');
+            return;
+        }
+        const fetchData = async () => {
 
-            .then(response => {
-                // Handle successful update
-                console.log('Notification marked as read:', response.data);
-                // You may update the UI or perform other actions as needed
-            })
-            .catch(error => {
-                // Handle error
-                console.error('Error marking notification as read:', error);
-            });
 
-    };
+            try {
+                console.log('Fetching data for userId:', userid);
+                let response;
+                response = await axios.get(`http://localhost:5000/${userid}`);
+                if (response && response.data.length > 0) {
+                    console.log(response);
+                    setImage(response.data[0].image);
+                } else {
+                    console.log("No data found");
+                }
+            } catch (error) {
+                console.error("Error fetching data:", error);
+            } finally {
+                // setLoading(false);
+            }
+        };
+
+        fetchData();
+    }, [userid]);
+
+
+    const cld = new Cloudinary({ cloud: { cloudName: 'dc9vb6msz' } });
+
+    const img = cld
+        .image(`${image}`)
+        .format('auto')
+        .quality('auto')
+        .resize(auto().gravity(autoGravity()).width(150).height(150))
+        .roundCorners(byRadius(2000));
+
+    // const markAsRead = async (id, notification) => {
+    //     // Update the notifications array to mark the notification as read
+    //     await axios.put(`http://localhost:8080/api/auth/notification/${id}`, notification)
+
+    //         .then(response => {
+    //             // Handle successful update
+    //             console.log('Notification marked as read:', response.data);
+    //             // You may update the UI or perform other actions as needed
+    //         })
+    //         .catch(error => {
+    //             // Handle error
+    //             console.error('Error marking notification as read:', error);
+    //         });
+
+    // };
+
     const toggleMenu = () => {
         setSearchDropdownVisible(false);
         setAccountDropdownVisible(false);
@@ -116,36 +160,36 @@ const Navbar = () => {
                         <i className="material-symbols-rounded navbar_toggle_close"> close </i>
                     </div>
                     <a href="/" className="navbar_logo">
-                        <span className="material-symbols-rounded"> eco </span> <img src={ThesisHub_logo} alt="" width={40} height={40}/>
+                        <span className="material-symbols-rounded"> eco </span> <img src={ThesisHub_logo} alt="" width={20} height={20} />
                     </a>
                 </div>
 
                 <div className={`navbar_menu ${menuVisible ? 'show-menu' : ''}`}>
                     <ul className="navbar_list">
                         <li class="dropdown__item">
-                        <Link 
+                            <Link
                                 to="/trending"> <span class="nav__link dropdown__button">
-                              Trending Topics 
-                            </span></Link>
+                                    Trending Topics
+                                </span></Link>
 
 
                         </li>
                         <li class="dropdown__item">
-                        <Link to="/pastpage">  <span class="nav__link dropdown__button">
+                            <Link to="/pastpage">  <span class="nav__link dropdown__button">
                                 Pastworks
 
                             </span></Link>
 
                         </li>
                         <li class="dropdown__item">
-                        <Link to="/requestguidepage">   <span class="nav__link dropdown__button">
+                            <Link to="/requestguidepage">   <span class="nav__link dropdown__button">
                                 Experts
                             </span></Link>
 
                         </li>
                         <li class="dropdown__item">
-                        <Link to="/templates">    <span class="nav__link dropdown__button">
-                               Templates 
+                            <Link to="/templates">    <span class="nav__link dropdown__button">
+                                Templates
                                 {/* <span class="material-symbols-rounded dropdown__arrow"> expand_more </span> */}
                             </span> </Link>
 
@@ -204,18 +248,33 @@ const Navbar = () => {
 
                         </div>
                     </div>}
-                    <div id="navbar_profile_account" className="navbar_profile_child">
-                        <div id="navbar_account_icon" className="navbar_profile_child_title"  onMouseEnter={handleProfileHover} onMouseLeave={handleProfileMouseLeave} >
+                    {userid ? (
+                        <div id="navbar_profile_account" className="navbar_profile_child">
+                        <div id="navbar_account_icon" className="navbar_profile_child_title" onMouseEnter={handleProfileHover} onMouseLeave={handleProfileMouseLeave} >
+                            <AdvancedImage cldImg={img} id="navbar-profile"/>
+                        </div>
+                        <div id="navbar_account_dropdown" className={`${accountDropdownVisible ? 'visible_dropdown' : 'hide_dropdown'}`}>
+                            <Link to="/profile" id="navbar_account_dropdown_profile" className="dropList">Profile</Link>
+                            <Link to="/mentorprofile" id="navbar_account_dropdown_dashboard" className="dropList">Dashboard</Link>
+                            <span onClick={handleLogout} id="navbar_account_dropdown_logout" className="dropList">Logout</span>
+                        </div>
+                    </div>
+                    ):(
+                        <div id="navbar_profile_account" className="navbar_profile_child">
+                        <div id="navbar_account_icon" className="navbar_profile_child_title" onMouseEnter={handleProfileHover} onMouseLeave={handleProfileMouseLeave} >
                             <span className="material-symbols-rounded navbar_profile_icons"> person </span>
                             <span className="navbar_profile_name">Profile</span>
                         </div>
                         <div id="navbar_account_dropdown" className={`${accountDropdownVisible ? 'visible_dropdown' : 'hide_dropdown'}`}>
-                            <Link to="/login" id="navbar_account_dropdown_login" class="dropList">LOGIN</Link>
-                            <Link to="/signup" id="navbar_account_dropdown_login" class="dropList">SIGNUP</Link>
-                            <Link to="/mentorprofile" id="navbar_account_dropdown_login" class="dropList">Dashboard</Link>
-                            <span onClick={handleLogout} id="navbar_account_dropdown_login" class="dropList">Logout</span>
+                            <Link to="/login" id="navbar_account_dropdown_login" className="dropList">LOGIN</Link>
+                            <Link to="/signup" id="navbar_account_dropdown_signup" className="dropList">SIGNUP</Link>
+                            <Link to="/mentorprofile" id="navbar_account_dropdown_dashboard" className="dropList">Dashboard</Link>
+                            <span onClick={handleLogout} id="navbar_account_dropdown_logout" className="dropList">Logout</span>
                         </div>
                     </div>
+                    )}
+                    
+                    
                 </section>
             </nav>
         </header>

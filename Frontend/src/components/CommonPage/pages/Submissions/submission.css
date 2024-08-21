@@ -88,6 +88,10 @@
   background: var(--primary-color);
 }
 
+#common-pg-tasks h6, #common-pg-tasks h3{
+text-align: left;
+color: var(--text-color-white);
+}
 
 .common-pg-tasks {
   width: 100%;

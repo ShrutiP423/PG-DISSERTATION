@@ -76,7 +76,7 @@ export default function Submissions() {
           <li className="breadcrumb-item active" aria-current="page">Submissions</li>
         </ol>
       </nav>
-      <div className='common-pg-submissions-content'>
+      {/* <div className='common-pg-submissions-content'>
         <div className="common-pg-horizontal-tabs">
           {tasks.map((task) => (
             <div
@@ -117,7 +117,7 @@ export default function Submissions() {
 
                         )}
                       </sub>
-                        {/* <sub className='common-pg-details-link'> <Link to={`${selectedTask.submissions[0].taskId}/${selectedTask.submissions[0].id}/latest`}>Details</Link> </sub>  */}
+                        <sub className='common-pg-details-link'> <Link to={`${selectedTask.submissions[0].taskId}/${selectedTask.submissions[0].id}/latest`}>Details</Link> </sub>  
                         </td>
                         <td>{new Date(selectedTask.submissions[0].dateOfSubmission).toLocaleDateString('en-US', {
                           day: 'numeric',
@@ -176,7 +176,150 @@ export default function Submissions() {
           )}
         </div>
 
-      </div>
-    </div>
+      </div> */}
+
+      <div className='common-pg-submissions-content'>
+        <div className="common-pg-horizontal-tabs">
+
+          <div
+            className='common-pg-tab common-pg-active'
+            onClick={() => handleTaskClick()}
+          >
+            taskName
+          </div>
+          <div
+            className='common-pg-tab common-pg-active'
+            onClick={() => handleTaskClick()}
+          >
+            taskName
+          </div>
+          <div
+            className='common-pg-tab common-pg-active'
+            onClick={() => handleTaskClick()}
+          >
+            taskName
+          </div>
+          <div
+            className='common-pg-tab common-pg-active'
+            onClick={() => handleTaskClick()}
+          >
+            taskName
+          </div>
+          <div
+            className='common-pg-tab common-pg-active'
+            onClick={() => handleTaskClick()}
+          >
+            taskName
+          </div>
+          <div
+            className='common-pg-tab common-pg-active'
+            onClick={() => handleTaskClick()}
+          >
+            taskName
+          </div>
+          <div
+            className='common-pg-tab common-pg-active'
+            onClick={() => handleTaskClick()}
+          >
+            taskName
+          </div>
+          <div
+            className='common-pg-tab common-pg-active'
+            onClick={() => handleTaskClick()}
+          >
+            taskName
+          </div>
+          <div
+            className='common-pg-tab common-pg-active'
+            onClick={() => handleTaskClick()}
+          >
+            taskName
+          </div>
+          <div
+            className='common-pg-tab common-pg-active'
+            onClick={() => handleTaskClick()}
+          >
+            taskName
+          </div>
+          
+          
+        </div>
+        <div id="common-pg-tasks">
+
+          <div>
+            <h3>Code</h3>
+
+            <div>
+              <h6>Latest Submission</h6>
+              <table className='common-pg-progress-table table table-striped'>
+                <thead>
+                  <tr>
+                    <th>Submission</th>
+                    <th>Date of Submission</th>
+                    <th>Edit <br /><p style={{ fontSize: "13px" }}>(Editable only within 1 hour  of submission)</p></th>
+                    <th>Status</th>
+                    <th>Feedback</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Code
+                      <sub className='common-pg-details-link'>
+                        {/* { userRole === 'guide' ? ( */}
+                        <Link to={`/}/latest`}>Details</Link>
+
+                        {/* // ) : (
+                        //   <Link to={`${selectedTask.submissions[0].taskId}/${selectedTask.submissions[0].id}/past`}>Details</Link>
+
+                        // )} */}
+                      </sub>
+                      {/* <sub className='common-pg-details-link'> <Link to={`${selectedTask.submissions[0].taskId}/${selectedTask.submissions[0].id}/latest`}>Details</Link> </sub>  */}
+                    </td>
+                    <td>{new Date().toLocaleDateString('en-US', {
+                      day: 'numeric',
+                      month: 'long',
+                      year: 'numeric',
+                      hour: 'numeric',
+                      minute: 'numeric'
+                    })}</td>
+                    <td></td>
+                    <td>
+                      Approved
+                    </td>
+                    <td>Exe</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <h6>Past Submissions</h6>
+              <table className='common-pg-progress-table'>
+                <thead className='.thead-dark'>
+                  <tr>
+                    <th>Submissions</th>
+                    <th>Date of Submission</th>
+                    <th>Feedback</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Work <sub className='common-pg-details-link'><Link to={`/id/past`}>Details</Link></sub></td>
+                    <td>{new Date().toLocaleDateString('en-US', {
+                      day: 'numeric',
+                      month: 'long',
+                      year: 'numeric',
+                      hour: 'numeric',
+                      minute: 'numeric'
+                    })}</td>
+                    <td>guideFeedback ? selectedTask.guideFeedback : '-'</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div></div>
+
   );
 }
