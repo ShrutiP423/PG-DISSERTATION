@@ -4,7 +4,7 @@ import { SiGoogleforms } from "react-icons/si";
 import { FaLaptopFile } from "react-icons/fa6";
 import {  IoMdMenu, IoMdClose, IoMdCalendar, IoMdBook, IoIosArrowDropright, IoIosArrowDropleftCircle, IoIosChatbubbles, IoIosPodium, IoIosStats } from "react-icons/io";
 import { MdDashboard } from 'react-icons/md'
-
+const userId=localStorage.getItem('userId')
 export const sidebardata = [
   { path: "", text: "Dashboard", icon: <MdDashboard /> },
   { path: "submissions", text: "Submissions", icon: <IoMdBook /> },
@@ -17,6 +17,7 @@ export const sidebardata = [
 
 
 export const guidebardata = [
+  
   { path: "/mentorprofile/", text: "Dashboard", icon: <FaIcons.FaFoursquare /> },
   // {
   //   text: "student list", icon: <FaIcons.FaChalkboardTeacher />, subMenu: [
@@ -32,8 +33,9 @@ export const guidebardata = [
   //     },
   //   ],
   // },
-  { path: "/mentorprofile/studentMentored", text: "Student Mentored", icon: <FaIcons.FaUsers /> },
-  { path: "/mentorprofile/request", text: "New Request", icon: <FaIcons.FaUser /> },
+  { path: `/mentorprofile/ongoing/${userId}`, text: "Ongoing Dissertation", icon: <FaIcons.FaChartBar /> },
+  { path: `/mentorprofile/studentMentored/${userId}`, text: "Student Mentored", icon: <FaIcons.FaUsers /> },
+  { path: `/mentorprofile/request/${userId}`, text: "New Request", icon: <FaIcons.FaUser /> },
  // { path: "/mentorprofile/ongoing", text: "Ongoing ", icon: <FaIcons.FaChartBar /> },
   // { path: "/studentguide/edit", text: "edit", icon: <FaIcons.FaCalendar /> }
 

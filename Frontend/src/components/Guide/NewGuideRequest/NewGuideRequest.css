@@ -29,7 +29,7 @@
 
 .new_request_card {
     display: flex;
-    width: 60%;
+    width: 80%;
     padding: 20px;
     flex-direction: row;
     align-items: center;
@@ -86,10 +86,11 @@ img {
 
 
 .new_request_user-details h2 {
-    margin-bottom: 0;
+ 
     margin-top: 0;
     color: var(--secondary-color-1);
-    font-size: 30px;
+    font-size: 25px;
+    text-align: left;
 }
 
 .new_request_user-details p {
@@ -98,7 +99,13 @@ img {
     font-size: 1.3em;
 
 }
+.new_request_user-details a{
+    color: var(--secondary-color-3);
+}
 
+.new_request_user-details a:hover{
+    color: var(--secondary-color-1);
+}
 .new_request-request-actions {
     margin-left: auto;
     width: 180px;

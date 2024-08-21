@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { FaEdit, FaMinusCircle } from 'react-icons/fa';
 import { Link, useParams } from 'react-router-dom';
 import './AllotTask.css';
+import axios from 'axios';
 
 
 const getPriorityColor = (priority) => {
@@ -18,32 +19,28 @@ const getPriorityColor = (priority) => {
 const AllotedTasks = () => {
     const [tasks, setTasks] = useState([]);
     const { studentId } = useParams();
-    const studentid = studentId;
     const [showDeleteSuccessAlert, setShowDeleteSuccessAlert] = useState(false);
     const [showDeleteErrorAlert, setShowDeleteErrorAlert] = useState(false);
-
+    
     //Fetch tasks details
     useEffect(() => {
         const fetchTasks = async () => {
             try {
-                const response = await fetch(`http://localhost:8080/${studentid}/progress`);
-                if (!response.ok) {
-                    throw new Error('Failed to fetch tasks');
-                }
-                const data = await response.json();
-                setTasks(data);
+                const response = await axios.get(`http://localhost:5000/task/${studentId}`);
+                setTasks(response.data);
+            console.log("Task", tasks);
             } catch (error) {
                 console.error('Error fetching tasks:', error);
             }
         };
 
         fetchTasks();
-    }, [studentid]);
+    }, []);
 
     //Delete a Task
     const onDelete = async (taskid) => {
         try {
-            const response = await fetch(`http://localhost:8080/allottask/${studentid}/delete/${taskid}`, {
+            const response = await fetch(`http://localhost:8080/allottask/${studentId}/delete/${taskid}`, {
                 method: 'DELETE'
             });
             if (response.ok) {
@@ -62,7 +59,7 @@ const AllotedTasks = () => {
             setShowDeleteErrorAlert(true);
         }
     };
-    const task = [
+   /* const task = [
         { name: 'Student 1', thesis: 'Thesis Topic 1',email:'stu1@gmail.com',img:'https://thumbs.dreamstime.com/b/portrait-female-student-standing-college-building-portrait-female-student-standing-college-building-104866088.jpg' },
         { name: 'Student 2', thesis: 'Thesis Topic 2',email:'stu2@gmail.com',img:'https://offertabs.s3.amazonaws.com/offer/qy9s4z/large/810_1920_6095afa41d80b-SeniorPic.JPG' },
         { name: 'Student 3', thesis: 'Thesis Topic 3',email:'stu3@gmail.com',img:'https://purepng.com/public/uploads/large/purepng.com-female-studentstudenteducationalinstitutionstudentsuniversity-studentschoolfemale-student-142152692239821ad6.png' },
@@ -70,7 +67,7 @@ const AllotedTasks = () => {
         { name: 'Student 2', thesis: 'Thesis Topic 2',email:'stu2@gmail.com',img:'https://offertabs.s3.amazonaws.com/offer/qy9s4z/large/810_1920_6095afa41d80b-SeniorPic.JPG' },
         { name: 'Student 3', thesis: 'Thesis Topic 3',email:'stu3@gmail.com',img:'https://purepng.com/public/uploads/large/purepng.com-female-studentstudenteducationalinstitutionstudentsuniversity-studentschoolfemale-student-142152692239821ad6.png' },
        
-    ];
+    ];*/
     return (
         
         <div className="alloted_Task">
@@ -89,7 +86,7 @@ const AllotedTasks = () => {
             <div className="alloted_task_conatiner row container-fluid">
                 <div className="alloted_task_button">
                 <Link to={`/mentorprofile`}><button >Back</button></Link>
-                <Link to={`/mentorprofile/ongoing/allottask/${studentid}`}><button >Add Task</button></Link>
+                <Link to={`/mentorprofile/ongoing/allottask/${studentId}/addTask`}><button >Add Task</button></Link>
                 </div>
                 <div className="alloted_task_main col-sm-11">
                     <table className='alloted_task_table'>
@@ -105,10 +102,10 @@ const AllotedTasks = () => {
                             </tr>
                         </thead>
                         <tbody>
-                            {task && task.map((task) => (
-                                <tr key={task.id}>
+                            {tasks && tasks.map((task) => (
+                                <tr key={task.taskId}>
                                     <td>{task.taskName}</td>
-                                    <td>{task.taskDescription}</td>
+                                    <td>{task.description}</td>
                                     <td>{new Date(task.startDate).toLocaleDateString('en-US', {
                                         day: 'numeric',
                                         month: 'long',
@@ -125,8 +122,8 @@ const AllotedTasks = () => {
                                     })}</td>
                                     <td><div className='priority' style={{ backgroundColor: getPriorityColor(task.priority) }}>{task.priority}</div></td>
                                     <td>{task.maxCredits}</td>
-                                    <td><Link to={`/mentorprofile/ongoing/allottask/${studentid}/update/${task.id}`}><FaEdit /></Link></td>
-                                    <td><FaMinusCircle onClick={() => onDelete(task.id)} className='common-pg-del-task-btn'/></td>
+                                    <td><Link to={`/mentorprofile/ongoing/allottask/${studentId}/update/${task.taskId}`}><FaEdit /></Link></td>
+                                    <td><FaMinusCircle onClick={() => onDelete(task.taskId)} className='common-pg-del-task-btn'/></td>
                                 </tr>
                             ))}
 

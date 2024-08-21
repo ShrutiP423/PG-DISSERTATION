@@ -30,6 +30,7 @@ import { autoGravity } from '@cloudinary/url-gen/qualifiers/gravity';
 import { AdvancedImage } from '@cloudinary/react';
 
 const MainGuideDashboard = () => {
+
   const [guides, setGuides] = useState(null);
   const [image, setImage] = useState()
   const { guideId } = useParams();
@@ -70,20 +71,21 @@ const MainGuideDashboard = () => {
               {/* <img src="https://tse4.mm.bing.net/th?id=OIP.mKLX1KVGstNfbArqJQLh9gHaHa&pid=Api&P=0&h=180" alt="" /> */}
               <AdvancedImage cldImg={img}/>
             </div>
-            <div className="name_guide"><h3>Guide</h3></div>
+            <div className="name_guide"><h3>{userId}</h3></div>
           </div>
           <Routes>
-            <Route path="/request" element={<NewRequest />} />
-            <Route path="/" element={<OngoingGuideDissertation />} />
-            <Route path="/studentMentored" element={<StudentMentored />} />
+            <Route path="/" element={<GuideDashboard />} />
+
+            <Route path={`/request/${userId}`} element={<NewRequest />} />
+            <Route path={`/ongoing/${userId}`} element={<OngoingGuideDissertation />} />
+            <Route path={`/studentMentored/${userId}`} element={<StudentMentored />} />
             <Route path="/edit" element={<EditGuide />} />
-            <Route path={`/ongoing/allottask/:studentId`} element={<AllotTask />}></Route>
-            <Route path={`/ongoing/allottask`} element={<AllotedTasks />}></Route>
-            <Route path={`/ongoing/allottask/:studentid/update/:taskid`} element={<UpdateAllotedTask />}></Route>
+            <Route path={`/ongoing/allottask/:studentId/addTask`} element={<AllotTask />}></Route>
+            <Route path={`/ongoing/allottask/:studentId`} element={<AllotedTasks />}></Route>
+            <Route path={`/ongoing/allottask/:studentId/update/:taskId`} element={<UpdateAllotedTask />}></Route>
           </Routes>
         </div>
       </div>
-
     </div>
   )
 }
