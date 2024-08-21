@@ -18,7 +18,7 @@ router.post('/signup/guide',upload.single('image'),dissertationController.guideR
 /* Student Registration Form */
 router.post('/signup/student',upload.single('image'),dissertationController.studentRegistration);
 
-router.post('/:userId/schedule/addNote', dissertationController.addNote);
+/*router.post('/:userId/schedule/addNote', dissertationController.addNote);
 router.put('/:userId/schedule/:noteId/updateNote', dissertationController.updateNote);
 router.delete('/:userId/schedule/:noteId/deleteNote', dissertationController.deleteNote);
 router.post('/:userId/schedule/:noteId/checkNote', dissertationController.checkNote);
@@ -41,8 +41,8 @@ router.get('/:userId/schedule',dissertationController.schedule);
 //router.put('/requestApproval',diisertation.requestApproval);
 
 /*Add Task */
-//router.post('/allottask/:userId',dissertationController.addTask);
-//router.put('/allottask/:userId/update/:userId',dissertationController.editTask);
+router.post('/allottask/:userId',dissertationController.addTask);
+router.put('/allottask/:userId/update/:taskId',dissertationController.editTask);
 
 /*Add Submissions*/
 //router.post('/addSubmission',dissertationController.addSubmission);
@@ -65,19 +65,20 @@ router.get('/guide/:userId',dissertationController.getGuideById);
 router.get('/students',dissertationController.getStudents);
 router.get('/student/:userId',dissertationController.getStudentById);
 
-/*Get Dissertations 
+/*Get Dissertations
 router.get('/dissertations',dissertationController.getDissertations);
 router.get('/dissertation/:dissertationId',dissertationController.getDissertationById);
+*/
 router.get('/dissertation/:studentId',dissertationController.getDissertationByStudentId);
-*/
-/*Get Request*/
-//router.get('/requests/:guideId',dissertationController.getRequestByGuideId);
+router.get('/dissertation/guideId/:guideId',dissertationController.getDissertationByGuideId);
+router.put('/requests/:studentId/:guideId/decision', dissertationController.updateRequestDecision);
+router.get('/requests/:guideId',dissertationController.getRequestByGuideId);
 
-/*Get Tasks 
-router.get('/tasks',dissertationController.getTasks);
-router.get('/task/:taskId',dissertationController.getTaskById);
-router.get('/task/:dissertationId',dissertationController.getAllTaskByDissertationId);
-*/
+/*Get Tasks */
+//router.get('/tasks',dissertationController.getTasks);
+router.get('/task/taskId/:taskId',dissertationController.getTaskById);
+router.get('/task/:userId',dissertationController.getAllTaskByDissertationId);
+
 /*Get Submissions*/
 //router.get('submissions/:taskId',dissertationController.getSubmissions);
 

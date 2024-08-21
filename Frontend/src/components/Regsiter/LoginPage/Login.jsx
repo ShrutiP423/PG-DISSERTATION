@@ -45,6 +45,7 @@ const Login = () => {
 
           const checkResponse = await axios.get(`http://localhost:5000/guide/${userId}`);
           if (checkResponse.status === 200 ) {
+            localStorage.setItem('userId',userId);
 
             navigate(`/mentorprofile/${userId}`);
           } else {

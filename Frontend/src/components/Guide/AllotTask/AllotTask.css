@@ -1,36 +1,43 @@
-.alloted_Task{
-    width: 100%;
+.alloted_Task {
+    width: 80%;
     color: var(--primary-color);
     font-family: 'Open Sans', sans-serif;
     margin: 4.2em auto;
 }
 
-.alloted_task_conatiner button{
-   background: var(--primary-color);
-   color: var(--text-color-black);
-   font-size: 20px;
+.alloted_task_conatiner button {
+    background: var(--primary-color);
+    color: var(--text-color-black);
+    font-size: 20px;
 }
-.alloted_task_conatiner button:hover{
+
+.alloted_task_conatiner button:hover {
     background: var(--secondary-color-2);
     transform: translateY(-5px);
 }
-.alloted_task_button{
+
+.alloted_task_button {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
+    margin-bottom: 10px;
 }
-.alloted_task_button :first-child{
+
+.alloted_task_button :first-child {
     margin-left: 35px;
 }
-.alloted_task_button :last-child{
+
+.alloted_task_button :last-child {
     margin-right: 35px;
 }
-.alloted_task_conatiner{
+
+.alloted_task_conatiner {
     display: flex;
     flex-direction: column;
     text-align: right;
 }
-.alloted_task_main{
+
+.alloted_task_main {
     margin: 15px auto;
 }
 
@@ -46,16 +53,18 @@
 .alloted_task_table th,
 .alloted_task_table td {
     border-bottom: 1px solid #787878;
-    padding: 1%;
+    padding: 10px;
+    width: max-content;
 }
 
-.alloted_task_table thead th{
+.alloted_task_table thead th {
     background: var(--secondary-color-3);
     color: var(--text-color-white);
     font-size: 15px;
     text-align: center;
     vertical-align: middle;
 }
+
 .common-pg-status-dot {
     display: block;
     width: 10px;
@@ -71,24 +80,27 @@
     justify-content: center;
 }
 
-.allot_task{
-    width: 90em;
+.allot_task {
+    width: 70%;
     color: var(--primary-color);
     font-family: 'Open Sans', sans-serif;
     margin: 4.2em auto;
     display: flex;
+    flex-direction: column;
 }
-.allot_task_main{
+
+.allot_task_main {
     display: flex;
     justify-content: center;
     align-items: center;
 }
-.allot_task_form{
+
+.allot_task_form {
     width: 70%;
     display: flex;
     flex-direction: column;
     box-shadow: 1px 1px 3px rgb(107, 107, 107);
-    padding: 1rem;
+    padding: 1.2rem;
     border: 1px solid rgb(172, 172, 172);
     margin: 1rem 3rem 1rem 5rem;
     align-items: center;
@@ -98,16 +110,21 @@
     color: rgb(251, 72, 72);
 }
 
-.allot_task_form .submit, .back {
+.allot_task_form .submit,
+.allot_task_form .back {
     background: var(--secondary-color-1);
-    margin: 1rem auto;
     min-width: 10%;
     box-shadow: 1px 1px 5px black;
-    margin: 10px;
     border: none;
+    margin: 10px;
+    width: 200px;
+}
+.allot_task_form .back{
+    margin-right: 300px;
 }
 
-.allot_task_form .submit:hover ,.back:hover{
+.allot_task_form .submit:hover,
+.back:hover {
     background: radial-gradient(var(--secondary-color-2), var(--secondary-color-1));
     color: var(--text-color-black);
 }
@@ -115,6 +132,7 @@
 .allot_task_form .row {
     width: 100%;
     text-align: center;
+    padding: 10px;
 }
 
 #common-pg-allot-task-btn {
@@ -124,7 +142,7 @@
     margin-bottom: 3%;
 }
 
-#common-pg-allot-task-btn:hover{
+#common-pg-allot-task-btn:hover {
     color: var(--text-color-black);
     background: var(--primary-color);
 }

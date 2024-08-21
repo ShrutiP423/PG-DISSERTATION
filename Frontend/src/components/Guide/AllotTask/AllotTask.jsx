@@ -5,8 +5,14 @@ import { useAuth } from '../../../AuthContext';
 import "./AllotTask.css"
 
 function AllotTask() {
+  const [showSuccessAlert, setShowSuccessAlert] = useState(false);
+  const [showErrorAlert, setShowErrorAlert] = useState(false);
+  const { studentId } = useParams();
+  try {
+    var taskId = 'T' + Math.floor(Math.random() * 90);
+  } catch (error) {
 
-  const [notification, setNotification] = useState(null);
+  }
   const [formData, setFormData] = useState({
     userId: '',
     taskName: '',
@@ -16,15 +22,6 @@ function AllotTask() {
     priority: '',
     maxCredits: ''
   });
-  const [showSuccessAlert, setShowSuccessAlert] = useState(false);
-  const [showErrorAlert, setShowErrorAlert] = useState(false);
-
-  const { email, studentId } = useParams();
-  let studentid = studentId;
-
-  console.log("CAPital check : ", studentId);
-  const { authenticated, useremail } = useAuth();
-  console.log("MAIL CHECK AT ALLOT TASK : ", useremail);
 
 
   const handleChange = (e) => {
@@ -41,8 +38,29 @@ function AllotTask() {
   const [sendError, setSendError] = useState(false);
   const onSubmitForm = async (e) => {
     e.preventDefault();
+    try {
 
-    const notification = {
+      const formData = {
+        taskId: taskId,
+        userId: studentId,
+        taskName: e.target.taskName.value,
+        description: e.target.taskDescription.value,
+        startDate: e.target.startDate.value,
+        endDate: e.target.endDate.value,
+        status: 'Pending',
+        priority: e.target.priority.value,
+        maxCredits: e.target.maxCredits.value
+      };
+      console.log(formData);
+      const response = await axios.post(`http://localhost:5000/allottask/${studentId}`, formData);
+      if (response.status == 200) {
+        console.log('Task added successfully');
+      }
+    } catch (err) {
+      console.error('Error: ', err);
+    }
+
+    /*const notification = {
       senderId: useremail,
       receiverId: email,
       createdAT: today,
@@ -60,56 +78,50 @@ function AllotTask() {
       setSendSuccess(false);
     }
     console.log(notification);
-    const formData = {
-      userId: studentId,
-      taskName: e.target.taskName.value,
-      taskDescription: e.target.taskDescription.value,
-      startDate: e.target.startDate.value,
-      endDate: e.target.endDate.value,
-      priority: e.target.priority.value,
-      maxCredits: e.target.maxCredits.value
-    };
-    console.log(`${studentid}`);
-    fetch(`http://localhost:8080/allottask/${studentid}`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(formData)
-    })
-      .then(response => {
-        if (response.ok) {
-          console.log('Task added successfully!');
-          setFormData({
-            taskName: '',
-            taskDescription: '',
-            startDate: '',
-            endDate: '',
-            priority: '',
-            maxCredits: ''
-          });
-          setShowSuccessAlert(true);
-          setShowErrorAlert(false);
-        } else {
-          console.error('Failed to add task');
-          setShowSuccessAlert(false);
-          setShowErrorAlert(true);
-        }
-      })
-      .catch(error => {
-        console.error('Error adding task:', error);
-        setShowSuccessAlert(false);
-        setShowErrorAlert(true);
-      });
+    */
+    /*
+     console.log(`${studentid}`);
+     fetch(`http://localhost:8080/allottask/${studentid}`, {
+       method: 'POST',
+       headers: {
+         'Content-Type': 'application/json'
+       },
+       body: JSON.stringify(formData)
+     })
+       .then(response => {
+         if (response.ok) {
+           console.log('Task added successfully!');
+           setFormData({
+             taskName: '',
+             taskDescription: '',
+             startDate: '',
+             endDate: '',
+             priority: '',
+             maxCredits: ''
+           });
+           setShowSuccessAlert(true);
+           setShowErrorAlert(false);
+         } else {
+           console.error('Failed to add task');
+           setShowSuccessAlert(false);
+           setShowErrorAlert(true);
+         }
+       })
+       .catch(error => {
+         console.error('Error adding task:', error);
+         setShowSuccessAlert(false);
+         setShowErrorAlert(true);
+       });*/
+  };
+  const onFinishFailed = (errorInfo) => {
+    console.log('Failed:', errorInfo);
   };
 
   return (
-    <div className="allot_task row container-fluid">
-<h2>Task Allotment Form</h2>
+    <div className="allot_task">
+      <h2>Task Allotment Form</h2>
       <div className="allot_task_main">
         <form onSubmit={onSubmitForm} className='allot_task_form container-fluid'>
-          
-
           {sendError && (
             <div className="alert alert-danger" role="alert">
               Failed to send notification.
@@ -146,7 +158,7 @@ function AllotTask() {
                 Task Description<sup className='common-pg-necessary-sup'>*</sup>
               </label>
               <textarea
-                name="taskDescription"
+                name="description"
                 className='form-control'
                 value={formData.taskDescription}
                 onChange={handleChange}
@@ -208,22 +220,18 @@ function AllotTask() {
                 className='form-control'
                 value={formData.maxCredits}
                 onChange={handleChange}
-                step="0.1"
+                step="1"
                 required
               />
             </div>
           </div>
-
-
-<div className="allot_task_button">
-  
-<Link to="/ongoing/allottask"><button type="reset" className='back'>Back</button></Link>
-          <button type="submit" className='submit'>Submit</button>
-</div>
+          <div className="allot_task_button">
+            <Link to={`/mentorprofile/ongoing/allottask/${studentId}`}><button type="reset" className='back'>Back</button></Link>
+            <button type="submit" className='submit'>Submit</button>
+          </div>
         </form>
-
       </div>
-      </div>
+    </div>
   );
 }
 

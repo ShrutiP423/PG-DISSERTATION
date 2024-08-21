@@ -38,6 +38,8 @@ import OngoingGuideDissertation from "./components/Guide/OngoingGuideDissertatio
 import NewRequest from "./components/Guide/NewGuideRequest/NewRequest";
 import ReferenceBookPage from "./components/LandingPage/ReferenceBooks/ReferenceBookPage";
 import StudentMentored from "./components/Guide/StudentMentored/StudentMentored";
+import 'bootstrap/dist/css/bootstrap.min.css';
+
 const App = () => {
   const [user, setUser] = useState();
   const { authenticated, userRole, useremail } = useAuth();
@@ -79,11 +81,12 @@ const App = () => {
         )}  */}
 
         <Route exact path={`/mentorprofile/*`} element={<MainGuideDashboard />} />
+
         <Route exact path="/studentdashboard" element={<StudentDashBoard />} ></Route>
 
-
+<Route path="/guide" element={<GuideDashboard/>}/>
         <Route path=":studentId/studentguide/*" element={< StuGuideDashboard />}></Route>
-        <Route path=":studentId/studentguide" element={<StuGuideDashboard />} /> */}
+        <Route path=":studentId/studentguide" element={<StuGuideDashboard />} /> 
         <Route path="/signup/guide/:userId" element={<GuideSignUp />} />
         <Route path="/signup/student/:userId" element={<StudentSignUp />} />
         {/* <Route path="/studentguide/*" element={<StuGuideDashboard />} />

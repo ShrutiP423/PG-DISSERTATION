@@ -1,100 +1,61 @@
-// import './OngoingGuideDissertation.css';
-// const OngoingGuideDissertation = ()=>{
-//     return (
-//         <>
-//         <div id="gongoing_dissertation">
-//         <div className="guidereq_head">
-//             <div className="guidereq_img">
-//             <img src="https://tse1.mm.bing.net/th?id=OIP.6h97cyJOLha0BuEZSM6RgwHaE8&pid=Api&rs=1&c=1&qlt=105&w=145&h=97" alt="" />
-//             </div>
-//                 <div>
-//                 <h2>Abc </h2>
-//                 <p>Phd in Phycology</p>
-//                 </div>
-//             </div>
-// <h2>Ongoing Dissertations</h2>
-// <div className="guide_ongoingD">
-//     <div className="guide_ongoingDis">
-//         <div className="stu_img">
-//             <img src="https://tse1.mm.bing.net/th?id=OIP.6h97cyJOLha0BuEZSM6RgwHaE8&pid=Api&rs=1&c=1&qlt=95&w=145&h=97" alt="" />
-//         </div>
-//         <div className="ongoing_content">
-//             <p>Topic: Lorem ipsum dolor sit amet</p>
-//             <p>Name: ABC XYZ</p>
-//             <p>Email: abc@gmail.com</p>
-//             <button>View More</button>
-//         </div>
-//     </div>
-//     <div className="guide_ongoingDis">
-//         <div className="stu_img">
-//             <img src="https://tse1.mm.bing.net/th?id=OIP.6h97cyJOLha0BuEZSM6RgwHaE8&pid=Api&rs=1&c=1&qlt=95&w=145&h=97" alt="" />
-//         </div>
-//         <div className="ongoing_content">
-//             <p>Topic: Lorem ipsum dolor sit amet</p>
-//             <p>Name: ABC XYZ</p>
-//             <p>Email: abc@gmail.com</p>
-//             <button>View More</button>
-//         </div>
-//     </div>
-//     <div className="guide_ongoingDis">
-//         <div className="stu_img">
-//             <img src="https://tse1.mm.bing.net/th?id=OIP.6h97cyJOLha0BuEZSM6RgwHaE8&pid=Api&rs=1&c=1&qlt=95&w=145&h=97" alt="" />
-//         </div>
-//         <div className="ongoing_content">
-//             <p>Topic: Lorem ipsum dolor sit amet</p>
-//             <p>Name: ABC XYZ</p>
-//             <p>Email: abc@gmail.com</p>
-//             <button>View More</button>
-//         </div>
-//     </div>
-//     <div className="guide_ongoingDis">
-//         <div className="stu_img">
-//             <img src="https://tse1.mm.bing.net/th?id=OIP.6h97cyJOLha0BuEZSM6RgwHaE8&pid=Api&rs=1&c=1&qlt=95&w=145&h=97" alt="" />
-//         </div>
-//         <div className="ongoing_content">
-//             <p>Topic: Lorem ipsum dolor sit amet</p>
-//             <p>Name: ABC XYZ</p>
-//             <p>Email: abc@gmail.com</p>
-//             <button>View More</button>
-//         </div>
-//     </div>
-//     <div className="guide_ongoingDis">
-//         <div className="stu_img">
-//             <img src="https://tse1.mm.bing.net/th?id=OIP.6h97cyJOLha0BuEZSM6RgwHaE8&pid=Api&rs=1&c=1&qlt=95&w=145&h=97" alt="" />
-//         </div>
-//         <div className="ongoing_content">
-//             <p>Topic: Lorem ipsum dolor sit amet</p>
-//             <p>Name: ABC XYZ</p>
-//             <p>Email: abc@gmail.com</p>
-//             <button>View More</button>
-//         </div>
-//     </div>
-// </div>
-// </div>
-//         </>
-//     )
-// }
-// export default OngoingGuideDissertation;
-
 import React, { useEffect, useState } from 'react';
 import './OngoingGuideDissertation.css';
-
-
-
 import axios from 'axios'; 
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../../AuthContext';
-//import { useParams } from 'react-router-dom';
 
 const OngoingGuideDissertation = () => {
-    const {authenticated, useremail}=useAuth();
-    const [dissertation,setDissertations]=useState(null);
+    const [dissertation, setDissertations] = useState([]);
+    const [students, setStudents] = useState({});
     const [loading, setLoading] = useState(true);
+    const userId = localStorage.getItem('userId');
+ 
+    useEffect(() => {
+       const fetchData = async () => {
+          setLoading(true);
+          try {
+             const response = await axios.get(`http://localhost:5000/dissertation/guideId/${userId}`);
+             const fetchedDissertations = response.data.filter(dissertation => (dissertation.status).toUpperCase() === 'COMPLETED') || [];
+             setDissertations(fetchedDissertations);
+             console.log("Dissertations", dissertation);
+ 
+             const studentPromises = fetchedDissertations.map(async (dissertation) => {
+                try {
+                   const studentResponse = await axios.get(`http://localhost:5000/student/${dissertation.studentId}`);
+                   console.log("Diss.stuId", dissertation.studentId);
+                   console.log("student", studentResponse.data);
+                   return { studentId: dissertation.studentId, data: studentResponse.data };
+                } catch (error) {
+                   if (error.response && error.response.status === 404) {
+                      console.log(`Student not found for studentId: ${dissertation.studentId}`);
+                      return { studentId: dissertation.studentId, data: [] };
+                   } else {
+                      console.error(`Error fetching student for studentId: ${dissertation.studentId}`, error);
+                      return { studentId: dissertation.studentId, data: [] };
+                   }
+                }
+             });
+ 
+             const studentResults = await Promise.all(studentPromises);
+             const studentData = studentResults.reduce((acc, result) => {
+                acc[result.studentId] = result.data || [];
+                return acc;
+             }, {});
+ 
+             setStudents(studentData);
+             console.log("students", students);
+          } catch (error) {
+             console.error("Error fetching dissertation: ", error);
+          }
+          setLoading(false);
+       };
+       fetchData();
+    }, []);
 
     // const {mailid} = useParams();
     // console.log("MAIL RECEIVED HERE : ",mailid);
 
-    useEffect(()=>{
+   /* useEffect(()=>{
         const fetchData=async()=>{
             setLoading(true)
             try {
@@ -138,80 +99,6 @@ const OngoingGuideDissertation = () => {
         fetchData();
     },[useremail]);
 
-   /** return (
-        <div id="New_request">
-            {/* <div className="guidereq_head">
-                <div className="guidereq_img">
-                    <img src="https://tse1.mm.bing.net/th?id=OIP.6h97cyJOLha0BuEZSM6RgwHaE8&pid=Api&rs=1&c=1&qlt=105&w=145&h=97" alt="" />
-                </div>
-                <div>
-                    <h2>Abc </h2>
-                    <p>Phd in Phycology</p>
-                </div>
-            </div> }
-            <h2>Ongoing Dissertations</h2>
-            <div className="new_requests">
-                {/* {ongoingDissertationsData.map((dissertation, index) => (
-                    <div className="new_request" key={index}>
-                        <div className="student_img">
-                            <img src="https://tse1.mm.bing.net/th?id=OIP.6h97cyJOLha0BuEZSM6RgwHaE8&pid=Api&rs=1&c=1&qlt=95&w=145&h=97" alt="" />
-                        </div>
-                        <div className="greq_head">
-                            <p>Topic: {dissertation.topic}</p>
-                            <p>Student: {dissertation.name}</p>
-                            <p>Branch: {dissertation.email}</p>
-
-                        </div>
-                        <div className="greq_button">
-
-                            <Link to={`allottask/${dissertation.email}`}><button>Allot Task</button></Link>
-                            <Link to={`/${useremail}/studentguide/`}><button>View More</button></Link>
-
-                        </div>
-                    </div>
-                ))} }
-
-{{dissertation.map((diss, index) => (
-                    <div className="new_request" key={index}>
-                        <div className="student_img">
-                            <img src="https://tse1.mm.bing.net/th?id=OIP.6h97cyJOLha0BuEZSM6RgwHaE8&pid=Api&rs=1&c=1&qlt=95&w=145&h=97" alt="" />
-                        </div>
-                        <div className="greq_head">
-                            <p>Topic: {diss.dissertationName}</p>
-                            <p>Student: {diss.studentName}</p>
-                            <p>Branch: {diss.studentBranch}</p>
-                        </div>
-                        <div className="greq_button">
-                            <Link to={`allottask/${useremail}`}><button>Allot Task</button></Link>
-                            <Link to={`/${diss.studentId}/studentguide/`}><button>View More</button></Link>
-                        </div>
-                    </div>
-                ))}}
-
-{dissertation ? (
-    dissertation.map((diss, index) => (
-        <div className="new_request" key={index}>
-            <div className="student_img">
-                <img src="https://tse1.mm.bing.net/th?id=OIP.6h97cyJOLha0BuEZSM6RgwHaE8&pid=Api&rs=1&c=1&qlt=95&w=145&h=97" alt="" />
-            </div>
-            <div className="greq_head">
-                <p>Topic: {diss.dissertationName}</p>
-                <p>Student: {diss.studentName}</p>
-                <p>Branch: {diss.studentBranch}</p>
-            </div>
-            <div className="greq_button">
-                <Link to={`/mentorprofile/ongoing/allottask/${diss.studentId}/alloted`}><button>Allot Task</button></Link>
-                <Link to={`/${diss.studentId}/studentguide/`}><button>View More</button></Link>
-            </div>
-        </div>
-    ))
-) : (
-    <div>No records available</div>
-)}
-
-            </div>
-        </div>
-    ); */
 
     const students = [
         { name: 'Student 1', thesis: 'Thesis Topic 1',email:'stu1@gmail.com',img:'https://thumbs.dreamstime.com/b/portrait-female-student-standing-college-building-portrait-female-student-standing-college-building-104866088.jpg' },
@@ -222,26 +109,40 @@ const OngoingGuideDissertation = () => {
         { name: 'Student 3', thesis: 'Thesis Topic 3',email:'stu3@gmail.com',img:'https://purepng.com/public/uploads/large/purepng.com-female-studentstudenteducationalinstitutionstudentsuniversity-studentschoolfemale-student-142152692239821ad6.png' },
        
     ];
-
+*/
     return(
     <div className="guide_ongoing">
     <h2>Ongoing Dissertations</h2>
+    {dissertation.length === 0 ? (
+            <p>No ongoing student found</p>
+         ) : (
     <div className="guide_ongoing_container">
-        {students.map((student,index)=>(
-            <div className="guide_ongoing_card" key={index}>
-            <div className="guide_ongoing_img">
+         {dissertation.map((dissertation) => (
+            <div key={dissertation.studentId} className="guide_ongoing_card" >
+             {Array.isArray(students[dissertation.studentId]) && students[dissertation.studentId].length > 0 ? (
+                        <div>
+                           {students[dissertation.studentId].map((student, index) => (
+                              <div key={index}>
+                    <div className="guide_ongoing_img">
                 <img src={student.img} alt="" />
             </div>
             <div className="guide_ongoing_content">
-                <p>Topic: {student.thesis}</p>
+                <p>Topic: {dissertation.topic}</p>
                 <p>Name: {student.name}</p>
-                <p>Email: {student.email}</p>
+                <p>Branch: {student.branch}</p>
                 <button>View More</button>
-                <Link to="/ongoing/allottask"><button>Add Task</button></Link>
+                <Link to={`/mentorprofile/ongoing/allottask/${dissertation.studentId}`}><button>Add Task</button></Link>
             </div>
         </div>
         ))}
     </div>
+     ) : (
+        <p>No students Data found for this id.</p>
+     )}
+  </div>
+))}
+</div>
+)}
 </div>
     )
 }
