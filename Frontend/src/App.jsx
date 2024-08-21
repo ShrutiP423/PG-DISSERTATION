@@ -40,14 +40,15 @@ import ReferenceBookPage from "./components/LandingPage/ReferenceBooks/Reference
 import StudentMentored from "./components/Guide/StudentMentored/StudentMentored";
 const App = () => {
   const [user, setUser] = useState();
-  const { authenticated, userRole, useremail } = useAuth();
+  const { authenticated, userRole, useremail , userid} = useAuth();
   return (
     <Router>
-      <Navbar />
+      <Navbar/>
 
       <Routes>
 
         <Route path="/" element={<Home />} />
+        <Route exact path={`/:userId`} element={<Home />} />
         {/* <Route path="/chatlogin" element={<AuthPage onAuth={(user) => setUser(user)} />} /> */}
         {/* <Route path="/chatroom" element={<ChatsPage/>} /> */}
         {/* <Route path="/chatroom" element={<Chatbox />} /> */}
@@ -78,12 +79,12 @@ const App = () => {
           <Route path="/studentdashboard" element={<Navigate to="/" />} />
         )}  */}
 
-        <Route exact path={`/mentorprofile/*`} element={<MainGuideDashboard />} />
-        <Route exact path="/studentdashboard" element={<StudentDashBoard />} ></Route>
+        <Route exact path={`:guideId/mentorprofile/*`} element={<MainGuideDashboard />} />
+        <Route exact path=":studentId/studentdashboard" element={<StudentDashBoard />} ></Route>
 
 
         <Route path=":studentId/studentguide/*" element={< StuGuideDashboard />}></Route>
-        <Route path=":studentId/studentguide" element={<StuGuideDashboard />} /> */}
+        <Route path=":studentId/studentguide" element={<StuGuideDashboard />} /> 
         <Route path="/signup/guide/:userId" element={<GuideSignUp />} />
         <Route path="/signup/student/:userId" element={<StudentSignUp />} />
         {/* <Route path="/studentguide/*" element={<StuGuideDashboard />} />

@@ -61,7 +61,7 @@ header {
   /* box-shadow: 0 2px 8px hsla(220, 68%, 12%, 0.1); */
   box-shadow: 1px 1px 3px var(--primary-color);
   /* background-color: var(--body-color); */
-  background: rgba(160, 160, 160, 0.507);
+  background: var(--navbar-color);
   z-index: var(--z-fixed);
 }
 /* stop text selection*/
@@ -289,6 +289,10 @@ header {
   opacity: 0;
 }
 
+#navbar_account_dropdown{
+  height: fit-content;
+}
+
 #search_bar_input_container {
   width: 100%;
   background-color: #f5f5f6;
@@ -348,8 +352,8 @@ header {
 }
 
 #navbar_profile_account > #navbar_account_dropdown{
-  height: 15rem;
-  padding: 2rem 1rem;
+  height: fit-content;
+  padding: 1rem 1rem;
   position: absolute;
   top: 100%;
   right: -1rem;
@@ -358,7 +362,7 @@ header {
   justify-content: space-around;
   align-items: flex-start;
   cursor: default;
-  background-color: #fff;
+  background-color: var(--navbar-color);
   box-shadow: 0 6px 8px hsla(220, 68%, 12%, 0.05);
   transition: all .5s;
 }
@@ -371,6 +375,7 @@ header {
   font-size: var(--small-font-size);
   display: inline-block;
 }
+
 
 
 #navbar_profile_account .dropList:hover{
@@ -469,6 +474,8 @@ header {
   }
 
   .navbar_logo img{
+    width: 3rem;
+    height: 3rem;
     background: transparent;
   }
   .nav__link {
@@ -551,4 +558,10 @@ header {
   #navbar_profile_search > #navbar_search_dropdown {
     width: calc(2rem + var(--main-navbar-width));
   }
+}
+
+
+#navbar-profile{
+  width: 3rem;
+  height: 3rem;
 }

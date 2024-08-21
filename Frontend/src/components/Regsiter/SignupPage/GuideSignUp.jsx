@@ -16,23 +16,51 @@ const GuideSignUp = () => {
   const [form] = Form.useForm();
   const [loading, setLoading] = useState(false);
   //const [imageFile, setImageFile] = useState(null);
-  const navigate=useNavigate();
-  const {userId}=useParams();
+  const navigate = useNavigate();
+  const { userId } = useParams();
+  const [imageFile, setImageFile] = useState(null);
+  const [image, setImage] = useState("");
+  const MAX_FILE_SIZE = 1 * 1024 * 1024;
+
+  function previewFiles(file) {
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      setImage(reader.result);
+      console.log(reader.result); // Log the result
+    };
+    reader.onerror = () => {
+      console.error('Error reading file');
+    };
+    reader.readAsDataURL(file);
+  }
+  const handleChange = (e) => {
+    const file = e.target.files[0]
+    if (file) {
+      if (file.size > MAX_FILE_SIZE) {
+        message.error('File size exceeds the 1MB limit. Please select a smaller file.');
+        return; // Exit the function to prevent further processing
+      }
+      console.log(file);
+      setImageFile(file);
+      previewFiles(file);
+    }
+  }
   const onFinish = async (values) => {
     setLoading(true);
     try {
       console.log(values);
-      const requestData={
+      const requestData = {
         ...values,
-        userId:userId
+        userId: userId,
+        image: image
       }
-      const response= await axios.post('http://localhost:5000/signup/guide',requestData);
-      if(response.status==200){
+      const response = await axios.post('http://localhost:5000/signup/guide', requestData);
+      if (response.status == 200) {
         console.log('Guide Register succesfully!');
-        /**navigate(`/mentorprofile/${userId}`) */
+        navigate(`/${userId}`) 
       }
     } catch (err) {
-      console.error('Error: ',err);
+      console.error('Error: ', err);
     }
     setLoading(false);
   };
@@ -44,7 +72,7 @@ const GuideSignUp = () => {
   };
 
 
-  
+
   /**  <div className="sign-left">
            <div className="anim-div">
          <Lottie animationData={SignUpG}/>
@@ -74,7 +102,7 @@ const GuideSignUp = () => {
                     name="image"
                     rules={[{ required: true, message: 'Please upload your image!' }]}
                   >
-                    <Input type="file" accept="image/*" 
+                    <Input type="file" accept="image/*" onChange={handleChange}
                     />
                   </Form.Item>
                 </Col>
@@ -129,16 +157,16 @@ const GuideSignUp = () => {
                   </Form.Item>
                 </Col>
                 <Col xs={24} sm={12}>
-                <Form.Item
+                  <Form.Item
                     label="Department :"
                     name="department"
                     rules={[
                       { required: true, message: 'Please input your department!' },
                     ]}
                   >
-                    <Input/>
-                    </Form.Item>
-                    </Col>
+                    <Input />
+                  </Form.Item>
+                </Col>
                 <Col xs={24} sm={12}>
                   <Form.Item
                     label="Year of Experience :"

@@ -26,17 +26,18 @@ const Login = () => {
       console.log(response);
 
       // if (response.status === 200) {
-      const jwtToken = response.data.token;
-      console.log('JWT Token:', jwtToken);
+      // const jwtToken = response.data.token;
+      // console.log('JWT Token:', jwtToken);
 
       // const { username, roles, email, token } = response.data;
-      const { username, role, email, userId } = response.data.user;
-      console.log(response.data)
+      const { role, userId } = response.data.user;
+      // console.log(response.data)
 
       const roles = role ? 'guide' : 'student';
 
-      // login({ username, role, email, token });
-      // login({ username, roles, email, userId });
+      //  login({ username, role, email, token });
+      const userData = response.data.user;
+      login(userData); 
       console.log('Login successful with id:', userId);
 
 
@@ -46,7 +47,8 @@ const Login = () => {
           const checkResponse = await axios.get(`http://localhost:5000/guide/${userId}`);
           if (checkResponse.status === 200 ) {
 
-            navigate(`/mentorprofile/${userId}`);
+            // navigate(`/mentorprofile/${userId}`);
+            navigate(`/${userId}`);
           } else {
 
             navigate('/signup/guides');
@@ -61,7 +63,8 @@ const Login = () => {
 
           if (checkResponse.status === 200 && checkResponse.data.exists) {
 
-            navigate(`/studentdashboard/${userId}`);
+            // navigate(`/studentdashboard/${userId}`);
+            navigate(`/${userId}`);
           } else {
 
             navigate('/signup/students');

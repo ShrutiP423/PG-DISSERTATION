@@ -4,7 +4,7 @@ import { UserOutlined, UploadOutlined } from '@ant-design/icons';
 import { useAuth } from '../../../AuthContext';
 import Lottie from 'lottie-react';
 import HeadAnim from '../../../assests/HeadAnimation.json';
-import { Link, useNavigate,useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import axios from 'axios';
 import './StudentSignUp.css';
 
@@ -16,29 +16,55 @@ const StudentSignUp = () => {
     const [form] = Form.useForm();
     const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
-    const {userId}=useParams();
+    const { userId } = useParams();
     const [imageFile, setImageFile] = useState(null);
+    const [image, setImage] = useState("");
+    const MAX_FILE_SIZE = 1 * 1024 * 1024;
 
+    function previewFiles(file) {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+            setImage(reader.result);
+            console.log(reader.result); // Log the result
+        };
+        reader.onerror = () => {
+            console.error('Error reading file');
+        };
+        reader.readAsDataURL(file);
+    }
+    const handleChange = (e) => {
+        const file = e.target.files[0]
+        if (file) {
+            if (file.size > MAX_FILE_SIZE) {
+                message.error('File size exceeds the 1MB limit. Please select a smaller file.');
+                return; // Exit the function to prevent further processing
+            }
+            console.log(file); 
+            setImageFile(file);
+            previewFiles(file);
+        }
+    }
     const onFinish = async (values) => {
         setLoading(true);
-    try {
-      console.log(values);
-      const requestData = {
-        ...values,
-        userId: userId
-    };
-      const response= await axios.post('http://localhost:5000/signup/student',requestData);
-      if(response.status==200){
-        console.log('Student Register succesfully!');
-    /**        navigate(`/studentdashboard/${userId}`); */
+        try {
+            console.log(values);
+            const requestData = {
+                ...values,
+                userId: userId,
+                image: image
+            };
+            const response = await axios.post('http://localhost:5000/signup/student', requestData);
+            if (response.status == 200) {
+                console.log('Student Register succesfully!');
+                navigate(`/${userId}`);
+            }
+        } catch (err) {
+            console.error('Error: ', err);
+        }
+        setLoading(false);
+
     }
-    } catch (err) {
-      console.error('Error: ',err);
-    }
-    setLoading(false);
-    
-    }
-       
+
     const onFinishFailed = (errorInfo) => {
         console.log('Failed:', errorInfo);
     };
@@ -69,7 +95,7 @@ const StudentSignUp = () => {
                                         name="name"
                                         rules={[{ required: true, message: 'Please input your name!' }]}
                                     >
-                                        <Input   />
+                                        <Input />
                                     </Form.Item>
                                 </Col>
                                 <Col xs={24} sm={12}>
@@ -78,8 +104,8 @@ const StudentSignUp = () => {
                                         name="image"
                                         rules={[{ required: true, message: 'Please upload your image!' }]}
                                     >
-                                        <Input type="file" accept="image/*" 
-                                             />
+                                        <Input type="file" accept="image/*" onChange={handleChange}
+                                        />
                                     </Form.Item>
                                 </Col>
                                 <Col xs={24} sm={12}>
@@ -104,7 +130,7 @@ const StudentSignUp = () => {
                                             { required: true, message: 'Please input yourPRN!' },
                                         ]}
                                     >
-                                        <Input  />
+                                        <Input />
                                     </Form.Item>
                                 </Col>
                                 <Col xs={24} sm={12}>
@@ -113,7 +139,7 @@ const StudentSignUp = () => {
                                         name="degree"
                                         rules={[{ required: true, message: 'Please input your degree' }]}
                                     >
-                                        <Input  />
+                                        <Input />
                                     </Form.Item>
                                 </Col>
                                 <Col xs={24} sm={12}>
@@ -122,7 +148,7 @@ const StudentSignUp = () => {
                                         name="branch"
                                         rules={[{ required: true, message: 'Please input Branch' }]}
                                     >
-                                        <Input  />
+                                        <Input />
                                     </Form.Item>
                                 </Col>
                                 <Col xs={24} sm={12}>
@@ -134,7 +160,7 @@ const StudentSignUp = () => {
                                             { pattern: /^[0-9]+$/, message: 'Please enter a valid phone number!' },
                                         ]}
                                     >
-                                        <Input  />
+                                        <Input />
                                     </Form.Item>
                                 </Col>
                                 <Col xs={24} sm={12}>
@@ -145,7 +171,7 @@ const StudentSignUp = () => {
                                             { required: true, message: 'Please input your passing year!' },
                                         ]}
                                     >
-                                        <Input  />
+                                        <Input />
                                     </Form.Item>
                                 </Col>
                                 <Col xs={24} sm={24}>
@@ -168,7 +194,7 @@ const StudentSignUp = () => {
                         </Form>
                     </div>
                 </div>
-
+                {image && <img src={image} alt="Preview" style={{ width: '100px', height: '100px' }} />}
 
 
             </div>

@@ -192,10 +192,12 @@ progress[value]::-webkit-progress-value {
     background: var(--surface-color);
     width: 100%;
     text-align: center;
-    box-shadow: 1px 1px 10px var(--primary-color);
+    border: 1px solid white;
 }
 
-.common-pg-progress-table th,
+.common-pg-progress-table th{
+    padding: 0.5rem;
+}
 .common-pg-progress-table td {
     border-bottom: 1px solid rgb(177, 177, 177);
     padding: 1%;

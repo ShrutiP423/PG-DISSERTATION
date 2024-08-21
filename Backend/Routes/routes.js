@@ -2,9 +2,11 @@ const express = require('express');
 const router = express.Router();
 const dissertationController = require('../Controller/dissertationController.js');
 const multer = require('multer');
-const upload=multer({dest:'uploads/'});
+// const upload=multer({dest:'uploads/'});
+const upload = require('../uploads/upload.js');
 
 router.get("/", dissertationController.homepage)
+router.get('/:userId', dissertationController.getUser)
 
 /* Signup Form and Function*/
 router.post('/signup', dissertationController.signup);
@@ -13,10 +15,10 @@ router.post('/signup', dissertationController.signup);
 router.post('/login', dissertationController.login);
 
 /* Guide Registration Form */
-router.post('/signup/guide',upload.single('image'),dissertationController.guideRegistration);
+router.post('/signup/guide',dissertationController.guideRegistration);
 
 /* Student Registration Form */
-router.post('/signup/student',upload.single('image'),dissertationController.studentRegistration);
+router.post('/signup/student',dissertationController.studentRegistration);
 
 router.post('/:userId/schedule/addNote', dissertationController.addNote);
 router.put('/:userId/schedule/:noteId/updateNote', dissertationController.updateNote);
@@ -56,7 +58,7 @@ router.get('/:userId/schedule',dissertationController.schedule);
 
 /*Get User email*/
 //router.get('/user:email',dissertationController.getUserEmail);
-
+ 
 /*Get Guide*/
 router.get('/guides',dissertationController.getGuides);
 router.get('/guide/:userId',dissertationController.getGuideById);
@@ -80,12 +82,6 @@ router.get('/task/:dissertationId',dissertationController.getAllTaskByDissertati
 */
 /*Get Submissions*/
 //router.get('submissions/:taskId',dissertationController.getSubmissions);
-
-/*Get Events
-router.get('/events/:studentId',dissertationController.getEventByStudentId);
-*/
-/*Get Note*/
-//router.get('/notes/:studentId',dissertationController.getNoteByStudentId);
 
 
   /*Delete Task*/

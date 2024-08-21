@@ -78,7 +78,7 @@
   position: absolute;
   left: 1.5rem;
   right: 1.5rem;
-  top: 8.5rem;
+  top: 8rem;
   width: calc(100% - 3rem);
   height: 1px;
   color: var(--primary-color);
