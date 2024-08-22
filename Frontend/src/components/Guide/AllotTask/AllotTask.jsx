@@ -8,6 +8,7 @@ function AllotTask() {
   const [showSuccessAlert, setShowSuccessAlert] = useState(false);
   const [showErrorAlert, setShowErrorAlert] = useState(false);
   const { studentId } = useParams();
+  const {userId} = useAuth()
   try {
     var taskId = 'T' + Math.floor(Math.random() * 90);
   } catch (error) {
@@ -118,6 +119,7 @@ function AllotTask() {
   };
 
   return (
+    <div className="common-pg-contents">
     <div className="allot_task">
       <h2>Task Allotment Form</h2>
       <div className="allot_task_main">
@@ -226,12 +228,12 @@ function AllotTask() {
             </div>
           </div>
           <div className="allot_task_button">
-            <Link to={`/mentorprofile/ongoing/allottask/${studentId}`}><button type="reset" className='back'>Back</button></Link>
+            <Link to={`/${userId}/mentorprofile/ongoing/allottask/${studentId}`}><button type="reset" className='back'>Back</button></Link>
             <button type="submit" className='submit'>Submit</button>
           </div>
         </form>
       </div>
-    </div>
+    </div></div>
   );
 }
 

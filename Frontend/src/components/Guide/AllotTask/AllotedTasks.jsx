@@ -3,6 +3,7 @@ import { FaEdit, FaMinusCircle } from 'react-icons/fa';
 import { Link, useParams } from 'react-router-dom';
 import './AllotTask.css';
 import axios from 'axios';
+import { useAuth } from '../../../AuthContext';
 
 
 const getPriorityColor = (priority) => {
@@ -21,6 +22,7 @@ const AllotedTasks = () => {
     const { studentId } = useParams();
     const [showDeleteSuccessAlert, setShowDeleteSuccessAlert] = useState(false);
     const [showDeleteErrorAlert, setShowDeleteErrorAlert] = useState(false);
+    const {userId} = useAuth()
     
     //Fetch tasks details
     useEffect(() => {
@@ -69,7 +71,7 @@ const AllotedTasks = () => {
        
     ];*/
     return (
-        
+        <div className="common-pg-contents">
         <div className="alloted_Task">
             <h2>Task Alloted</h2>
             {showDeleteSuccessAlert && (
@@ -85,8 +87,8 @@ const AllotedTasks = () => {
 
             <div className="alloted_task_conatiner row container-fluid">
                 <div className="alloted_task_button">
-                <Link to={`/mentorprofile`}><button >Back</button></Link>
-                <Link to={`/mentorprofile/ongoing/allottask/${studentId}/addTask`}><button >Add Task</button></Link>
+                <Link to={`/${userId}/mentorprofile/ongoing`}><button >Back</button></Link>
+                <Link to={`addTask`}><button >Add Task</button></Link>
                 </div>
                 <div className="alloted_task_main col-sm-11">
                     <table className='alloted_task_table'>
@@ -122,7 +124,7 @@ const AllotedTasks = () => {
                                     })}</td>
                                     <td><div className='priority' style={{ backgroundColor: getPriorityColor(task.priority) }}>{task.priority}</div></td>
                                     <td>{task.maxCredits}</td>
-                                    <td><Link to={`/mentorprofile/ongoing/allottask/${studentId}/update/${task.taskId}`}><FaEdit /></Link></td>
+                                    <td><Link to={`update/${task.taskId}`}><FaEdit /></Link></td>
                                     <td><FaMinusCircle onClick={() => onDelete(task.taskId)} className='common-pg-del-task-btn'/></td>
                                 </tr>
                             ))}
@@ -130,7 +132,7 @@ const AllotedTasks = () => {
                         </tbody>
                     </table>
                 </div>
-            </div></div>
+            </div></div></div>
     );
 };
 

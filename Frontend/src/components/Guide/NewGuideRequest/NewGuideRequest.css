@@ -1,6 +1,6 @@
 .new_request {
-    width: 90em;
-    background: var(--background-color);
+    /* width: 90em; */
+    /* background: var(--background-color); */
     display: flex;
     flex-direction: column;
     justify-content: center;

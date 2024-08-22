@@ -44,9 +44,8 @@ const Login = () => {
       if (roles === "guide") {
         try {
 
-          const checkResponse = await axios.get(`http://localhost:5000/guide/${userId}`);
+          const checkResponse = await axios.get(`http://localhost:5000/${userId}/guide`);
           if (checkResponse.status === 200 ) {
-            localStorage.setItem('userId',userId);
 
             // navigate(`/mentorprofile/${userId}`);
             navigate(`/${userId}`);
@@ -60,7 +59,7 @@ const Login = () => {
       } else if (roles === "student") {
         try {
 
-          const checkResponse = await axios.get(`http://localhost:5000/student/${userId}`);
+          const checkResponse = await axios.get(`http://localhost:5000/${userId}/student`);
 
           if (checkResponse.status === 200 && checkResponse.data.exists) {
 

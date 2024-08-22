@@ -7,7 +7,7 @@ export const AuthProvider = ({ children }) => {
   const [username, setUsername] = useState('');
   const [userRole, setUserRole] = useState(null);
   const [useremail, setUseremail] = useState(null);
-  const [userid, setUserid] = useState(localStorage.getItem('userid') || null);
+  const [userId, setUserid] = useState(localStorage.getItem('userId') || null);
 
   const login = (userData) => {
     setAuthenticated(true);
@@ -15,7 +15,7 @@ export const AuthProvider = ({ children }) => {
     setUserRole(userData.role);
     setUseremail(userData.email);
     setUserid(userData.userId);
-    localStorage.setItem('userid', userData.userId); // Save userId to localStorage
+    localStorage.setItem('userId', userData.userId); // Save userId to localStorage
     console.log('User logged in with id:', userData.userId);
   };
 
@@ -25,11 +25,11 @@ export const AuthProvider = ({ children }) => {
     setUserRole(null);
     setUseremail(null);
     setUserid(null);
-    localStorage.removeItem('userid'); // Remove userId from localStorage
+    localStorage.removeItem('userId'); // Remove userId from localStorage
   };
 
   return (
-    <AuthContext.Provider value={{ authenticated, username, userRole, useremail, userid, login, logout }}>
+    <AuthContext.Provider value={{ authenticated, username, userRole, useremail, userId, login, logout }}>
       {children}
     </AuthContext.Provider>
   );

@@ -2,12 +2,18 @@ import React, { useEffect, useState } from 'react';
 import './StudentMentored.css';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
+import { Cloudinary } from '@cloudinary/url-gen';
+import { auto } from '@cloudinary/url-gen/actions/resize';
+import { autoGravity } from '@cloudinary/url-gen/qualifiers/gravity';
+import { AdvancedImage } from '@cloudinary/react';
+import { useAuth } from '../../../AuthContext';
 
 const StudentMentored = () => {
    const [dissertation, setDissertations] = useState([]);
    const [students, setStudents] = useState({});
    const [loading, setLoading] = useState(true);
-   const userId = localStorage.getItem('userId');
+   const {userId} = useAuth()
+   const [image, setImage] = useState();
 
    useEffect(() => {
       const fetchData = async () => {
@@ -20,9 +26,10 @@ const StudentMentored = () => {
 
             const studentPromises = fetchedDissertations.map(async (dissertation) => {
                try {
-                  const studentResponse = await axios.get(`http://localhost:5000/student/${dissertation.studentId}`);
+                  const studentResponse = await axios.get(`http://localhost:5000/${dissertation.studentId}/student`);
                   console.log("Diss.stuId", dissertation.studentId);
                   console.log("student", studentResponse.data);
+                  setImage(studentResponse.data[0].image)
                   return { studentId: dissertation.studentId, data: studentResponse.data };
                } catch (error) {
                   if (error.response && error.response.status === 404) {
@@ -51,6 +58,15 @@ const StudentMentored = () => {
       fetchData();
    }, []);
 
+
+   const cld = new Cloudinary({ cloud: { cloudName: 'dc9vb6msz' } });
+    
+   const img = cld
+     .image(`${image}`)
+     .format('auto') 
+     .quality('auto')
+     .resize(auto().gravity(autoGravity()).width(500).height(500)); 
+
    /*const students = [
    { name: 'Student 1', thesis: 'Thesis Topic 1', branch:"CSE", email:'stu1@gmail.com',img:'https://thumbs.dreamstime.com/b/portrait-female-student-standing-college-building-portrait-female-student-standing-college-building-104866088.jpg' },
    { name: 'Student 2', thesis: 'Thesis Topic 2', branch:"Data Science", email:'stu2@gmail.com',img:'https://offertabs.s3.amazonaws.com/offer/qy9s4z/large/810_1920_6095afa41d80b-SeniorPic.JPG' },
@@ -61,6 +77,7 @@ const StudentMentored = () => {
   
 ];*/
    return (
+      <div className='common-pg-contents'>
       <div className="student_mentored">
          <h2>Student Mentored</h2>
          {dissertation.length === 0 ? (
@@ -74,7 +91,8 @@ const StudentMentored = () => {
                            {students[dissertation.studentId].map((student, index) => (
                               <div key={index}>
                                  <div className="student_mentored_img">
-                                    <img src='https://thumbs.dreamstime.com/b/portrait-female-student-standing-college-building-portrait-female-student-standing-college-building-104866088.jpg' alt="" />
+                                    {/* <img src='https://thumbs.dreamstime.com/b/portrait-female-student-standing-college-building-portrait-female-student-standing-college-building-104866088.jpg' alt="" /> */}
+                                    <AdvancedImage cldImg={img}/>
                                  </div>
                                  <div className="student_mentored_detail">
                                     <h3>{student.name}</h3>
@@ -95,7 +113,7 @@ const StudentMentored = () => {
                ))}
             </div>
          )}
-      </div>
+      </div></div>
    );
 };
 

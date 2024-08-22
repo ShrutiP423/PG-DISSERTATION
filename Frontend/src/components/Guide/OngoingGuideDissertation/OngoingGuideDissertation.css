@@ -1,7 +1,7 @@
 
 /*New css*/
 .guide_ongoing{
-    background: var(--background-color);
+    /* background: var(--background-color); */
     display: flex;
     flex-direction: column;
     justify-content: center;

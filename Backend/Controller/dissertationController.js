@@ -432,7 +432,7 @@ exports.addEvent = (req, res) => {
 
 
 exports.updateEvent = (req, res) => {
-  const { userId, noteId } = req.params;
+  const { userId, eventId } = req.params;
   const { event, from, to } = req.body;
 
   const sql = 'UPDATE Events SET note = ? WHERE userId = ? AND eventId = ?';

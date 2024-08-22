@@ -18,7 +18,7 @@ export const sidebardata = [
 
 export const guidebardata = [
   
-  { path: "/mentorprofile/", text: "Dashboard", icon: <FaIcons.FaFoursquare /> },
+  { path: "", text: "Dashboard", icon: <MdDashboard /> },
   // {
   //   text: "student list", icon: <FaIcons.FaChalkboardTeacher />, subMenu: [
   //     {
@@ -33,9 +33,9 @@ export const guidebardata = [
   //     },
   //   ],
   // },
-  { path: `/mentorprofile/ongoing/${userId}`, text: "Ongoing Dissertation", icon: <FaIcons.FaChartBar /> },
-  { path: `/mentorprofile/studentMentored/${userId}`, text: "Student Mentored", icon: <FaIcons.FaUsers /> },
-  { path: `/mentorprofile/request/${userId}`, text: "New Request", icon: <FaIcons.FaUser /> },
+  { path: `ongoing`, text: "Mentoring", icon: <FaIcons.FaChartBar /> },
+  { path: `studentMentored`, text: "Mentored", icon: <FaIcons.FaUsers /> },
+  { path: `request`, text: "Request", icon: <FaIcons.FaUser /> },
  // { path: "/mentorprofile/ongoing", text: "Ongoing ", icon: <FaIcons.FaChartBar /> },
   // { path: "/studentguide/edit", text: "edit", icon: <FaIcons.FaCalendar /> }
 

@@ -1,6 +1,12 @@
-import React from 'react';
+import React, {useState, useEffect} from 'react';
 import './GuideDashboard.css';
 import { ProgressBar } from 'react-bootstrap';
+import { Cloudinary } from '@cloudinary/url-gen';
+import { auto } from '@cloudinary/url-gen/actions/resize';
+import { autoGravity } from '@cloudinary/url-gen/qualifiers/gravity';
+import { AdvancedImage } from '@cloudinary/react';
+import { useAuth } from '../../../AuthContext';
+import  axios  from 'axios';
 
 const GuideDashboard = () => {
     const students = [
@@ -10,14 +16,46 @@ const GuideDashboard = () => {
         { name: "Student 4", progress: 50 },
         { name: "Student 5", progress: 70 },
     ];
+    const [image, setImage] = useState()
+    const { userId  }= useAuth();
+
+    useEffect(() => {
+        const fetchData = async () => {
+          // setLoading(true)
+          try {
+            const response = await axios.get(`http://localhost:5000/${userId}/guide`)
+            setImage(response.data[0].image)
+          } catch (error) {
+            console.log(error)
+          }
+          // setLoading(false);
+        };
+        fetchData();
+      }, []);
+    
+      const cld = new Cloudinary({ cloud: { cloudName: 'dc9vb6msz' } });
+    
+      const img = cld
+        .image(`${image}`)
+        .format('auto') 
+        .quality('auto')
+        .resize(auto().gravity(autoGravity()).width(500).height(500)); 
 
     const totalStudents = students.length;
     const completedStudents = students.filter(student => student.progress === 100).length;
     const workingStudents = totalStudents - completedStudents;
 
     return (
+      <div className='common-pg-contents'>
         <div className="Guide_Dashboard">
             <h2>Guide Dashboard</h2>
+            <div className="profile_guide">
+            <div className="img_guide">
+              {/* <img src="https://tse4.mm.bing.net/th?id=OIP.mKLX1KVGstNfbArqJQLh9gHaHa&pid=Api&P=0&h=180" alt="" /> */}
+              <AdvancedImage cldImg={img}/>
+            </div>
+            <div className="name_guide"><h3>{userId}</h3></div>
+          </div>
 
             <div className="Guide_Dashboard_overview">
                 <div className="Guide_Dashboard_item">
@@ -43,6 +81,7 @@ const GuideDashboard = () => {
                     </div>
                 ))}
             </div>
+        </div>
         </div>
     );
 };

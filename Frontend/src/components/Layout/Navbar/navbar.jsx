@@ -11,7 +11,7 @@ import { AdvancedImage } from '@cloudinary/react'
 import {byRadius} from "@cloudinary/url-gen/actions/roundCorners";
 
 const Navbar = () => {
-    const { authenticated, userRole, login, logout, useremail, token, userid } = useAuth();
+    const { authenticated, userRole, login, logout, useremail, token, userId } = useAuth();
     const [image, setImage] = useState()
     const [menuVisible, setMenuVisible] = useState(false);
     const [searchDropdownVisible, setSearchDropdownVisible] = useState(false);
@@ -49,7 +49,7 @@ const Navbar = () => {
     // }, [useremail, notification]);
 
     useEffect(() => {
-        if (!userid) {
+        if (!userId) {
             console.error('User ID is missing');
             return;
         }
@@ -57,9 +57,9 @@ const Navbar = () => {
 
 
             try {
-                console.log('Fetching data for userId:', userid);
+                console.log('Fetching data for userId:', userId);
                 let response;
-                response = await axios.get(`http://localhost:5000/${userid}`);
+                response = await axios.get(`http://localhost:5000/${userId}`);
                 if (response && response.data.length > 0) {
                     console.log(response);
                     setImage(response.data[0].image);
@@ -74,7 +74,7 @@ const Navbar = () => {
         };
 
         fetchData();
-    }, [userid]);
+    }, [userId]);
 
 
     const cld = new Cloudinary({ cloud: { cloudName: 'dc9vb6msz' } });
@@ -248,7 +248,7 @@ const Navbar = () => {
 
                         </div>
                     </div>}
-                    {userid ? (
+                    {userId ? (
                         <div id="navbar_profile_account" className="navbar_profile_child">
                         <div id="navbar_account_icon" className="navbar_profile_child_title" onMouseEnter={handleProfileHover} onMouseLeave={handleProfileMouseLeave} >
                             <AdvancedImage cldImg={img} id="navbar-profile"/>
