@@ -231,6 +231,7 @@
     /* background-color: var(--secondary-color-2); */
     color: var(--text-color-white);
     margin-left: 4%;
+    overflow: hidden;
     /* box-shadow: 1px 1px 5px var(--secondary-color-2); */
 }
 
@@ -255,10 +256,12 @@
 .common-pg-notes-events-form input {
     width: 100%;
     margin-bottom: 3%;
+    position: relative;
     padding: 2%;
     border: 1px solid #ccc;
     border-radius: 5px;
     font-size: 80%;
+    margin-bottom: 1.3rem;
 }
 
 .common-pg-notes-events-form textarea {
@@ -274,6 +277,9 @@
 .common-pg-notes-events-form label,
 .common-pg-notes-events-form button {
     font-size: 80%;
+}
+.common-pg-notes-events-form button{
+    margin-top: 10%;
 }
 
 .common-pg-notes-events-form button:hover {
@@ -330,6 +336,13 @@
     margin-left: 10%;
 }
 
+.notify, .notify div{
+    display: flex;
+
+}
+.notify{
+    margin: 0.5rem 0 0.5rem 0;
+}
 
 .common-pg-task-container {
     min-width: 100%;

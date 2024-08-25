@@ -10,7 +10,8 @@ const DetailedSubmission = () => {
   const [task, setTask] = useState(null);
   const [showSuccessAlert, setShowSuccessAlert] = useState(false);
   const [showErrorAlert, setShowErrorAlert] = useState(false);
-  const { studentid, submissionid, taskid } = useParams();
+  const { submissionId, taskId } = useParams();
+  const { userId } = useAuth()
   const [formData, setFormData] = useState({
     approvalStage: '',
     credits: ''
@@ -24,7 +25,7 @@ const DetailedSubmission = () => {
   useEffect(() => {
     const fetchSubmission = async () => {
       try {
-        const response = await fetch(`http://localhost:8080/${studentid}/submissions/${taskid}/${submissionid}`);
+        const response = await fetch(`http://localhost:5000/submissions/${submissionId}`);
         if (!response.ok) {
           throw new Error('Failed to fetch submission');
         }
@@ -37,14 +38,14 @@ const DetailedSubmission = () => {
     };
 
     fetchSubmission();
-  }, [studentid, submissionid, taskid]);
+  }, [submissionId]);
 
 
 
   useEffect(() => {
     const fetchTask = async () => {
       try {
-        const response = await fetch(`http://localhost:8080/${studentid}/submissions/${taskid}/mcred`);
+        const response = await fetch(`http://localhost:5000/task/taskId/${taskId}`);
         if (!response.ok) {
           throw new Error('Failed to fetch task');
         }
@@ -57,7 +58,7 @@ const DetailedSubmission = () => {
     };
 
     fetchTask();
-  }, [studentid, taskid]);
+  }, [taskId]);
 
 
 
@@ -81,17 +82,17 @@ const DetailedSubmission = () => {
         receiverId: studentid,
         createdAt: today,
         type: 'Task Feedback',
-        link: `http://localhost:5173/${studentid}/studentguide/submissions`
+        link: `http://localhost:5173/${userId}/studentguide/submissions`
       }
       // const formData = new FormData();
       // formData.append('guideFeedback', feedback);
 
-      await fetch(`http://localhost:8080/${studentid}/submissions/${taskid}/${submissionid}/feedback`, {
+      await fetch(`http://localhost:8080/${userId}/submissions/${taskId}/${submissionId}/feedback`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json'
         },
-        body:  feedback
+        body: feedback
       });
       setFeedback('');
       setShowSuccessAlert(true);
@@ -121,11 +122,11 @@ const DetailedSubmission = () => {
       receiverId: studentid,
       createdAt: today,
       type: 'Approval status',
-      link: `http://localhost:5173/${studentid}/studentguide/submissions`
+      link: `http://localhost:5173/${userId}/studentguide/submissions`
     }
     try {
       // Use submissionDate in the fetch request
-      const response = await fetch(`http://localhost:8080/${studentid}/submissions/${taskid}/${submissionid}`, {
+      const response = await fetch(`http://localhost:8080/${userId}/submissions/${taskId}/${submissionId}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json'
@@ -179,8 +180,8 @@ const DetailedSubmission = () => {
     <div className="common-pg-contents">
       <nav aria-label="breadcrumb">
         <ol className="breadcrumb">
-          <li className="breadcrumb-item"><Link to={`/${studentid}/studentguide`}>Dissertation</Link></li>
-          <li className="breadcrumb-item"><Link to={`/${studentid}/studentguide/submissions`}>Submissions</Link></li>
+          <li className="breadcrumb-item"><Link to={`/${userId}/studentguide`}>Dissertation</Link></li>
+          <li className="breadcrumb-item"><Link to={`/${userId}/studentguide/submissions`}>Submissions</Link></li>
           <li className="breadcrumb-item active" aria-current="page">Detailed Submission</li>
         </ol>
       </nav>
@@ -189,25 +190,23 @@ const DetailedSubmission = () => {
         <div className="common-pg-detailed-submission-row">
 
           <div className="common-pg-submission-details">
-            <h3>{submission.taskName}</h3>
-            <p>Submission date: {new Date(submission.dateOfSubmission).toLocaleDateString('en-US', {
+            <h3>{submission[0].titke}</h3>
+            <p>Submission date: {new Date(submission[0].date).toLocaleDateString('en-US', {
               day: 'numeric',
               month: 'long',
               year: 'numeric',
               hour: 'numeric',
               minute: 'numeric'
             })}</p>
-            <p><strong>Abstract:</strong></p>
-            <div className="common-pg-sub-details">{submission.summary}</div>
-            <p><strong>References:</strong></p>
-            <div className="common-pg-sub-details">{submission.references}</div>
-            <p><strong>File:</strong></p>
+            <p><h4><strong>Abstract</strong></h4></p>
+            <div className="common-pg-sub-details">{submission[0].summary}</div>
+            <p><h4><strong>File</strong></h4></p>
             <div className="common-pg-sub-details">
-  <p>
-    <a href={submission.fileSubmitted} target="_blank" rel="noopener noreferrer">Work</a>
-    <button onClick={() => window.open(submission.fileSubmitted, '_blank')} className="common-pg-add-work-submit">Open</button>
-  </p>
-</div>
+              <p>
+                <a href={submission.fileSubmitted} target="_blank" rel="noopener noreferrer">{submission[0].fileSubmitted}</a>
+                <button onClick={() => window.open(submission[0].filename, '_blank')} id="common-pg-sub-open-btn">Open</button>
+              </p>
+            </div>
 
           </div>
 
@@ -234,11 +233,10 @@ const DetailedSubmission = () => {
                   placeholder="Enter here"
                   value={feedback} onChange={(e) => setFeedback(e.target.value)}></textarea>
               </div>
-              <button type="submit" className="btn common-pg-approval-submit">Send</button>
+              <button type="submit" className="common-pg-approval-submit">Send</button>
             </form>
             <form onSubmit={handleApprovalSubmit} className='common-pg-guide-approval-form'>
 
-              <h5>Approval</h5>
               <div className="form-group">
                 <label><h6>Approval Status</h6></label>
                 <div className="row">
@@ -279,13 +277,13 @@ const DetailedSubmission = () => {
               {approvalStatus === 'Approved' && (
                 <div>
 
-                  <label htmlFor="credits">Credits (Out of {task.maxCredits})</label>
+                  <label htmlFor="credits">Credits (Out of {task[0].maxCredits})</label>
                   <input type='number' id='credits' name='credits'
                     value={credits}
                     onChange={(e) => setCredits(e.target.value)} step="0.1"></input>
                 </div>
               )}
-              <button type="submit" className="btn common-pg-approval-submit">Submit</button>
+              <button type="submit" className="common-pg-approval-submit">Submit</button>
             </form>
           </div></div>
       </div>

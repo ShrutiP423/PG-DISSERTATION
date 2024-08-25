@@ -1,15 +1,15 @@
-.common-pg-contents{
+.common-pg-contents {
     width: 90vw;
     margin-left: 7%;
 }
 
-.common-pg-dashboard-content{
+.common-pg-dashboard-content {
     width: 100%;
     padding: 1%;
     display: grid;
     grid-template-columns: 70% 30%;
     gap: 1%;
-    /* flex-direction: column; */
+    /*   display: flex;*/
     justify-content: center;
     align-items: center;
     /* border: 1px solid white; */
@@ -57,15 +57,17 @@
 .common-pg-profile-detail h4 {
     color: var(--secondary-color-1);
 }
-.common-pg-profile-detail p{
+
+.common-pg-profile-detail p {
     margin: 5px 0 0 0;
 }
 
-#common-pg-field{
+#common-pg-field {
     font-size: 13px;
     font-weight: 500;
 }
-#common-pg-college{
+
+#common-pg-college {
     font-size: 12px;
 }
 
@@ -74,7 +76,8 @@
     height: 90%;
     border-radius: 100%;
 }
-.common-pg-profile-img  img{
+
+.common-pg-profile-img img {
     border-radius: 100%;
 }
 
@@ -107,7 +110,7 @@
     row-gap: 10px;
 }
 
-#common-pg-project-name{
+#common-pg-project-name {
     font-weight: bolder;
     color: var(--text-color-black);
 }
@@ -214,22 +217,23 @@
     justify-content: center;
 }
 
-.common-pg-progress-block{
+.common-pg-progress-block {
     border: 1px solid white;
     width: 70%;
     height: 50%;
     margin-block: 1rem;
     border-radius: 10px;
-} 
+}
 
-#common-pg-progress-block-1{
+#common-pg-progress-block-1 {
     background: #c9ff97;
 }
 
-#common-pg-progress-block-2{
+#common-pg-progress-block-2 {
     background: #909af8;
 }
-#common-pg-progress-block-3{
+
+#common-pg-progress-block-3 {
     background: #f8e48a;
 }
 
@@ -388,10 +392,6 @@ Lid when opened
         flex-direction: column;
     }
 
-    .common-pg-dashboard-content{
-        display: flex;
-        flex-direction: column;
-    }
 }
 
 .common-pg-view-all {

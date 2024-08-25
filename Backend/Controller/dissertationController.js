@@ -248,7 +248,7 @@ exports.getStudents = (req, res) => {
     res.status(500).send("Error");
   }
 }
-
+ 
 exports.getGuideById = (req, res) => {
   try {
     const { userId } = req.params;
@@ -419,7 +419,7 @@ exports.addEvent = (req, res) => {
   const { userId } = req.params;
   const eventId = uniqid()
 
-  const sql = 'INSERT INTO Events (eventId, userId, eventName, startDate, endDate, description, notify) VALUES (?,?,?,?,?,?,?)';
+  const sql = 'INSERT INTO Events (eventId, userId, event, startDate, endDate, description, notify) VALUES (?,?,?,?,?,?,?)';
   pool.query(sql, [eventId, userId, event, from, to, description, notify], (err, result) => {
     if (err) {
       console.error('Error inserting data: ', err);
@@ -432,25 +432,62 @@ exports.addEvent = (req, res) => {
 
 
 exports.updateEvent = (req, res) => {
-  const { userId, eventId } = req.params;
-  const { event, from, to } = req.body;
+const { userId, eventId } = req.params;
+const { event, from, to, description, notify } = req.body;
 
-  const sql = 'UPDATE Events SET note = ? WHERE userId = ? AND eventId = ?';
+let sql = 'UPDATE Events SET ';
+const params = [];
 
-  pool.query(sql, [note, userId, eventId], (err, result) => {
-    if (err) {
-      console.error('Error updating note:', err);
-      res.status(500).send('Server error');
-      return;
-    }
+let updateFields = [];
 
-    if (result.affectedRows === 0) {
-      res.status(404).send('Note not found');
-      return;
-    }
+if (event !== undefined) {
+  updateFields.push('event = ?');
+  params.push(event);
+}
 
-    res.status(200).send('Note updated successfully');
-  });
+if (from !== undefined) {
+  updateFields.push('startDate = ?');
+  params.push(from);
+}
+
+if (to !== undefined) {
+  updateFields.push('endDate = ?');
+  params.push(to);
+}
+if (description !== undefined) {
+  updateFields.push('description = ?');
+  params.push(description);
+}
+if (notify !== undefined) {
+  updateFields.push('notify = ?');
+  params.push(notify);
+}
+
+// Check if there are fields to update
+if (updateFields.length === 0) {
+  res.status(400).send('No fields to update');
+  return;
+}
+
+// Join the fields with commas and complete the SQL query
+sql += updateFields.join(', ') + ' WHERE eventId = ? AND userId = ?';
+params.push( eventId,userId);
+console.log(sql)
+pool.query(sql, params, (err, result) => {
+  if (err) {
+    console.error('Error updating note:', err);
+    res.status(500).send('Server error');
+    return;
+  }
+
+  if (result.affectedRows === 0) {
+    res.status(404).send('Event not found');
+    return;
+  }
+
+  res.status(200).send('Update successful');
+});
+
 }
 
 exports.deleteEvent = (req, res) => {
@@ -646,3 +683,148 @@ exports.editTask= async (req,res)=>{
     res.status(500).send('Error!')
   }
 };
+
+
+exports.addSubmission = async (req,res)=>{
+  const {title, description, filename} = req.body;
+  const {userId, taskId} = req.params;
+  const submissionId = uniqid();
+  const dateOfSub = new Date()
+  const sql = 'INSERT INTO Submissions ( submissionId, taskId, userId, title, summary, date, filename) VALUES (?,?,?,?,?,?,?)';
+  pool.query(sql, [submissionId, taskId, userId,  title, description, dateOfSub, filename], (err, result) => {
+    if (err) {
+      console.error('Error inserting data: ', err);
+      res.status(500).send('Server error');
+      return;
+    }
+    res.status(200).send('Event added successfully!');
+  });
+}
+
+exports.editSubmission = async (req,res)=>{
+const { submissionId } = req.params;
+const { title, description, filename } = req.body;
+const dateOfSub = new Date()
+
+let sql = 'UPDATE Submissions SET ';
+const params = [];
+
+let updateFields = [];
+
+if (title !== undefined) {
+  updateFields.push('title = ?');
+  params.push(title);
+}
+
+if (description !== undefined) {
+  updateFields.push('summary = ?');
+  params.push(description);
+}
+
+updateFields.push('date = ?')
+params.push(dateOfSub)
+
+if (filename !== undefined) {
+  updateFields.push('filename = ?');
+  params.push(filename);
+}
+
+
+// Check if there are fields to update
+if (updateFields.length === 0) {
+  res.status(400).send('No fields to update');
+  return;
+}
+
+// Join the fields with commas and complete the SQL query
+sql += updateFields.join(', ') + ' WHERE submissionId = ?';
+params.push(submissionId);
+console.log(sql)
+pool.query(sql, params, (err, result) => {
+  if (err) {
+    console.error('Error updating note:', err);
+    res.status(500).send('Server error');
+    return;
+  }
+
+  if (result.affectedRows === 0) {
+    res.status(404).send('Submission not found');
+    return;
+  }
+
+  res.status(200).send('Update successful');
+});
+}
+ 
+exports.getSubmissions = async (req,res)=>{
+  try {
+    const { userId } = req.params;
+    const sql = 'SELECT * FROM Submissions where userId=?';
+    pool.query(sql, [userId], (err, result) => {
+      if (err) {
+        console.log('Error getting student by id', err);
+        res.status(500).send('Server error');
+        return;
+      }
+      res.json(result);
+    });
+  } catch (error) {
+    console.error('Error ', error);
+    res.status(500).send('Error');
+  }
+}
+
+exports.getSubmissionById = async(req, res)=>{
+  try {
+    const { submissionId } = req.params;
+    const sql = 'SELECT * FROM Submissions where submissionId=?';
+    pool.query(sql, [submissionId], (err, result) => {
+      if (err) {
+        console.log('Error getting student by id', err);
+        res.status(500).send('Server error');
+        return;
+      }
+      res.json(result);
+    });
+  } catch (error) {
+    console.error('Error ', error);
+    res.status(500).send('Error');
+  }
+}
+exports.getSubmissionByTask = async(req, res)=>{
+  try {
+    const { taskId } = req.params;
+    const sql = 'SELECT * FROM Submissions where taskId=?';
+    pool.query(sql, [taskId], (err, result) => {
+      if (err) {
+        console.log('Error getting student by id', err);
+        res.status(500).send('Server error');
+        return;
+      }
+      res.json(result);
+    });
+  } catch (error) {
+    console.error('Error ', error);
+    res.status(500).send('Error');
+  }
+}
+
+exports.addDissertation = async(req,res)=>{
+  const { studentName,topic, description} = req.body;
+  const {userId} = req.params;
+  try {
+    const sql = 'INSERT INTO Dissertations (studentId, sname, topic, description, startDate, endDate) VALUES (?,?,?,?,?,?)';
+    pool.query(sql, [ userId, studentName, topic, description], (err, result) => {
+
+      if (err) {
+        console.error('Error inserting Task data: ', err);
+        res.status(500).send('Server error');
+        return;
+      }
+      res.status(200).send('Task Added successfully!');
+    });
+  } catch (error) {
+    console.log("Error! ", error)
+    res.status(500).send('Error!')
+  }
+}

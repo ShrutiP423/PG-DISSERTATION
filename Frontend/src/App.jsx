@@ -1,6 +1,6 @@
 
 
-import { BrowserRouter as Router, Route, Routes, Navigate, useParams } from "react-router-dom";
+import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 
 import './App.css'
 import { useState } from "react";
@@ -11,36 +11,17 @@ import MainSignUp from './components/Regsiter/SignupPage/MainSignUp';
 import Login from './components/Regsiter/LoginPage/Login';
 import GuideSignUp from './components/Regsiter/SignupPage/GuideSignUp';
 import StuGuideDashboard from './components/CommonPage/StuGuideDashboard';
-import GuideDashboard from './components/Guide/GuideDashboard/GuideDashboard';
-import Faqs from './components/LandingPage/FAQS/Faqs';
-import MainLayout from './components/TrendingPage/Layout';
 import { useAuth } from './AuthContext';
 import MainGuideDashboard from './components/Guide/MainGuideDashboard';
-import ProtectedRoute from "./ProtectedRoute";
-import RequestForm from "./components/RequestConnection/RequestForm";
-import Statistics from "./components/LandingPage/Statistics/Statistics";
-import GuideCard from "./CommonCard/GuideCard";
 import StudentDashBoard from "./components/Student/StudentDashBoard";
 import WebTeamMain from "./components/WebTeam/WebTeamMain";
-import RequestGuide from "./components/RequestConnection/RequestGuide";
-import ViewRDF from "./components/RequestConnection/ViewRDF";
-import ProfilePage from "./components/Student/ProfilePage";
 // import Form from "./components/CommonPage/pages/ResearchWorkForm/Form";
-import PastStudentData from "./components/PastWork/PastStudentData";
-import OurGuideData from "./components/PastWork/OurGuideData";
-import PastPage from "./components/PastWork/PastPage";
-import Template from "./components/Template/Template";
-import Document from "./components/Template/Document";
 import Experts from "./components/PastWork/Experts";
 import StudentSignUp from "./components/Regsiter/SignupPage/StudentSignUp";
 import ReferenceBooks from "./components/LandingPage/ReferenceBooks/ReferenceBooks";
-import OngoingGuideDissertation from "./components/Guide/OngoingGuideDissertation/OngoingGuideDissertation";
-import NewRequest from "./components/Guide/NewGuideRequest/NewRequest";
 import ReferenceBookPage from "./components/LandingPage/ReferenceBooks/ReferenceBookPage";
-import StudentMentored from "./components/Guide/StudentMentored/StudentMentored";
 import 'bootstrap/dist/css/bootstrap.min.css';
 
-import AllotedTasks from "./components/Guide/AllotTask/AllotedTasks";
 
 const App = () => {
   const [user, setUser] = useState();

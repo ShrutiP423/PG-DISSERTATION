@@ -59,12 +59,12 @@ function Notes({ selectedDay, note, onNoteChange, onSubmitNote, onSubmitEvent, e
                   <input type="text" name="description" placeholder="Description" value={eventDetails.description} onChange={handleInputChange} required/>
                 </div>
               </div>
-              <div className="row">
+              <div className="notify">
                
                   <label>Notify:</label>
-                   <div className="col-sm-6"><input type="radio" name="notify" value="true" />
+                   <div className="col-sm-6 col-xs-6"><input type="radio" name="notify" value="true" />
                   <label>Yes</label></div>
-                  <div className="col-sm-6"><input type="radio" name="notify" value="false" defaultChecked />
+                  <div className="col-sm-6 col-xs-6"><input type="radio" name="notify" value="false" defaultChecked />
                   <label>No</label></div> 
                 
               </div>

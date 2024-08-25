@@ -5,6 +5,7 @@ import Calender from './Calender';
 import TaskCards from './TaskCards';
 import { FaPlus } from 'react-icons/fa';
 import Notes from './Notes';
+import { useAuth } from '../../../../AuthContext'
 
 export default function Schedule() {
 
@@ -15,17 +16,19 @@ export default function Schedule() {
 
   const [eventDetails, setEventDetails] = useState({ title: '', date: '', From: '', to: '', description: '' });
   const { studentid, taskId } = useParams();
+  const { userId } = useAuth();
   const [events, setEvents] = useState([]);
+  console.log(selectedDay)
 
   const formattedDate = selectedDay.toLocaleDateString(undefined, {
     day: 'numeric',
-    month: 'long',
+    month: 'numeric',
     year: 'numeric'
   });
-
+  console.log(formattedDate)
   const handleDayClick = (day) => {
     setSelectedDay(day);
-    fetchEvents(day);
+    fetchEventsForDate(day);
   };
 
   const onNoteChange = (newNote) => {
@@ -34,84 +37,75 @@ export default function Schedule() {
 
   useEffect(() => {
     const today = new Date();
-    fetchEvents(today);
+    fetchEventsForDate(today);
   }, []);
 
-  const fetchEvents = async (selectedDay) => {
-    try {
-      const response = await fetch(`http://localhost:8080/${studentid}/studentguide/schedule`);
-      const data = await response.json();
-      const eventDates = [];
+// Function to fetch all events and notes
+const fetchAllEvents = async () => {
+  try {
+    const response = await fetch(`http://localhost:5000/${userId}/schedule`);
+    const data = await response.json();
 
-      data.forEach(item => {
-        if (item.event && item.from && item.to) {
-          const fromDate = new Date(item.from);
-          const toDate = new Date(item.to);
-          for (let date = fromDate; date <= toDate; date.setDate(date.getDate() + 1)) {
-            eventDates.push(date.toDateString());
-          }
+    const eventDates = [];
+
+    // Extract event dates
+    data.events.forEach(item => {
+      if (item.event && item.from && item.to) {
+        const fromDate = new Date(item.from);
+        const toDate = new Date(item.to);
+        for (let date = fromDate; date <= toDate; date.setDate(date.getDate() + 1)) {
+          eventDates.push(date.toDateString());
         }
-      });
-
-      data.forEach(item => {
-        if (item.notes) {
-          // const noteDate = new Date(item.date);
-          // eventDates.push(noteDate.toDateString());
-          const noteDate = new Date(item.date);
-          noteDate.setDate(noteDate.getDate() - 1); // Subtract one day
-          eventDates.push(noteDate.toDateString());
-        }
-      });
-
-      const uniqueEventDates = Array.from(new Set(eventDates));
-
-      setEvents(uniqueEventDates);
-
-      const formattedDate = selectedDay.toLocaleDateString('en-GB', {
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit'
-      }).replace(/\//g, '-');
-      console.log(formattedDate)
-
-      const formattedDateForComparison = formattedDate.split('-').reverse().join('-');
-
-      if (data) {
-        const filteredEvents = data.filter(item => {
-          if (item.event && item.from && item.to) {
-            const eventFromDate = new Date(item.from);
-            const eventToDate = new Date(item.to);
-            return formattedDateForComparison >= eventFromDate.toISOString().slice(0, 10) &&
-              formattedDateForComparison <= eventToDate.toISOString().slice(0, 10);
-          }
-          return false;
-        });
-
-        const filteredNotes = data.filter(item => {
-          if (item.notes) {
-            const noteDate = new Date(item.date);
-            return formattedDateForComparison === noteDate.toISOString().slice(0, 10);
-          }
-          return false;
-        });
-
-        const filteredTasks = [...filteredEvents, ...filteredNotes];
-
-        if (filteredTasks.length > 0) {
-          console.log('Tasks from API:', filteredTasks); // Log the tasks if they exist
-          setTasks(filteredTasks);
-        } else {
-          console.log('No tasks found for the selected day');
-          setTasks([]);
-        }
-      } else {
-        console.log('No events or notes found in the response');
-        setTasks([]);
       }
-    } catch (error) {
-      console.error('Error fetching events:', error);
+    });
+
+    // Extract note dates
+    data.notes.forEach(item => {
+      if (item.notes) {
+        const noteDate = new Date(item.date);
+        noteDate.setDate(noteDate.getDate() - 1); // Subtract one day
+        eventDates.push(noteDate.toDateString());
+      }
+    });
+
+    const uniqueEventDates = Array.from(new Set(eventDates));
+    setEvents(uniqueEventDates);
+  } catch (error) {
+    console.error('Error fetching events:', error);
+  }
+};
+
+// Function to fetch events and notes for a specific date
+const fetchEventsForDate = async (selectedDay) => {
+  try {
+    const formattedDate = selectedDay.toISOString().slice(0, 10); // 'YYYY-MM-DD'
+    const response = await fetch(`http://localhost:5000/${userId}/schedule/${formattedDate}`);
+    const data = await response.json();
+
+    const filteredEvents = data.events.filter(item => {
+      const eventFromDate = new Date(item.startDate).toISOString().slice(0, 10);
+      const eventToDate = new Date(item.endDate).toISOString().slice(0, 10);
+      return formattedDate >= eventFromDate && formattedDate <= eventToDate;
+    });
+
+    const filteredNotes = data.notes.filter(item => {
+      const noteDate = new Date(item.date).toISOString().slice(0, 10);
+      return formattedDate === noteDate;
+    });
+
+    const filteredTasks = [...filteredEvents, ...filteredNotes];
+
+    if (filteredTasks.length > 0) {
+      console.log('Tasks from API:', filteredTasks); // Log the tasks if they exist
+      setTasks(filteredTasks);
+    } else {
+      console.log('No tasks found for the selected day');
+      setTasks([]);
     }
-  };
+  } catch (error) {
+    console.error('Error fetching events for the selected date:', error);
+  }
+};
 
 
   const onSubmitEvent = async (e) => {
@@ -128,7 +122,7 @@ export default function Schedule() {
     console.log('Event Data:', eventData);
 
     try {
-      const response = await fetch(`http://localhost:8080/${studentid}/studentguide/schedule/events`, {
+      const response = await fetch(`http://localhost:5000/${userId}/schedule/addEvent`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -155,14 +149,12 @@ export default function Schedule() {
     e.preventDefault();
 
     try {
-      const nextDay = new Date(selectedDay);
-      nextDay.setDate(selectedDay.getDate() + 1);
-      const response = await fetch(`http://localhost:8080/${studentid}/studentguide/schedule/notes`, {
+      const response = await fetch(`http://localhost:5000/${userId}/schedule/addNote`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify({ date: nextDay, notes: note })
+        body: JSON.stringify({ note: note, date: formattedDate })
       });
 
       console.log(selectedDay)
@@ -192,7 +184,7 @@ export default function Schedule() {
     <div className='common-pg-contents'>
       <nav aria-label="breadcrumb">
         <ol className="breadcrumb">
-          <li className="breadcrumb-item"><Link to={`/${studentid}/studentguide`}>Dissertation</Link></li>
+          <li className="breadcrumb-item"><Link to={`/${userId}/studentguide`}>Dissertation</Link></li>
           <li className="breadcrumb-item active" aria-current="page">Schedule</li>
         </ol>
       </nav>
@@ -209,7 +201,7 @@ export default function Schedule() {
         )}
       </div>
       <div className='common-pg-task-container'>
-        <TaskCards selectedDay={selectedDay} notes={task} fetchEvents={fetchEvents} />
+        <TaskCards selectedDay={selectedDay} notes={task} fetchEvents={fetchEventsForDate} />
       </div>
     </div>
   );

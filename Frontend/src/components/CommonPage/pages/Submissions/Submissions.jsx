@@ -8,16 +8,15 @@ export default function Submissions() {
   const [tasks, setTasks] = useState([]);
   const [selectedTask, setSelectedTask] = useState(null);
   const [activeTab, setActiveTab] = useState(null);
-  const { studentid } = useParams();
+  const { userId, userRole } = useAuth();
 
-  const { userRole } = useAuth();
 
 
   useEffect(() => {
     const fetchData = async () => {
       try {
 
-        const submissionsResponse = await fetch(`http://localhost:8080/${studentid}/submissions`);
+        const submissionsResponse = await fetch(`http://localhost:5000/${userId}/submissions`);
         const submissionsData = await submissionsResponse.json();
         console.log(submissionsData);
         setTasks(submissionsData);
@@ -26,7 +25,7 @@ export default function Submissions() {
 
 
         if (submissionsData.length > 0) {
-          const taskSubmissionsResponse = await fetch(`http://localhost:8080/${studentid}/submissions/${submissionsData[0].id}`);
+          const taskSubmissionsResponse = await fetch(`http://localhost:5000/submissions/${submissionsData[0].id}`);
           const taskSubmissionsData = await taskSubmissionsResponse.json();
 
           const sortedSubmissions = taskSubmissionsData.sort((a, b) => new Date(b.dateOfSubmission) - new Date(a.dateOfSubmission));
@@ -38,14 +37,14 @@ export default function Submissions() {
     };
 
     fetchData();
-  }, [studentid]);
+  }, [userId]);
 
 
   const handleTaskClick = async (task) => {
     setSelectedTask(task);
 
     try {
-      const response = await fetch(`http://localhost:8080/${studentid}/submissions/${task.id}`);
+      const response = await fetch(`http://localhost:5000/${task.taskId}/taskSubmissions`);
       const data = await response.json();
       const sortedSubmissions = data.sort((a, b) => new Date(b.dateOfSubmission) - new Date(a.dateOfSubmission));
       setSelectedTask({ ...task, submissions: sortedSubmissions });
@@ -72,15 +71,15 @@ export default function Submissions() {
     <div className='common-pg-contents'>
       <nav aria-label="breadcrumb">
         <ol className="breadcrumb">
-          <li className="breadcrumb-item"><Link to={`/${studentid}/studentguide`}>Dissertation</Link></li>
+          <li className="breadcrumb-item"><Link to={`/${userId}/studentguide`}>Dissertation</Link></li>
           <li className="breadcrumb-item active" aria-current="page">Submissions</li>
         </ol>
       </nav>
-      {/* <div className='common-pg-submissions-content'>
+      <div className='common-pg-submissions-content'>
         <div className="common-pg-horizontal-tabs">
           {tasks.map((task) => (
             <div
-              key={task.id}
+              key={task.taskId}
               className={`common-pg-tab ${activeTab === task ? 'common-pg-active' : ''}`}
               onClick={() => handleTaskClick(task)}
             >
@@ -106,34 +105,34 @@ export default function Submissions() {
                       </tr>
                     </thead>
                     <tbody>
-                      <tr key={selectedTask.submissions[0].id}>
-                        <td>{selectedTask.submissions[0].taskName}
-                     <sub className='common-pg-details-link'> 
-                        { userRole === 'guide' ? (
-                            <Link to={`${selectedTask.submissions[0].taskId}/${selectedTask.submissions[0].id}/latest`}>Details</Link>
+                      <tr key={selectedTask.submissions[0].submissionId}>
+                        <td>{selectedTask.submissions[0].title}
+                          <sub className='common-pg-details-link'>
+                            {userRole === 'guide' ? (
+                              <Link to={`${selectedTask.submissions[0].taskId}/${selectedTask.submissions[0].submissionId}/latest`}>Details</Link>
 
-                        ) : (
-                          <Link to={`${selectedTask.submissions[0].taskId}/${selectedTask.submissions[0].id}/past`}>Details</Link>
+                            ) : (
+                              <Link to={`${selectedTask.submissions[0].taskId}/${selectedTask.submissions[0].submissionId}/past`}>Details</Link>
 
-                        )}
-                      </sub>
-                        <sub className='common-pg-details-link'> <Link to={`${selectedTask.submissions[0].taskId}/${selectedTask.submissions[0].id}/latest`}>Details</Link> </sub>  
+                            )}
+                          </sub>
+                          {/* <sub className='common-pg-details-link'> <Link to={`${selectedTask.submissions[0].taskId}/${selectedTask.submissions[0].id}/latest`}>Details</Link> </sub>   */}
                         </td>
-                        <td>{new Date(selectedTask.submissions[0].dateOfSubmission).toLocaleDateString('en-US', {
+                        <td>{new Date(selectedTask.submissions[0].date).toLocaleDateString('en-US', {
                           day: 'numeric',
                           month: 'long',
                           year: 'numeric',
                           hour: 'numeric',
                           minute: 'numeric'
                         })}</td>
-                        <td>{canEdit(selectedTask.submissions[0].dateOfSubmission) ? <Link to={`${selectedTask.submissions[0].taskId}/${selectedTask.submissions[0].id}/update`}><FaEdit /></Link> : <FaBan />}</td>
+                        <td>{canEdit(selectedTask.submissions[0].date) ? <Link to={`${selectedTask.submissions[0].taskId}/${selectedTask.submissions[0].id}/update`}><FaEdit /></Link> : <FaBan />}</td>
                         <td>
-                          {selectedTask.approvalStage === 'Approved' && <span><FaCheckCircle style={{ color: 'green' }} /> Completed</span>}
-                          {selectedTask.approvalStage === 'Pending' && <span><FaHourglassHalf style={{ color: 'orange' }} /> Pending</span>}
-                          {selectedTask.approvalStage === 'Rejected' && <span><FaTimesCircle style={{ color: 'red' }} /> Rejected</span>}
+                          {selectedTask.status === 'Approved' && <span><FaCheckCircle style={{ color: 'green' }} /> Completed</span>}
+                          {selectedTask.status === 'Pending' && <span><FaHourglassHalf style={{ color: 'orange' }} /> Pending</span>}
+                          {selectedTask.status === 'Rejected' && <span><FaTimesCircle style={{ color: 'red' }} /> Rejected</span>}
                           {!['Approved', 'Pending', 'Rejected'].includes(selectedTask.approvalStage) && '-'}
                         </td>
-                        <td>{selectedTask.submissions[0].guideFeedback ? selectedTask.submissions[0].guideFeedback : '-'}</td>
+                        <td>{selectedTask.submissions[0].feedback ? selectedTask.submissions[0].feedback : '-'}</td>
                       </tr>
                     </tbody>
                   </table>
@@ -150,16 +149,19 @@ export default function Submissions() {
                         </thead>
                         <tbody>
                           {selectedTask.submissions.slice(1).map((submission) => (
-                            <tr key={submission.id}>
-                              <td>Work <sub className='common-pg-details-link'><Link to={`${submission.taskId}/${submission.id}/past`}>Details</Link></sub></td>
-                              <td>{new Date(submission.dateOfSubmission).toLocaleDateString('en-US', {
+                            <tr key={submission.submissionId}>
+                              <td>{submission.title}
+                                <sub className='common-pg-details-link'>
+                                  <Link to={`${submission.taskId}/${submission.submissionId}/past`}>Details</Link>
+                                </sub></td>
+                              <td>{new Date(submission.date).toLocaleDateString('en-US', {
                                 day: 'numeric',
                                 month: 'long',
                                 year: 'numeric',
                                 hour: 'numeric',
                                 minute: 'numeric'
                               })}</td>
-                              <td>{selectedTask.guideFeedback ? selectedTask.guideFeedback : '-'}</td>
+                              <td>{selectedTask.feedback ? selectedTask.feedback : '-'}</td>
                             </tr>
                           ))}
                         </tbody>
@@ -176,74 +178,10 @@ export default function Submissions() {
           )}
         </div>
 
-      </div> */}
+      </div>
 
-      <div className='common-pg-submissions-content'>
-        <div className="common-pg-horizontal-tabs">
-
-          <div
-            className='common-pg-tab common-pg-active'
-            onClick={() => handleTaskClick()}
-          >
-            taskName
-          </div>
-          <div
-            className='common-pg-tab common-pg-active'
-            onClick={() => handleTaskClick()}
-          >
-            taskName
-          </div>
-          <div
-            className='common-pg-tab common-pg-active'
-            onClick={() => handleTaskClick()}
-          >
-            taskName
-          </div>
-          <div
-            className='common-pg-tab common-pg-active'
-            onClick={() => handleTaskClick()}
-          >
-            taskName
-          </div>
-          <div
-            className='common-pg-tab common-pg-active'
-            onClick={() => handleTaskClick()}
-          >
-            taskName
-          </div>
-          <div
-            className='common-pg-tab common-pg-active'
-            onClick={() => handleTaskClick()}
-          >
-            taskName
-          </div>
-          <div
-            className='common-pg-tab common-pg-active'
-            onClick={() => handleTaskClick()}
-          >
-            taskName
-          </div>
-          <div
-            className='common-pg-tab common-pg-active'
-            onClick={() => handleTaskClick()}
-          >
-            taskName
-          </div>
-          <div
-            className='common-pg-tab common-pg-active'
-            onClick={() => handleTaskClick()}
-          >
-            taskName
-          </div>
-          <div
-            className='common-pg-tab common-pg-active'
-            onClick={() => handleTaskClick()}
-          >
-            taskName
-          </div>
-          
-          
-        </div>
+      {/* <div className='common-pg-submissions-content'>
+      
         <div id="common-pg-tasks">
 
           <div>
@@ -265,15 +203,15 @@ export default function Submissions() {
                   <tr>
                     <td>Code
                       <sub className='common-pg-details-link'>
-                        {/* { userRole === 'guide' ? ( */}
+                         { userRole === 'guide' ? /}
                         <Link to={`/}/latest`}>Details</Link>
 
-                        {/* // ) : (
-                        //   <Link to={`${selectedTask.submissions[0].taskId}/${selectedTask.submissions[0].id}/past`}>Details</Link>
+                          ) : (
+                           <Link to={`${selectedTask.submissions[0].taskId}/${selectedTask.submissions[0].id}/past`}>Details</Link>
 
-                        // )} */}
+                        )} 
                       </sub>
-                      {/* <sub className='common-pg-details-link'> <Link to={`${selectedTask.submissions[0].taskId}/${selectedTask.submissions[0].id}/latest`}>Details</Link> </sub>  */}
+                      <sub className='common-pg-details-link'> <Link to={`${selectedTask.submissions[0].taskId}/${selectedTask.submissions[0].id}/latest`}>Details</Link> </sub>  
                     </td>
                     <td>{new Date().toLocaleDateString('en-US', {
                       day: 'numeric',
@@ -319,7 +257,8 @@ export default function Submissions() {
           </div>
         </div>
 
-      </div></div>
+      </div> */}
+    </div>
 
   );
 }

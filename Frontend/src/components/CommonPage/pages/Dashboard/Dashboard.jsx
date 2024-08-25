@@ -1,11 +1,8 @@
 import { Link, useParams } from "react-router-dom";
 // import 'bootstrap/dist/css/bootstrap.min.css'
 import './dashboard.css'
-import CircularProgressBar from "../Progress/CircularProgressBar";
 import { FaChevronRight, FaCaretRight } from "react-icons/fa";
 import Photo1 from '../../../RequestConnection/face.jpg';
-import Lottie from 'react-lottie';
-import animationData from './Student.json';
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { useAuth } from '../../../../AuthContext';
@@ -195,9 +192,9 @@ const Profile = () => {
             <li className="breadcrumb-item active" aria-current="page">Dissertation</li>
           </ol>
         </nav></div>
-      <div className="common-pg-dashboard-content row">
+      <div className="common-pg-dashboard-content">
 
-        <div className=' common-pg-project-div col-xl-6 col-lg-6 col-sm-12 col-xs-12'>
+        <div className=' common-pg-project-div'>
           <div className=" common-pg-student-name">
             <div className="common-pg-profile-img"><img src={Photo1} alt="" className="common-pg-profile-pic" /></div>
             <div className="common-pg-profile-detail">
@@ -261,7 +258,7 @@ const Profile = () => {
  */}
 
         </div>
-        <div className='common-pg-additional-div col-lg-6 col-sm-12 col-xs-12 col-xl-6'>
+        <div className='common-pg-additional-div '>
           <div className="common-pg-progress-block" id='common-pg-progress-block-1'>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Ratione, perferendis. Lorem ipsum dolor sit, amet consectetur adipisicing elit. Impedit, cumque vero. Maiores, omnis! Officia ea, labore vitae nesciunt qui iure repudiandae velit eius repellendus at accusamus consequuntur vero mollitia hic?</div>
           <div className="common-pg-progress-block" id='common-pg-progress-block-2'>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Explicabo, fugiat. Lorem ipsum, dolor sit amet consectetur adipisicing elit. Labore necessitatibus ea consequatur fugit quis dolor quo. Distinctio velit quibusdam totam facere ab voluptate dolores dicta, quae molestiae deserunt et obcaecati.</div>
           <div className="common-pg-progress-block" id='common-pg-progress-block-3'>Lorem ipsum dolor sit amet consectetur adipisicing elit. Tempore, est? Lorem ipsum, dolor sit amet consectetur adipisicing elit. Labore necessitatibus ea consequatur fugit quis dolor quo. Distinctio velit quibusdam totam facere ab voluptate dolores dicta, quae molestiae deserunt et obcaecati.</div>
