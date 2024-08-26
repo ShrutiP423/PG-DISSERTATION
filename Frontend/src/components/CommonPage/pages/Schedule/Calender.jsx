@@ -36,17 +36,21 @@ export default function Calender({ selectedDay, onDayClick, events }) {
   
       const allDays = [...prevMonthDays, ...thisMonthDays, ...nextMonthDays];
   
-      return allDays.map((day) => (
-          <div
-              key={day.toDateString()}
-              className={`common-pg-calender-day ${selectedDay && selectedDay.toDateString() === day.toDateString() ? 'common-pg-calender-selectedDay' : ''}`}
-              onClick={() => onDayClick(day)}
-          >
-              {events.includes(day.toDateString()) && <div className="common-pg-calender-dot"></div>}
-              {day.getDate()}
-               
-          </div>
-      ));
+      return allDays.map((day) => {
+        const formattedDay = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, '0')}-${String(day.getDate()).padStart(2, '0')}`;
+    
+        return (
+            <div
+                key={day.toDateString()}
+                className={`common-pg-calender-day ${selectedDay && selectedDay.toDateString() === day.toDateString() ? 'common-pg-calender-selectedDay' : ''}`}
+                onClick={() => onDayClick(day)}
+            >
+                {events.includes(formattedDay) && <div className="common-pg-calender-dot"></div>}
+                {day.getDate()}
+            </div>
+        );
+    });
+    
   };
   
   

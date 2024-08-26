@@ -57,11 +57,9 @@ const Navbar = () => {
 
 
             try {
-                console.log('Fetching data for userId:', userId);
                 let response;
                 response = await axios.get(`http://localhost:5000/${userId}`);
                 if (response && response.data.length > 0) {
-                    console.log(response);
                     setImage(response.data[0].image);
                 } else {
                     console.log("No data found");

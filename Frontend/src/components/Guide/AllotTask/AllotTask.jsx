@@ -9,13 +9,8 @@ function AllotTask() {
   const [showErrorAlert, setShowErrorAlert] = useState(false);
   const { studentId } = useParams();
   const {userId} = useAuth()
-  try {
-    var taskId = 'T' + Math.floor(Math.random() * 90);
-  } catch (error) {
-
-  }
+ 
   const [formData, setFormData] = useState({
-    userId: '',
     taskName: '',
     taskDescription: '',
     startDate: '',
@@ -42,8 +37,6 @@ function AllotTask() {
     try {
 
       const formData = {
-        taskId: taskId,
-        userId: studentId,
         taskName: e.target.taskName.value,
         description: e.target.taskDescription.value,
         startDate: e.target.startDate.value,

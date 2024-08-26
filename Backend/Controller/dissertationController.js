@@ -216,14 +216,18 @@ exports.getUser = async (req, res) => {
 
 exports.getGuides = (req, res) => {
   try {
-
+console.log('hello')
     const sql = 'SELECT * FROM Guide';
+    console.log(sql)
+    console.log('how')
     pool.query(sql, (err, result) => {
       if (err) {
         console.error('Error getting guide data ', err);
         res.status(500).send('Server Error');
         return;
       }
+      console.log('what')
+      console.log('Query result:', result); 
       res.json(result);
     });
   } catch (error) {
@@ -248,7 +252,7 @@ exports.getStudents = (req, res) => {
     res.status(500).send("Error");
   }
 }
- 
+
 exports.getGuideById = (req, res) => {
   try {
     const { userId } = req.params;
@@ -321,7 +325,10 @@ exports.schedule = (req, res) => {
 exports.scheduleForDate = (req, res) => {
   const { userId, date } = req.params;
 
-  const sql1 = 'SELECT * FROM Notes WHERE userId = ? AND date = ?';
+  const sql1 = `SELECT *, DATE_FORMAT(date, '%Y-%m-%d') as date
+  FROM Notes 
+  WHERE userId = ? AND DATE_FORMAT(date, '%Y-%m-%d') = ?`;
+
   const sql2 = 'SELECT * FROM Events WHERE userId = ? AND ? BETWEEN DATE(startDate) AND DATE(endDate)';
 
   pool.query(sql1, [userId, date], (err, notesResult) => {
@@ -351,6 +358,65 @@ exports.scheduleForDate = (req, res) => {
 
 
 }
+
+exports.scheduleByDate = async (req, res) => {
+  const { userId } = req.params;
+
+  const sqlNotes = 'SELECT DISTINCT DATE_FORMAT(date, "%Y-%m-%d") AS date FROM Notes WHERE userId = ?';
+  const sqlEvents = 'SELECT DISTINCT DATE_FORMAT(startDate, "%Y-%m-%d") AS startDate, DATE_FORMAT(endDate, "%Y-%m-%d") AS endDate FROM Events WHERE userId = ?';
+  
+  let noteDatesRaw;
+  let eventDatesRaw;
+  
+  // Fetch dates from Notes
+  pool.query(sqlNotes, [userId], (err, result) => {
+      if (err) {
+          console.error('Error fetching note dates: ', err);
+          res.status(500).send('Server error');
+          return;
+      }
+      noteDatesRaw = result;
+  
+      // Fetch start and end dates from Events
+      pool.query(sqlEvents, [userId], (err, result) => {
+          if (err) {
+              console.error('Error fetching event dates: ', err);
+              res.status(500).send('Server error');
+              return;
+          }
+          eventDatesRaw = result;
+  
+          // Ensure noteDatesRaw and eventDatesRaw are arrays
+          const noteDates = Array.isArray(noteDatesRaw) ? noteDatesRaw : [noteDatesRaw];
+          const eventDates = Array.isArray(eventDatesRaw) ? eventDatesRaw : [eventDatesRaw];
+  
+          // Combine the dates from Notes
+          let allDates = noteDates.map(row => row.date);
+  
+          // Generate dates between startDate and endDate for each event
+          eventDates.forEach(({ startDate, endDate }) => {
+              let currentDate = new Date(startDate);
+              const end = new Date(endDate);
+  
+              while (currentDate <= end) {
+                  allDates.push(new Date(currentDate).toISOString().split('T')[0]); // Convert to YYYY-MM-DD format
+                  currentDate.setDate(currentDate.getDate() + 1); // Move to the next day
+              }
+          });
+  
+          // Remove duplicates
+          allDates = [...new Set(allDates)];
+  
+          // Sort dates
+          allDates.sort();
+  
+          res.status(200).json(allDates);
+      });
+  });
+  
+
+}
+
 
 exports.addNote = (req, res) => {
   const { note, date } = req.body;
@@ -432,61 +498,61 @@ exports.addEvent = (req, res) => {
 
 
 exports.updateEvent = (req, res) => {
-const { userId, eventId } = req.params;
-const { event, from, to, description, notify } = req.body;
+  const { userId, eventId } = req.params;
+  const { event, from, to, description, notify } = req.body;
 
-let sql = 'UPDATE Events SET ';
-const params = [];
+  let sql = 'UPDATE Events SET ';
+  const params = [];
 
-let updateFields = [];
+  let updateFields = [];
 
-if (event !== undefined) {
-  updateFields.push('event = ?');
-  params.push(event);
-}
+  if (event !== undefined) {
+    updateFields.push('event = ?');
+    params.push(event);
+  }
 
-if (from !== undefined) {
-  updateFields.push('startDate = ?');
-  params.push(from);
-}
+  if (from !== undefined) {
+    updateFields.push('startDate = ?');
+    params.push(from);
+  }
 
-if (to !== undefined) {
-  updateFields.push('endDate = ?');
-  params.push(to);
-}
-if (description !== undefined) {
-  updateFields.push('description = ?');
-  params.push(description);
-}
-if (notify !== undefined) {
-  updateFields.push('notify = ?');
-  params.push(notify);
-}
+  if (to !== undefined) {
+    updateFields.push('endDate = ?');
+    params.push(to);
+  }
+  if (description !== undefined) {
+    updateFields.push('description = ?');
+    params.push(description);
+  }
+  if (notify !== undefined) {
+    updateFields.push('notify = ?');
+    params.push(notify);
+  }
 
-// Check if there are fields to update
-if (updateFields.length === 0) {
-  res.status(400).send('No fields to update');
-  return;
-}
-
-// Join the fields with commas and complete the SQL query
-sql += updateFields.join(', ') + ' WHERE eventId = ? AND userId = ?';
-params.push( eventId,userId);
-console.log(sql)
-pool.query(sql, params, (err, result) => {
-  if (err) {
-    console.error('Error updating note:', err);
-    res.status(500).send('Server error');
+  // Check if there are fields to update
+  if (updateFields.length === 0) {
+    res.status(400).send('No fields to update');
     return;
   }
 
-  if (result.affectedRows === 0) {
-    res.status(404).send('Event not found');
-    return;
-  }
+  // Join the fields with commas and complete the SQL query
+  sql += updateFields.join(', ') + ' WHERE eventId = ? AND userId = ?';
+  params.push(eventId, userId);
+  console.log(sql)
+  pool.query(sql, params, (err, result) => {
+    if (err) {
+      console.error('Error updating note:', err);
+      res.status(500).send('Server error');
+      return;
+    }
 
-  res.status(200).send('Update successful');
-});
+    if (result.affectedRows === 0) {
+      res.status(404).send('Event not found');
+      return;
+    }
+
+    res.status(200).send('Update successful');
+  });
 
 }
 
@@ -551,7 +617,7 @@ exports.getDissertationByStudentId = (req, res) => {
   }
 }
 
-exports.getDissertationByGuideId=(req,res)=>{
+exports.getDissertationByGuideId = (req, res) => {
   try {
     const { guideId } = req.params;
     const sql = 'SELECT * FROM Dissertations where guideId=?';
@@ -588,7 +654,7 @@ exports.updateRequestDecision = async (req, res) => {
       // Add or update guideId in the Dissertation table
       const dissertation = await query('SELECT * FROM Dissertations WHERE studentId = ?', [studentId]);
       if (dissertation.length > 0) {
-        await query('UPDATE Dissertations SET guideId = ?, status=? WHERE studentId = ?', [guideId,"started", studentId]);
+        await query('UPDATE Dissertations SET guideId = ?, status=? WHERE studentId = ?', [guideId, "started", studentId]);
       } else {
         await query('INSERT INTO Dissertations (studentId, guideId) VALUES (?, ?)', [studentId, guideId]);
       }
@@ -612,10 +678,12 @@ exports.updateRequestDecision = async (req, res) => {
 };
 
 exports.addTask = (req, res) => {
-  const { taskId,userId, taskName,	description,	startDate,	endDate,	priority,	status,	maxCredits } = req.body;
+  const { taskName, description, startDate, endDate, priority, status, maxCredits } = req.body;
+  const { userId } = req.params;
+  const taskId = 't' + uniqid()
   try {
     const sql = 'INSERT INTO Tasks ( taskId,userId, taskName,	description,	startDate,	endDate,	priority,	status,	maxCredits) VALUES (?,?,?,?,?,?,?,?,?)';
-    pool.query(sql, [ taskId,userId, taskName,	description,	startDate,	endDate,	priority,	status,	maxCredits], (err, result) => {
+    pool.query(sql, [taskId, userId, taskName, description, startDate, endDate, priority, status, maxCredits], (err, result) => {
 
       if (err) {
         console.error('Error inserting Task data: ', err);
@@ -630,7 +698,7 @@ exports.addTask = (req, res) => {
   }
 
 };
-exports.getAllTaskByDissertationId = (req, res) => {
+exports.getAllTaskByUserId = (req, res) => {
   try {
     const { userId } = req.params;
     const sql = 'SELECT * FROM Tasks where userId=?';
@@ -649,7 +717,7 @@ exports.getAllTaskByDissertationId = (req, res) => {
 }
 exports.getTaskById = (req, res) => {
   try {
-    const { userId,taskId } = req.params;
+    const { userId, taskId } = req.params;
     const sql = 'SELECT * FROM Tasks where taskId=?';
     pool.query(sql, [taskId], (err, result) => {
       if (err) {
@@ -664,12 +732,12 @@ exports.getTaskById = (req, res) => {
     res.status(500).send('Error');
   }
 }
-exports.editTask= async (req,res)=>{
-  const {  taskName,	description,	startDate,	endDate,	priority,	maxCredits } = req.body;
-  const {status}='Pending';
+exports.editTask = async (req, res) => {
+  const { taskName, description, startDate, endDate, priority, maxCredits } = req.body;
+  const { status } = 'Pending';
   try {
     const sql = 'UPDATE Tasks SET taskName=?,	description=?,	startDate=?,	endDate=?,	priority=?,	status=?,	maxCredits=? WHERE taskId=?';
-    pool.query(sql, [  taskName,	description,	startDate,	endDate,	priority,	status,	maxCredits,req.params.taskId], (err, result) => {
+    pool.query(sql, [taskName, description, startDate, endDate, priority, status, maxCredits, req.params.taskId], (err, result) => {
 
       if (err) {
         console.error('Error updating Task data: ', err);
@@ -685,13 +753,13 @@ exports.editTask= async (req,res)=>{
 };
 
 
-exports.addSubmission = async (req,res)=>{
-  const {title, description, filename} = req.body;
-  const {userId, taskId} = req.params;
+exports.addSubmission = async (req, res) => {
+  const { title, description, filename } = req.body;
+  const { userId, taskId } = req.params;
   const submissionId = uniqid();
   const dateOfSub = new Date()
   const sql = 'INSERT INTO Submissions ( submissionId, taskId, userId, title, summary, date, filename) VALUES (?,?,?,?,?,?,?)';
-  pool.query(sql, [submissionId, taskId, userId,  title, description, dateOfSub, filename], (err, result) => {
+  pool.query(sql, [submissionId, taskId, userId, title, description, dateOfSub, filename], (err, result) => {
     if (err) {
       console.error('Error inserting data: ', err);
       res.status(500).send('Server error');
@@ -701,62 +769,62 @@ exports.addSubmission = async (req,res)=>{
   });
 }
 
-exports.editSubmission = async (req,res)=>{
-const { submissionId } = req.params;
-const { title, description, filename } = req.body;
-const dateOfSub = new Date()
+exports.editSubmission = async (req, res) => {
+  const { submissionId } = req.params;
+  const { title, description, filename } = req.body;
+  const dateOfSub = new Date()
 
-let sql = 'UPDATE Submissions SET ';
-const params = [];
+  let sql = 'UPDATE Submissions SET ';
+  const params = [];
 
-let updateFields = [];
+  let updateFields = [];
 
-if (title !== undefined) {
-  updateFields.push('title = ?');
-  params.push(title);
-}
+  if (title !== undefined) {
+    updateFields.push('title = ?');
+    params.push(title);
+  }
 
-if (description !== undefined) {
-  updateFields.push('summary = ?');
-  params.push(description);
-}
+  if (description !== undefined) {
+    updateFields.push('summary = ?');
+    params.push(description);
+  }
 
-updateFields.push('date = ?')
-params.push(dateOfSub)
+  updateFields.push('date = ?')
+  params.push(dateOfSub)
 
-if (filename !== undefined) {
-  updateFields.push('filename = ?');
-  params.push(filename);
-}
+  if (filename !== undefined) {
+    updateFields.push('filename = ?');
+    params.push(filename);
+  }
 
 
-// Check if there are fields to update
-if (updateFields.length === 0) {
-  res.status(400).send('No fields to update');
-  return;
-}
-
-// Join the fields with commas and complete the SQL query
-sql += updateFields.join(', ') + ' WHERE submissionId = ?';
-params.push(submissionId);
-console.log(sql)
-pool.query(sql, params, (err, result) => {
-  if (err) {
-    console.error('Error updating note:', err);
-    res.status(500).send('Server error');
+  // Check if there are fields to update
+  if (updateFields.length === 0) {
+    res.status(400).send('No fields to update');
     return;
   }
 
-  if (result.affectedRows === 0) {
-    res.status(404).send('Submission not found');
-    return;
-  }
+  // Join the fields with commas and complete the SQL query
+  sql += updateFields.join(', ') + ' WHERE submissionId = ?';
+  params.push(submissionId);
+  console.log(sql)
+  pool.query(sql, params, (err, result) => {
+    if (err) {
+      console.error('Error updating note:', err);
+      res.status(500).send('Server error');
+      return;
+    }
 
-  res.status(200).send('Update successful');
-});
+    if (result.affectedRows === 0) {
+      res.status(404).send('Submission not found');
+      return;
+    }
+
+    res.status(200).send('Update successful');
+  });
 }
- 
-exports.getSubmissions = async (req,res)=>{
+
+exports.getSubmissions = async (req, res) => {
   try {
     const { userId } = req.params;
     const sql = 'SELECT * FROM Submissions where userId=?';
@@ -774,7 +842,7 @@ exports.getSubmissions = async (req,res)=>{
   }
 }
 
-exports.getSubmissionById = async(req, res)=>{
+exports.getSubmissionById = async (req, res) => {
   try {
     const { submissionId } = req.params;
     const sql = 'SELECT * FROM Submissions where submissionId=?';
@@ -791,7 +859,7 @@ exports.getSubmissionById = async(req, res)=>{
     res.status(500).send('Error');
   }
 }
-exports.getSubmissionByTask = async(req, res)=>{
+exports.getSubmissionByTask = async (req, res) => {
   try {
     const { taskId } = req.params;
     const sql = 'SELECT * FROM Submissions where taskId=?';
@@ -809,12 +877,12 @@ exports.getSubmissionByTask = async(req, res)=>{
   }
 }
 
-exports.addDissertation = async(req,res)=>{
-  const { studentName,topic, description} = req.body;
-  const {userId} = req.params;
+exports.addDissertation = async (req, res) => {
+  const { studentName, topic, description } = req.body;
+  const { userId } = req.params;
   try {
     const sql = 'INSERT INTO Dissertations (studentId, sname, topic, description, startDate, endDate) VALUES (?,?,?,?,?,?)';
-    pool.query(sql, [ userId, studentName, topic, description], (err, result) => {
+    pool.query(sql, [userId, studentName, topic, description], (err, result) => {
 
       if (err) {
         console.error('Error inserting Task data: ', err);
@@ -828,3 +896,21 @@ exports.addDissertation = async(req,res)=>{
     res.status(500).send('Error!')
   }
 }
+
+exports.getDissertations = async (req, res) => {
+  try {
+    
+    const sql = 'SELECT * FROM Dissertations';
+    pool.query(sql, (err, result) => {
+      if (err) {
+        console.log('Error getting dissertations:', err);
+        res.status(500).send('Server error');
+        return;
+      }
+      res.json(result);
+    });
+  } catch (error) {
+    console.error('Error in getDissertations:', error);
+    res.status(500).send('Error');
+  }
+};

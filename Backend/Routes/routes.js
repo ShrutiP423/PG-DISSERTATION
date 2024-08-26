@@ -35,6 +35,7 @@ router.post('/:userId/schedule/:eventId/checkEvent', dissertationController.chec
 /** Schedule */
 router.get('/:userId/schedule/:date',dissertationController.scheduleForDate);
 router.get('/:userId/schedule',dissertationController.schedule);
+router.get('/:userId/schedulebydate',dissertationController.scheduleByDate);
 
 
 /*Add Task */
@@ -52,11 +53,11 @@ router.get('/:taskId/taskSubmissions',dissertationController.getSubmissionByTask
 //router.get('/user:email',dissertationController.getUserEmail);
 
 /*Get Guide*/
-router.get('/guides', dissertationController.getGuides);
+router.get('/show/guides', dissertationController.getGuides);
 router.get('/:userId/guide', dissertationController.getGuideById);
 
 /*Get Student*/
-router.get('/students', dissertationController.getStudents);
+router.get('/show/students', dissertationController.getStudents);
 router.get('/:userId/student', dissertationController.getStudentById);
 
 
@@ -68,7 +69,7 @@ router.get('/requests/:guideId', dissertationController.getRequestByGuideId);
 /*Get Tasks */
 //router.get('/tasks',dissertationController.getTasks);
 router.get('/task/taskId/:taskId', dissertationController.getTaskById);
-router.get('/task/:userId', dissertationController.getAllTaskByDissertationId);
+router.get('/:userId/tasks', dissertationController.getAllTaskByUserId);
 
 
 /*Delete Task*/
@@ -81,10 +82,10 @@ router.post('/:userId/addDissertation',dissertationController.addDissertation);
 
 // -------------- To be done ----------------
 
-/*Get Dissertations
-router.get('/dissertations',dissertationController.getDissertations);
-router.get('/:userId/dissertation',dissertationController.getDissertationByStudentId);
-*/
+/*Get Dissertations*/
+router.get('/show/dissertations',dissertationController.getDissertations);
+//router.get('/:userId/dissertation',dissertationController.getDissertationByStudentId);
+
 
 /*Send Request */
 //router.post('/:studentId/addRequest/:guideId',dissertationController.addRequest);

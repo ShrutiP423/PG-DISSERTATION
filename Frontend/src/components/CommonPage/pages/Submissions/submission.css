@@ -12,6 +12,27 @@
   align-items: center;
 }
 
+.common-pg-submissions{
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.common-pg-submissions-table{
+  align-self: center;
+  width: 80%;
+  margin-bottom: 2rem;
+
+}
+.common-pg-submissions-table th{
+  background: var(--secondary-color-3);
+  height: 2rem;
+}
+
+.common-pg-submissions-table tr{
+  border-bottom: 1px solid gray;
+  height: 3rem;
+}
+
 @media (max-width: 768px){
   .common-pg-detailed-submission-row{
     flex-direction: column;
@@ -72,7 +93,7 @@
   flex-direction: column;
   align-items: center;
 }
-
+ 
 .common-pg-horizontal-tabs {
   display: flex;
   justify-content: space-around;
@@ -81,13 +102,16 @@
 
 .common-pg-tab {
   padding: 10px 20px;
-  background-color: #f0f0f0;
+  border: 2px solid var(--secondary-color-3);
   cursor: pointer;
+  border-radius: 1rem;
+  color: var(--text-color-white);
 }
 
 .common-pg-tab.common-pg-active {
-  background: var(--primary-color);
-}
+  border: 1px solid var(--primary-color);
+} 
+
 
 #common-pg-tasks h6, #common-pg-tasks h3{
 text-align: left;

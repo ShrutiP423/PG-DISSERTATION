@@ -2,35 +2,28 @@ import React, { useState, useRef, useEffect } from 'react'
 import './calender.css'
 import { FaCross, FaEdit, FaRegMinusSquare, FaCheckCircle, FaPlusCircle } from 'react-icons/fa';
 import { Link, useParams } from 'react-router-dom';
+import { useAuth } from '../../../../AuthContext';
 
-// const tasks = [
-//   { task: 'Task 1', time: '10:00 AM' },
-//   { task: 'Task 2', time: '11:00 AM' },
-//   { task: 'Task 3', time: '12:00 PM' },
-//   { task: 'Task 4', time: '01:00 PM' },
-//   { task: 'Task 5', time: '01:00 PM' },
-//   { task: 'Task 6', time: '01:00 PM' },
-// ];
-
-const TaskCards = ({ selectedDay, notes, fetchEvents }) => {
+const TaskCards = ({ selectedDay, data, fetchData, fetchDayData }) => {
   const { studentid, noteid, eventid } = useParams();
   const [editNote, setEditNote] = useState(null);
   const formRef = useRef(null);
+  const { userId } = useAuth()
 
-  if (!Array.isArray(notes)) {
+  if (!data) {
     return <div>No notes available</div>;
   }
 
   useEffect(() => {
-    fetchEvents(selectedDay);
-  }, [notes, selectedDay, fetchEvents]);
+    fetchData(selectedDay);
+  }, [selectedDay, data]);
 
   const handleDelete = async (noteid, type) => {
     let deletePath = '';
     if (type === 'event') {
-      deletePath = `http://localhost:8080/${studentid}/studentguide/schedule/events/${noteid}`;
+      deletePath = `http://localhost:5000/${userId}/schedule/${noteid}/deleteEvent`;
     } else if (type === 'note') {
-      deletePath = `http://localhost:8080/${studentid}/studentguide/schedule/notes/${noteid}`;
+      deletePath = `http://localhost:5000/${userId}/schedule/${noteid}/deleteNote`;
     }
 
     try {
@@ -39,6 +32,7 @@ const TaskCards = ({ selectedDay, notes, fetchEvents }) => {
       });
 
       if (response.ok) {
+
         console.log('Deleted successfully');
       } else {
         console.error('Failed to delete event');
@@ -92,10 +86,15 @@ const TaskCards = ({ selectedDay, notes, fetchEvents }) => {
     setEditNote(null);
   };
 
-  const handleSubmitEdit = async (editedNote) => {
+  const handleSubmitEdit = async (editedItem) => {
     try {
-      const { id, ...rest } = editedNote;
-      const response = await fetch(`http://localhost:8080/${studentid}/studentguide/schedule/${editedNote.event ? 'events' : 'notes'}/${id}`, {
+      const { id, ...rest } = editedItem;
+      const itemId = editedItem.eventId || editedItem.noteId;
+      const url = editedItem.event
+        ? `http://localhost:5000/${userId}/schedule/${itemId}/updateEvent`
+        : `http://localhost:5000/${userId}/schedule/${itemId}/updateNote`;
+
+      const response = await fetch(url, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json'
@@ -104,115 +103,125 @@ const TaskCards = ({ selectedDay, notes, fetchEvents }) => {
       });
 
       if (response.ok) {
-        console.log('Note or event updated successfully!');
+        console.log('Item updated successfully!');
         setEditNote(null);
       } else {
-        console.error('Failed to update note or event');
+        console.error('Failed to update item');
       }
     } catch (error) {
-      console.error('Error updating note or event:', error);
+      console.error('Error updating item:', error);
     }
   };
-
-
 
   return (
     <div ref={formRef} className="common-pg-task-cards common-pg-calender-container-col col-sm-12 col-lg-6 col-md-6">
       <h3>Tasks</h3>
-      {notes.length > 0 ? (
-      notes.map((note) => (
-        <div key={note.id} className="common-pg-task-card">
-          {editNote && editNote.id === note.id ? (
-            <div className="common-pg-edit-form">
-              <h4>{note.event ? 'Edit Event' : 'Edit Note'}</h4>
-              {note.event ? (
-                <>
+      {data.notes.length > 0 || data.events.length > 0 ? (
+        <>
+          {data.notes.map((note) => (
+            <div key={note.noteId} className="common-pg-task-card">
+              {editNote && editNote.noteId === note.noteId ? (
+                <div className="common-pg-edit-form">
+                  <h4>Edit Note</h4>
+                  <>
+                    <textarea id="note" value={editNote.note} onChange={(e) => setEditNote({ ...editNote, note: e.target.value })}></textarea>
+                    <br />
+                    <div className="row">
+                      <div className="col-6">
+                        <button className='common-pg-schedule-btns' onClick={() => handleSubmitEdit(editNote)}>Save</button>
+                      </div>
+                      <div className="col-6">
+                        <button className='common-pg-schedule-btns' onClick={handleCancelEdit}>Cancel</button>
+                      </div>
+                    </div>
+                  </>
+                </div>
+              ) : (
+                <div className="common-pg-note row">
+                  <div className='col-9'>{note.note}</div>
+                  <div className='col-3'>
+                    <button className='common-pg-task-cards-extra-btn'>
+                      {note.completionStatus ? <FaCheckCircle style={{ color: "green" }} /> : <FaPlusCircle onClick={() => handleNoteDone(note.noteId)} />}
+                    </button>
+                    <button className='common-pg-task-cards-extra-btn' onClick={() => handleNoteEdit(note)}><FaEdit /></button>
+                    <button className='common-pg-task-cards-extra-btn' onClick={() => handleDelete(note.noteId, 'note')}><FaRegMinusSquare /></button>
+                  </div>
+                </div>
+              )}
+            </div>
+          ))}
+          {data.events.map((event) => (
+            <div key={event.eventId} className="common-pg-task-card">
+              {editNote && editNote.eventId === event.eventId ? (
+                <div className="common-pg-edit-form">
+                  <h4>Edit Event</h4>
                   <div className="row">
                     <div className="col-12"><label htmlFor="event">Event:</label></div>
-                    <div className="col-12"><input type="text" id="event" value={editNote.event} onChange={(e) => setEditNote({ ...editNote, event: e.target.value })} />
-                    </div>
+                    <div className="col-12"><input type="text" id="event" value={editNote.event} onChange={(e) => setEditNote({ ...editNote, event: e.target.value })} /></div>
                   </div>
                   <div className="row">
-                    <div className="col-12"> <label htmlFor="description">Description:</label></div>
-                    <div className="col-12"><input type="text" id="description" value={editNote.description} onChange={(e) => setEditNote({ ...editNote, description: e.target.value })} />
-                    </div>
-
+                    <div className="col-12"><label htmlFor="description">Description:</label></div>
+                    <div className="col-12"><input type="text" id="description" value={editNote.description} onChange={(e) => setEditNote({ ...editNote, description: e.target.value })} /></div>
                   </div>
                   <div className='row'>
                     <div className='col-6'>
-                      <label htmlFor="from">From: </label> <br />
-                      <input type="datetime-local" id="from" value={new Date(editNote.from).toISOString().slice(0, 16)} onChange={(e) => setEditNote({ ...editNote, from: e.target.value })} />
-
+                      <label htmlFor="from">From:</label><br />
+                      <input type="datetime-local" id="from" value={new Date(editNote.startDate).toISOString().slice(0, 16)} onChange={(e) => setEditNote({ ...editNote, from: e.target.value })} />
                     </div>
                     <div className='col-6'>
-                      <label htmlFor="to">To: </label> <br />
-                      <input type="datetime-local" id="to" value={new Date(editNote.to).toISOString().slice(0, 16)} onChange={(e) => setEditNote({ ...editNote, to: e.target.value })} />
-
+                      <label htmlFor="to">To:</label><br />
+                      <input type="datetime-local" id="to" value={new Date(editNote.endDate).toISOString().slice(0, 16)} onChange={(e) => setEditNote({ ...editNote, to: e.target.value })} />
                     </div>
                   </div>
-                </>
-              ) : (
-                <>
-                  <textarea id="note" value={editNote.notes} onChange={(e) => setEditNote({ ...editNote, notes: e.target.value })}></textarea>
-                  <br />
-                </>
-              )}
-              <div className="row">
-                <div className="col-6">   <button className='common-pg-schedule-btns' onClick={() => handleSubmitEdit(editNote)}>Save</button></div>
-                <div className="col-6"> <button className='common-pg-schedule-btns' onClick={handleCancelEdit}>Cancel</button></div>
-
-
-              </div></div>
-          ) : (
-            <>
-              {note.notes && (
-                <div className="common-pg-note row">
-                  <div className='col-9'>{note.notes}</div>
-                  <div className='col-3'>
-                    <button>{note.completionStatus ? <FaCheckCircle style={{ color: "green" }} /> : <FaPlusCircle onClick={() => handleNoteDone(note.id)} />} </button>
-                    <button onClick={() => handleNoteEdit(note)}><FaEdit /></button>
-                    <button onClick={() => handleDelete(note.id, 'note')}><FaRegMinusSquare /></button>
+                  <div className="row">
+                    <div className="col-6">
+                      <button className='common-pg-schedule-btns' onClick={() => handleSubmitEdit(editNote)}>Save</button>
+                    </div>
+                    <div className="col-6">
+                      <button className='common-pg-schedule-btns' onClick={handleCancelEdit}>Cancel</button>
+                    </div>
                   </div>
                 </div>
-              )}
-              {note.event && (
+              ) : (
                 <div className='common-pg-event row'>
                   <div className="col-9">
                     <details>
-                      <summary className="title">{note.event}</summary>
-                      <div className="description">Description: {note.description}</div>
-                      <div className="from-to">{new Date(note.from).toLocaleDateString('en-US', {
-                        day: 'numeric',
-                        month: 'long',
-                        year: 'numeric',
-                        hour: 'numeric',
-                        minute: 'numeric'
-                      })} - {new Date(note.to).toLocaleDateString('en-US', {
-                        day: 'numeric',
-                        month: 'long',
-                        year: 'numeric',
-                        hour: 'numeric',
-                        minute: 'numeric'
-                      })}</div>
+                      <summary className="title">{event.event}</summary>
+                      <div className="description">Description: {event.description}</div>
+                      <div className="from-to">
+                        {new Date(event.startDate).toLocaleDateString('en-US', {
+                          day: 'numeric',
+                          month: 'long',
+                          year: 'numeric',
+                          hour: 'numeric',
+                          minute: 'numeric'
+                        })} - {new Date(event.endDate).toLocaleDateString('en-US', {
+                          day: 'numeric',
+                          month: 'long',
+                          year: 'numeric',
+                          hour: 'numeric',
+                          minute: 'numeric'
+                        })}
+                      </div>
                     </details>
                   </div>
                   <div className='col-3'>
-                    <button>{note.completionStatus ? <FaCheckCircle style={{ color: "green" }} /> : <FaPlusCircle onClick={() => handleEventDone(note.id)} />} </button>
-                    <button onClick={() => handleNoteEdit(note)}><FaEdit /></button>
-                    <button onClick={() => handleDelete(note.id, 'event')}><FaRegMinusSquare /></button>
+                    <button className='common-pg-task-cards-extra-btn'>
+                      {event.completionStatus ? <FaCheckCircle style={{ color: "green" }} /> : <FaPlusCircle onClick={() => handleEventDone(event.eventId)} />}
+                    </button>
+                    <button className='common-pg-task-cards-extra-btn' onClick={() => handleNoteEdit(event)}><FaEdit /></button>
+                    <button className='common-pg-task-cards-extra-btn' onClick={() => handleDelete(event.eventId, 'event')}><FaRegMinusSquare /></button>
                   </div>
                 </div>
               )}
-            </>
-          )}
-        </div>
-      )) ) : (
-        <p>No notes for this day.</p>
+            </div>
+          ))}
+        </>
+      ) : (
+        <p>No notes or events for this day.</p>
       )}
     </div>
 
-  );
-};
-
+  )
+}
 export default TaskCards;
-
