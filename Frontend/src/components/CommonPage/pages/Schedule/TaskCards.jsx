@@ -16,6 +16,7 @@ const TaskCards = ({ selectedDay, data, fetchData, fetchDayData }) => {
 
   useEffect(() => {
     fetchData(selectedDay);
+    fetchDayData(selectedDay)
   }, [selectedDay, data]);
 
   const handleDelete = async (noteid, type) => {
@@ -45,13 +46,13 @@ const TaskCards = ({ selectedDay, data, fetchData, fetchDayData }) => {
 
   const handleEventDone = async (noteId) => {
     try {
-      const response = await fetch(`http://localhost:8080/${studentid}/studentguide/schedule/events/${noteId}/complete`, {
+      const response = await fetch(`http://localhost:5000/${userId}/schedule/${noteId}/checkEvent`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json'
         }
       });
-
+      fetchDayData(selectedDay)
       if (!response.ok) {
         throw new Error('Failed to mark note as done');
       }
@@ -62,13 +63,13 @@ const TaskCards = ({ selectedDay, data, fetchData, fetchDayData }) => {
 
   const handleNoteDone = async (noteId) => {
     try {
-      const response = await fetch(`http://localhost:8080/${studentid}/studentguide/schedule/notes/${noteId}/complete`, {
+      const response = await fetch(`http://localhost:5000/${userId}/schedule/${noteId}/checkNote`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json'
         }
       });
-
+      fetchDayData(selectedDay)
       if (!response.ok) {
         throw new Error('Failed to mark note as done');
       }
@@ -141,7 +142,7 @@ const TaskCards = ({ selectedDay, data, fetchData, fetchDayData }) => {
                   <div className='col-9'>{note.note}</div>
                   <div className='col-3'>
                     <button className='common-pg-task-cards-extra-btn'>
-                      {note.completionStatus ? <FaCheckCircle style={{ color: "green" }} /> : <FaPlusCircle onClick={() => handleNoteDone(note.noteId)} />}
+                      {note.status ? <FaCheckCircle style={{ color: "green" }} /> : <FaPlusCircle onClick={() => handleNoteDone(note.noteId)} />}
                     </button>
                     <button className='common-pg-task-cards-extra-btn' onClick={() => handleNoteEdit(note)}><FaEdit /></button>
                     <button className='common-pg-task-cards-extra-btn' onClick={() => handleDelete(note.noteId, 'note')}><FaRegMinusSquare /></button>
@@ -207,7 +208,7 @@ const TaskCards = ({ selectedDay, data, fetchData, fetchDayData }) => {
                   </div>
                   <div className='col-3'>
                     <button className='common-pg-task-cards-extra-btn'>
-                      {event.completionStatus ? <FaCheckCircle style={{ color: "green" }} /> : <FaPlusCircle onClick={() => handleEventDone(event.eventId)} />}
+                      {event.status ? <FaCheckCircle style={{ color: "green" }} /> : <FaPlusCircle onClick={() => handleEventDone(event.eventId)} />}
                     </button>
                     <button className='common-pg-task-cards-extra-btn' onClick={() => handleNoteEdit(event)}><FaEdit /></button>
                     <button className='common-pg-task-cards-extra-btn' onClick={() => handleDelete(event.eventId, 'event')}><FaRegMinusSquare /></button>

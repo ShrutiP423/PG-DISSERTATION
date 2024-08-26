@@ -9,7 +9,8 @@ export default function Submissions() {
   const [tasks, setTasks] = useState([]);
   const [selectedTask, setSelectedTask] = useState(null);
   const [activeTab, setActiveTab] = useState(null);
-  const { userId, userRole } = useAuth();
+  const {userId} = useParams()
+  const { userRole } = useAuth();
  
 
 

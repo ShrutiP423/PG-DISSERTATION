@@ -24,13 +24,13 @@ router.post('/signup/student', dissertationController.studentRegistration);
 router.post('/:userId/schedule/addNote', dissertationController.addNote);
 router.put('/:userId/schedule/:noteId/updateNote', dissertationController.updateNote);
 router.delete('/:userId/schedule/:noteId/deleteNote', dissertationController.deleteNote);
-router.post('/:userId/schedule/:noteId/checkNote', dissertationController.checkNote);
+router.put('/:userId/schedule/:noteId/checkNote', dissertationController.checkNote);
  
 /** Events */
 router.post('/:userId/schedule/addEvent', dissertationController.addEvent);
 router.put('/:userId/schedule/:eventId/updateEvent', dissertationController.updateEvent);
 router.delete('/:userId/schedule/:eventId/deleteEvent', dissertationController.deleteEvent);
-router.post('/:userId/schedule/:eventId/checkEvent', dissertationController.checkEvent);
+router.put('/:userId/schedule/:eventId/checkEvent', dissertationController.checkEvent);
 
 /** Schedule */
 router.get('/:userId/schedule/:date',dissertationController.scheduleForDate);
@@ -91,8 +91,8 @@ router.get('/show/dissertations',dissertationController.getDissertations);
 //router.post('/:studentId/addRequest/:guideId',dissertationController.addRequest);
 
 /** Reserve Tools */
-//router.post('/addTools',dissertationController.addTools);
-//router.get('/tools',dissertationController.getTools);
+//router.post('/show/tools/addTools',dissertationController.addTools);
+//router.get('/show/tools',dissertationController.getTools);
 //router.post('/:userId/tools/reserve/:toolId',dissertationController.reserveTool);
 
 //router.get('/:userId/reservations',dissertationController.getReservation);
@@ -100,8 +100,8 @@ router.get('/show/dissertations',dissertationController.getDissertations);
 //router.put('/:userId/reservations/:reservationId/editStatus',dissertationController.editReserveStatus);
 
 /*Templates */
-//router.get('/templates',dissertationController.getTemplates);
-//router.get('/templates/:temlateId',dissertationController.getTemplateById);
+//router.get('/show/templates',dissertationController.getTemplates);
+//router.get('/show/templates/:temlateId',dissertationController.getTemplateById);
 
 
 

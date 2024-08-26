@@ -58,7 +58,7 @@
 
 //   const handleSubmit = async (e) => {
 
-  
+
 //     e.preventDefault();
 //     const currentDate = new Date();
 //     const currentDateTimeString = currentDate.toISOString();
@@ -77,7 +77,7 @@
 //       // const formDatas = new FormData();
 //       // formDatas.append('file', File);
 
-     
+
 //       // const fileResponse = await axios.post('http://localhost:8080/api/auth/upload', formDatas);
 //       // if(fileResponse.ok){
 //       //   console.log("success");
@@ -162,7 +162,7 @@
 //               <input
 //                 type="text"
 //                 name="taskName"
-//                 className='form-control'
+//                 className='common-pg-submit-form-input'
 //                 value={formData.taskName}
 //                 onChange={handleChange}
 //                 required
@@ -173,7 +173,7 @@
 //               Abstract<sup className='common-pg-necessary-sup'>*</sup>
 //               <textarea
 //                 name="abstract"
-//                 className='form-control'
+//                 className='common-pg-submit-form-input'
 //                 value={formData.abstract}
 //                 onChange={handleChange}
 //                 required
@@ -185,7 +185,7 @@
 //               <textarea
 //                 name="references"
 //                 value={formData.references}
-//                 className='form-control'
+//                 className='common-pg-submit-form-input'
 //                 onChange={handleChange}
 //                 required
 //               />
@@ -195,7 +195,7 @@
 //             <input
 //               type="file"
 //               name="files"
-//               className='form-control'
+//               className='common-pg-submit-form-input'
 //               onChange={handleFileChange}
 //               required
 //             />
@@ -206,7 +206,7 @@
 //               <input
 //               type='text'
 //                 name="file"
-//                 className='form-control'
+//                 className='common-pg-submit-form-input'
 //                 value={formData.filename}
 //                 onChange={handleChange}
 //                 required
@@ -231,14 +231,13 @@ import './researchWorkForm.css';
 import axios from 'axios';
 
 function ResearchWorkForm() {
-  const { studentid, taskid } = useParams();
+  const { userId, taskId } = useParams();
   const [showErrorAlert, setShowErrorAlert] = useState(false);
   const [showSuccessAlert, setShowSuccessAlert] = useState(false);
   const [fileUrl, setFileUrl] = useState('');
   const [formData, setFormData] = useState({
-    taskName: '',
-    abstract: '',
-    references: '',
+    title: '',
+    abstract: ''
   });
 
   const handleChange = (e) => {
@@ -257,23 +256,20 @@ function ResearchWorkForm() {
       await uploadBytes(imageRef, file);
       const downloadURL = await getDownloadURL(imageRef);
       setFileUrl(downloadURL);
-      console.log(fileUrl);
+      console.log('fileURL',fileUrl);
     }
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const currentDate = new Date().toISOString();
     const formDataToSend = {
-      taskName: formData.taskName,
-      summary: formData.abstract,
-      references: formData.references,
-      fileSubmitted: fileUrl,
-      dateofsubmission: currentDate
+      title: formData.title,
+      description: formData.abstract,
+      filename: fileUrl
     };
 
     try {
-      const response = await fetch(`http://localhost:8080/${studentid}/submit-for/${taskid}/add-work`, {
+      const response = await fetch(`http://localhost:5000/${userId}/${taskId}/addSubmission`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -284,22 +280,21 @@ function ResearchWorkForm() {
       if (response.ok) {
         const today = new Date();
         try {
-          const notification = {
-            senderId: studentid,
-            receiverId: 'guideId',
-            createdAt: today,
-            type: 'Task Submitted',
-            link: `http://localhost:5173/guideId/studentguide/submissions`
-          }
-          await axios.post('http://localhost:8080/api/auth/notification', notification);
+          // const notification = {
+          //   senderId: studentid,
+          //   receiverId: 'guideId',
+          //   createdAt: today,
+          //   type: 'Task Submitted',
+          //   link: `http://localhost:5173/guideId/studentguide/submissions`
+          // }
+          // await axios.post('http://localhost:8080/api/auth/notification', notification);
         } catch (e) {
           console.log(e);
         }
 
         setFormData({
-          taskName: '',
-          abstract: '',
-          references: '',
+          title: '',
+          abstract: ''
         });
 
         setShowSuccessAlert(true);
@@ -320,14 +315,14 @@ function ResearchWorkForm() {
     <div className="common-pg-contents">
       <nav aria-label="breadcrumb">
         <ol className="breadcrumb">
-          <li className="breadcrumb-item"><Link to={`/${studentid}/studentguide`}>Dissertation</Link></li>
-          <li className="breadcrumb-item"><Link to={`/${studentid}/studentguide/submit-for`}>Task Submission</Link></li>
+          <li className="breadcrumb-item"><Link to={`/${userId}/studentguide`}>Dissertation</Link></li>
+          <li className="breadcrumb-item"><Link to={`/${userId}/studentguide/submit-for`}>Task Submission</Link></li>
           <li className="breadcrumb-item active" aria-current="page">ResearchWorkSubmission</li>
         </ol>
       </nav>
       <div className="common-pg-forms">
         <form encType='multipart/form-data' onSubmit={handleSubmit} className='common-pg-add-work-form'>
-          <h4 style={{ alignSelf: 'center', color: 'purple' }}>Research Work Submission</h4>
+          <h4>Research Work Submission</h4>
           {showSuccessAlert && (
             <div className="alert alert-success" role="alert">
               Submission Added and notification sent successfully!
@@ -340,54 +335,42 @@ function ResearchWorkForm() {
           )}
           <div className="row">
             <label>
-              Task Name/Title<sup className='common-pg-necessary-sup'>*</sup>
+              Task Name/Title<sup className='common-pg-necessary-sup'>*</sup></label>
               <input
                 type="text"
-                name="taskName"
-                className='form-control'
-                value={formData.taskName}
+                name="title"
+                className='common-pg-submit-form-input'
+                value={formData.title}
                 onChange={handleChange}
                 required
               />
-            </label>
+            
           </div>
           <div className="row">
             <label>
-              Abstract<sup className='common-pg-necessary-sup'>*</sup>
+              Abstract<sup className='common-pg-necessary-sup'>*</sup> </label>
               <textarea
                 name="abstract"
-                className='form-control'
+                className='common-pg-submit-form-input'
                 value={formData.abstract}
                 onChange={handleChange}
                 required
               />
-            </label>
+           
           </div>
           <div className="row">
             <label>
-              References<sup className='common-pg-necessary-sup'>*</sup>
-              <textarea
-                name="references"
-                value={formData.references}
-                className='form-control'
-                onChange={handleChange}
-                required
-              />
-            </label>
-          </div>
-          <div className="row">
-            <label>
-              Attach Research Paper<sup className='common-pg-necessary-sup'>*</sup>
+              Attach Research Paper<sup className='common-pg-necessary-sup'>*</sup> </label>
               <input
                 type="file"
                 name="files"
-                className='form-control'
+                className='common-pg-submit-form-input'
                 onChange={handleFileChange}
                 required
               />
-            </label>
+           
           </div>
-          <button type="submit" className='submit'>Submit</button>
+          <button type="submit" className='common-pg-submit'>Submit</button>
         </form>
       </div>
     </div>

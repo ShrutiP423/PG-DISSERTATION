@@ -216,7 +216,7 @@ exports.getUser = async (req, res) => {
 
 exports.getGuides = (req, res) => {
   try {
-console.log('hello')
+    console.log('hello')
     const sql = 'SELECT * FROM Guide';
     console.log(sql)
     console.log('how')
@@ -227,7 +227,7 @@ console.log('hello')
         return;
       }
       console.log('what')
-      console.log('Query result:', result); 
+      console.log('Query result:', result);
       res.json(result);
     });
   } catch (error) {
@@ -364,56 +364,56 @@ exports.scheduleByDate = async (req, res) => {
 
   const sqlNotes = 'SELECT DISTINCT DATE_FORMAT(date, "%Y-%m-%d") AS date FROM Notes WHERE userId = ?';
   const sqlEvents = 'SELECT DISTINCT DATE_FORMAT(startDate, "%Y-%m-%d") AS startDate, DATE_FORMAT(endDate, "%Y-%m-%d") AS endDate FROM Events WHERE userId = ?';
-  
+
   let noteDatesRaw;
   let eventDatesRaw;
-  
+
   // Fetch dates from Notes
   pool.query(sqlNotes, [userId], (err, result) => {
+    if (err) {
+      console.error('Error fetching note dates: ', err);
+      res.status(500).send('Server error');
+      return;
+    }
+    noteDatesRaw = result;
+
+    // Fetch start and end dates from Events
+    pool.query(sqlEvents, [userId], (err, result) => {
       if (err) {
-          console.error('Error fetching note dates: ', err);
-          res.status(500).send('Server error');
-          return;
+        console.error('Error fetching event dates: ', err);
+        res.status(500).send('Server error');
+        return;
       }
-      noteDatesRaw = result;
-  
-      // Fetch start and end dates from Events
-      pool.query(sqlEvents, [userId], (err, result) => {
-          if (err) {
-              console.error('Error fetching event dates: ', err);
-              res.status(500).send('Server error');
-              return;
-          }
-          eventDatesRaw = result;
-  
-          // Ensure noteDatesRaw and eventDatesRaw are arrays
-          const noteDates = Array.isArray(noteDatesRaw) ? noteDatesRaw : [noteDatesRaw];
-          const eventDates = Array.isArray(eventDatesRaw) ? eventDatesRaw : [eventDatesRaw];
-  
-          // Combine the dates from Notes
-          let allDates = noteDates.map(row => row.date);
-  
-          // Generate dates between startDate and endDate for each event
-          eventDates.forEach(({ startDate, endDate }) => {
-              let currentDate = new Date(startDate);
-              const end = new Date(endDate);
-  
-              while (currentDate <= end) {
-                  allDates.push(new Date(currentDate).toISOString().split('T')[0]); // Convert to YYYY-MM-DD format
-                  currentDate.setDate(currentDate.getDate() + 1); // Move to the next day
-              }
-          });
-  
-          // Remove duplicates
-          allDates = [...new Set(allDates)];
-  
-          // Sort dates
-          allDates.sort();
-  
-          res.status(200).json(allDates);
+      eventDatesRaw = result;
+
+      // Ensure noteDatesRaw and eventDatesRaw are arrays
+      const noteDates = Array.isArray(noteDatesRaw) ? noteDatesRaw : [noteDatesRaw];
+      const eventDates = Array.isArray(eventDatesRaw) ? eventDatesRaw : [eventDatesRaw];
+
+      // Combine the dates from Notes
+      let allDates = noteDates.map(row => row.date);
+
+      // Generate dates between startDate and endDate for each event
+      eventDates.forEach(({ startDate, endDate }) => {
+        let currentDate = new Date(startDate);
+        const end = new Date(endDate);
+
+        while (currentDate <= end) {
+          allDates.push(new Date(currentDate).toISOString().split('T')[0]); // Convert to YYYY-MM-DD format
+          currentDate.setDate(currentDate.getDate() + 1); // Move to the next day
+        }
       });
+
+      // Remove duplicates
+      allDates = [...new Set(allDates)];
+
+      // Sort dates
+      allDates.sort();
+
+      res.status(200).json(allDates);
+    });
   });
-  
+
 
 }
 
@@ -421,7 +421,7 @@ exports.scheduleByDate = async (req, res) => {
 exports.addNote = (req, res) => {
   const { note, date } = req.body;
   const { userId } = req.params;
-  const noteId = uniqid()
+  const noteId = 'n' + uniqid()
   const sql = 'INSERT INTO Notes (noteId, userId, date, note) VALUES (?,?,?,?)';
   pool.query(sql, [noteId, userId, date, note], (err, result) => {
     if (err) {
@@ -477,13 +477,24 @@ exports.deleteNote = (req, res) => {
 };
 
 exports.checkNote = (req, res) => {
+  const { noteId } = req.params;
+  const status = 1
 
+  const sql = 'UPDATE Notes SET status = ? WHERE noteId = ?';
+  pool.query(sql, [status, noteId], (err, result) => {
+    if (err) {
+      console.error('Error inserting data: ', err);
+      res.status(500).send('Server error');
+      return;
+    }
+    res.status(200).send('Note completed successfully!');
+  });
 }
 
 exports.addEvent = (req, res) => {
   const { event, from, to, description, notify } = req.body;
   const { userId } = req.params;
-  const eventId = uniqid()
+  const eventId = 'e' + uniqid()
 
   const sql = 'INSERT INTO Events (eventId, userId, event, startDate, endDate, description, notify) VALUES (?,?,?,?,?,?,?)';
   pool.query(sql, [eventId, userId, event, from, to, description, notify], (err, result) => {
@@ -578,7 +589,18 @@ exports.deleteEvent = (req, res) => {
 };
 
 exports.checkEvent = (req, res) => {
+  const { eventId } = req.params;
+  const status = 1
 
+  const sql = 'UPDATE Events SET status = ? WHERE eventId = ?';
+  pool.query(sql, [status, eventId], (err, result) => {
+    if (err) {
+      console.error('Error inserting data: ', err);
+      res.status(500).send('Server error');
+      return;
+    }
+    res.status(200).send('Event completed successfully!');
+  });
 }
 
 exports.getRequestByGuideId = (req, res) => {
@@ -756,17 +778,31 @@ exports.editTask = async (req, res) => {
 exports.addSubmission = async (req, res) => {
   const { title, description, filename } = req.body;
   const { userId, taskId } = req.params;
-  const submissionId = uniqid();
+  const submissionId = 'sub' + uniqid();
   const dateOfSub = new Date()
-  const sql = 'INSERT INTO Submissions ( submissionId, taskId, userId, title, summary, date, filename) VALUES (?,?,?,?,?,?,?)';
-  pool.query(sql, [submissionId, taskId, userId, title, description, dateOfSub, filename], (err, result) => {
+  // Insert the submission
+  const insertSubmissionSql = 'INSERT INTO Submissions (submissionId, taskId, userId, title, summary, date, filename) VALUES (?,?,?,?,?,?,?)';
+  pool.query(insertSubmissionSql, [submissionId, taskId, userId, title, description, dateOfSub, filename], (err, result) => {
     if (err) {
-      console.error('Error inserting data: ', err);
+      console.error('Error inserting submission: ', err);
       res.status(500).send('Server error');
       return;
     }
-    res.status(200).send('Event added successfully!');
+
+    // After successful submission, update the task
+    const updateTaskSql = 'UPDATE Tasks SET submissionId = ? WHERE taskId = ?';
+    pool.query(updateTaskSql, [submissionId, taskId], (err, result) => {
+      if (err) {
+        console.error('Error updating task: ', err);
+        res.status(500).send('Server error');
+        return;
+      }
+
+      // Send the response after both operations are successful
+      res.status(200).send('Submission added and task updated successfully!');
+    });
   });
+
 }
 
 exports.editSubmission = async (req, res) => {
@@ -899,7 +935,7 @@ exports.addDissertation = async (req, res) => {
 
 exports.getDissertations = async (req, res) => {
   try {
-    
+
     const sql = 'SELECT * FROM Dissertations';
     pool.query(sql, (err, result) => {
       if (err) {

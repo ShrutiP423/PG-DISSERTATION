@@ -13,7 +13,7 @@ export default function Schedule() {
   const [selectedDay, setSelectedDay] = useState(new Date());
   const [note, setNote] = useState('');
   const [eventDetails, setEventDetails] = useState({ title: '', date: '', From: '', to: '', description: '' });
-  const { userId } = useAuth();
+  const { userId } = useParams();
   const [events, setEvents] = useState([]);
   const [data, setData] = useState({ notes: [], events: [] });
 
@@ -43,9 +43,6 @@ export default function Schedule() {
     try {
       const response = await axios.get(`http://localhost:5000/${userId}/schedule/${date}`);
       setData(response.data)
-      console.log(response.data)
-      console.log('Day Notes:', response.data.notes);
-      console.log('DAy Events:', response.data.events);
     } catch (error) {
       console.error('Error fetching day data:', error);
     }
@@ -94,7 +91,7 @@ export default function Schedule() {
       if (response.ok) {
         console.log('Event added successfully!');
         setSelectedDay(new Date());
-        await fetchdata(new Date());
+        await fetchData(new Date());
         setEventDetails({ title: '', date: '', From: '', to: '', description: '' });
       } else {
         console.error('Failed to add event');
@@ -121,7 +118,7 @@ export default function Schedule() {
       });
 
       if (response.ok) {
-        await fetchDayData(new Date());
+        await fetchDayData(selectedDay);
         setNote('');
       } else {
         console.error('Failed to add note');

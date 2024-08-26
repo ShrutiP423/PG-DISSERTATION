@@ -17,8 +17,8 @@ const Profile = () => {
   const [totalCredits, setTotalCredits] = useState(0);
   const [studentDetails, setStudentDetails] = useState({});
 
-  const { studentid } = useParams();
-  const { userRole } = useAuth();
+  const { studentid, userId } = useParams();
+  // const { userRole } = useAuth();
   console.log("Role : ", userRole);
   console.log("student id coming from dashboard : ", studentid);
   useEffect(() => {

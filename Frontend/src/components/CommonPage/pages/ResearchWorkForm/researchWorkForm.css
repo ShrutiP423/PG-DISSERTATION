@@ -22,11 +22,21 @@ textarea {
     width: 70%;
     display: flex;
     flex-direction: column;
-    box-shadow: 1px 1px 3px rgb(107, 107, 107);
+    /* box-shadow: 1px 1px 3px rgb(107, 107, 107); */
     padding: 1rem;
-    border: 1px solid rgb(172, 172, 172);
+    /* border: 1px solid rgb(172, 172, 172); */
     margin: 0 3rem 1rem 5rem;
     align-items: center;
+}
+.common-pg-submit-form-input{
+    padding: .5rem;
+    background: var(--surface-color-1);
+    margin-bottom: 1.5rem;
+    border: none;
+    border-right: 1px solid var(--text-color-white);
+    border-left: 1px solid var(--text-color-white);
+    border-radius: 1rem;
+    outline: none;
 }
 
 .common-pg-necessary-sup {
@@ -41,6 +51,17 @@ textarea {
     box-shadow: 1px 1px 5px black;
     border: none;
 }
+.common-pg-submit{
+    background: transparent;
+    color: var(--text-color-white);
+    border: 1px solid gray;
+    font-size: medium;
+}
+
+.common-pg-submit:hover{
+    border: 1px solid var(--secondary-color-1);
+
+}
 
 .common-pg-add-work-submit:hover {
     background: radial-gradient(var(--secondary-color-2), var(--secondary-color-1));
@@ -50,6 +71,10 @@ textarea {
 .common-pg-add-work-form .row {
     width: 90%;
     text-align: center;
+}
+.common-pg-add-work-form h4{
+    color: var(--secondary-color-2);
+    margin-bottom: 2rem;
 }
 
 #common-pg-allot-task-btn {

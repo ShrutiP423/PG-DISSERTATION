@@ -13,6 +13,7 @@ import "./GuideDashboard.css"
 import Sidebar from '../CommonPage/UI/Sidebar/Sidebar';
 import { guidebardata } from '../CommonPage/UI/Sidebar/sidebardata';
 import '../Layout/Navbar/navbar.css'
+import Schedule from '../CommonPage/pages/Schedule/Schedule';
 
 const MainGuideDashboard = () => {
 
@@ -41,6 +42,7 @@ const MainGuideDashboard = () => {
               <Route path={`allottask/:studentId/addTask`} element={<AllotTask />}></Route>
               <Route path={`allottask/:studentId/update/:taskId`} element={<UpdateAllotedTask />}></Route>
             </Route>
+            <Route path={'schedule'} element={<Schedule/>}></Route>
             <Route path={`/studentMentored`} element={<StudentMentored />} />
             <Route path="edit" element={<EditGuide />} />
 

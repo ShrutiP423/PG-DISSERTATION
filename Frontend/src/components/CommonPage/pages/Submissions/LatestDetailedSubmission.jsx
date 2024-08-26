@@ -10,8 +10,8 @@ const DetailedSubmission = () => {
   const [task, setTask] = useState(null);
   const [showSuccessAlert, setShowSuccessAlert] = useState(false);
   const [showErrorAlert, setShowErrorAlert] = useState(false);
-  const { submissionId, taskId } = useParams();
-  const { userId } = useAuth()
+  const { userId, submissionId, taskId } = useParams();
+  // const { userId } = useAuth()
   const [formData, setFormData] = useState({
     approvalStage: '',
     credits: ''

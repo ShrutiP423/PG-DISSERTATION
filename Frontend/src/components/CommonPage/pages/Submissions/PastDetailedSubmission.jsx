@@ -5,8 +5,8 @@ import { useAuth } from "../../../../AuthContext";
 
 const PastDetailedSubmission = () => {
   const [submission, setSubmission] = useState(null);
-  const { submissionId } = useParams();
-  const { userId } = useAuth()
+  const { userId, submissionId } = useParams();
+  // const { userId } = useAuth()
 
   useEffect(() => {
     const fetchData = async () => {

@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { FaEdit, FaMinusCircle, FaPlus } from 'react-icons/fa';
 import { Link, useParams } from 'react-router-dom';
-
+import { useAuth } from '../../../../AuthContext';
+import axios from 'axios';
 
 const getPriorityColor = (priority) => {
     switch (priority) {
@@ -16,30 +17,54 @@ const getPriorityColor = (priority) => {
 
 const SubmitFor = () => {
     const [tasks, setTasks] = useState([]);
-    const { studentid } = useParams();
+    const [submission, setSubmissions] = useState([]);
+    const { userId } = useAuth()
 
     //Fetch tasks details
     useEffect(() => {
         const fetchTasks = async () => {
             try {
-                const response = await fetch(`http://localhost:8080/${studentid}/progress`);
-                if (!response.ok) {
-                    throw new Error('Failed to fetch tasks');
-                }
-                const data = await response.json();
-                setTasks(data);
+                const taskResponse = await axios.get(`http://localhost:5000/${userId}/tasks`);
+                const tasksData = taskResponse.data;
+                setTasks(tasksData);
+
+                const submissionPromises = tasksData.map(async (submission) => {
+                    try {
+                       const submissionResponse = await axios.get(`http://localhost:5000/submissions/${submission.submissionId}`);
+                       console.log("Diss.stuId", submission.submissionId);
+                       console.log("student", submissionResponse.data);
+     
+                       return { submissionId: submission.submissionId, data: submissionResponse.data };
+                    } catch (error) {
+                       if (error.response && error.response.status === 404) {
+                          console.log(`Student not found for studentId: ${submission.submissionId}`);
+                          return { studentId: submission.submissionId, data: [] };
+                       } else {
+                          console.error(`Error fetching student for studentId: ${submission.studentId}`, error);
+                          return { studentId: dissertation.studentId, data: [] };
+                       }
+                    }
+                 });
+     
+                 const submissionResults = await Promise.all(submissionPromises);
+                 const submissionData = submissionResults.reduce((acc, result) => {
+                    acc[result.submissionId] = result.data || [];
+                    return acc;
+     
+                 }, {});
+                 setSubmissions(submissionData)
             } catch (error) {
                 console.error('Error fetching tasks:', error);
             }
         };
 
         fetchTasks();
-    }, [studentid]);
+    }, [userId]);
 
-    
-  if (!tasks) {
-    return  <div className="common-pg-contents"><p>Loading...</p></div>;
-  }
+
+    if (!tasks) {
+        return <div className="common-pg-contents"><p>Loading...</p></div>;
+    }
 
 
 
@@ -47,14 +72,14 @@ const SubmitFor = () => {
         <div className='common-pg-contents'>
             <nav aria-label="breadcrumb">
                 <ol className="breadcrumb">
-                    <li className="breadcrumb-item"><Link to={`/${studentid}/studentguide`}>Dissertation</Link></li>
+                    <li className="breadcrumb-item"><Link to={`/${userId}/studentguide`}>Dissertation</Link></li>
                     <li className="breadcrumb-item active" aria-current="page">Add Submission</li>
                 </ol>
             </nav>
 
             <div className="common-pg-progress-section row container-fluid">
-                <div className="common-pg-progress-table-div col-sm-12">
-                    <table className='common-pg-progress-table'>
+                <div className="common-pg-progress-table-div common-pg-submissions col-sm-12">
+                    <table className='common-pg-submissions-table'>
                         <thead>
                             <tr>
                                 <th>Task</th>
@@ -66,9 +91,9 @@ const SubmitFor = () => {
                         </thead>
                         <tbody>
                             {tasks && tasks.map((task) => (
-                                <tr key={task.id}>
+                                <tr key={task.taskId}>
                                     <td>{task.taskName}</td>
-                                    <td>{task.taskDescription}</td>
+                                    <td><p>{task.description}</p></td>
                                     <td>{new Date(task.endDate).toLocaleDateString('en-US', {
                                         day: 'numeric',
                                         month: 'long',
@@ -78,17 +103,17 @@ const SubmitFor = () => {
                                     })}</td>
                                     <td>
                                         {task.submissionId ? (
-                                            task.approvalStage === null ? (
+                                            submission.status === 'Pending' ? (
                                                 <span>Last submission not checked</span>
                                             ) : (
-                                                task.approvalStage !== 'Approved' ? (
-                                                    <span><Link to={`${task.id}/add-work`}><FaPlus /></Link></span>
+                                                task.status !== 'Approved' ? (
+                                                    <span><Link to={`${task.taskId}/add-work`}><FaPlus /></Link></span>
                                                 ) : (
                                                     <span>Approved</span>
                                                 )
                                             )
                                         ) : (
-                                            <Link to={`${task.id}/add-work`}><FaPlus /></Link>
+                                            <Link to={`${task.taskId}/add-work`}><FaPlus /></Link>
                                         )}
                                     </td>
 
