@@ -1066,3 +1066,172 @@ exports.getMessageBySenderId = async (req, res) => {
     res.status(500).send('Error');
   }
 }
+exports.getDissertationByStudentId = async (req, res) => {
+  try {
+    const { userId } = req.params;
+    const sql = 'SELECT * FROM Dissertations where studentId=? ';
+    pool.query(sql,[userId], (err, result) => {
+      if (err) {
+        console.log('Error getting dissertations:', err);
+        res.status(500).send('Server error');
+        return;
+      }
+      res.json(result);
+    });
+  } catch (error) {
+    console.error('Error in getDissertations:', error);
+    res.status(500).send('Error');
+  }
+};
+
+exports.addRequest = async(req,res)=>{
+  const { studentId, guideId} = req.params;
+  try {
+    const sql = 'INSERT INTO Dissertations (studentId, guideId) VALUES (?,?)';
+    pool.query(sql, [ studentId, guideId], (err, result) => {
+
+      if (err) {
+        console.error('Error inserting Task data: ', err);
+        res.status(500).send('Server error');
+        return;
+      }
+      res.status(200).send('Task Added successfully!');
+    });
+  } catch (error) {
+    console.log("Error! ", error)
+    res.status(500).send('Error!')
+  }
+}
+
+exports.addTools = async(req,res)=>{
+  const {toolName,	description,	quantity,	available_quantity,	location,status} = req.body;
+  const toolId = 'tool' + uniqid();
+ 
+  try {
+    const sql = 'INSERT INTO Tools (toolId,toolName,	description,	quantity,	available_quantity,	location,status) VALUES (?,?,?,?,?,?,?)';
+    pool.query(sql, [toolId,toolName,	description,	quantity,	available_quantity,	location, status], (err, result) => {
+
+      if (err) {
+        console.error('Error inserting Task data: ', err);
+        res.status(500).send('Server error');
+        return;
+      }
+      res.status(200).send('Task Added successfully!');
+    });
+  } catch (error) {
+    console.log("Error! ", error)
+    res.status(500).send('Error!')
+  }
+}
+
+exports.getTools = async (req, res) => {
+  try {
+    const sql = 'SELECT * FROM Tools';
+    pool.query(sql, (err, result) => {
+      if (err) {
+        console.log('Error getting tools:', err);
+        res.status(500).send('Server error');
+        return;
+      }
+      res.json(result);
+    });
+  } catch (error) {
+    console.error('Error in gettools:', error);
+    res.status(500).send('Error');
+  }
+};
+
+exports.reserveTool = async(req,res)=>{
+  const {reservationDate,returnDate  } = req.body;
+  const {userId, toolId} = req.params;
+  const reservationId = 'reserve' + uniqid();
+  const actionDate = new Date();
+ 
+  try {
+    const sql = 'INSERT INTO Reservations (reservationId,userId,toolId,reservationDate,actionDate,returnDate) VALUES (?,?,?,?,?,?)';
+    pool.query(sql, [reservationId,userId,toolId,reservationDate,actionDate,returnDate], (err, result) => {
+
+      if (err) {
+        console.error('Error inserting reservation data: ', err);
+        res.status(500).send('Server error');
+        return;
+      }
+      res.status(200).send('Reserved successfully!');
+    });
+  } catch (error) {
+    console.log("Error! ", error)
+    res.status(500).send('Error!')
+  }
+}
+
+exports.getReservation = async (req, res) => {
+  try {
+    const {userId} = req.params;
+    const sql = 'SELECT * FROM Reservations WHERE userId = ?';
+    pool.query(sql,[userId], (err, result) => {
+      if (err) {
+        console.log('Error getting reservation:', err);
+        res.status(500).send('Server error');
+        return;
+      }
+      res.json(result);
+    });
+  } catch (error) {
+    console.error('Error in getReservation:', error);
+    res.status(500).send('Error');
+  }
+};
+
+exports.getReservationById = async (req, res) => {
+  try {
+    const { reservationId } = req.params;
+    const sql = 'SELECT * FROM Reservations where reservationId=? ';
+    pool.query(sql,[reservationId], (err, result) => {
+      if (err) {
+        console.log('Error getting dissertations:', err);
+        res.status(500).send('Server error');
+        return;
+      }
+      res.json(result);
+    });
+  } catch (error) {
+    console.error('Error in getDissertations:', error);
+    res.status(500).send('Error');
+  }
+};
+
+exports.getTemplates = async (req, res) => {
+  try {
+    //const {userId} = req.params;
+    const sql = 'SELECT * FROM Templates ';
+    pool.query(sql, (err, result) => {
+      if (err) {
+        console.log('Error getting reservation:', err);
+        res.status(500).send('Server error');
+        return;
+      }
+      res.json(result);
+    });
+  } catch (error) {
+    console.error('Error in getReservation:', error);
+    res.status(500).send('Error');
+  }
+};
+
+exports.getTemplateById = async (req, res) => {
+  try {
+    const { templateId } = req.params;
+    const sql = 'SELECT * FROM Templates where templateId=? ';
+    pool.query(sql,[templateId], (err, result) => {
+      if (err) {
+        console.log('Error getting dissertations:', err);
+        res.status(500).send('Server error');
+        return;
+      }
+      res.json(result);
+    });
+  } catch (error) {
+    console.error('Error in getDissertations:', error);
+    res.status(500).send('Error');
+  }
+};

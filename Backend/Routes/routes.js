@@ -90,24 +90,24 @@ router.post('/:userId/addDissertation',dissertationController.addDissertation);
 
 /*Get Dissertations*/
 router.get('/show/dissertations',dissertationController.getDissertations);
-//router.get('/:userId/dissertation',dissertationController.getDissertationByStudentId);
+router.get('/:userId/dissertation',dissertationController.getDissertationByStudentId);
 
 
 /*Send Request */
-//router.post('/:studentId/addRequest/:guideId',dissertationController.addRequest);
+router.post('/:studentId/addRequest/:guideId',dissertationController.addRequest);
 
 /** Reserve Tools */
-//router.post('/show/tools/addTools',dissertationController.addTools);
-//router.get('/show/tools',dissertationController.getTools);
-//router.post('/:userId/tools/reserve/:toolId',dissertationController.reserveTool);
+router.post('/show/tools/addTools',dissertationController.addTools);
+router.get('/show/tools',dissertationController.getTools);
+router.post('/:userId/tools/reserve/:toolId',dissertationController.reserveTool);
 
-//router.get('/:userId/reservations',dissertationController.getReservation);
-//router.get('/:userId/reservations/:reservationId',dissertationController.getReservationById);
+router.get('/:userId/reservations',dissertationController.getReservation);
+router.get('/:userId/reservations/:reservationId',dissertationController.getReservationById);
 //router.put('/:userId/reservations/:reservationId/editStatus',dissertationController.editReserveStatus);
 
 /*Templates */
-//router.get('/show/templates',dissertationController.getTemplates);
-//router.get('/show/templates/:temlateId',dissertationController.getTemplateById);
+router.get('/show/templates',dissertationController.getTemplates);
+router.get('/show/templates/:temlateId',dissertationController.getTemplateById);
 
 
 
