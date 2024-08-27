@@ -1012,20 +1012,6 @@ exports.getDissertations = async (req, res) => {
   }
 };
 
-// exports.addRequest = async(req,res)=>{
-//   const { studentId, guideId } = req.params;
-//   // const noteId = 'n' + uniqid()
-//   const sql = 'INSERT INTO Requests (studentId, guideId) VALUES (?,?)';
-//   pool.query(sql, [studentId, guideId], (err, result) => {
-//     if (err) {
-//       console.error('Error inserting data: ', err);
-//       res.status(500).send('Server error');
-//       return;
-//     }
-//     res.status(200).send('Note added successfully!');
-//   });
-// }
-
 exports.sendMessage = async (req, res) => {
   try {
     const { senderId, receiverId } = req.params;
