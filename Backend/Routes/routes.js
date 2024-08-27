@@ -100,8 +100,8 @@ router.get('/:userId/reservations/:reservationId',dissertationController.getRese
 //router.put('/:userId/reservations/:reservationId/editStatus',dissertationController.editReserveStatus);
 
 /*Templates */
-//router.get('/show/templates',dissertationController.getTemplates);
-//router.get('/show/templates/:temlateId',dissertationController.getTemplateById);
+router.get('/show/templates',dissertationController.getTemplates);
+router.get('/show/templates/:temlateId',dissertationController.getTemplateById);
 
 
 
