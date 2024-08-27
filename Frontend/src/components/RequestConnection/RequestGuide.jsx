@@ -56,64 +56,67 @@ const RequestGuide = () => {
     };
 
 
-    const handleRequest = async (e, gid) => {
-        e.preventDefault();
-        console.log("Hello from handle");
-        try {
+    // const handleRequest = async (e, gid) => {
+    //     e.preventDefault();
+    //     console.log("Hello from handle");
+    //     try {
 
-            const std = await axios.get(`http://localhost:8080/api/auth/student/getuserid/${useremail}`);
-            const stdid = std.data;
-            console.log("Check : ", stdid);
-            console.log("Hello from handle p1");
-            const rdf = await axios.get(`http://localhost:8080/rdfActions/getrdf/from/${stdid}`);
-            const rdfresponse = rdf.data;
-            console.log("RDF : ", rdfresponse);
+    //         const std = await axios.get(`http://localhost:8080/api/auth/student/getuserid/${useremail}`);
+    //         const stdid = std.data;
+    //         console.log("Check : ", stdid);
+    //         console.log("Hello from handle p1");
+    //         const rdf = await axios.get(`http://localhost:8080/rdfActions/getrdf/from/${stdid}`);
+    //         const rdfresponse = rdf.data;
+    //         console.log("RDF : ", rdfresponse);
 
-            const requestBody = {
-                ReqStudent: stdid,
-                RdfId: rdfresponse,
-                ReqGuide: gid
-            };
-            console.log(requestBody)
-            console.log("Hello from handle p2");
-            await axios.post(`http://localhost:8080/requestConnection/addReqBy/${stdid}/with/${rdfresponse}/to/${gid}`, requestBody);
-            console.log("Request Sent");
+    //         const requestBody = {
+    //             ReqStudent: stdid,
+    //             RdfId: rdfresponse,
+    //             ReqGuide: gid
+    //         };
+    //         console.log(requestBody)
+    //         console.log("Hello from handle p2");
+    //         await axios.post(`http://localhost:8080/requestConnection/addReqBy/${stdid}/with/${rdfresponse}/to/${gid}`, requestBody);
+    //         console.log("Request Sent");
 
-            const res = await axios.get(`http://localhost:8080/api/auth/guide/getmailfromid/${gid}`);
+    //         const res = await axios.get(`http://localhost:8080/api/auth/guide/getmailfromid/${gid}`);
 
-            let today = new Date();
-
-
-            setNotification({
-                senderId: useremail,
-                receiverId: res.data,
-                createdAt: today,
-                type: 'New Request',
-                link: 'http://localhost:5173/mentorprofile/request'
-            });
-
-            const response = axios.post('http://localhost:8080/api/auth/notification', notification);
-            if ((await response).status === 200) {
-                console.log('Notification send');
-                setSendSuccess(true);
-                setSendError(false);
-            }
-            else {
-                setSendError(true);
-                setSendSuccess(false);
-            }
-            console.log(notification);
+    //         let today = new Date();
 
 
+    //         setNotification({
+    //             senderId: useremail,
+    //             receiverId: res.data,
+    //             createdAt: today,
+    //             type: 'New Request',
+    //             link: 'http://localhost:5173/mentorprofile/request'
+    //         });
+
+    //         const response = axios.post('http://localhost:8080/api/auth/notification', notification);
+    //         if ((await response).status === 200) {
+    //             console.log('Notification send');
+    //             setSendSuccess(true);
+    //             setSendError(false);
+    //         }
+    //         else {
+    //             setSendError(true);
+    //             setSendSuccess(false);
+    //         }
+    //         console.log(notification);
 
 
-            setSubmitMessage("Request Sent Successfully");
-            setSuccessGuide(gid); // Set the guide for which the request was sent successfully
-        } catch (error) {
-            console.error('Error while handling request:', error);
-        }
-    };
 
+
+    //         setSubmitMessage("Request Sent Successfully");
+    //         setSuccessGuide(gid); // Set the guide for which the request was sent successfully
+    //     } catch (error) {
+    //         console.error('Error while handling request:', error);
+    //     }
+    // };
+
+    const handleRequest = async ()=>{
+        
+    }
 
     const researchData = [
         {
@@ -211,7 +214,8 @@ const RequestGuide = () => {
                                     </div>
                                 ) : (
                                     <div style={{ textAlign: 'center' }}>
-                                        <button className="req-guides-disconnect">Connect</button>
+                                        <form onSubmit={handleRequest}>
+                                        <button className="req-guides-disconnect">Connect</button></form>
                                         <span style={{ color: 'red', fontSize: 'small', margin: '0' }}>Not available</span>
                                     </div>
                                 )}
