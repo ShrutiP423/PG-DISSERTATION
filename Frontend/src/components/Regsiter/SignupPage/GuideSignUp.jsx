@@ -57,7 +57,7 @@ const GuideSignUp = () => {
       const response = await axios.post('http://localhost:5000/signup/guide', requestData);
       if (response.status == 200) {
         console.log('Guide Register succesfully!');
-        navigate(`/${userId}`) 
+        navigate(`/${userId}`)
       }
     } catch (err) {
       console.error('Error: ', err);
@@ -190,6 +190,17 @@ const GuideSignUp = () => {
                     <Input />
                   </Form.Item>
                 </Col>
+                <Col xs={24} sm={12}>
+                  <Form.Item
+                    label="College :"
+                    name="college"
+                    rules={[
+                      { required: true, message: 'Please input your college name!' },
+                    ]}
+                  >
+                    <Input />
+                  </Form.Item>
+                </Col>
                 <Col xs={24} sm={24}>
                   <Form.Item
                     label="About you :"
@@ -201,6 +212,7 @@ const GuideSignUp = () => {
                     <Input placeholder='Give a small description about yourself' />
                   </Form.Item>
                 </Col>
+               
 
                 <Col xs={24} sm={24}>
                   <Form.Item

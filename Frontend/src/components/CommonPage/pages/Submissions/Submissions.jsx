@@ -2,8 +2,9 @@ import React, { useState, useEffect } from 'react';
 import './submission.css';
 import { Link, useParams } from 'react-router-dom';
 import { useAuth } from '../../../../AuthContext';
-import { FaBan, FaEdit, FaCheckCircle, FaHourglassHalf, FaTimesCircle } from 'react-icons/fa';
+import { IoMdCheckbox, IoMdCheckmarkCircle, IoMdCloseCircle, IoMdHourglass, IoMdRepeat } from "react-icons/io";
 import axios from 'axios';
+import { FaBan, FaEdit } from 'react-icons/fa';
 
 export default function Submissions() {
   const [tasks, setTasks] = useState([]);
@@ -115,7 +116,7 @@ export default function Submissions() {
                             <Link to={`${selectedTask.submissions[0].taskId}/${selectedTask.submissions[0].submissionId}/latest`}>Details</Link>
 
                           ) : (
-                            <Link to={`${selectedTask.submissions[0].taskId}/${selectedTask.submissions[0].submissionId}/past`}>Details</Link>
+                            <Link to={`${selectedTask.submissions[0].taskId}/${selectedTask.submissions[0].submissionId}/latest`}>Details</Link>
 
                           )}
                         </sub>
@@ -128,12 +129,13 @@ export default function Submissions() {
                         hour: 'numeric',
                         minute: 'numeric'
                       })}</td>
-                      <td>{canEdit(selectedTask.submissions[0].date) ? <Link to={`${selectedTask.submissions[0].taskId}/${selectedTask.submissions[0].id}/update`}><FaEdit /></Link> : <FaBan />}</td>
+                      <td>{canEdit(selectedTask.submissions[0].date) ? <Link to={`${selectedTask.submissions[0].taskId}/${selectedTask.submissions[0].id}/update`}><FaEdit /></Link> : <FaBan/>}</td>
                       <td>
-                        {selectedTask.submissions[0].status === 'Approved' && <span><FaCheckCircle style={{ color: 'green' }} /> Completed</span>}
-                        {selectedTask.submissions[0].status === 'Pending' && <span><FaHourglassHalf style={{ color: 'orange' }} /> Pending</span>}
-                        {selectedTask.submissions[0].status === 'Rejected' && <span><FaTimesCircle style={{ color: 'red' }} /> Rejected</span>}
-                        {!['Approved', 'Pending', 'Rejected'].includes(selectedTask.status) && '-'}
+                        {selectedTask.submissions[0].status === 'Approved' && <span><IoMdCheckmarkCircle style={{ color: 'green' }} /> Completed</span>}
+                        {selectedTask.submissions[0].status === 'Pending' && <span><IoMdHourglass style={{ color: 'orange' }} /> Pending </span>}
+                        {selectedTask.submissions[0].status === 'Rejected' && <span><IoMdCloseCircle style={{ color: 'red' }} /> Rejected</span>}
+                        {selectedTask.submissions[0].status === 'Resubmission Requested' && <span><IoMdRepeat style={{ color: 'yellow' }} /> Resubmission Requested</span>}
+                        {!['Approved', 'Pending', 'Rejected', 'Resubmission Requested'].includes(selectedTask.status) && '-'}
                       </td>
                       <td>{selectedTask.submissions[0].feedback ? selectedTask.submissions[0].feedback : '-'}</td>
                     </tr>

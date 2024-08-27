@@ -48,6 +48,8 @@ router.put('/:taskId/:submissionId/editSubmission',dissertationController.editSu
 router.get('/:userId/submissions',dissertationController.getSubmissions);
 router.get('/submissions/:submissionId',dissertationController.getSubmissionById);
 router.get('/:taskId/taskSubmissions',dissertationController.getSubmissionByTask);
+router.put('/:submissionId/feedback', dissertationController.addFeedback);
+router.put('/:submissionId/credits', dissertationController.addCredits);
 
 /*Get User email*/
 //router.get('/user:email',dissertationController.getUserEmail);
@@ -55,6 +57,7 @@ router.get('/:taskId/taskSubmissions',dissertationController.getSubmissionByTask
 /*Get Guide*/
 router.get('/show/guides', dissertationController.getGuides);
 router.get('/:userId/guide', dissertationController.getGuideById);
+router.get('/guides/:college', dissertationController.getGuideByCollege);
 
 /*Get Student*/
 router.get('/show/students', dissertationController.getStudents);
@@ -75,9 +78,12 @@ router.get('/:userId/tasks', dissertationController.getAllTaskByUserId);
 /*Delete Task*/
 //router.delete('allottask/:userId/delete/:taskId',dissertationController.deleteTask);
 
+// Chat 
+router.post('/sendMsg/:senderId/:receiverId', dissertationController.sendMessage)
+router.get('/getMsg/:receiverId/:senderId',dissertationController.getMessageBySenderId)
+
 /*Add Dissertation */
 router.post('/:userId/addDissertation',dissertationController.addDissertation);
-
 
 
 // -------------- To be done ----------------

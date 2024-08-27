@@ -1,5 +1,6 @@
 const pool = require('../config/dbconnection');
 const bcrypt = require('bcryptjs');
+const exp = require('constants');
 const { validationResult } = require('express-validator');
 const multer = require('multer');
 const path = require('path');
@@ -108,7 +109,7 @@ exports.login = async (req, res) => {
 
 
 exports.guideRegistration = async (req, res) => {
-  const { userId, name, uid, gender, number, qualification, department, experience, specialization, about, image } = req.body;
+  const { userId, name, uid, gender, number, college, qualification, department, experience, specialization, about, image } = req.body;
 
   try {
     await cloudinary.uploader.upload(
@@ -123,9 +124,9 @@ exports.guideRegistration = async (req, res) => {
       });
     const image_id = `${userId}_avatar`
 
-    const sql = 'INSERT INTO Guide (userId,name,image,uid,gender,number,qualification,department,experience,specialization,about) VALUES (?,?,?,?,?,?,?,?,?,?,?)';
+    const sql = 'INSERT INTO Guide (userId,name,image,uid,gender,number,college, qualification,department,experience,specialization,about) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)';
 
-    pool.query(sql, [userId, name, image_id, uid, gender, number, qualification, department, experience, specialization, about], (err, result) => {
+    pool.query(sql, [userId, name, image_id, uid, gender, number, college, qualification, department, experience, specialization, about], (err, result) => {
 
 
       if (err) {
@@ -144,7 +145,7 @@ exports.guideRegistration = async (req, res) => {
 
 
 exports.studentRegistration = async (req, res) => {
-  const { userId, name, gender, prn, degree, branch, number, passingYear, image } = req.body;
+  const { userId, name, gender, prn, degree, branch, number, college, passingYear, image } = req.body;
   // const image = req.file ? req.file.path : '';
 
   try {
@@ -161,8 +162,8 @@ exports.studentRegistration = async (req, res) => {
       });
     const image_id = `${userId}_avatar`
 
-    const sql = 'INSERT INTO Student (userId,name,image,gender,prn,degree,branch,number,passingYear) VALUES (?,?,?,?,?,?,?,?,?)';
-    pool.query(sql, [userId, name, image_id, gender, prn, degree, branch, number, passingYear], (err, result) => {
+    const sql = 'INSERT INTO Student (userId,name,image,gender,prn,degree,department,number,college,passingYear) VALUES (?,?,?,?,?,?,?,?,?,?)';
+    pool.query(sql, [userId, name, image_id, gender, prn, degree, branch, number, college, passingYear], (err, result) => {
 
       if (err) {
         console.error('Error inserting data: ', err);
@@ -278,6 +279,24 @@ exports.getStudentById = (req, res) => {
     pool.query(sql, [userId], (err, result) => {
       if (err) {
         console.log('Error getting student by id', err);
+        res.status(500).send('Server error');
+        return;
+      }
+      res.json(result);
+    });
+  } catch (error) {
+    console.error('Error ', error);
+    res.status(500).send('Error');
+  }
+}
+
+exports.getGuideByCollege = async (req, res) => {
+  try {
+    const { college } = req.params;
+    const sql = 'SELECT * FROM Guide where college=?';
+    pool.query(sql, [college], (err, result) => {
+      if (err) {
+        console.log('Error getting Guide by id', err);
         res.status(500).send('Server error');
         return;
       }
@@ -913,6 +932,48 @@ exports.getSubmissionByTask = async (req, res) => {
   }
 }
 
+exports.addFeedback = async (req, res) => {
+  try {
+    const { feedback } = req.body;
+    const { submissionId } = req.params;
+    const updateTaskSql = 'UPDATE Submissions SET feedback = ? WHERE submissionId = ?';
+    pool.query(updateTaskSql, [feedback, submissionId], (err, result) => {
+      if (err) {
+        console.error('Error updating task: ', err);
+        res.status(500).send('Server error');
+        return;
+      }
+      res.json(result);
+    })
+  }
+  catch (error) {
+    console.error('Error ', error);
+    res.status(500).send('Error');
+  }
+}
+
+exports.addCredits = async (req, res) => {
+  try {
+    const { status, credits } = req.body;
+    const { submissionId } = req.params;
+    const updateTaskSql = 'UPDATE Submissions SET status = ?, credits = ? WHERE submissionId = ?';
+    pool.query(updateTaskSql, [status, credits, submissionId], (err, result) => {
+      if (err) {
+        console.error('Error updating task: ', err);
+        res.status(500).send('Server error');
+        return;
+      }
+
+      const sql = 'UPDATE Tasks SET approvalStage = ? WHERE taskId =?'
+      res.json(result);
+    })
+  }
+  catch (error) {
+    console.error('Error ', error);
+    res.status(500).send('Error');
+  }
+}
+
 exports.addDissertation = async (req, res) => {
   const { studentName, topic, description } = req.body;
   const { userId } = req.params;
@@ -950,3 +1011,58 @@ exports.getDissertations = async (req, res) => {
     res.status(500).send('Error');
   }
 };
+
+// exports.addRequest = async(req,res)=>{
+//   const { studentId, guideId } = req.params;
+//   // const noteId = 'n' + uniqid()
+//   const sql = 'INSERT INTO Requests (studentId, guideId) VALUES (?,?)';
+//   pool.query(sql, [studentId, guideId], (err, result) => {
+//     if (err) {
+//       console.error('Error inserting data: ', err);
+//       res.status(500).send('Server error');
+//       return;
+//     }
+//     res.status(200).send('Note added successfully!');
+//   });
+// }
+
+exports.sendMessage = async (req, res) => {
+  try {
+    const { senderId, receiverId } = req.params;
+    const { message } = req.body;
+    const messageId = 'm' + uniqid()
+    const timestamp = new Date()
+    const sql = 'INSERT INTO Messages (messageId, senderId, receiverId, message, timestamp) VALUES (?,?,?,?,?)';
+    pool.query(sql, [messageId, senderId, receiverId, message, timestamp], (err, result) => {
+      if (err) {
+        console.error('Error inserting data: ', err);
+        res.status(500).send('Server error');
+        return;
+      }
+      res.status(200).send('Message sent successfully!');
+    })
+  } catch (error) {
+    console.error('Error in getDissertations:', error);
+    res.status(500).send('Error');
+  }
+
+}
+
+exports.getMessageBySenderId = async (req, res) => {
+
+  try {
+    const { senderId, receiverId } = req.params;
+    const sql = "SELECT * FROM Messages WHERE (senderId=? and receiverId=?) or (senderId=? and receiverId=?) ORDER BY TIMESTAMP asc";
+    pool.query(sql, [senderId, receiverId, receiverId, senderId], (err, result) => {
+      if (err) {
+        console.log('Error getting chats:', err);
+        res.status(500).send('Server error');
+        return;
+      }
+      res.json(result);
+    });
+  } catch (error) {
+    console.error('Error in getmsg:', error);
+    res.status(500).send('Error');
+  }
+}

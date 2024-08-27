@@ -176,6 +176,17 @@ const StudentSignUp = () => {
                                 </Col>
                                 <Col xs={24} sm={24}>
                                     <Form.Item
+                                        label="College :"
+                                        name="college"
+                                        rules={[
+                                            { required: true, message: 'Please input your college name!' },
+                                        ]}
+                                    >
+                                        <Input />
+                                    </Form.Item>
+                                </Col>
+                                <Col xs={24} sm={24}>
+                                    <Form.Item
                                         name="acceptPolicies"
                                         valuePropName="checked"
                                         rules={[
@@ -185,6 +196,7 @@ const StudentSignUp = () => {
                                         <Checkbox>I agree to the <Link>Terms & Condition</Link></Checkbox>
                                     </Form.Item>
                                 </Col>
+                                
                             </Row>
                             <Form.Item>
                                 <Button type="primary" htmlType="submit" loading={loading} >

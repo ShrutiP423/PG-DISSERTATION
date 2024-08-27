@@ -16,7 +16,7 @@ const Profile = () => {
   const [credits, setCredits] = useState(0);
   const [totalCredits, setTotalCredits] = useState(0);
   const [studentDetails, setStudentDetails] = useState({});
-
+  const { userRole } = useAuth()
   const { studentid, userId } = useParams();
   // const { userRole } = useAuth();
   console.log("Role : ", userRole);

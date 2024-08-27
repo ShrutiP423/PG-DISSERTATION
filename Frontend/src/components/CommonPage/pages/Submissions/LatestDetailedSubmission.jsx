@@ -79,7 +79,7 @@ const DetailedSubmission = () => {
     try {
       const notification = {
         senderId: useremail,
-        receiverId: studentid,
+        // receiverId: studentid,
         createdAt: today,
         type: 'Task Feedback',
         link: `http://localhost:5173/${userId}/studentguide/submissions`
@@ -87,12 +87,12 @@ const DetailedSubmission = () => {
       // const formData = new FormData();
       // formData.append('guideFeedback', feedback);
 
-      await fetch(`http://localhost:8080/${userId}/submissions/${taskId}/${submissionId}/feedback`, {
+      await fetch(`http://localhost:5000/${submissionId}/feedback`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json'
         },
-        body: feedback
+        body: JSON.stringify({ feedback })
       });
       setFeedback('');
       setShowSuccessAlert(true);
@@ -109,6 +109,7 @@ const DetailedSubmission = () => {
       console.error('Error submitting feedback:', error);
     }
   };
+
   const today = new Date();
   const handleApprovalSubmit = async (e) => {
     e.preventDefault();
@@ -119,21 +120,21 @@ const DetailedSubmission = () => {
     console.log(`${approvalStatus} ${credits}`);
     const notification = {
       senderId: useremail,
-      receiverId: studentid,
+      // receiverId: studentid,
       createdAt: today,
       type: 'Approval status',
-      link: `http://localhost:5173/${userId}/studentguide/submissions`
+      link: `http://localhost:5173/${submissionId}/credits`
     }
     try {
       // Use submissionDate in the fetch request
-      const response = await fetch(`http://localhost:8080/${userId}/submissions/${taskId}/${submissionId}`, {
+      const response = await fetch(`http://localhost:5000/${submissionId}/credits`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          approvalStage: approvalStatus,
-          revCredits: creditsValue
+          status: approvalStatus,
+          credits: creditsValue
         })
       });
 
@@ -188,9 +189,9 @@ const DetailedSubmission = () => {
       <div className="common-pg-detailed-submission-content">
 
         <div className="common-pg-detailed-submission-row">
-
           <div className="common-pg-submission-details">
-            <h3>{submission[0].titke}</h3>
+            <h3>{submission[0].title}</h3>
+
             <p>Submission date: {new Date(submission[0].date).toLocaleDateString('en-US', {
               day: 'numeric',
               month: 'long',
@@ -209,9 +210,10 @@ const DetailedSubmission = () => {
             </div>
 
           </div>
-
+          <hr />
+          <h6>Feedback and Approval Forms</h6>
+          <hr />
           <div className="common-pg-latest-sub-form">
-            <h6>Feedback and Approval Forms</h6>
 
             {showSuccessAlert && (
               <div className="alert alert-success" role="alert">
@@ -224,67 +226,70 @@ const DetailedSubmission = () => {
               </div>
             )}
 
+            <div className="common-pg-guide-approval-form">
+              <form onSubmit={handleFeedbackSubmit} className=''>
+                <h5>Feedback</h5>
+                <div className="form-group">
+                  <label htmlFor="feedback"> </label>
+                  <textarea id='common-pg-feedback' name='feedback'
+                    placeholder="Enter here"
+                    value={feedback} onChange={(e) => setFeedback(e.target.value)}></textarea>
+                </div>
+                <button type="submit" className="common-pg-approval-submit">Send</button>
+              </form>
+            </div>
+            <div className="common-pg-guide-approval-form">
+              <form onSubmit={handleApprovalSubmit} className=''>
 
-            <form onSubmit={handleFeedbackSubmit} className='common-pg-guide-approval-form'>
-              <h5>Feedback</h5>
-              <div className="form-group">
-                <label htmlFor="feedback"> </label>
-                <textarea id='common-pg-feedback' name='feedback'
-                  placeholder="Enter here"
-                  value={feedback} onChange={(e) => setFeedback(e.target.value)}></textarea>
-              </div>
-              <button type="submit" className="common-pg-approval-submit">Send</button>
-            </form>
-            <form onSubmit={handleApprovalSubmit} className='common-pg-guide-approval-form'>
+                <div className="form-group">
+                  <label><h6>Approval Status</h6></label>
+                  <div className="row">
+                    <div className="col-12"><input
+                      type="radio"
+                      name="approvalStage"
+                      value="Approved"
+                      checked={approvalStatus === "Approved"}
+                      onChange={() => setApprovalStatus("Approved")}
+                      required
+                    />
+                      &nbsp; Approved</div>
+                    <div className="col-12"> <input
+                      type="radio"
+                      name="approvalStage"
+                      value="Rejected"
+                      checked={approvalStatus === "Rejected"}
+                      onChange={() => setApprovalStatus("Rejected")}
+                      required
+                    />
+                      &nbsp;  Rejected</div>
+                    <div className="col-12"><input
+                      type="radio"
+                      name="approvalStage"
+                      value="Resubmission Requested"
+                      checked={approvalStatus === "Resubmission Requested"}
+                      onChange={() => setApprovalStatus("Resubmission Requested")}
+                      required
+                    />
+                      &nbsp; Request Revisions
+                    </div>
 
-              <div className="form-group">
-                <label><h6>Approval Status</h6></label>
-                <div className="row">
-                  <div className="col-12"><input
-                    type="radio"
-                    name="approvalStage"
-                    value="Approved"
-                    checked={approvalStatus === "Approved"}
-                    onChange={() => setApprovalStatus("Approved")}
-                    required
-                  />
-                    &nbsp; Approved</div>
-                  <div className="col-12"> <input
-                    type="radio"
-                    name="approvalStage"
-                    value="Rejected"
-                    checked={approvalStatus === "Rejected"}
-                    onChange={() => setApprovalStatus("Rejected")}
-                    required
-                  />
-                    &nbsp;  Rejected</div>
-                  <div className="col-12"><input
-                    type="radio"
-                    name="approvalStage"
-                    value="Pending"
-                    checked={approvalStatus === "Pending"}
-                    onChange={() => setApprovalStatus("Pending")}
-                    required
-                  />
-                    &nbsp; Request Revisions
+
+
+
                   </div>
+                </div> <hr />
+                {approvalStatus === 'Approved' && (
+                  <div>
 
-
-
-
-                </div>
-              </div>
-              {approvalStatus === 'Approved' && (
-                <div>
-
-                  <label htmlFor="credits">Credits (Out of {task[0].maxCredits})</label>
-                  <input type='number' id='credits' name='credits'
-                    value={credits}
-                    onChange={(e) => setCredits(e.target.value)} step="0.1"></input>
-                </div>
-              )}
-              <button type="submit" className="common-pg-approval-submit">Submit</button>
-            </form>
+                    <label htmlFor="credits">Credits (Out of {task[0].maxCredits})</label>
+                    <input type='number' id='credits' name='credits' 
+                      value={credits}
+                      onChange={(e) => setCredits(e.target.value)} step="0.1"></input>
+                  </div>
+                )}
+                <button type="submit" className="common-pg-approval-submit">Submit</button>
+              </form>
+            </div>
           </div></div>
       </div>
     </div>

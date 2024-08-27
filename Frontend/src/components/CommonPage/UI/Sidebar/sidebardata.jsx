@@ -10,7 +10,7 @@ export const sidebardata = [
   { path: "", text: "Dashboard", icon: <MdDashboard /> },
   { path: "submissions", text: "Submissions", icon: <IoMdBook /> },
   {
-    path: 'chatroom', text: "Chat", icon: <IoIosChatbubbles />
+    path: 'chats', text: "Chat", icon: <IoIosChatbubbles />
   },
   { path: "progress", text: "Progress", icon: <IoIosStats /> },
   { path: "schedule", text: "Schedule", icon: <IoMdCalendar /> }
