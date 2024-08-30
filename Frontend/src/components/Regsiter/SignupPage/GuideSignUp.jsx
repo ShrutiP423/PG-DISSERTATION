@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Form, Input, Button, Upload, message, Row, Col, Select, Checkbox } from 'antd';
 import { UserOutlined, UploadOutlined } from '@ant-design/icons';
 import { useAuth } from '../../../AuthContext';
@@ -21,6 +21,9 @@ const GuideSignUp = () => {
   const [imageFile, setImageFile] = useState(null);
   const [image, setImage] = useState("");
   const MAX_FILE_SIZE = 1 * 1024 * 1024;
+  const [college, setCollege] = useState([]);
+  const [departments, setDepartments] = useState([]);
+
 
   function previewFiles(file) {
     const reader = new FileReader();
@@ -71,7 +74,33 @@ const GuideSignUp = () => {
     console.log('Failed:', errorInfo);
   };
 
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const collegeResponse = await axios.get(`http://localhost:5000/show/colleges`);
+        setCollege(collegeResponse.data)
+      } catch (error) {
+        message.error('Failed to fetch colleges');
+        console.error('Error fetching data:', error);
+      }
+    };
 
+    fetchData();
+  }, [userId])
+
+
+  const handleCollegeChange = async (value) => {
+    setLoading(true);
+    try {
+      const departmentResponse = await axios.get(`http://localhost:5000/${value}/show/departments`);
+      setDepartments(departmentResponse.data);
+    } catch (error) {
+      message.error('Failed to fetch departments');
+      console.error(error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   /**  <div className="sign-left">
            <div className="anim-div">
@@ -158,13 +187,36 @@ const GuideSignUp = () => {
                 </Col>
                 <Col xs={24} sm={12}>
                   <Form.Item
+                    label="College :"
+                    name="college"
+                    rules={[
+                      { required: true, message: 'Please input your college name!' },
+                    ]}
+                  >
+                    <Select placeholder="Select your college" onChange={handleCollegeChange}>
+                      {college.map((college) => (
+                        <Option key={college.collegeId} value={college.collegeId}>
+                          {college.collegeName}
+                        </Option>
+                      ))}
+                    </Select>
+                  </Form.Item>
+                </Col>
+                <Col xs={24} sm={12}>
+                  <Form.Item
                     label="Department :"
                     name="department"
                     rules={[
                       { required: true, message: 'Please input your department!' },
                     ]}
                   >
-                    <Input />
+                    <Select placeholder="Select your department">
+                      {departments.map((department) => (
+                        <Option key={department.departmentId} value={department.departmentId}>
+                          {department.departmentName}
+                        </Option>
+                      ))}
+                    </Select>
                   </Form.Item>
                 </Col>
                 <Col xs={24} sm={12}>
@@ -190,17 +242,7 @@ const GuideSignUp = () => {
                     <Input />
                   </Form.Item>
                 </Col>
-                <Col xs={24} sm={12}>
-                  <Form.Item
-                    label="College :"
-                    name="college"
-                    rules={[
-                      { required: true, message: 'Please input your college name!' },
-                    ]}
-                  >
-                    <Input />
-                  </Form.Item>
-                </Col>
+
                 <Col xs={24} sm={24}>
                   <Form.Item
                     label="About you :"
@@ -212,7 +254,7 @@ const GuideSignUp = () => {
                     <Input placeholder='Give a small description about yourself' />
                   </Form.Item>
                 </Col>
-               
+
 
                 <Col xs={24} sm={24}>
                   <Form.Item

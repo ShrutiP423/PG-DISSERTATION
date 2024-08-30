@@ -13,12 +13,28 @@ router.post('/signup', dissertationController.signup);
 
 /* Login Form and Function*/
 router.post('/login', dissertationController.login);
+router.post('/logout', dissertationController.logout)
 
 /* Guide Registration Form */
 router.post('/signup/guide', dissertationController.guideRegistration);
 
 /* Student Registration Form */
 router.post('/signup/student', dissertationController.studentRegistration);
+
+/** College */
+router.post('/colleges/addCollege', dissertationController.addCollege);
+router.get('/show/colleges', dissertationController.getColleges);
+router.get('/show/colleges/:collegeId', dissertationController.getCollegeById);
+router.put('/colleges/:collegeId/updateCollege', dissertationController.updateCollege);
+router.delete('/colleges/:collegeId/deleteCollege', dissertationController.deleteCollege);
+
+/** Department */
+router.post('/:collegeId/departments/addDepartment', dissertationController.addDepartment);
+router.get('/show/departments', dissertationController.getDepartments);
+router.get('/:collegeId/show/departments', dissertationController.getDepartmentsByCollege);
+router.get('/:collegeId/departments/:departmentId', dissertationController.getDepartmentsById);
+router.put('/departments/:departmentId/updateDepartment', dissertationController.updateDepartment);
+router.delete('/departments/:departmentId/deleteDepartment', dissertationController.deleteDepartment);
 
 /** Notes */
 router.post('/:userId/schedule/addNote', dissertationController.addNote);

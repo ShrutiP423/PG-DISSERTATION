@@ -86,10 +86,8 @@ exports.login = async (req, res) => {
       }
 
       const user = results[0];  // Access the first row of the result
-
       try {
         const isMatch = await bcrypt.compare(password, user.password);
-
         if (!isMatch) {
           return res.status(400).send('Invalid password.');
         }
@@ -106,6 +104,10 @@ exports.login = async (req, res) => {
     return res.status(500).send('Server error.');
   }
 };
+
+exports.logout = (req,res)=>{
+  return res.status(200).send('Logout successful.');
+}
 
 
 exports.guideRegistration = async (req, res) => {
@@ -124,7 +126,7 @@ exports.guideRegistration = async (req, res) => {
       });
     const image_id = `${userId}_avatar`
 
-    const sql = 'INSERT INTO Guide (userId,name,image,uid,gender,number,college, qualification,department,experience,specialization,about) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)';
+    const sql = 'INSERT INTO Guide (userId,name,image,uid,gender,number,collegeId, qualification,departmentId,experience,specialization,about) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)';
 
     pool.query(sql, [userId, name, image_id, uid, gender, number, college, qualification, department, experience, specialization, about], (err, result) => {
 
@@ -162,7 +164,7 @@ exports.studentRegistration = async (req, res) => {
       });
     const image_id = `${userId}_avatar`
 
-    const sql = 'INSERT INTO Student (userId,name,image,gender,prn,degree,department,number,college,passingYear) VALUES (?,?,?,?,?,?,?,?,?,?)';
+    const sql = 'INSERT INTO Student (userId,name,image,gender,prn,degree,departmentId,number,collegeId,passingYear) VALUES (?,?,?,?,?,?,?,?,?,?)';
     pool.query(sql, [userId, name, image_id, gender, prn, degree, branch, number, college, passingYear], (err, result) => {
 
       if (err) {
@@ -307,6 +309,202 @@ exports.getGuideByCollege = async (req, res) => {
     res.status(500).send('Error');
   }
 }
+
+exports.addCollege = (req,res)=>{
+  const { collegeName } = req.body;
+  const collegeId = 'c' + uniqid()
+  const sql = 'INSERT INTO College (collegeId, collegeName) VALUES (?,?)';
+  pool.query(sql, [collegeId, collegeName], (err, result) => {
+    if (err) {
+      console.error('Error inserting data: ', err);
+      res.status(500).send('Server error');
+      return;
+    }
+    res.status(200).send('College added successfully!');
+  });
+}
+exports.getColleges = (req,res)=>{
+  try {
+    const sql = 'SELECT * FROM College';
+    pool.query(sql, (err, result) => {
+      if (err) {
+        console.log('Error getting colleges', err);
+        res.status(500).send('Server error');
+        return;
+      }
+      res.json(result);
+    });
+  } catch (error) {
+    console.error('Error ', error);
+    res.status(500).send('Error');
+  }
+}
+exports.getCollegeById = (req,res)=>{
+  try {
+    const { collegeId } = req.params;
+    const sql = 'SELECT * FROM College where collegeId=?';
+    pool.query(sql, [collegeId], (err, result) => {
+      if (err) {
+        console.log('Error getting college by collegeid', err);
+        res.status(500).send('Server error');
+        return;
+      }
+      res.json(result);
+    });
+  } catch (error) {
+    console.error('Error ', error);
+    res.status(500).send('Error');
+  }
+}
+exports.updateCollege = (req,res)=>{
+  const { collegeId } = req.params;
+  const { collegeName } = req.body;
+
+  const sql = 'UPDATE College SET collegeName = ? WHERE collegeId = ?';
+
+  pool.query(sql, [collegeName,collegeId], (err, result) => {
+    if (err) {
+      console.error('Error updating note:', err);
+      res.status(500).send('Server error');
+      return;
+    }
+
+    if (result.affectedRows === 0) {
+      res.status(404).send('College not found');
+      return;
+    }
+
+    res.status(200).send('College updated successfully');
+  });
+}
+exports.deleteCollege = (req,res)=>{
+  const {collegeId} = req.params;
+
+  const sql = 'DELETE FROM College WHERE collegeId = ?';
+
+  pool.query(sql, [collegeId], (err, result) => {
+    if (err) {
+      console.error('Error deleting note:', err);
+      res.status(500).send('Server error');
+      return;
+    }
+
+    if (result.affectedRows === 0) {
+      res.status(404).send('College not found');
+      return;
+    }
+
+    res.status(200).send('College deleted successfully');
+  });
+}
+
+exports.addDepartment = (req,res)=>{
+  const { departmentName } = req.body;
+  const { collegeId } = req.params;
+  const departmentId = 'n' + uniqid()
+  const sql = 'INSERT INTO Departments (departmentId, departmentName, collegeId) VALUES (?,?,?)';
+  pool.query(sql, [departmentId, departmentName, collegeId], (err, result) => {
+    if (err) {
+      console.error('Error inserting data: ', err);
+      res.status(500).send('Server error');
+      return;
+    }
+    res.status(200).send('Department added successfully!');
+  });
+}
+exports.getDepartments = (req,res)=>{
+  try {
+    const sql = 'SELECT * FROM Departments';
+    pool.query(sql,  (err, result) => {
+      if (err) {
+        console.log('Error getting departments', err);
+        res.status(500).send('Server error');
+        return;
+      }
+      res.json(result);
+    });
+  } catch (error) {
+    console.error('Error ', error);
+    res.status(500).send('Error');
+  }
+}
+exports.getDepartmentsByCollege = (req,res)=>{
+  try {
+    const { collegeId } = req.params;
+    const sql = 'SELECT * FROM Departments WHERE collegeId=?';
+    pool.query(sql, [collegeId], (err, result) => {
+      if (err) {
+        console.log('Error getting department by collegeId', err);
+        res.status(500).send('Server error');
+        return;
+      }
+      res.json(result);
+    });
+  } catch (error) {
+    console.error('Error ', error);
+    res.status(500).send('Error');
+  }
+}
+exports.getDepartmentsById = (req,res)=>{
+  try {
+    const { departmentId } = req.params;
+    const sql = 'SELECT * FROM Departments where departmentId=?';
+    pool.query(sql, [departmentId], (err, result) => {
+      if (err) {
+        console.log('Error getting department by departmentId', err);
+        res.status(500).send('Server error');
+        return;
+      }
+      res.json(result);
+    });
+  } catch (error) {
+    console.error('Error ', error);
+    res.status(500).send('Error');
+  }
+}
+exports.updateDepartment = (req,res)=>{
+  const { departmentId } = req.params;
+  const { departmentName} = req.body;
+
+  const sql = 'UPDATE Departments SET departmentName = ? WHERE departmentId = ?';
+
+  pool.query(sql, [departmentName, departmentId], (err, result) => {
+    if (err) {
+      console.error('Error updating note:', err);
+      res.status(500).send('Server error');
+      return;
+    }
+
+    if (result.affectedRows === 0) {
+      res.status(404).send('Department not found');
+      return;
+    }
+
+    res.status(200).send('Department updated successfully');
+  });
+
+}
+exports.deleteDepartment = (req,res)=>{
+  const { departmentId } = req.params;
+
+  const sql = 'DELETE FROM Departments WHERE departmentId = ?';
+
+  pool.query(sql, [departmentId], (err, result) => {
+    if (err) {
+      console.error('Error deleting note:', err);
+      res.status(500).send('Server error');
+      return;
+    }
+
+    if (result.affectedRows === 0) {
+      res.status(404).send('Department not found');
+      return;
+    }
+
+    res.status(200).send('Department deleted successfully');
+  });
+}
+
 
 exports.schedule = (req, res) => {
   const { userId } = req.params;
