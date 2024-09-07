@@ -21,6 +21,7 @@ import MyContacts from './pages/ChatBot/MyContacts';
 import MyGuideContacts from './pages/ChatBot/MyGuideContacts';
 import Meeting from './pages/Meetings/Meeting';
 import ShowMeetings from './pages/Meetings/ShowMeetings';
+import Zoom from './pages/Meetings/Zoom';
 // import SidebarOm from './UI/Sidebar/SidebarOm';
 
 const StuGuideDashboard = () => {
@@ -39,6 +40,7 @@ const StuGuideDashboard = () => {
             <Route path="/meetings/*" >
               <Route path='' element={<ShowMeetings />} />
               <Route path={`schedule-meeting`} element={<Meeting />} />
+              <Route path={'zoom'} element={<Zoom/>}/>
             </Route>
             {/* <Route path='/chat' element={<ChatBox/>}/> */}
 

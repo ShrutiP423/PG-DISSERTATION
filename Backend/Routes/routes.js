@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const dissertationController = require('../Controller/dissertationController.js');
+const booksController = require('../Controller/booksController.js')
 const multer = require('multer');
 // const upload=multer({dest:'uploads/'});
 const upload = require('../uploads/upload.js');
@@ -8,6 +9,9 @@ const upload = require('../uploads/upload.js');
 router.get('/auth/zoom', dissertationController.getAuthUrl);
 router.get('/auth/zoom/callback', dissertationController.getCallback);
 router.get('/auth/zoom/refresh-token', dissertationController.refreshToken);
+router.post('/join/signature', dissertationController.joinUrl);
+router.get('/getZak/token', dissertationController.getZakToken);
+router.get('/getSignature/token', dissertationController.getSignature);
 
 router.post('/:userId/meet/schedule-meeting', dissertationController.scheduleMeetingsForUsers);
 router.get('/:userId/meet/meetings', dissertationController.getUserMeetings);
@@ -133,6 +137,8 @@ router.get('/show/templates', dissertationController.getTemplates);
 router.get('/show/templates/:temlateId', dissertationController.getTemplateById);
 
 
-
+/**Books */
+router.post('/api/getRecommendations', booksController.getRecommendations);
+router.post('/api/savePreferences', booksController.savePrefer)
 
 module.exports = router;

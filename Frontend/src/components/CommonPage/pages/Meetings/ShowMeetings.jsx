@@ -22,22 +22,7 @@ export default function ShowMeetings() {
         fetchData();
     }, [userId]);
 
-    const generateJoinUrl = (uuid, mn, pwd) => {
-        const baseUrl = 'http://localhost:3000/cdn.html';
-        const params = new URLSearchParams({
-            name: uuid, // Example encoded name parameter
-            mn: mn, // Example meeting number
-            email: '', // Example email
-            pwd: pwd, // Example password
-            role: '0', // Example role
-            lang: 'en-US', // Example language
-            
-            china: '0', // Example China flag
-            sdkKey: '74gLVTt5QxmqKv7iIFoaIA' // Example SDK key
-        });
 
-        return `${baseUrl}?${params.toString()}`;
-    };
 
     return (
         <div className='common-pg-contents'>
@@ -72,7 +57,7 @@ export default function ShowMeetings() {
                                         <td>{meet.start_time}</td>
                                         <td>{meet.duration}</td>
                                         <td>{meet.agenda}</td>
-                                        <td><a href={generateJoinUrl(meet.uuid, meet.id, meet.password)} target="_blank" rel="noopener noreferrer">
+                                        <td><a href={`http://localhost:3000`}>
                                             Join Meeting
                                         </a></td>
                                         <td>
@@ -84,8 +69,8 @@ export default function ShowMeetings() {
                                 ))}
                             </tbody>
                         </table>
-                    ) : (
-                        <p>No meetings available.</p>
+                    ) : (<>
+                        <p>No meetings available.</p></>
                     )}
 
                 </div>

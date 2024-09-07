@@ -17,8 +17,8 @@ import StudentDashBoard from "./components/Student/StudentDashBoard";
 import WebTeamMain from "./components/WebTeam/WebTeamMain";
 // import Form from "./components/CommonPage/pages/ResearchWorkForm/Form";
 import Experts from "./components/PastWork/Experts";
+import Template from "./components/Template/Template";
 import StudentSignUp from "./components/Regsiter/SignupPage/StudentSignUp";
-import ReferenceBooks from "./components/LandingPage/ReferenceBooks/ReferenceBooks";
 import ReferenceBookPage from "./components/LandingPage/ReferenceBooks/ReferenceBookPage";
 import 'bootstrap/dist/css/bootstrap.min.css';
 
@@ -90,7 +90,7 @@ const App = () => {
 
         {/* <Route exact path="/chatroom" element={<ChatRoom />}></Route> */}
 
-        <Route exact path="/referenceBooks" element={<ReferenceBooks />}></Route>
+        <Route exact path="/referenceBooks" element={<ReferenceBookPage />}></Route>
         <Route exact path="/webteam" element={<WebTeamMain />} ></Route>
         {/* <Route exact path="/requestguidepage" element={<RequestGuide />} ></Route> */}
         {/* <Route exact path="/rdfActions/viewrdf/:studentId" element={<ViewRDF />} ></Route>
@@ -99,8 +99,8 @@ const App = () => {
         {/* <Route exact path="/paststudentdata" element={<PastStudentData />} ></Route>
         <Route exact path="/ourguidedata" element={<OurGuideData />} ></Route>
         <Route exact path="/pastpage" element={<PastPage />} ></Route> */}
-        {/* <Route exact path="/templates" element={<Template />} ></Route>
-        <Route exact path="/document" element={<Document />} ></Route> */}
+        <Route exact path="/templates" element={<Template />} ></Route>
+        {/* <Route exact path="/document" element={<Document />} ></Route> */}
 
         <Route exact path="/experts" element={<Experts />} ></Route>
 

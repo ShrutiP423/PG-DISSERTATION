@@ -13,14 +13,14 @@ function websdkready() {
   console.log("checkSystemRequirements");
   // console.log(JSON.stringify(ZoomMtgEmbedded.checkSystemRequirements()));
 
-  var CLIENT_ID = "74gLVTt5QxmqKv7iIFoaIA";
+  var CLIENT_ID = "7_0bW1oyTIyKXsG9A3_aWw";
 
   /**
    * NEVER PUT YOUR ACTUAL SDK SECRET OR CLIENT SECRET IN CLIENT SIDE CODE, THIS IS JUST FOR QUICK PROTOTYPING
    * The below generateSignature should be done server side as not to expose your api secret in public
    * You can find an example in here: https://developers.zoom.us/docs/meeting-sdk/auth/#signature
    */
-  var CLIENT_SECRET = "lG2sr69Pdxf5E6B8qutzUyQwA3xK66zs";
+  var CLIENT_SECRET = "9Ey4uJHCEHUqSCScMobNYcAmihU8pUjL";
   // some help code, remember mn, pwd, lang to cookie, and autofill.
   document.getElementById("display_name").value =
     testTool.detectOS() + "#" + testTool.getBrowserInfo();

@@ -14,6 +14,8 @@ const tokenURL = 'https://zoom.us/oauth/token';
 const clientId = process.env.ZOOM_CLIENT_ID;
 const clientSecret = process.env.ZOOM_CLIENT_SECRET;
 const redirectURI = process.env.REDIRECT_URI;
+const KJUR = require('jsrsasign');
+const jwt = require('jsonwebtoken');
 
 exports.getAuthUrl = (req, res) => {
   const authURL = 'https://zoom.us/oauth/authorize';
@@ -170,7 +172,6 @@ async function ensureValidAccessToken() {
                     return res.status(500).send('Internal Server Error');
                   }
                   console.log('Tokens refreshed and updated successfully:', tokenResponse.data);
-                  res.status(200).send({ success: "success" });
                 }
               ); resolve(access_token);
             })
@@ -310,6 +311,70 @@ exports.getUserMeetings = async (req, res) => {
   }
 }
 
+exports.joinUrl = async (req, res) => {
+  const { meetingNumber, role } = req.body;
+
+  const iat = Math.floor(new Date().getTime() / 1000) - 30;
+  const exp = iat + 60 * 60 * 2;
+
+  const oHeader = { alg: 'HS256', typ: 'JWT' };
+
+  const oPayload = {
+    sdkKey: clientId,
+    mn: meetingNumber,
+    role: role,
+    iat: iat,
+    exp: exp,
+    appKey: clientId,
+    tokenExp: iat + 60 * 60 * 2,
+  };
+
+  const sHeader = JSON.stringify(oHeader);
+  const sPayload = JSON.stringify(oPayload);
+  const sdkSecretBase64 = Buffer.from(clientSecret).toString('base64');
+  const signature = KJUR.jws.JWS.sign('HS256', sHeader, sPayload, sdkSecretBase64);
+  console.log(signature)
+  res.json({ signature: signature });
+}
+
+exports.getZakToken = async (req, res) => {
+  try {
+    const accessToken = await ensureValidAccessToken();
+    const response = await axios.get(`https://api.zoom.us/v2/users/me/token`, {
+      headers: {
+        'Authorization': `Bearer ${accessToken}`
+      },
+      params: {
+        type: 'zak'
+      }
+    });
+    res.json({ token: response.data.token });
+  } catch (error) {
+    console.error('Error fetching ZAK token:', error.response ? error.response.data : error.message);
+  }
+};
+
+exports.getSignature = async (req, res) => {
+  const { meetingNumber, role } = req.body;
+  const sdkKey = clientId;
+  const sdkSecret = clientSecret;
+
+  const iat = Math.floor(Date.now() / 1000) - 30;
+  const exp = iat + 60 * 60 * 2; // Token expires in 2 hours
+
+  const payload = {
+    sdkKey: sdkKey,
+    mn: meetingNumber,
+    role: role,
+    iat: iat,
+    exp: exp,
+    appKey: sdkKey,
+    tokenExp: exp,
+  };
+
+  const signature = jwt.sign(payload, sdkSecret, { algorithm: 'HS256' });
+  res.json({ signature });
+}
 
 
 const query = util.promisify(pool.query).bind(pool);
@@ -430,16 +495,25 @@ exports.guideRegistration = async (req, res) => {
       });
     const image_id = `${userId}_avatar`
 
-    const sql = 'INSERT INTO Guide (userId,name,image,uid,gender,number,collegeId, qualification,departmentId,experience,specialization,about) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)';
+    const sql = 'INSERT INTO Guide (userId,uid, qualification,experience,specialization,about) VALUES (?,?,?,?,?,?)';
 
-    pool.query(sql, [userId, name, image_id, uid, gender, number, college, qualification, department, experience, specialization, about], (err, result) => {
+    const sql1 = 'UPDATE User SET name=?, number=?, gender=?, image=?, collegeId=?, departmentId=? WHERE userId = ?'
 
+    pool.query(sql, [userId, uid, qualification, experience, specialization, about], (err, result) => {
 
       if (err) {
         console.error('Error inserting data: ', err);
         res.status(500).send('Server error');
         return;
       }
+      pool.query(sql1, [name, number, gender, image, college, department, userId], (err, result) => {
+
+        if (err) {
+          console.error('Error inserting data: ', err);
+          res.status(500).send('Server error');
+          return;
+        }
+      })
       res.status(200).send('Guide Registered successfully!');
     });
   } catch (error) {
@@ -453,6 +527,7 @@ exports.guideRegistration = async (req, res) => {
 exports.studentRegistration = async (req, res) => {
   const { userId, name, gender, prn, degree, branch, number, college, passingYear, image } = req.body;
   // const image = req.file ? req.file.path : '';
+
 
   try {
 
@@ -468,14 +543,26 @@ exports.studentRegistration = async (req, res) => {
       });
     const image_id = `${userId}_avatar`
 
-    const sql = 'INSERT INTO Student (userId,name,image,gender,prn,degree,departmentId,number,collegeId,passingYear) VALUES (?,?,?,?,?,?,?,?,?,?)';
-    pool.query(sql, [userId, name, image_id, gender, prn, degree, branch, number, college, passingYear], (err, result) => {
+    const sql = 'INSERT INTO Student (userId,prn,degree,passingYear) VALUES (?,?,?,?)';
+    
+    const sql1 = 'UPDATE User SET name=?, number=?, gender=?, image=?, collegeId=?, departmentId=? WHERE userId = ?'
+    
+    pool.query(sql, [userId, prn, degree, passingYear], (err, result) => {
 
       if (err) {
         console.error('Error inserting data: ', err);
         res.status(500).send('Server error');
         return;
       }
+
+      pool.query(sql1, [name, number, gender, image, college, branch, userId], (err, result) => {
+
+        if (err) {
+          console.error('Error inserting data: ', err);
+          res.status(500).send('Server error');
+          return;
+        }
+      })
 
       res.status(200).send("Sucessfully signed up!");
 
