@@ -1,0 +1,102 @@
+import React, { useState } from 'react';
+import axios from 'axios';
+import { Link } from 'react-router-dom';
+
+import './AddTools.css';
+
+function AddTools() {
+  const [formData, setFormData] = useState({
+    toolName: '',
+    toolDescription: '',
+    quantity: '',
+    availability: '',
+  });
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData({
+      ...formData,
+      [name]: value
+    });
+  };
+
+  const onSubmitForm = async (e) => {
+    e.preventDefault();
+    try {
+      const response = await axios.post('http://localhost:5000/tools/addTools', formData);
+      if (response.status === 200) {
+        console.log('Tool added successfully');
+      }
+    } catch (err) {
+      console.error('Error: ', err);
+    }
+  };
+
+  return (
+    <div className="common-pg-contents">
+      <div className="add_tools">
+        <h2>Add Tool</h2>
+        <div className="add_tools_main">
+          <form onSubmit={onSubmitForm} className='add_tools_form container-fluid'>
+              <div className="col-12">
+                <label>
+                  Tool Name<sup className='common-pg-necessary-sup'>*</sup>
+                </label>
+                <input
+                  type="text"
+                  name="toolName"
+                  className='form-control'
+                  value={formData.toolName}
+                  onChange={handleChange}
+                  required
+                />
+            </div>
+              <div className="col-12">
+                <label>
+                  Tool Description<sup className='common-pg-necessary-sup'>*</sup>
+                </label>
+                <textarea
+                  name="description"
+                  className='form-control'
+                  value={formData.description}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
+              <div className="col-12">
+                <label>
+                  Quantity<sup className='common-pg-necessary-sup'>*</sup>
+                </label>
+                <input
+                  type="text"
+                  name="quantity"
+                  className='form-control'
+                  value={formData.quantity}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
+              <div className="col-12">
+                <label>
+                  Location<sup className='common-pg-necessary-sup'>*</sup>
+                </label>
+                <input
+                  type="text"
+                  name="location"
+                  className='form-control'
+                  value={formData.location}
+                  onChange={handleChange}
+                  required
+                />
+            </div>
+            <div className="add_tools_button">
+              <button type="submit" className='submit'>Submit</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default AddTools;

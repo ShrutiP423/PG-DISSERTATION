@@ -660,9 +660,9 @@ exports.getDissertationByStudentId = (req, res) => {
 
 exports.getDissertationByGuideId = (req, res) => {
   try {
-    const { guideId } = req.params;
+    const { userId } = req.params;
     const sql = 'SELECT * FROM Dissertations where guideId=?';
-    pool.query(sql, [guideId], (err, result) => {
+    pool.query(sql, [userId], (err, result) => {
       if (err) {
         console.log('Error getting Dissertation by guideId', err);
         res.status(500).send('Server error');
@@ -1090,12 +1090,12 @@ exports.addRequest = async(req,res)=>{
 }
 
 exports.addTools = async(req,res)=>{
-  const {toolName,	description,	quantity,	available_quantity,	location,status} = req.body;
+  const {toolName,	description,	quantity,	location} = req.body;
   const toolId = 'tool' + uniqid();
  
   try {
-    const sql = 'INSERT INTO Tools (toolId,toolName,	description,	quantity,	available_quantity,	location,status) VALUES (?,?,?,?,?,?,?)';
-    pool.query(sql, [toolId,toolName,	description,	quantity,	available_quantity,	location, status], (err, result) => {
+    const sql = 'INSERT INTO Tools (toolId , toolName,	description,	quantity,		location) VALUES (?,?,?,?,?)';
+    pool.query(sql, [toolId,toolName,	description,	quantity,		location, ], (err, result) => {
 
       if (err) {
         console.error('Error inserting Task data: ', err);
@@ -1128,14 +1128,14 @@ exports.getTools = async (req, res) => {
 };
 
 exports.reserveTool = async(req,res)=>{
-  const {reservationDate,returnDate  } = req.body;
+  const {reservedQuantity,reservationDate,returnDate  } = req.body;
   const {userId, toolId} = req.params;
   const reservationId = 'reserve' + uniqid();
   const actionDate = new Date();
  
   try {
-    const sql = 'INSERT INTO Reservations (reservationId,userId,toolId,reservationDate,actionDate,returnDate) VALUES (?,?,?,?,?,?)';
-    pool.query(sql, [reservationId,userId,toolId,reservationDate,actionDate,returnDate], (err, result) => {
+    const sql = 'INSERT INTO Reservations (reservationId,userId,toolId,reservedQuantity,reservationDate,actionDate,returnDate) VALUES (?,?,?,?,?,?,?)';
+    pool.query(sql, [reservationId,userId,toolId,reservedQuantity,reservationDate,actionDate,returnDate], (err, result) => {
 
       if (err) {
         console.error('Error inserting reservation data: ', err);
@@ -1168,6 +1168,23 @@ exports.getReservation = async (req, res) => {
   }
 };
 
+exports.getReserveToolsByToolId=async(req,res)=>{
+  try {
+    const { toolId } = req.params;
+    const sql = 'SELECT * FROM Tools where toolId=? ';
+    pool.query(sql,[toolId], (err, result) => {
+      if (err) {
+        console.log('Error getting tools:', err);
+        res.status(500).send('Server error');
+        return;
+      }
+      res.json(result);
+    });
+  } catch (error) {
+    console.error('Error in getTools:', error);
+    res.status(500).send('Error');
+  }
+}
 exports.getReservationById = async (req, res) => {
   try {
     const { reservationId } = req.params;

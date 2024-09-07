@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import './navbar.css';
 import axios from 'axios';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../../../AuthContext';
 import ThesisHub_logo from '../../../assests/T.png'
 import { Cloudinary } from '@cloudinary/url-gen';
@@ -20,6 +20,7 @@ const Navbar = () => {
     const [unreadCount, setUnreadCount] = useState(0);
     const [notification, setNotification] = useState(null);
     const [read, setRead] = useState();
+    const navigate=useNavigate()
 
     // const fetchNotifications = async () => {
     //     try {
@@ -130,19 +131,9 @@ const Navbar = () => {
     const handleLogout = async () => {
         try {
             // Call logout API here using Axios
-            const response = await axios.post(
-                'http://localhost:8080/api/auth/logout',
-
-            );
-
-            if (response.status === 200) {
-                // Log()out successful
-                logout();
-            } else {
-                // Handle logout error
-                console.error('Logout failed:', response.statusText);
-                // Optionally, you can display an error message to the user
-            }
+            localStorage.removeItem('userId');
+            navigate('/');
+            
         } catch (error) {
             console.error('Logout failed:', error.message);
             // Optionally, you can display an error message to the user
@@ -253,7 +244,7 @@ const Navbar = () => {
                         </div>
                         <div id="navbar_account_dropdown" className={`${accountDropdownVisible ? 'visible_dropdown' : 'hide_dropdown'}`}>
                             <Link to="/profile" id="navbar_account_dropdown_profile" className="dropList">Profile</Link>
-                            <Link to="/mentorprofile" id="navbar_account_dropdown_dashboard" className="dropList">Dashboard</Link>
+                            <Link to={`/${userId}/mentorprofile`} id="navbar_account_dropdown_dashboard" className="dropList">Dashboard</Link>
                             <span onClick={handleLogout} id="navbar_account_dropdown_logout" className="dropList">Logout</span>
                         </div>
                     </div>
@@ -266,7 +257,7 @@ const Navbar = () => {
                         <div id="navbar_account_dropdown" className={`${accountDropdownVisible ? 'visible_dropdown' : 'hide_dropdown'}`}>
                             <Link to="/login" id="navbar_account_dropdown_login" className="dropList">LOGIN</Link>
                             <Link to="/signup" id="navbar_account_dropdown_signup" className="dropList">SIGNUP</Link>
-                            <Link to="/mentorprofile" id="navbar_account_dropdown_dashboard" className="dropList">Dashboard</Link>
+                            <Link to={`/${userId}/mentorprofile`} id="navbar_account_dropdown_dashboard" className="dropList">Dashboard</Link>
                             <span onClick={handleLogout} id="navbar_account_dropdown_logout" className="dropList">Logout</span>
                         </div>
                     </div>

@@ -85,7 +85,7 @@ router.get('/getMsg/:receiverId/:senderId',dissertationController.getMessageBySe
 /*Add Dissertation */
 router.post('/:userId/addDissertation',dissertationController.addDissertation);
 
-
+router.get(`/guideId/:userId/dissertations`,dissertationController.getDissertationByGuideId);
 // -------------- To be done ----------------
 
 /*Get Dissertations*/
@@ -97,9 +97,10 @@ router.get('/:userId/dissertation',dissertationController.getDissertationByStude
 router.post('/:studentId/addRequest/:guideId',dissertationController.addRequest);
 
 /** Reserve Tools */
-router.post('/show/tools/addTools',dissertationController.addTools);
+router.post('/tools/addTools',dissertationController.addTools);
 router.get('/show/tools',dissertationController.getTools);
 router.post('/:userId/tools/reserve/:toolId',dissertationController.reserveTool);
+router.get('/:userId/reservation/:toolId',dissertationController.getReserveToolsByToolId);
 
 router.get('/:userId/reservations',dissertationController.getReservation);
 router.get('/:userId/reservations/:reservationId',dissertationController.getReservationById);

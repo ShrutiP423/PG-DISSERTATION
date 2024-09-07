@@ -21,6 +21,10 @@ import StudentSignUp from "./components/Regsiter/SignupPage/StudentSignUp";
 import ReferenceBooks from "./components/LandingPage/ReferenceBooks/ReferenceBooks";
 import ReferenceBookPage from "./components/LandingPage/ReferenceBooks/ReferenceBookPage";
 import 'bootstrap/dist/css/bootstrap.min.css';
+import AddTools from "./components/admin/AddTools";
+import Tools from "./components/Reservation/Tools";
+import ReservationForm from "./components/Reservation/ReservationForm";
+import ReserveTools from "./components/Reservation/ReserveTools";
 
 
 const App = () => {
@@ -70,12 +74,15 @@ const App = () => {
           <Route path="/studentdashboard" element={<Navigate to="/" />} />
         )}  */}
 
+        { <Route exact path="/addTools" element={<AddTools/>}/>}
+        {<Route exact path="/showTools" element={<Tools/>}/>}
+        {<Route exact path={`/:toolId/reserve`} element={<ReservationForm/>}/>}
+        {<Route exact path={`/reservedTools/:userId` } element={<ReserveTools/>}/>}
+
+        { <Route exact path={`/mentorprofile/*`} element={<MainGuideDashboard />} /> }
 
 
-        {/* <Route exact path={`/mentorprofile/*`} element={<MainGuideDashboard />} /> */}
-
-
-        {/* <Route exact path="/studentdashboard" element={<StudentDashBoard />} ></Route> */}
+        { <Route exact path="/studentdashboard" element={<StudentDashBoard />} ></Route> }
 
         {/* <Route path="/guide" element={<GuideDashboard />} />
         <Route path="/studentguide/*" element={< StuGuideDashboard />}></Route>

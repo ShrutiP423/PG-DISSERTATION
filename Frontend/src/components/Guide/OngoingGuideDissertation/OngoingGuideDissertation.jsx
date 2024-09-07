@@ -151,7 +151,7 @@ const OngoingGuideDissertation = () => {
                               {students[dissertation.studentId].map((student, index) => (
                                  <div key={index}>
                                     <div className="guide_ongoing_img">
-                                       <AdvancedImage cldImg={img} />
+                                    <AdvancedImage cldImg={img}/>
                                     </div>
                                     <div className="guide_ongoing_content">
                                        <p>Topic: {dissertation.topic}</p>

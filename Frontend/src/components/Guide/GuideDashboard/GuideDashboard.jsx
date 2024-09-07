@@ -9,6 +9,7 @@ import { useAuth } from '../../../AuthContext';
 import  axios  from 'axios';
 
 const GuideDashboard = () => {
+  
     const students = [
         { name: "Student 1", progress: 80 },
         { name: "Student 2", progress: 60 },
@@ -16,6 +17,7 @@ const GuideDashboard = () => {
         { name: "Student 4", progress: 50 },
         { name: "Student 5", progress: 70 },
     ];
+    const [student,setStudent]=useState()
     const [image, setImage] = useState()
     const { userId  }= useAuth();
 
@@ -23,8 +25,13 @@ const GuideDashboard = () => {
         const fetchData = async () => {
           // setLoading(true)
           try {
-            const response = await axios.get(`http://localhost:5000/${userId}/guide`)
+            const response = await axios.get(`http://localhost:5000/${userId}`)
             setImage(response.data[0].image)
+
+            const student=await axios.get(`http://localhost:5000/guideId/${userId}/dissertations`)
+            console.log(student.data);
+            setStudent(student.data)
+
           } catch (error) {
             console.log(error)
           }
@@ -32,9 +39,11 @@ const GuideDashboard = () => {
         };
         fetchData();
       }, []);
-    
-      const cld = new Cloudinary({ cloud: { cloudName: 'dc9vb6msz' } });
-    
+      const totalStudent=student.length ;
+      const workingStudentsCount = student.filter(student => student.status != 'Completed').length ;
+      
+     const cld = new Cloudinary({ cloud: { cloudName: 'dc9vb6msz' } });
+      
       const img = cld
         .image(`${image}`)
         .format('auto') 
@@ -60,11 +69,11 @@ const GuideDashboard = () => {
             <div className="Guide_Dashboard_overview">
                 <div className="Guide_Dashboard_item">
                     <h3>Total Students mentored</h3>
-                    <p>{totalStudents}</p>
+                    <p>{totalStudent}</p>
                 </div>
                 <div className="Guide_Dashboard_item">
                     <h3>Currently Working Students</h3>
-                    <p>{workingStudents}</p>
+                    <p>{workingStudentsCount}</p>
                 </div>
                 {/*<div className="Guide_Dashboard_item">
                     <h3>Completed Students</h3>
