@@ -360,6 +360,7 @@ setT4(1);
 
 
   return (
+    <div className="common-pg-contents">
     <div className="sd-main-bg">
       <Sidebar sidebarData={studentbardata.map(item => {
         if (item.text === "Request Dissertation Form") {
@@ -440,7 +441,7 @@ setT4(1);
   <br />
 </section>
 
-        {!showCalendar && (
+        {/* {!showCalendar && (
           <button className="sd-bring-back-btn" onClick={showCalendarAgain}>
             Notifications
           </button>
@@ -454,9 +455,9 @@ setT4(1);
             <button className="sd-close-btn" onClick={hideCalendar}>
               ×
             </button>
-          </h5>
+          </h5> */}
 
-          {notification && notification.length > 0 ? (
+          {/* {notification && notification.length > 0 ? (
   notification.map((message, index) => (
     <div className="sd-card" key={index}>
       <div className="sd-img"></div>
@@ -473,13 +474,15 @@ setT4(1);
 ) : (
   <div>
     <p>No Notifications</p>
-  </div>
-)}
+  </div> */}
+
+{/* )} */}
 
           
 
         </div>
-      )}
+      {/* )} */}
+    </div>
     </div>
   );
 };
