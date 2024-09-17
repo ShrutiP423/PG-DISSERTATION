@@ -1281,10 +1281,16 @@ exports.updateRequestDecision = async (req, res) => {
       await query('UPDATE Requests SET acceptance = 1 WHERE studentId = ? AND guideId = ?', [studentId, guideId]);
       await query('UPDATE Requests SET acceptance = 2 WHERE studentId = ? AND guideId != ?', [studentId, guideId]);
 
+      await query('UPDATE Guide SET availability = availability - 1 WHERE userId = ?',[guideId],(err)=>{
+        if(err){
+          print(err)
+        }
+      });
+
       // Add or update guideId in the Dissertation table
       const dissertation = await query('SELECT * FROM Dissertations WHERE studentId = ?', [studentId]);
       if (dissertation.length > 0) {
-        await query('UPDATE Dissertations SET guideId = ?, status=? WHERE studentId = ?', [guideId, "started", studentId]);
+        await query('UPDATE Dissertations SET guideId = ?, status=? WHERE studentId = ?', [guideId, "Started", studentId]);
       } else {
         await query('INSERT INTO Dissertations (studentId, guideId) VALUES (?, ?)', [studentId, guideId]);
       }
