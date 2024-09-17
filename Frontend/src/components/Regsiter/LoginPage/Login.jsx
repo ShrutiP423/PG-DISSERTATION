@@ -1,5 +1,5 @@
 import React from 'react';
-import { Form, Input, Button, Checkbox } from 'antd';
+import { Form, Input, Button, Checkbox, message } from 'antd';
 import { LockOutlined, UserOutlined } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom'; // Import useNavigate for navigation
 import axios from 'axios';
@@ -18,11 +18,12 @@ const Login = () => {
   }
   const handleSubmit = async (values) => {
     try {
-
+      console.log(values.password)
       const response = await axios.post('http://localhost:5000/login', {
         username: values.username,
         password: values.password,
       });
+
       console.log(response);
 
       // if (response.status === 200) {
@@ -37,6 +38,7 @@ const Login = () => {
 
       //  login({ username, role, email, token });
       const userData = response.data.user;
+      console.log(userData)
       login(userData); 
       console.log('Login successful with id:', userId);
 
@@ -70,12 +72,13 @@ const Login = () => {
             navigate('/signup/students');
           }
         } catch (error) {
+          message.error(error)
           console.error('Error checking email:', error);
         }
       }
       // }
     } catch (error) {
-
+      message.error([error.message])
       console.error('Authentication error:', error);
     }
   };

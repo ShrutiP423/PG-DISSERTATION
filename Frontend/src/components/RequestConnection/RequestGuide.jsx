@@ -57,9 +57,9 @@ const RequestGuide = () => {
 
 
     const handleRequest = async (e, gid) => {
-        e.preventDefault();
-        console.log("Hello from handle");
-        try {
+             e.preventDefault();
+             console.log("Hello from handle");
+       try {
 
            
           

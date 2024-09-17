@@ -1,0 +1,38 @@
+{
+  "files": {
+    "main.js": "/static/js/bundle.js",
+    "../public/lib/video.mtsimd.wasm": "/../public/lib/video.mtsimd.wasm",
+    "../public/lib/video.simd.wasm": "/../public/lib/video.simd.wasm",
+    "../public/lib/video.mt.wasm": "/../public/lib/video.mt.wasm",
+    "../public/lib/video.decode.wasm": "/../public/lib/video.decode.wasm",
+    "../public/lib/audio.simd.wasm": "/../public/lib/audio.simd.wasm",
+    "../public/lib/audio.encode.wasm": "/../public/lib/audio.encode.wasm",
+    "../public/lib/vb-resource/tf.min.js": "/../public/lib/vb-resource/tf.min.js",
+    "../public/lib/vb-resource/dualModel.bin": "/../public/lib/vb-resource/dualModel.bin",
+    "../public/lib/js_media.min.js": "/../public/lib/js_media.min.js",
+    "../public/lib/video_share_mtsimd.min.js": "/../public/lib/video_share_mtsimd.min.js",
+    "../public/lib/video_mtsimd.min.js": "/../public/lib/video_mtsimd.min.js",
+    "../public/lib/video_m.min.js": "/../public/lib/video_m.min.js",
+    "../public/lib/sharing_mtsimd.min.js": "/../public/lib/sharing_mtsimd.min.js",
+    "../public/lib/sharing_m.min.js": "/../public/lib/sharing_m.min.js",
+    "../public/lib/video_simd.min.js": "/../public/lib/video_simd.min.js",
+    "../public/lib/video_s.min.js": "/../public/lib/video_s.min.js",
+    "../public/lib/sharing_simd.min.js": "/../public/lib/sharing_simd.min.js",
+    "../public/lib/sharing_s.min.js": "/../public/lib/sharing_s.min.js",
+    "../public/lib/websipclient.min.js": "/../public/lib/websipclient.min.js",
+    "../public/lib/audio_simd.min.js": "/../public/lib/audio_simd.min.js",
+    "../public/lib/js_audio_process.min.js": "/../public/lib/js_audio_process.min.js",
+    "../public/lib/js_audio_worklet_simd.min.js": "/../public/lib/js_audio_worklet_simd.min.js",
+    "../public/lib/js_audio_worklet_process.min.js": "/../public/lib/js_audio_worklet_process.min.js",
+    "../public/lib/js_audio_level_worklet_process.min.js": "/../public/lib/js_audio_level_worklet_process.min.js",
+    "../public/lib/js_audio_worklet.min.js": "/../public/lib/js_audio_worklet.min.js",
+    "../public/lib/js_sharing_audio_worklet.min.js": "/../public/lib/js_sharing_audio_worklet.min.js",
+    "../public/lib/vb-resource/vbPreload.js": "/../public/lib/vb-resource/vbPreload.js",
+    "../public/lib/vb-resource/vbPreloadWorker.js": "/../public/lib/vb-resource/vbPreloadWorker.js",
+    "index.html": "/index.html",
+    "bundle.js.map": "/static/js/bundle.js.map"
+  },
+  "entrypoints": [
+    "static/js/bundle.js"
+  ]
+}

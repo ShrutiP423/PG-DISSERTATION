@@ -27,11 +27,13 @@ function AllotTask() {
       [name]: value
     });
   };
+
   const today = new Date();
   const location = useLocation();
   const receivedData = location.state;
   const [sendSuccess, setSendSuccess] = useState(false);
   const [sendError, setSendError] = useState(false);
+  
   const onSubmitForm = async (e) => {
     e.preventDefault();
     try {

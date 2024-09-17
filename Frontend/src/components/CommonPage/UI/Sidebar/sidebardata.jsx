@@ -2,7 +2,7 @@
 import * as FaIcons from 'react-icons/fa'
 import { SiGoogleforms } from "react-icons/si";
 import { FaLaptopFile } from "react-icons/fa6";
-import {  IoMdMenu, IoMdClose, IoMdCalendar, IoMdBook, IoIosArrowDropright, IoIosArrowDropleftCircle, IoIosChatbubbles, IoIosPodium, IoIosStats, IoIosAdd, IoIosAddCircle, IoIosAddCircleOutline, IoMdAddCircleOutline, IoMdAddCircle } from "react-icons/io";
+import {  IoMdMenu, IoMdClose, IoMdCalendar, IoMdBook, IoIosArrowDropright, IoIosArrowDropleftCircle, IoIosChatbubbles, IoIosPodium, IoIosStats, IoIosAdd, IoIosAddCircle, IoIosAddCircleOutline, IoMdAddCircleOutline, IoMdAddCircle, IoMdPeople } from "react-icons/io";
 import { MdDashboard } from 'react-icons/md'
 const userId=localStorage.getItem('userId')
 export const sidebardata = [
@@ -10,10 +10,11 @@ export const sidebardata = [
   { path: "", text: "Dashboard", icon: <MdDashboard /> },
   { path: "submissions", text: "Submissions", icon: <IoMdBook /> },
   {
-    path: 'chatroom', text: "Chat", icon: <IoIosChatbubbles />
+    path: 'chats', text: "Chat", icon: <IoIosChatbubbles />
   },
   { path: "progress", text: "Progress", icon: <IoIosStats /> },
-  { path: "schedule", text: "Schedule", icon: <IoMdCalendar /> }
+  { path: "schedule", text: "Schedule", icon: <IoMdCalendar /> },
+  { path: "meetings", text: "Meetings", icon: <IoMdPeople /> }
 ];
 
 

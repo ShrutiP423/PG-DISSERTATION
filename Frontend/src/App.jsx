@@ -17,8 +17,8 @@ import StudentDashBoard from "./components/Student/StudentDashBoard";
 import WebTeamMain from "./components/WebTeam/WebTeamMain";
 // import Form from "./components/CommonPage/pages/ResearchWorkForm/Form";
 import Experts from "./components/PastWork/Experts";
+import Template from "./components/Template/Template";
 import StudentSignUp from "./components/Regsiter/SignupPage/StudentSignUp";
-import ReferenceBooks from "./components/LandingPage/ReferenceBooks/ReferenceBooks";
 import ReferenceBookPage from "./components/LandingPage/ReferenceBooks/ReferenceBookPage";
 import 'bootstrap/dist/css/bootstrap.min.css';
 import Template from "./components/LandingPage/Templates/template";
@@ -27,7 +27,7 @@ import RequestForm from "./components/RequestConnection/RequestForm"
 
 const App = () => {
   const [user, setUser] = useState();
-  const { authenticated, userRole, useremail, userid } = useAuth();
+  const { authenticated, userRole, useremail, userId } = useAuth();
   return (
     <Router>
       <Navbar />
@@ -92,7 +92,7 @@ const App = () => {
 
         {/* <Route exact path="/chatroom" element={<ChatRoom />}></Route> */}
 
-        <Route exact path="/referenceBooks" element={<ReferenceBooks />}></Route>
+        <Route exact path="/referenceBooks" element={<ReferenceBookPage />}></Route>
         <Route exact path="/webteam" element={<WebTeamMain />} ></Route>
         {/* <Route exact path="/requestguidepage" element={<RequestGuide />} ></Route> */}
         {/* <Route exact path="/rdfActions/viewrdf/:studentId" element={<ViewRDF />} ></Route>

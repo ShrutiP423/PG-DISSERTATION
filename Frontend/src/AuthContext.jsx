@@ -26,6 +26,7 @@ export const AuthProvider = ({ children }) => {
     setUseremail(null);
     setUserid(null);
     localStorage.removeItem('userId'); // Remove userId from localStorage
+    console.log('User logged out with id:', userData.userId);
   };
 
   return (

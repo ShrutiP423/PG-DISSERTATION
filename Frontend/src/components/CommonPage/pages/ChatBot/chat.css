@@ -1,0 +1,238 @@
+.chatbox-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #3a3a3aee;
+    /* border: 1px solid rgb(255, 255, 255); */
+    height: 75vh;
+    width: 70%;
+    margin-left: 2rem;
+    /* box-shadow: -1px -1px 7px  var(--secondary-color-2); */
+    margin-bottom: 1rem;
+}
+
+.common-pg-main-chat-container{
+    display: flex;
+    justify-content: center;
+    align-content: center;
+    justify-items: center;
+    border-radius: 10rem;
+}
+
+.chatbox-header {
+    width: 100%;
+    padding: 10px;
+    display: flex;
+    background: var(--surface-color-1);
+}
+
+.receiver-name {
+    color: #d3d3d3;
+    font-weight: bold;
+}
+
+.chatbox-messages {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    /* border: 1px solid #000; */
+    padding: 1rem;
+    overflow-y: scroll;
+    background: rgb(31, 31, 31);
+}
+
+.timestamp {
+    background-color: #505050;
+    padding: 5px;
+    border-radius: 5px;
+    color: #dcdcdc;
+    text-align: center;
+    font-size: 12px;
+    margin: 0 auto;
+}
+
+.message-sent, .message-received {
+    display: flex;
+    margin: 5px 0;
+}
+
+.message-sent {
+    justify-content: flex-end;
+}
+
+.message-received {
+    justify-content: flex-start;
+}
+
+.message-content {
+    max-width: 60%;
+    padding: 10px;
+    border-radius: 5px;
+    color: #fff;
+    
+}
+
+.message-content.sent {
+    background-color: #363636e8;
+    border-bottom: 2px solid #000;
+}
+
+.message-content.received {
+    background-color: var(--secondary-color-3);
+}
+
+.message-text {
+    margin-right: 5px;
+}
+
+.message-time {
+    font-size: 10px;
+    color: #a0a0a0;
+    align-self: flex-end;
+}
+
+.no-messages {
+    color: #ccc;
+}
+
+.chatbox-input {
+    background: var(--surface-color-1);
+    padding: .5rem;
+    font-size: small;
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+}
+
+.chat-input-field {
+    width: 80%;
+    padding: .5rem !important;
+    font: small;
+    /* padding: 10px; */
+    border-radius: 5px;
+    background-color: #666666b7;
+    color: #fff;
+    border: none;
+    outline: none;
+    margin-right: .5rem;
+}
+
+.chat-input-form{
+    width: 100%;
+}
+
+.chat-send-button {
+    background: var(--background-color);
+    border: none;
+    border-radius: 5px;
+    /* padding: 10px 20px; */
+    color: #fff;
+    width: fit-content;
+    height: fit-content;
+    font-size: small;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.send-button:hover {
+    background-color: #00bfff;
+}
+
+/* Container styles */
+.sidebar-container {
+    width: 100%;
+    background-color: #353535;
+    height: 100%;
+}
+
+/* Common styles for each sidebar item */
+.sidebar-item {
+    display: flex;
+    background-color: #353535;
+    padding: 12px;
+    height: 80px;
+    cursor: pointer;
+    align-items: center;
+    border-bottom: 2px solid #4f4f4f;
+    transition: background-color 0.2s ease-in-out;
+}
+
+/* Hover effect for sidebar items */
+.sidebar-item:hover {
+    background-color: #494949;
+}
+
+/* Link text styles */
+.sidebar-item span {
+    color: white;
+    font-size: 16px;
+}
+
+/* Container styles */
+.contacts-container {
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto; /* Enable scrolling if content exceeds container height */
+}
+
+/* Individual contact item styles */
+.contact-item {
+    display: flex;
+    background-color: #353535;
+    padding: 12px;
+    align-items: center;
+    cursor: pointer;
+    align-self: center;
+    width: 50rem;
+    border-bottom: 2px solid #4f4f4f;
+    transition: background-color 0.2s ease-in-out;
+}
+
+/* Hover effect for contact items */
+.contact-item:hover {
+    background-color: #494949;
+}
+
+/* Avatar (image) styles */
+.contact-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 20px;
+    max-height: 50px;
+}
+
+/* Contact info container styles */
+.contact-info {
+    display: flex;
+    flex-grow: 1;
+    align-items: center;
+    padding-left: 10px;
+    color: white;
+}
+
+/* Contact header styles (name and number) */
+.contact-header {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+/* Name text styles */
+.contact-header h1 {
+    font-size: 16px;
+    margin: 0;
+}
+
+/* Contact number text styles */
+.contact-number {
+    font-size: normal;
+    color: #00bfff; /* You can adjust the color as needed */
+}

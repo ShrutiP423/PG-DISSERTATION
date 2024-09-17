@@ -77,7 +77,7 @@ const ReferenceBooks = () => {
         </div>
         <div style={{alignSelf: 'flex-end', width: '100%'}}>
           
-            <Link to="/" className='faqs-more-faqs'>View More</Link>
+            <Link to="/referenceBooks" className='faqs-more-faqs'>View More</Link>
         </div>
       </div>
     </div>

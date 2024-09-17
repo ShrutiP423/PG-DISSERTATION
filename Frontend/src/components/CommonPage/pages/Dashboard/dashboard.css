@@ -19,6 +19,14 @@
     padding: 1%;
 }
 
+.common-pg-dashboard-nav li.active {
+    color: var(--secondary-color-1);
+}
+
+.breadcrumb-item::before {
+    color: var(--text-color-white) !important;
+}
+
 .common-pg-project-div {
     display: flex;
     flex-direction: column;

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { FaEdit, FaMinusCircle, FaPlus } from 'react-icons/fa';
-import { Link, useParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../../../../AuthContext';
 import axios from 'axios';
 
@@ -12,15 +12,17 @@ const getPriorityColor = (priority) => {
             return 'orange';
         case 'Low':
             return 'yellow';
+        default:
+            return 'grey';
     }
-}
+};
 
 const SubmitFor = () => {
     const [tasks, setTasks] = useState([]);
-    const [submission, setSubmissions] = useState([]);
-    const { userId } = useAuth()
+    const [submissions, setSubmissions] = useState({});
+    const [loading, setLoading] = useState(true);
+    const { userId } = useAuth();
 
-    //Fetch tasks details
     useEffect(() => {
         const fetchTasks = async () => {
             try {
@@ -28,45 +30,43 @@ const SubmitFor = () => {
                 const tasksData = taskResponse.data;
                 setTasks(tasksData);
 
-                const submissionPromises = tasksData.map(async (submission) => {
-                    try {
-                       const submissionResponse = await axios.get(`http://localhost:5000/submissions/${submission.submissionId}`);
-                       console.log("Diss.stuId", submission.submissionId);
-                       console.log("student", submissionResponse.data);
-     
-                       return { submissionId: submission.submissionId, data: submissionResponse.data };
-                    } catch (error) {
-                       if (error.response && error.response.status === 404) {
-                          console.log(`Student not found for studentId: ${submission.submissionId}`);
-                          return { studentId: submission.submissionId, data: [] };
-                       } else {
-                          console.error(`Error fetching student for studentId: ${submission.studentId}`, error);
-                          return { studentId: dissertation.studentId, data: [] };
-                       }
+                // Fetch submissions for tasks with submissionId
+                const submissionPromises = tasksData.map(async (task) => {
+                    if (task.submissionId) {
+                        try {
+                            const subResponse = await axios.get(`http://localhost:5000/submissions/${task.submissionId}`);
+                            return { taskId: task.taskId, data: subResponse.data };
+                        } catch (error) {
+                            if (error.response && error.response.status === 404) {
+                                console.log(`Submission not found for submissionId: ${task.submissionId}`);
+                            } else {
+                                console.error(`Error fetching submission for submissionId: ${task.submissionId}`, error);
+                            }
+                            return { taskId: task.taskId, data: {} };
+                        }
                     }
-                 });
-     
-                 const submissionResults = await Promise.all(submissionPromises);
-                 const submissionData = submissionResults.reduce((acc, result) => {
-                    acc[result.submissionId] = result.data || [];
+                    return { taskId: task.taskId, data: {} };
+                });
+
+                const submissionResults = await Promise.all(submissionPromises);
+                const submissionData = submissionResults.reduce((acc, result) => {
+                    acc[result.taskId] = result.data || {};
                     return acc;
-     
-                 }, {});
-                 setSubmissions(submissionData)
+                }, {});
+                setSubmissions(submissionData);
+                setLoading(false);
             } catch (error) {
                 console.error('Error fetching tasks:', error);
+                setLoading(false);
             }
         };
 
         fetchTasks();
     }, [userId]);
 
-
-    if (!tasks) {
+    if (loading) {
         return <div className="common-pg-contents"><p>Loading...</p></div>;
     }
-
-
 
     return (
         <div className='common-pg-contents'>
@@ -90,42 +90,48 @@ const SubmitFor = () => {
                             </tr>
                         </thead>
                         <tbody>
-                            {tasks && tasks.map((task) => (
-                                <tr key={task.taskId}>
-                                    <td>{task.taskName}</td>
-                                    <td><p>{task.description}</p></td>
-                                    <td>{new Date(task.endDate).toLocaleDateString('en-US', {
-                                        day: 'numeric',
-                                        month: 'long',
-                                        year: 'numeric',
-                                        hour: 'numeric',
-                                        minute: 'numeric'
-                                    })}</td>
-                                    <td>
-                                        {task.submissionId ? (
-                                            submission.status === 'Pending' ? (
-                                                <span>Last submission not checked</span>
+                            {tasks.map((task) => {
+                                const submission = submissions[task.taskId];
+                                const submissionStatus = submission.status || 'Unknown';
+
+                                return (
+                                    <tr key={task.taskId}>
+                                        <td>{task.taskName}</td>
+                                        <td><p>{task.description}</p></td>
+                                        <td>{new Date(task.endDate).toLocaleDateString('en-US', {
+                                            day: 'numeric',
+                                            month: 'long',
+                                            year: 'numeric',
+                                            hour: 'numeric',
+                                            minute: 'numeric'
+                                        })}</td>
+                                        <td>
+                                            {Array.isArray(submissions[task.taskId]) && submissions[task.taskId].length > 0 ? (
+                                                submissions[task.taskId].map((sub, index) => (
+                                                    sub.status == 'Pending' ? (
+                                                        <span key={index}>Last submission not checked</span>
+                                                    ) : (
+                                                        task.status !== 'Approved' ? (
+                                                            <span key={index}><Link to={`${task.taskId}/add-work`}><FaPlus /></Link></span>
+                                                        ) : (
+                                                            <span key={index}>Approved</span>
+                                                        )
+                                                    )
+                                                ))
                                             ) : (
-                                                task.status !== 'Approved' ? (
-                                                    <span><Link to={`${task.taskId}/add-work`}><FaPlus /></Link></span>
-                                                ) : (
-                                                    <span>Approved</span>
-                                                )
-                                            )
-                                        ) : (
-                                            <Link to={`${task.taskId}/add-work`}><FaPlus /></Link>
-                                        )}
-                                    </td>
+                                                <Link to={`${task.taskId}/add-work`}><FaPlus /></Link>
+                                            )}
+                                        </td>
 
-
-                                    <td>{task.submissionId ? 'Submitted' : 'Pending'}</td>
-                                </tr>
-                            ))}
+                                        <td>{task.submissionId ? 'Submitted' : 'Pending'}</td>
+                                    </tr>
+                                );
+                            })}
                         </tbody>
-
                     </table>
                 </div>
-            </div></div>
+            </div>
+        </div>
     );
 };
 

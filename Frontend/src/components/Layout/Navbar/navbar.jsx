@@ -1,14 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import './navbar.css';
 import axios from 'axios';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../../../AuthContext';
 import ThesisHub_logo from '../../../assests/T.png'
 import { Cloudinary } from '@cloudinary/url-gen';
 import { auto } from '@cloudinary/url-gen/actions/resize';
 import { autoGravity } from '@cloudinary/url-gen/qualifiers/gravity';
 import { AdvancedImage } from '@cloudinary/react'
-import {byRadius} from "@cloudinary/url-gen/actions/roundCorners";
+import { byRadius } from "@cloudinary/url-gen/actions/roundCorners";
 
 const Navbar = () => {
     const { authenticated, userRole, login, logout, useremail, token, userId } = useAuth();
@@ -20,6 +20,7 @@ const Navbar = () => {
     const [unreadCount, setUnreadCount] = useState(0);
     const [notification, setNotification] = useState(null);
     const [read, setRead] = useState();
+    const navigate = useNavigate();
 
     // const fetchNotifications = async () => {
     //     try {
@@ -131,15 +132,17 @@ const Navbar = () => {
         try {
             // Call logout API here using Axios
             const response = await axios.post(
-                'http://localhost:8080/api/auth/logout',
+                'http://localhost:5000/logout',
 
             );
 
             if (response.status === 200) {
                 // Log()out successful
+                navigate('/');
                 logout();
             } else {
                 // Handle logout error
+                message.error('Logout failed')
                 console.error('Logout failed:', response.statusText);
                 // Optionally, you can display an error message to the user
             }
@@ -248,31 +251,31 @@ const Navbar = () => {
                     </div>}
                     {userId ? (
                         <div id="navbar_profile_account" className="navbar_profile_child">
-                        <div id="navbar_account_icon" className="navbar_profile_child_title" onMouseEnter={handleProfileHover} onMouseLeave={handleProfileMouseLeave} >
-                            <AdvancedImage cldImg={img} id="navbar-profile"/>
+                            <div id="navbar_account_icon" className="navbar_profile_child_title" onMouseEnter={handleProfileHover} onMouseLeave={handleProfileMouseLeave} >
+                                <AdvancedImage cldImg={img} id="navbar-profile" />
+                            </div>
+                            <div id="navbar_account_dropdown" className={`${accountDropdownVisible ? 'visible_dropdown' : 'hide_dropdown'}`}>
+                                <Link to="/profile" id="navbar_account_dropdown_profile" className="dropList">Profile</Link>
+                                <Link to="/mentorprofile" id="navbar_account_dropdown_dashboard" className="dropList">Dashboard</Link>
+                                <span onClick={handleLogout} id="navbar_account_dropdown_logout" className="dropList">Logout</span>
+                            </div>
                         </div>
-                        <div id="navbar_account_dropdown" className={`${accountDropdownVisible ? 'visible_dropdown' : 'hide_dropdown'}`}>
-                            <Link to="/profile" id="navbar_account_dropdown_profile" className="dropList">Profile</Link>
-                            <Link to="/mentorprofile" id="navbar_account_dropdown_dashboard" className="dropList">Dashboard</Link>
-                            <span onClick={handleLogout} id="navbar_account_dropdown_logout" className="dropList">Logout</span>
-                        </div>
-                    </div>
-                    ):(
+                    ) : (
                         <div id="navbar_profile_account" className="navbar_profile_child">
-                        <div id="navbar_account_icon" className="navbar_profile_child_title" onMouseEnter={handleProfileHover} onMouseLeave={handleProfileMouseLeave} >
-                            <span className="material-symbols-rounded navbar_profile_icons"> person </span>
-                            <span className="navbar_profile_name">Profile</span>
+                            <div id="navbar_account_icon" className="navbar_profile_child_title" onMouseEnter={handleProfileHover} onMouseLeave={handleProfileMouseLeave} >
+                                <span className="material-symbols-rounded navbar_profile_icons"> person </span>
+                                <span className="navbar_profile_name">Profile</span>
+                            </div>
+                            <div id="navbar_account_dropdown" className={`${accountDropdownVisible ? 'visible_dropdown' : 'hide_dropdown'}`}>
+                                <Link to="/login" id="navbar_account_dropdown_login" className="dropList">LOGIN</Link>
+                                <Link to="/signup" id="navbar_account_dropdown_signup" className="dropList">SIGNUP</Link>
+                                <Link to="/mentorprofile" id="navbar_account_dropdown_dashboard" className="dropList">Dashboard</Link>
+                                <span onClick={handleLogout} id="navbar_account_dropdown_logout" className="dropList">Logout</span>
+                            </div>
                         </div>
-                        <div id="navbar_account_dropdown" className={`${accountDropdownVisible ? 'visible_dropdown' : 'hide_dropdown'}`}>
-                            <Link to="/login" id="navbar_account_dropdown_login" className="dropList">LOGIN</Link>
-                            <Link to="/signup" id="navbar_account_dropdown_signup" className="dropList">SIGNUP</Link>
-                            <Link to="/mentorprofile" id="navbar_account_dropdown_dashboard" className="dropList">Dashboard</Link>
-                            <span onClick={handleLogout} id="navbar_account_dropdown_logout" className="dropList">Logout</span>
-                        </div>
-                    </div>
                     )}
-                    
-                    
+
+
                 </section>
             </nav>
         </header>
