@@ -917,8 +917,8 @@ exports.addDissertation = async (req, res) => {
   const { studentName, topic, description } = req.body;
   const { userId } = req.params;
   try {
-    const sql = 'INSERT INTO Dissertations (studentId, sname, topic, description, startDate, endDate) VALUES (?,?,?,?,?,?)';
-    pool.query(sql, [userId, studentName, topic, description], (err, result) => {
+    const sql = 'INSERT INTO Dissertations (studentId, topic, description) VALUES (?,?,?)';
+    pool.query(sql, [userId, topic, description], (err, result) => {
 
       if (err) {
         console.error('Error inserting Task data: ', err);
@@ -972,7 +972,7 @@ exports.getDissertationByStudentId = async (req, res) => {
 exports.addRequest = async(req,res)=>{
   const { studentId, guideId} = req.params;
   try {
-    const sql = 'INSERT INTO Dissertations (studentId, guideId) VALUES (?,?)';
+    const sql = 'INSERT INTO Requests (studentId, guideId) VALUES (?,?)';
     pool.query(sql, [ studentId, guideId], (err, result) => {
 
       if (err) {
