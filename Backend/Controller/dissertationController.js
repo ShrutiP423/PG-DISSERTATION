@@ -917,8 +917,8 @@ exports.schedule = (req, res) => {
         return;
       }
 
-      console.log('Notes:', notesResult);
-      console.log('Events:', eventsResult);
+      // console.log('Notes:', notesResult);
+      // console.log('Events:', eventsResult);
 
       res.status(200).json({
         notes: notesResult,
@@ -1118,7 +1118,7 @@ exports.addEvent = (req, res) => {
 
 exports.updateEvent = (req, res) => {
   const { userId, eventId } = req.params;
-  const { event, from, to, description, notify } = req.body;
+  const { event, from, to, description, notify, outcome } = req.body;
 
   let sql = 'UPDATE Events SET ';
   const params = [];
@@ -1147,6 +1147,10 @@ exports.updateEvent = (req, res) => {
     updateFields.push('notify = ?');
     params.push(notify);
   }
+  if (outcome !== undefined) {
+    updateFields.push('outcome = ?');
+    params.push(outcome);
+  }
 
   // Check if there are fields to update
   if (updateFields.length === 0) {
@@ -1157,7 +1161,6 @@ exports.updateEvent = (req, res) => {
   // Join the fields with commas and complete the SQL query
   sql += updateFields.join(', ') + ' WHERE eventId = ? AND userId = ?';
   params.push(eventId, userId);
-  console.log(sql)
   pool.query(sql, params, (err, result) => {
     if (err) {
       console.error('Error updating note:', err);
