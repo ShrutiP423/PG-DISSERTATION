@@ -21,7 +21,7 @@ import Template from "./components/Template/Template";
 import StudentSignUp from "./components/Regsiter/SignupPage/StudentSignUp";
 import ReferenceBookPage from "./components/LandingPage/ReferenceBooks/ReferenceBookPage";
 import 'bootstrap/dist/css/bootstrap.min.css';
-import Template from "./components/LandingPage/Templates/template";
+// import Template from "./components/LandingPage/Templates/template";
 import RequestForm from "./components/RequestConnection/RequestForm"
 
 
