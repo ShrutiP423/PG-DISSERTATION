@@ -46,8 +46,8 @@ import { useAuth } from '../../AuthContext';
 import {useParams} from 'react-router-dom';
 const PastStudentData = () => {
     const [guides,setGuides]=useState(null);
-    const [loading, setLoading] = useState(true);
-    const {useremail}=useAuth();
+    const [loading, setLoading] = useState(false);
+    const {userId}=useAuth();
     useEffect(()=>{
         const fetchData=async()=>{
             setLoading(true)

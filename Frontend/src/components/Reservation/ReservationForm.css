@@ -1,0 +1,68 @@
+/* ReservationForm.css */
+.reservation_form {
+    width: 70%;
+    color: var(--primary-color);
+    font-family: 'Open Sans', sans-serif;
+    margin: 4.2em auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.reservation_form h2 {
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.reservation_form_main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.reservation_form_form {
+    width: 70%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 1px 1px 3px rgb(107, 107, 107);
+    padding: 1.2rem;
+    border: 1px solid rgb(172, 172, 172);
+    margin: 1rem 3rem 1rem 5rem;
+    align-items: center;
+}
+
+.reservation_form_form .form-control {
+    margin-bottom: 10px;
+    padding: 10px;
+    border: 1px solid var(--primary-color);
+    border-radius: 5px;
+}
+
+.reservation_form_button {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.reservation_form_button .back,
+.reservation_form_button .submit {
+    background: var(--secondary-color-1);
+    min-width: 10%;
+    box-shadow: 1px 1px 5px black;
+    border: none;
+    width: 200px;
+    padding: 10px;
+    color: var(--text-color-black);
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+}
+
+.reservation_form_button .back {
+    margin-right: 30px;
+}
+
+.reservation_form_button .submit:hover,
+.reservation_form_button .back:hover {
+    background: radial-gradient(var(--secondary-color-2), var(--secondary-color-1));
+    color: var(--text-color-black);
+}

@@ -580,7 +580,7 @@ exports.getUser = async (req, res) => {
   try {
     let result;
     if (userId.startsWith('g')) {
-      const sql = 'SELECT * FROM Guide where userId=?';
+      const sql = `SELECT * FROM User u INNER JOIN Guide g ON u.userId = g.userId WHERE u.userId = ?`;
       pool.query(sql, [userId], (err, result) => {
         if (err) {
           console.log('Error getting Guide by id', err);
@@ -590,7 +590,7 @@ exports.getUser = async (req, res) => {
         res.json(result);
       });
     } else if (userId.startsWith('s')) {
-      const sql = 'SELECT * FROM Student where userId=?';
+      const sql = `SELECT * FROM User u INNER JOIN Student s ON u.userId = s.userId WHERE u.userId = ?`;
       pool.query(sql, [userId], (err, result) => {
         if (err) {
           console.log('Error getting student by id', err);
@@ -610,10 +610,7 @@ exports.getUser = async (req, res) => {
 
 exports.getGuides = (req, res) => {
   try {
-    console.log('hello')
-    const sql = 'SELECT * FROM Guide';
-    console.log(sql)
-    console.log('how')
+    const sql = `SELECT * FROM User u INNER JOIN Guide g ON u.userId = g.userId WHERE u.userId = ?`;
     pool.query(sql, (err, result) => {
       if (err) {
         console.error('Error getting guide data ', err);
@@ -632,7 +629,7 @@ exports.getGuides = (req, res) => {
 
 exports.getStudents = (req, res) => {
   try {
-    const sql = 'SELECT * FROM Student';
+    const sql = `SELECT * FROM User u INNER JOIN Student s ON u.userId = s.userId `;
     pool.query(sql, (err, result) => {
       if (err) {
         console.error('Error getting student data ', err);
@@ -650,7 +647,7 @@ exports.getStudents = (req, res) => {
 exports.getGuideById = (req, res) => {
   try {
     const { userId } = req.params;
-    const sql = 'SELECT * FROM Guide where userId=?';
+    const sql = `SELECT * FROM User u INNER JOIN Guide g ON u.userId = g.userId WHERE u.userId = ?`;
     pool.query(sql, [userId], (err, result) => {
       if (err) {
         console.log('Error getting Guide by id', err);
@@ -665,13 +662,13 @@ exports.getGuideById = (req, res) => {
   }
 }
 
-exports.getStudentById = (req, res) => {
+exports.getGuideByBranch = (req, res) => {
   try {
-    const { userId } = req.params;
-    const sql = 'SELECT * FROM Student where userId=?';
-    pool.query(sql, [userId], (err, result) => {
+    const { branch } = req.params;
+    const sql = `SELECT * FROM User u INNER JOIN Guide g ON u.userId = g.userId WHERE u.departmentId = ?`;
+    pool.query(sql, [branch], (err, result) => {
       if (err) {
-        console.log('Error getting student by id', err);
+        console.log('Error getting Guide by branch', err);
         res.status(500).send('Server error');
         return;
       }
@@ -682,6 +679,26 @@ exports.getStudentById = (req, res) => {
     res.status(500).send('Error');
   }
 }
+
+exports.getStudentById =async (req, res) => {
+  const { userId } = req.params;
+
+  try {
+    const sql = `SELECT * FROM User u INNER JOIN Student s ON u.userId = s.userId WHERE u.userId = ?`;
+   
+    pool.query(sql, [userId], (err, result) => {
+      if (err) {
+        console.log('Error getting Student by id', err);
+        res.status(500).send('Server error');
+        return;
+      }
+      res.json(result);
+    });
+  } catch (error) {
+    console.error('Error fetching student information:', error);
+    res.status(500).json({ error: 'Internal Server Error' });
+  }
+};
 
 exports.getGuideByCollege = async (req, res) => {
   try {
@@ -1232,29 +1249,12 @@ exports.getRequestByGuideId = (req, res) => {
   }
 }
 
-exports.getDissertationByStudentId = (req, res) => {
-  try {
-    const { studentId } = req.params;
-    const sql = 'SELECT * FROM Dissertations where studentId=?';
-    pool.query(sql, [studentId], (err, result) => {
-      if (err) {
-        console.log('Error getting Dissertation by studentid', err);
-        res.status(500).send('Server error');
-        return;
-      }
-      res.json(result);
-    });
-  } catch (error) {
-    console.error('Error ', error);
-    res.status(500).send('Error');
-  }
-}
 
 exports.getDissertationByGuideId = (req, res) => {
   try {
-    const { guideId } = req.params;
+    const { userId } = req.params;
     const sql = 'SELECT * FROM Dissertations where guideId=?';
-    pool.query(sql, [guideId], (err, result) => {
+    pool.query(sql, [userId], (err, result) => {
       if (err) {
         console.log('Error getting Dissertation by guideId', err);
         res.status(500).send('Server error');
@@ -1272,10 +1272,15 @@ exports.updateRequestDecision = async (req, res) => {
   const { decision } = req.body;
 
   try {
+    // Start a transaction
+    await query('START TRANSACTION');
+
     // Check if the request exists
     const request = await query('SELECT * FROM Requests WHERE studentId = ? AND guideId = ?', [studentId, guideId]);
 
     if (request.length === 0) {
+      // Rollback transaction if request not found
+      await query('ROLLBACK');
       return res.status(404).json({ error: 'Request not found' });
     }
 
@@ -1284,33 +1289,50 @@ exports.updateRequestDecision = async (req, res) => {
       await query('UPDATE Requests SET acceptance = 1 WHERE studentId = ? AND guideId = ?', [studentId, guideId]);
       await query('UPDATE Requests SET acceptance = 2 WHERE studentId = ? AND guideId != ?', [studentId, guideId]);
 
-      await query('UPDATE Guide SET availability = availability - 1 WHERE userId = ?',[guideId],(err)=>{
-        if(err){
-          print(err)
-        }
-      });
+      // Update guide availability
+      const result = await query('UPDATE Guide SET availability = availability - 1 WHERE userId = ?', [guideId]);
+      if (result.affectedRows === 0) {
+        await query('ROLLBACK');
+        return res.status(500).json({ error: 'Failed to update guide availability' });
+      }
 
       // Add or update guideId in the Dissertation table
       const dissertation = await query('SELECT * FROM Dissertations WHERE studentId = ?', [studentId]);
       if (dissertation.length > 0) {
-        await query('UPDATE Dissertations SET guideId = ?, status=? WHERE studentId = ?', [guideId, "Started", studentId]);
+        const updateResult = await query('UPDATE Dissertations SET guideId = ?, status = ? WHERE studentId = ?', [guideId, "started", studentId]);
+        if (updateResult.affectedRows === 0) {
+          await query('ROLLBACK');
+          return res.status(500).json({ error: 'Failed to update dissertation' });
+        }
       } else {
-        await query('INSERT INTO Dissertations (studentId, guideId) VALUES (?, ?)', [studentId, guideId]);
+        const insertResult = await query('INSERT INTO Dissertations (studentId, guideId) VALUES (?, ?)', [studentId, guideId]);
+        if (insertResult.affectedRows === 0) {
+          await query('ROLLBACK');
+          return res.status(500).json({ error: 'Failed to insert dissertation' });
+        }
       }
 
-      return res.json({ message: 'Request accepted and other requests rejected' });
+      // Commit the transaction if all queries succeed
+      await query('COMMIT');
+      return res.json({ message: 'Request accepted, other requests rejected, and guide availability updated' });
 
     } else if (decision === 2) {
       // Reject the request
       await query('UPDATE Requests SET acceptance = 2 WHERE studentId = ? AND guideId = ?', [studentId, guideId]);
 
+      // Commit the transaction
+      await query('COMMIT');
       return res.json({ message: 'Request rejected' });
 
     } else {
+      // Rollback transaction for invalid decision
+      await query('ROLLBACK');
       return res.status(400).json({ error: 'Invalid decision' });
     }
 
   } catch (error) {
+    // Rollback transaction in case of an error
+    await query('ROLLBACK');
     console.error('Error updating request:', error);
     return res.status(500).json({ error: 'An error occurred while updating the request' });
   }
@@ -1389,6 +1411,36 @@ exports.editTask = async (req, res) => {
     console.log("Error! ", error)
     res.status(500).send('Error!')
   }
+};
+
+exports.deleteTask = async (req, res) => {
+    const {  taskId } = req.params;
+
+    try {
+        // Check if the task exists for the given student
+        
+        const task =  pool.query('SELECT * FROM Tasks WHERE  taskId = ?', [ taskId]);
+        console.log(task)
+        if (task.length === 0) {
+            return res.status(404).json({ error: 'Task not found' });
+        }
+
+        // Delete the task
+         pool.query('DELETE FROM Tasks WHERE  taskId = ?', [ taskId],(err,result)=>{
+          if (err) {
+            console.error('Error updating task: ', err);
+            res.status(500).send('Server error');
+            return;
+          }
+    
+          // Send the response after both operations are successful
+          res.status(200).send('Submission added and task updated successfully!');
+        });
+
+        } catch (error) {
+        console.error('Error deleting task:', error);
+        res.status(500).json({ error: 'Server error, unable to delete task' });
+    }
 };
 
 
@@ -1687,13 +1739,13 @@ exports.addRequest = async (req, res) => {
   }
 }
 
-exports.addTools = async (req, res) => {
-  const { toolName, description, quantity, available_quantity, location, status } = req.body;
+exports.addTools = async(req,res)=>{
+  const {toolName,	description,	quantity,	location} = req.body;
   const toolId = 'tool' + uniqid();
 
   try {
-    const sql = 'INSERT INTO Tools (toolId,toolName,	description,	quantity,	available_quantity,	location,status) VALUES (?,?,?,?,?,?,?)';
-    pool.query(sql, [toolId, toolName, description, quantity, available_quantity, location, status], (err, result) => {
+    const sql = 'INSERT INTO Tools (toolId , toolName,	description,	quantity,		location) VALUES (?,?,?,?,?)';
+    pool.query(sql, [toolId,toolName,	description,	quantity,		location, ], (err, result) => {
 
       if (err) {
         console.error('Error inserting Task data: ', err);
@@ -1725,15 +1777,15 @@ exports.getTools = async (req, res) => {
   }
 };
 
-exports.reserveTool = async (req, res) => {
-  const { reservationDate, returnDate } = req.body;
-  const { userId, toolId } = req.params;
+exports.reserveTool = async(req,res)=>{
+  const {reservedQuantity,reservationDate,returnDate  } = req.body;
+  const {userId, toolId} = req.params;
   const reservationId = 'reserve' + uniqid();
   const actionDate = new Date();
 
   try {
-    const sql = 'INSERT INTO Reservations (reservationId,userId,toolId,reservationDate,actionDate,returnDate) VALUES (?,?,?,?,?,?)';
-    pool.query(sql, [reservationId, userId, toolId, reservationDate, actionDate, returnDate], (err, result) => {
+    const sql = 'INSERT INTO Reservations (reservationId,userId,toolId,reservedQuantity,reservationDate,actionDate,returnDate) VALUES (?,?,?,?,?,?,?)';
+    pool.query(sql, [reservationId,userId,toolId,reservedQuantity,reservationDate,actionDate,returnDate], (err, result) => {
 
       if (err) {
         console.error('Error inserting reservation data: ', err);
@@ -1766,6 +1818,23 @@ exports.getReservation = async (req, res) => {
   }
 };
 
+exports.getReserveToolsByToolId=async(req,res)=>{
+  try {
+    const { toolId } = req.params;
+    const sql = 'SELECT * FROM Tools where toolId=? ';
+    pool.query(sql,[toolId], (err, result) => {
+      if (err) {
+        console.log('Error getting tools:', err);
+        res.status(500).send('Server error');
+        return;
+      }
+      res.json(result);
+    });
+  } catch (error) {
+    console.error('Error in getTools:', error);
+    res.status(500).send('Error');
+  }
+}
 exports.getReservationById = async (req, res) => {
   try {
     const { reservationId } = req.params;
@@ -1842,3 +1911,20 @@ exports.getTemplateById = async (req, res) => {
   }
 };
 
+exports.getProgress = async (req,res)=>{
+ try{
+   const {userId}= req.params;
+  const sql= 'SELECT SUM(t.maxCredits) AS totalCreditsSum, SUM(s.credits) AS creditsAchievedSum FROM Tasks t JOIN Submissions s ON t.taskId = s.taskId WHERE s.userId = ? AND s.status = "approved"';
+  pool.query(sql,[userId],(err,result)=>{
+    if(err){
+      console.log('Error getting progress',err);
+      res.status(500).send('Server error');
+      return;
+    }
+    res.json(result);
+  });
+ }catch(error){
+  console.error('Error in getting Progress',error);
+  res.status(500).send('Error');
+ }
+};

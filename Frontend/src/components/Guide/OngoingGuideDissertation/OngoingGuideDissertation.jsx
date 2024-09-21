@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import './OngoingGuideDissertation.css';
 import axios from 'axios';
-import { Link , Routes, Route} from 'react-router-dom';
+import { Link, Routes, Route } from 'react-router-dom';
 import { Cloudinary } from '@cloudinary/url-gen';
 import { auto } from '@cloudinary/url-gen/actions/resize';
 import { autoGravity } from '@cloudinary/url-gen/qualifiers/gravity';
@@ -22,7 +22,7 @@ const OngoingGuideDissertation = () => {
       const fetchData = async () => {
          setLoading(true);
          try {
-            const response = await axios.get(`http://localhost:5000/dissertation/guideId/${userId}`);
+            const response = await axios.get(`http://localhost:5000/guideId/${userId}/dissertations`);
             const fetchedDissertations = response.data.filter(dissertation => (dissertation.status).toUpperCase() !== 'COMPLETED') || [];
             setDissertations(fetchedDissertations);
             console.log("Dissertations", dissertation);
@@ -30,9 +30,9 @@ const OngoingGuideDissertation = () => {
             const studentPromises = fetchedDissertations.map(async (dissertation) => {
                try {
                   const studentResponse = await axios.get(`http://localhost:5000/${dissertation.studentId}/student`);
-                  console.log("Diss.stuId", dissertation.studentId);
-                  console.log("student", studentResponse.data);
-
+                  /* console.log("Diss.stuId", dissertation.studentId);
+                   console.log("student", studentResponse.data);
+                  */
                   const studentData = studentResponse.data[0];
                   const imageId = studentData?.image || '';
 
@@ -65,8 +65,6 @@ const OngoingGuideDissertation = () => {
       };
       fetchData();
    }, []);
-
-
 
    const cld = new Cloudinary({ cloud: { cloudName: 'dc9vb6msz' } });
 
@@ -123,54 +121,47 @@ const OngoingGuideDissertation = () => {
         fetchData();
     },[useremail]);
 
-
-    const students = [
-        { name: 'Student 1', thesis: 'Thesis Topic 1',email:'stu1@gmail.com',img:'https://thumbs.dreamstime.com/b/portrait-female-student-standing-college-building-portrait-female-student-standing-college-building-104866088.jpg' },
-        { name: 'Student 2', thesis: 'Thesis Topic 2',email:'stu2@gmail.com',img:'https://offertabs.s3.amazonaws.com/offer/qy9s4z/large/810_1920_6095afa41d80b-SeniorPic.JPG' },
-        { name: 'Student 3', thesis: 'Thesis Topic 3',email:'stu3@gmail.com',img:'https://purepng.com/public/uploads/large/purepng.com-female-studentstudenteducationalinstitutionstudentsuniversity-studentschoolfemale-student-142152692239821ad6.png' },
-        { name: 'Student 1', thesis: 'Thesis Topic 1',email:'stu1@gmail.com',img:'https://thumbs.dreamstime.com/b/portrait-female-student-standing-college-building-portrait-female-student-standing-college-building-104866088.jpg' },
-        { name: 'Student 2', thesis: 'Thesis Topic 2',email:'stu2@gmail.com',img:'https://offertabs.s3.amazonaws.com/offer/qy9s4z/large/810_1920_6095afa41d80b-SeniorPic.JPG' },
-        { name: 'Student 3', thesis: 'Thesis Topic 3',email:'stu3@gmail.com',img:'https://purepng.com/public/uploads/large/purepng.com-female-studentstudenteducationalinstitutionstudentsuniversity-studentschoolfemale-student-142152692239821ad6.png' },
-       
-    ];
 */
    return (
-
       <div className='common-pg-contents'>
-        
          <div className="guide_ongoing">
             <h2>Ongoing Dissertations</h2>
-            {dissertation.length === 0 ? (
-               <p>No ongoing student found</p>
+            {loading ? (
+               <p>Loading...</p> // Display loading message while fetching data
             ) : (
-               <div className="guide_ongoing_container">
-                  {dissertation.map((dissertation) => (
-                     <div key={dissertation.studentId} className="guide_ongoing_card" >
-                        {Array.isArray(students[dissertation.studentId]) && students[dissertation.studentId].length > 0 ? (
-                           <div>
-                              {students[dissertation.studentId].map((student, index) => (
-                                 <div key={index}>
-                                    <div className="guide_ongoing_img">
-                                       <AdvancedImage cldImg={img} />
+               dissertation.length === 0 ? (
+                  <p>No ongoing student found</p>
+               ) : (
+                  <div className="guide_ongoing_container">
+                     {dissertation.map((dissertation) => (
+                        <div key={dissertation.studentId} className="guide_ongoing_card">
+                           {Array.isArray(students[dissertation.studentId]) && students[dissertation.studentId].length > 0 ? (
+                              <div>
+                                 {students[dissertation.studentId].map((student, index) => (
+                                    <div key={index}>
+                                       <div className="guide_ongoing_img">
+                                          <AdvancedImage cldImg={img} />
+                                       </div>
+                                       <div className="guide_ongoing_content">
+                                          <p>Topic: {dissertation.topic}</p>
+                                          <p>Name: {student.name}</p>
+                                          <p>Branch: {student.degree}</p>
+                                          <button>View More</button>
+                                          <Link to={`allottask/${dissertation.studentId}`}><button>Add Task</button></Link>
+                                       </div>
                                     </div>
-                                    <div className="guide_ongoing_content">
-                                       <p>Topic: {dissertation.topic}</p>
-                                       <p>Name: {student.name}</p>
-                                       <p>Branch: {student.branch}</p>
-                                       <button>View More</button>
-                                       <Link to={`allottask/${dissertation.studentId}`}><button>Add Task</button></Link>
-                                    </div>
-                                 </div>
-                              ))}
-                           </div>
-                        ) : (
-                           <p>No students Data found for this id.</p>
-                        )}
-                     </div>
-                  ))}
-               </div>
+                                 ))}
+                              </div>
+                           ) : (
+                              <p>No students data found for this ID.</p>
+                           )}
+                        </div>
+                     ))}
+                  </div>
+               )
             )}
-         </div></div>
+         </div>
+      </div>
    )
 }
 

@@ -1,0 +1,78 @@
+/* AddTools.css */
+.add_tools {
+    width: 90%;
+    color: var(--primary-color);
+    font-family: 'Open Sans', sans-serif;
+    margin: 4.2em auto;
+}
+
+.add_tools h2 {
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.add_tools_main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.add_tools_form {
+    width: 70%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 1px 1px 3px rgb(107, 107, 107);
+    padding: 1.2rem;
+    border: 1px solid rgb(172, 172, 172);
+    margin: 1rem 3rem 1rem 5rem;
+    align-items: center;
+}
+
+.add_tools_form .form-control {
+    margin-bottom: 15px;
+}
+
+.add_tools_form .submit,
+.add_tools_form .back {
+    background: var(--secondary-color-1);
+    min-width: 10%;
+    box-shadow: 1px 1px 5px black;
+    border: none;
+    margin: 10px;
+    width: 200px;
+}
+
+.add_tools_form .back {
+    margin-right: 300px;
+}
+
+.add_tools_form .submit:hover,
+.add_tools_form .back:hover {
+    background: radial-gradient(var(--secondary-color-2), var(--secondary-color-1));
+    color: var(--text-color-black);
+}
+
+.add_tools_button {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.add_tools_button .back, 
+.add_tools_button .submit {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    background-color: var(--secondary-color-1);
+    color: white;
+    font-size: small;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.add_tools_button .back:hover, 
+.add_tools_button .submit:hover {
+    background-color: var(--secondary-color-2);
+    transform: scale(1.1);
+}

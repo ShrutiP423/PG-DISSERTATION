@@ -21,7 +21,7 @@ const Navbar = () => {
     const [notification, setNotification] = useState(null);
     const [read, setRead] = useState();
     const navigate = useNavigate();
-
+    
     // const fetchNotifications = async () => {
     //     try {
     //         const response = await axios.get(`http://localhost:8080/api/auth/notification/receiverId/${useremail}`);
@@ -256,7 +256,7 @@ const Navbar = () => {
                             </div>
                             <div id="navbar_account_dropdown" className={`${accountDropdownVisible ? 'visible_dropdown' : 'hide_dropdown'}`}>
                                 <Link to="/profile" id="navbar_account_dropdown_profile" className="dropList">Profile</Link>
-                                <Link to="/mentorprofile" id="navbar_account_dropdown_dashboard" className="dropList">Dashboard</Link>
+                                <Link to={`/${userId}/mentorprofile`} id="navbar_account_dropdown_dashboard" className="dropList">Dashboard</Link>
                                 <span onClick={handleLogout} id="navbar_account_dropdown_logout" className="dropList">Logout</span>
                             </div>
                         </div>
@@ -269,7 +269,7 @@ const Navbar = () => {
                             <div id="navbar_account_dropdown" className={`${accountDropdownVisible ? 'visible_dropdown' : 'hide_dropdown'}`}>
                                 <Link to="/login" id="navbar_account_dropdown_login" className="dropList">LOGIN</Link>
                                 <Link to="/signup" id="navbar_account_dropdown_signup" className="dropList">SIGNUP</Link>
-                                <Link to="/mentorprofile" id="navbar_account_dropdown_dashboard" className="dropList">Dashboard</Link>
+                                <Link to={`/${userId}/mentorprofile`} id="navbar_account_dropdown_dashboard" className="dropList">Dashboard</Link>
                                 <span onClick={handleLogout} id="navbar_account_dropdown_logout" className="dropList">Logout</span>
                             </div>
                         </div>

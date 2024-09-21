@@ -24,8 +24,13 @@ import ReferenceBookPage from "./components/LandingPage/ReferenceBooks/Reference
 import Faqs from './components/LandingPage/FAQS/Faqs';
 import RequestGuide from './components/RequestConnection/RequestGuide'
 import 'bootstrap/dist/css/bootstrap.min.css';
-import Template from "./components/LandingPage/Templates/template";
-import RequestForm from "./components/RequestConnection/RequestForm"
+import AddTools from "./components/admin/AddTools";
+import Tools from "./components/Reservation/Tools";
+import ReservationForm from "./components/Reservation/ReservationForm";
+import ReserveTools from "./components/Reservation/ReserveTools";
+import Profile from "./components/Layout/Profile";
+import EditGuide from "./components/Guide/EditGuide";
+import UserProfile from "./components/Layout/UserProfile";
 
 
 const App = () => {
@@ -38,7 +43,7 @@ const App = () => {
       <Routes>
 
         <Route path="/" element={<Home />} />
-        <Route exact path={`/:userId`} element={<Home />} />       
+        <Route exact path={`/:userId`} element={<Home />} />
         <Route exact path={`/:userId/mentorprofile/*`} element={<MainGuideDashboard />} />
 
         <Route exact path={"/:userId/studentdashboard/*"} element={<StudentDashBoard />} ></Route>
@@ -75,12 +80,15 @@ const App = () => {
           <Route path="/studentdashboard" element={<Navigate to="/" />} />
         )}  */}
 
-
+        {<Route exact path="/addTools" element={<AddTools />} />}
+        {<Route exact path="/showTools" element={<Tools />} />}
+        {<Route exact path={`/:toolId/reserve`} element={<ReservationForm />} />}
+        {<Route exact path={`/reservedTools/:userId`} element={<ReserveTools />} />}
 
         {/* <Route exact path={`/mentorprofile/*`} element={<MainGuideDashboard />} /> */}
 
 
-        {/* <Route exact path="/studentdashboard" element={<StudentDashBoard />} ></Route> */}
+        {<Route exact path="/studentdashboard" element={<StudentDashBoard />} ></Route>}
 
         {/* <Route path="/guide" element={<GuideDashboard />} />
         <Route path="/studentguide/*" element={< StuGuideDashboard />}></Route>
@@ -106,11 +114,9 @@ const App = () => {
         <Route exact path="/pastpage" element={<PastPage />} ></Route> */}
         <Route exact path="/templates" element={<Template />} ></Route>
         <Route exact path="/document" element={<Document />} ></Route>
-
+        <Route exact path='/profile' element={<UserProfile />} />
+        <Route exact path="/edit" element={<EditGuide />} />
         <Route exact path="/experts" element={<Experts />} ></Route>
-
-
-
 
       </Routes>
     </Router>

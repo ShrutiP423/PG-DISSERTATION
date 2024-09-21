@@ -16,6 +16,7 @@ router.get('/getSignature/token', dissertationController.getSignature);
 router.post('/:userId/meet/schedule-meeting', dissertationController.scheduleMeetingsForUsers);
 router.get('/:userId/meet/meetings', dissertationController.getUserMeetings);
 
+router.get('/progress/:userId',dissertationController.getProgress);
 router.get("/", dissertationController.homepage)
 router.get('/:userId', dissertationController.getUser)
 
@@ -84,6 +85,7 @@ router.put('/:submissionId/credits', dissertationController.addCredits);
 /*Get Guide*/
 router.get('/show/guides', dissertationController.getGuides);
 router.get('/:userId/guide', dissertationController.getGuideById);
+router.get('/guides/:branch',dissertationController.getGuideByBranch);
 router.get('/guides/:college', dissertationController.getGuideByCollege);
 
 /*Get Student*/
@@ -103,7 +105,7 @@ router.get('/:userId/tasks', dissertationController.getAllTaskByUserId);
 
 
 /*Delete Task*/
-//router.delete('allottask/:userId/delete/:taskId',dissertationController.deleteTask);
+router.delete('/allottask/:studentId/delete/:taskId',dissertationController.deleteTask);
 
 // Chat 
 router.post('/sendMsg/:senderId/:receiverId', dissertationController.sendMessage)
@@ -112,7 +114,7 @@ router.get('/getMsg/:receiverId/:senderId', dissertationController.getMessageByS
 /*Add Dissertation */
 router.post('/:userId/addDissertation', dissertationController.addDissertation);
 
-
+router.get(`/guideId/:userId/dissertations`,dissertationController.getDissertationByGuideId);
 // -------------- To be done ----------------
 
 /*Get Dissertations*/
@@ -124,9 +126,10 @@ router.get('/:userId/dissertation', dissertationController.getDissertationByStud
 router.post('/:studentId/addRequest/:guideId', dissertationController.addRequest);
 
 /** Reserve Tools */
-router.post('/show/tools/addTools', dissertationController.addTools);
-router.get('/show/tools', dissertationController.getTools);
-router.post('/:userId/tools/reserve/:toolId', dissertationController.reserveTool);
+router.post('/tools/addTools',dissertationController.addTools);
+router.get('/show/tools',dissertationController.getTools);
+router.post('/:userId/tools/reserve/:toolId',dissertationController.reserveTool);
+router.get('/:userId/reservation/:toolId',dissertationController.getReserveToolsByToolId);
 
 router.get('/:userId/reservations',dissertationController.getReservation);
 router.get('/:userId/reservations/:reservationId',dissertationController.getReservationById);

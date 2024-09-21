@@ -6,7 +6,8 @@
     "@zoom/meetingsdk": "3.8.0",
     "jsrsasign": "11.1.0",
     "react-scripts": "5.0.1",
-    "web-vitals": "3.5.2"
+    "web-vitals": "3.5.2",
+    "websdk-component-demo": "file:"
   },
   "scripts": {
     "preinstall": "npx force-resolutions || echo 1",
