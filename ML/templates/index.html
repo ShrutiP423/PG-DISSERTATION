@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Recommender</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        form {
+            margin-bottom: 20px;
+        }
+        input[type="text"], input[type="submit"] {
+            padding: 10px;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Book Recommender System</h1>
+    <form method="post">
+        <label for="title">Book Title:</label>
+        <input type="text" id="title" name="title" >
+        <br>
+        <label for="domain">Domain:</label>
+        <input type="text" id="domain" name="domain" >
+        <br>
+        <label for="author">Author:</label>
+        <input type="text" id="author" name="author" >
+        <br>
+        <input type="submit" value="Get Recommendations">
+    </form>
+
+    {% if recommendations %}
+    <h2>Recommendations</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Title</th>
+                <th>Domain</th>
+                <th>Authors</th>
+                <th>Link to Read</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for book in recommendations %}
+            <tr>
+                <td><img src="{{ book['Image'] }}" alt=""></td>
+                <td>{{ book['Title'] }}</td>
+                <td>{{ book['Domain'] }}</td>
+                <td>{{ book['Authors'] }}</td>
+                <td><a onclick="sendInteraction('user123', book['Title'],  book['Domain'] , book['Authors'])" href="{{ book['Link to Read'] }}" target="_blank">Link</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No recommendations found.</p>
+    {% endif %}
+</body>
+<script>
+    function sendInteraction(userId, title, domain, author) {
+        fetch('/interact', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            },
+            body: new URLSearchParams({
+                'user_id': userId,
+                'title': title,
+                'domain': domain,
+                'author': author
+            })
+        }).then(response => {
+            if (response.ok) {
+                alert('Interaction saved!');
+            } else {
+                alert('Failed to save interaction.');
+            }
+        });
+    }
+</script>
+</html>

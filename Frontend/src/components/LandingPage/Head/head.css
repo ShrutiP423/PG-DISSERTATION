@@ -41,13 +41,11 @@
     margin-top: 3rem;
     padding: 0.5rem;
     color: var(--text-color-black);
-    box-shadow: 1px 1px 2px black;
+    box-shadow: 1px 1px 3px black inset;
   }
 
   .banner-get-start:hover{
-    color: var(--text-color-black);
     transform: scale(1.1);
-    box-shadow: 1px 1px 3px black inset;
   }
 
   .image{

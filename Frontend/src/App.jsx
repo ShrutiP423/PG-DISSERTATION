@@ -17,9 +17,12 @@ import StudentDashBoard from "./components/Student/StudentDashBoard";
 import WebTeamMain from "./components/WebTeam/WebTeamMain";
 // import Form from "./components/CommonPage/pages/ResearchWorkForm/Form";
 import Experts from "./components/PastWork/Experts";
-import Template from "./components/Template/Template";
+// import Template from "./components/Template/Template";
+import Document from './components/Template/Document';
 import StudentSignUp from "./components/Regsiter/SignupPage/StudentSignUp";
 import ReferenceBookPage from "./components/LandingPage/ReferenceBooks/ReferenceBookPage";
+import Faqs from './components/LandingPage/FAQS/Faqs';
+import RequestGuide from './components/RequestConnection/RequestGuide'
 import 'bootstrap/dist/css/bootstrap.min.css';
 // import Template from "./components/LandingPage/Templates/template";
 import RequestForm from "./components/RequestConnection/RequestForm"
@@ -84,8 +87,8 @@ const App = () => {
         <Route path="/studentguide" element={<StuGuideDashboard />} /> */}
         <Route path="/signup/guide/:userId" element={<GuideSignUp />} />
         <Route path="/signup/student/:userId" element={<StudentSignUp />} />
-        {/* <Route path="/studentguide/*" element={<StuGuideDashboard />} />
-        <Route path="/faqs" element={<Faqs />} /> */}
+        {/* <Route path="/studentguide/*" element={<StuGuideDashboard />} />*/}
+        <Route path="/faqs" element={<Faqs />} /> 
         {/* <Route path="/trending" element={<MainLayout />} /> */}
         <Route exact path="/studentdashboard/:studentId" element={<StudentDashBoard />} ></Route>
         <Route exact path="/requestform/:studentId" element={<RequestForm />}></Route>
@@ -94,7 +97,7 @@ const App = () => {
 
         <Route exact path="/referenceBooks" element={<ReferenceBookPage />}></Route>
         <Route exact path="/webteam" element={<WebTeamMain />} ></Route>
-        {/* <Route exact path="/requestguidepage" element={<RequestGuide />} ></Route> */}
+        <Route exact path="/requestguidepage" element={<RequestGuide />} ></Route>
         {/* <Route exact path="/rdfActions/viewrdf/:studentId" element={<ViewRDF />} ></Route>
         <Route exact path="/editprofilepage" element={<ProfilePage />} ></Route> */}
 
@@ -102,7 +105,7 @@ const App = () => {
         <Route exact path="/ourguidedata" element={<OurGuideData />} ></Route>
         <Route exact path="/pastpage" element={<PastPage />} ></Route> */}
         <Route exact path="/templates" element={<Template />} ></Route>
-        {/* <Route exact path="/document" element={<Document />} ></Route> */}
+        <Route exact path="/document" element={<Document />} ></Route>
 
         <Route exact path="/experts" element={<Experts />} ></Route>
 

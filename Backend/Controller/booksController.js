@@ -7,12 +7,12 @@ exports.getRecommendations = async (req,res)=>{
     if (title || domain || author) {
         // If a search query is provided, send it directly to Python
         axios.post('http://127.0.0.1:5001', {
-            titles: title || '',
-            domains: domain || '',
-            authors: author || ''
+            title: title || '',
+            domain: domain || '',
+            author: author || ''
         })
         .then(response => {
-            console.log(response.data);  // Log Python response for debugging
+            console.log(title, domain, author);  // Log Python response for debugging
             res.status(200).json(response.data);
         })
         .catch(err => {
@@ -35,9 +35,9 @@ exports.getRecommendations = async (req,res)=>{
 
             // Send user preferences to Python for recommendations
             axios.post('http://127.0.0.1:5001', {
-                titles: titles,
-                domains: domains,
-                authors: authors
+                title: titles,
+                domain: domains,
+                author: authors
             })
             .then(response => {
                 res.status(200).json(response.data);
