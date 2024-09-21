@@ -17,7 +17,7 @@ import StudentDashBoard from "./components/Student/StudentDashBoard";
 import WebTeamMain from "./components/WebTeam/WebTeamMain";
 // import Form from "./components/CommonPage/pages/ResearchWorkForm/Form";
 import Experts from "./components/PastWork/Experts";
-import Template from "./components/Template/Template";
+// import Template from "./components/Template/Template";
 import Document from './components/Template/Document';
 import StudentSignUp from "./components/Regsiter/SignupPage/StudentSignUp";
 import ReferenceBookPage from "./components/LandingPage/ReferenceBooks/ReferenceBookPage";
