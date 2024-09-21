@@ -1573,8 +1573,8 @@ exports.addDissertation = async (req, res) => {
   const { studentName, topic, description } = req.body;
   const { userId } = req.params;
   try {
-    const sql = 'INSERT INTO Dissertations (studentId, sname, topic, description, startDate, endDate) VALUES (?,?,?,?,?,?)';
-    pool.query(sql, [userId, studentName, topic, description], (err, result) => {
+    const sql = 'INSERT INTO Dissertations (studentId, topic, description) VALUES (?,?,?)';
+    pool.query(sql, [userId, topic, description], (err, result) => {
 
       if (err) {
         console.error('Error inserting Task data: ', err);
@@ -1668,8 +1668,8 @@ exports.getDissertationByStudentId = async (req, res) => {
 exports.addRequest = async (req, res) => {
   const { studentId, guideId } = req.params;
   try {
-    const sql = 'INSERT INTO Dissertations (studentId, guideId) VALUES (?,?)';
-    pool.query(sql, [studentId, guideId], (err, result) => {
+    const sql = 'INSERT INTO Requests (studentId, guideId) VALUES (?,?)';
+    pool.query(sql, [ studentId, guideId], (err, result) => {
 
       if (err) {
         console.error('Error inserting Task data: ', err);
@@ -1781,6 +1781,28 @@ exports.getReservationById = async (req, res) => {
   }
 };
 
+exports.editReserveStatus = async (req, res) => {
+  // const { taskName, description, startDate, endDate, priority, maxCredits } = req.body;
+  const { status } = req.body;
+  const {reservationId}=req.params;
+  const{actionDate}=new Date();
+  try {
+    const sql = 'UPDATE Reservations SET status=?,	actionDate=? WHERE reservationId=?';
+    pool.query(sql, [status,actionDate,reservationId], (err, result) => {
+
+      if (err) {
+        console.error('Error updating Task data: ', err);
+        res.status(500).send('Server error');
+        return;
+      }
+      res.status(200).send('Task Updated successfully!');
+    });
+  } catch (error) {
+    console.log("Error! ", error)
+    res.status(500).send('Error!')
+  }
+};
+
 exports.getTemplates = async (req, res) => {
   try {
     //const {userId} = req.params;
@@ -1816,3 +1838,4 @@ exports.getTemplateById = async (req, res) => {
     res.status(500).send('Error');
   }
 };
+

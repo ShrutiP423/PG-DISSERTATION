@@ -24,6 +24,8 @@ import ReferenceBookPage from "./components/LandingPage/ReferenceBooks/Reference
 import Faqs from './components/LandingPage/FAQS/Faqs';
 import RequestGuide from './components/RequestConnection/RequestGuide'
 import 'bootstrap/dist/css/bootstrap.min.css';
+import Template from "./components/LandingPage/Templates/template";
+import RequestForm from "./components/RequestConnection/RequestForm"
 
 
 const App = () => {
@@ -88,8 +90,8 @@ const App = () => {
         {/* <Route path="/studentguide/*" element={<StuGuideDashboard />} />*/}
         <Route path="/faqs" element={<Faqs />} /> 
         {/* <Route path="/trending" element={<MainLayout />} /> */}
-        {/* <Route exact path="/studentdashboard/:studentId" element={<StudentDashBoard />} ></Route>
-        <Route exact path="/requestform/:studentId" element={<RequestForm />}></Route> */}
+        <Route exact path="/studentdashboard/:studentId" element={<StudentDashBoard />} ></Route>
+        <Route exact path="/requestform/:studentId" element={<RequestForm />}></Route>
 
         {/* <Route exact path="/chatroom" element={<ChatRoom />}></Route> */}
 
