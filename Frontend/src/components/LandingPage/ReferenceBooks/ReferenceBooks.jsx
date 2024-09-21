@@ -22,14 +22,14 @@ const books = [
   },
   {
     title: 'Design Patterns',
-    author: 'Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides',
+    author: 'Erich Gamma, Richard Helm',
     description: 'Elements of reusable object-oriented software.',
     imgSrc: 'https://tse1.mm.bing.net/th?id=OIP.ft1i1xOnOGNmUvSZ4RAaJgHaJU&pid=Api&P=0&h=180',
     publicationDate: 'October 31, 1994',
     publisher: 'Addison-Wesley Professional'
   },
   {
-    title: 'The Pragmatic Programmer',
+    title: 'The Programmer',
     author: 'Andrew Hunt, David Thomas',
     description: 'Your journey to mastery.',
     imgSrc: 'https://tse4.mm.bing.net/th?id=OIP.VaRPe46wPM5m_BLXOskkDgHaJb&pid=Api&P=0&h=180',
@@ -46,38 +46,28 @@ const ReferenceBooks = () => {
         <div class="refBooks_info">
           <h2>Reference Books</h2>
         </div>
-        <div className="refBooks_main">
-          {books.map((book, index) => (
-            <div class="refBooks_layout" key={index}>
-
-              <div class="refBooks_cover">
-                <div className="refBooks_top">
-                  <img src={book.imgSrc} alt={book.title} />
-                </div> <img class="refBooks_side" src="https://raw.githubusercontent.com/atomic-variable/images-repo/e37f432405904a280858e5437ce1960753bc78a3/book-side.svg" alt="book-side" />
-              </div>
-              <div class="refBooks_preface">
-                <div class="refBooks_content">
-                  <div class="refBooks_header">
-                    <div class="refBooks_title">{book.title}</div>
-                  </div>
-                  <div class="refBooks_author">by {book.author}</div>
-                  <div class="refBooks_body">
-                    <p>
-                      {book.description}
-                    </p>
-                    <p>
-                      Published: {book.publicationDate}
-                    </p>
-                    <p>Publisher: {book.publisher}</p>
-                  </div>
+        <div className="refBook_container_home">
+          {books.length > 0 ? (
+            books.map((book) => (
+              <div className="refBook_card_home">
+                <div className="refBook_img_home">
+                  <img src={book.imgSrc} alt="" id='refBook_img_home' />
+                  {/* <div style={{ fontSize: 'small' }}>ISBN: {book.ISBN}</div> */}
+                </div>
+                <div className="refBook_content_home">
+                  <h5>{book.title}</h5>
+                  <p>By:  {book.author}</p>
+                  <p style={{textAlign:'center'}}>{book.description}</p>
+                  <p><a href={book["Link to Read"]} target='_blank' alt="No image available">Read</a></p>
                 </div>
               </div>
-            </div>
-          ))}
+            ))) : (
+            <p>No books found</p>
+          )}
         </div>
-        <div style={{alignSelf: 'flex-end', width: '100%'}}>
-          
-            <Link to="/referenceBooks" className='faqs-more-faqs'>View More</Link>
+        <div style={{ alignSelf: 'flex-end', width: '100%' }}>
+
+          <Link to="/referenceBooks" className='faqs-more-faqs'>View More</Link>
         </div>
       </div>
     </div>

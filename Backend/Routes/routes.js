@@ -131,9 +131,9 @@ router.get('/show/tools',dissertationController.getTools);
 router.post('/:userId/tools/reserve/:toolId',dissertationController.reserveTool);
 router.get('/:userId/reservation/:toolId',dissertationController.getReserveToolsByToolId);
 
-router.get('/:userId/reservations', dissertationController.getReservation);
-router.get('/:userId/reservations/:reservationId', dissertationController.getReservationById);
-//router.put('/:userId/reservations/:reservationId/editStatus',dissertationController.editReserveStatus);
+router.get('/:userId/reservations',dissertationController.getReservation);
+router.get('/:userId/reservations/:reservationId',dissertationController.getReservationById);
+router.put('/:userId/reservations/:reservationId/editStatus',dissertationController.editReserveStatus);
 
 /*Templates */
 router.get('/show/templates', dissertationController.getTemplates);

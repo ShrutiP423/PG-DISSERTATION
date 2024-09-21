@@ -4,6 +4,7 @@ import { CiEdit } from "react-icons/ci";
 import axios from 'axios';
 import { useParams } from 'react-router-dom';
 import { useAuth } from '../../AuthContext';
+import { FontWeight } from '@cloudinary/url-gen/qualifiers';
 
 const RequestForm = () => {
     const { sid } = useParams();
@@ -42,7 +43,7 @@ const RequestForm = () => {
     return (
         <div className='req-main-bg'>
             <div className='req-card'>
-                <h1>Dissertation Details</h1>
+                <h1 >Dissertation Details</h1>
                 <div className='req-btn-cont'>
                     <button className='btn req-edit-btn' onClick={() => handleEditClick(sid)}>Edit <CiEdit /></button>
                 </div>
@@ -51,7 +52,7 @@ const RequestForm = () => {
                     <label className='form-label'>Name : </label>
                     <input type="text" name="studentName" id="studentName" className='form-control' required value={formData.studentName} onChange={handleChange} />
 
-                    <label className='form-label'>Dissertation Name : </label>
+                    <label className='form-label'>Dissertation Topic : </label>
                     <input type="text" name="topic" id="dissertationName" className='form-control' required value={formData.dissertationName} onChange={handleChange} />
 
                     <label className='form-label'>Dissertation Idea : </label>

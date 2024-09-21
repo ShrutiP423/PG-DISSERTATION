@@ -1,4 +1,4 @@
-.refBooks {
+/* .refBooks {
   --refBooks-width: 325px;
   --refBooks-height: 470px;
   --refBooks-radius: 5px;
@@ -14,14 +14,13 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  /* background-color: #fff; */
-  /* background: linear-gradient(130deg,var(--secondary-color-1),var(--secondary-color-2),var(--secondary-color-1)); */
-  margin-bottom: 3rem;
+   margin-bottom: 3rem;
 }
-
+*/
+/*
 .refBooks_info {
   font-family: 'Open Sans', sans-serif;
-  /* font-style: italic; */
+  /* font-style: italic; *
   font-size: 35px;
   margin-top: 10px;
   color: var(--primary-color);
@@ -36,7 +35,7 @@
   justify-content: center;
 }
 
-/*Above image bg color change*/
+/*Above image bg color change*
 .refBooks_layout {
   width: var(--refBooks-width);
   height: var(--refBooks-height);
@@ -57,7 +56,7 @@
   justify-content: space-between;
 }
 
-/*Image bg color change*/
+/*Image bg color change*
 .refBooks_layout .refBooks_cover {
   position: relative;
   height: var(--separator-height);
@@ -106,7 +105,7 @@
   transform: rotateX(180deg);
 }
 
-/*Text bg color change should be same as layout*/
+/*Text bg color change should be same as layout*
 .refBooks_layout .refBooks_preface {
   margin-top: 50px;
   height: var(--separator-height);
@@ -146,4 +145,86 @@
 
 .refBooks_layout .refBooks_preface .refBooks_body p:first-child {
   margin-bottom: 5px;
+} */
+
+.refBooks_info{
+  color: var(--primary-color);
+}
+
+.refBook_main {
+  width: 100%;
+  padding-top: 1rem;
+  margin-top: 5%;
+}
+
+.refBook_container_home {
+  display: flex;
+  /* flex-direction: column; */
+  /* flex-wrap: wrap; */
+  align-items: center;
+  justify-content: center;
+}
+
+.refBook_head_home {
+  position: relative;
+  display: flex;
+  justify-content: left;
+  padding-left: 5.5rem;
+  margin-bottom: 1rem;
+  width: max-content;
+}
+
+.refBook_head_home h2 {
+  color: var(--primary-color);
+  width: max-content;
+}
+
+.refBook_card_home {
+  width: 60rem;
+  height: 20rem;
+  /* background: var(--primary-color); */
+  border: 1px solid var(--text-color-white);
+  color: var(--text-color-white);
+  border-radius: 1rem;
+  display: flex;
+  flex-direction: column;
+  margin: 60px 20px;
+  /* padding: .5rem; */
+  justify-content: center;
+  align-items: center;
+}
+
+.refBook_img_home {
+  width: 100px;
+  height: 20%;
+  border: 2px solid transparent;
+  padding: 2px;
+  margin-bottom: 1%;
+}
+
+/* .refBook_img img{
+  width: 100%;
+  height: 100%;
+} */
+#refBook_img_home {
+  width: 100%;
+  height: auto;
+  box-shadow: 2px 2px 3px var(--primary-color);
+}
+
+.refBook_content_home {
+  background: transparent;
+  padding: 15px;
+  /* padding-left: 28px; */
+  width: 100%;
+  margin-top: 15%;
+}
+
+.refBook_content_home p {
+  margin-top: -5px;
+}
+
+.refBook_content_home a {
+  color: blue !important;
+  cursor: pointer;
 }

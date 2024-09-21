@@ -18,7 +18,6 @@
     "bootstrap": "^5.3.3",
     "firebase": "^10.12.3",
     "frontendpg": "file:",
-    "fuse.js": "^7.0.0",
     "lottie-react": "^2.4.0",
     "lucide-react": "^0.363.0",
     "moment": "^2.30.1",

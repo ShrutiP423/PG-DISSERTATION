@@ -173,6 +173,10 @@ const TaskCards = ({ selectedDay, data, fetchData, fetchDayData }) => {
                       <label htmlFor="to">To:</label><br />
                       <input type="datetime-local" id="to" value={new Date(editNote.endDate).toISOString().slice(0, 16)} onChange={(e) => setEditNote({ ...editNote, to: e.target.value })} />
                     </div>
+                    <div className="row">
+                      <div className="col-12"><label htmlFor="description">Outcome:</label></div>
+                      <div className="col-12"><textarea  id="outcome" value={editNote.outcome} onChange={(e) => setEditNote({ ...editNote, outcome: e.target.value })} /></div>
+                    </div>
                   </div>
                   <div className="row">
                     <div className="col-6">

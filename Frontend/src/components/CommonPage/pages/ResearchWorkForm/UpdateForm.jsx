@@ -30,7 +30,7 @@ function UpdateForm() {
     const file = e.target.files[0];
     setFileUrl('');
     if (file) {
-      const imageRef = ref(storage, `images/${file.name + v4()}`);
+      const imageRef = ref(storage, `files/${file.name + '_' + v4()}`);
       await uploadBytes(imageRef, file);
       const downloadURL = await getDownloadURL(imageRef);
       setFileUrl(downloadURL);

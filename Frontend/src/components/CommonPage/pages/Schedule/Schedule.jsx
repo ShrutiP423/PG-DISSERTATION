@@ -12,7 +12,7 @@ export default function Schedule() {
 
   const [selectedDay, setSelectedDay] = useState(new Date());
   const [note, setNote] = useState('');
-  const [eventDetails, setEventDetails] = useState({ title: '', date: '', From: '', to: '', description: '' });
+  const [eventDetails, setEventDetails] = useState({ title: '', date: '', From: '', to: '', description: '', outcome: '' });
   const { userId } = useParams();
   const [events, setEvents] = useState([]);
   const [data, setData] = useState({ notes: [], events: [] });
