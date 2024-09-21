@@ -19,6 +19,9 @@ import { sidebardata } from './UI/Sidebar/sidebardata';
 import ChatBox from './pages/ChatBot/ChatBox';
 import MyContacts from './pages/ChatBot/MyContacts';
 import MyGuideContacts from './pages/ChatBot/MyGuideContacts';
+import Meeting from './pages/Meetings/Meeting';
+import ShowMeetings from './pages/Meetings/ShowMeetings';
+import Zoom from './pages/Meetings/Zoom';
 // import SidebarOm from './UI/Sidebar/SidebarOm';
 
 const StuGuideDashboard = () => {
@@ -34,6 +37,11 @@ const StuGuideDashboard = () => {
             <Route path="/mentors" element={<MentorsCard />} />
             <Route path="/progress" element={<Progress />} />
             <Route path="/schedule" element={<Schedule />} />
+            <Route path="/meetings/*" >
+              <Route path='' element={<ShowMeetings />} />
+              <Route path={`schedule-meeting`} element={<Meeting />} />
+              <Route path={'zoom'} element={<Zoom/>}/>
+            </Route>
             {/* <Route path='/chat' element={<ChatBox/>}/> */}
 
             <Route path='/submit-for/:taskId/add-work' element={<ResearchWorkForm />} />
@@ -47,8 +55,8 @@ const StuGuideDashboard = () => {
             <Route path={`/chats/*`}>
               <Route path='' element={<MyContacts />} />
               <Route path={`:receiverId`} element={<ChatBox />} />
-              <Route path={`guide/guides`} element={<MyGuideContacts type='Guide'/>} />
-              <Route path={`student/students`} element={<MyGuideContacts type='Student'/>} />
+              <Route path={`guide/guides`} element={<MyGuideContacts type='Guide' />} />
+              <Route path={`student/students`} element={<MyGuideContacts type='Student' />} />
             </Route>
           </Routes>
         </div>

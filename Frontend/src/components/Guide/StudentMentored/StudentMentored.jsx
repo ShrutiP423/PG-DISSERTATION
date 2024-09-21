@@ -19,7 +19,7 @@ const StudentMentored = () => {
       const fetchData = async () => {
          setLoading(true);
          try {
-            const response = await axios.get(`http://localhost:5000/dissertation/guideId/${userId}`);
+            const response = await axios.get(`http://localhost:5000/guideId/${userId}/dissertations`);
             const fetchedDissertations = response.data.filter(dissertation => (dissertation.status).toUpperCase() === 'COMPLETED') || [];
             setDissertations(fetchedDissertations);
             console.log("Dissertations", dissertation);

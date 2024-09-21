@@ -6,7 +6,7 @@ import './chat.css'; // Import the CSS file
 const MyContacts=()=> {
     const { userId } = useParams();
     const [contacts, setContacts] = useState([]);
-    const userRole ="Guide"
+    const userRole ="Student"
     // const [contacts, setContacts] = useState([]);
     // const contacts = [
     //     {
@@ -58,7 +58,7 @@ const MyContacts=()=> {
                 const res = await axios.get(`http://localhost:5000/${userId}`);
                 const studentData = res.data;
                 console.log(studentData)
-                const guideRes = await axios.get(`http://localhost:5000/guides/${studentData[0].college}`)
+                const guideRes = await axios.get(`http://localhost:5000/guides/${studentData[0].collegeId}`)
                 const contactData = guideRes.data
                 setContacts(contactData);
                 console.log(contactData)

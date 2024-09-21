@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Form, Input, Button, Upload, message, Row, Col, Select, Checkbox } from 'antd';
 import { UserOutlined, UploadOutlined } from '@ant-design/icons';
 import { useAuth } from '../../../AuthContext';
@@ -20,6 +20,36 @@ const StudentSignUp = () => {
     const [imageFile, setImageFile] = useState(null);
     const [image, setImage] = useState("");
     const MAX_FILE_SIZE = 1 * 1024 * 1024;
+    const [college, setCollege] = useState([]);
+    const [departments, setDepartments] = useState([]);
+
+    useEffect(() => {
+        const fetchData = async () => {
+          try {
+            const collegeResponse = await axios.get(`http://localhost:5000/show/colleges`);
+            setCollege(collegeResponse.data)
+          } catch (error) {
+            message.error('Failed to fetch colleges');
+            console.error('Error fetching data:', error);
+          }
+        };
+    
+        fetchData();
+      }, [userId])
+    
+    
+      const handleCollegeChange = async (value) => {
+        setLoading(true);
+        try {
+          const departmentResponse = await axios.get(`http://localhost:5000/${value}/show/departments`);
+          setDepartments(departmentResponse.data);
+        } catch (error) {
+          message.error('Failed to fetch departments');
+          console.error(error);
+        } finally {
+          setLoading(false);
+        }
+      };
 
     function previewFiles(file) {
         const reader = new FileReader();
@@ -39,7 +69,7 @@ const StudentSignUp = () => {
                 message.error('File size exceeds the 1MB limit. Please select a smaller file.');
                 return; // Exit the function to prevent further processing
             }
-            console.log(file); 
+            console.log(file);
             setImageFile(file);
             previewFiles(file);
         }
@@ -144,11 +174,34 @@ const StudentSignUp = () => {
                                 </Col>
                                 <Col xs={24} sm={12}>
                                     <Form.Item
+                                        label="College :"
+                                        name="college"
+                                        rules={[
+                                            { required: true, message: 'Please input your college name!' },
+                                        ]}
+                                    >
+                                        <Select placeholder="Select your college" onChange={handleCollegeChange}>
+                                            {college.map((college) => (
+                                                <Option key={college.collegeId} value={college.collegeId}>
+                                                    {college.collegeName}
+                                                </Option>
+                                            ))}
+                                        </Select>
+                                    </Form.Item>
+                                </Col>
+                                <Col xs={24} sm={12}>
+                                    <Form.Item
                                         label="Branch :"
                                         name="branch"
                                         rules={[{ required: true, message: 'Please input Branch' }]}
                                     >
-                                        <Input />
+                                        <Select placeholder="Select your department">
+                                            {departments.map((department) => (
+                                                <Option key={department.departmentId} value={department.departmentId}>
+                                                    {department.departmentName}
+                                                </Option>
+                                            ))}
+                                        </Select>
                                     </Form.Item>
                                 </Col>
                                 <Col xs={24} sm={12}>
@@ -174,17 +227,7 @@ const StudentSignUp = () => {
                                         <Input />
                                     </Form.Item>
                                 </Col>
-                                <Col xs={24} sm={24}>
-                                    <Form.Item
-                                        label="College :"
-                                        name="college"
-                                        rules={[
-                                            { required: true, message: 'Please input your college name!' },
-                                        ]}
-                                    >
-                                        <Input />
-                                    </Form.Item>
-                                </Col>
+
                                 <Col xs={24} sm={24}>
                                     <Form.Item
                                         name="acceptPolicies"
@@ -196,7 +239,7 @@ const StudentSignUp = () => {
                                         <Checkbox>I agree to the <Link>Terms & Condition</Link></Checkbox>
                                     </Form.Item>
                                 </Col>
-                                
+
                             </Row>
                             <Form.Item>
                                 <Button type="primary" htmlType="submit" loading={loading} >
@@ -206,9 +249,6 @@ const StudentSignUp = () => {
                         </Form>
                     </div>
                 </div>
-                {image && <img src={image} alt="Preview" style={{ width: '100px', height: '100px' }} />}
-
-
             </div>
 
 

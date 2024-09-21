@@ -102,7 +102,6 @@ export default function Schedule() {
   };
 
 
-
   const onSubmitNote = async (e) => {
     e.preventDefault();
 
@@ -129,7 +128,6 @@ export default function Schedule() {
 
     console.log(`Note for ${selectedDay}: ${note}`);
   };
-
 
 
   const handleInputChange = (e) => {
