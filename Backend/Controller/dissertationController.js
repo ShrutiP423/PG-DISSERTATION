@@ -608,9 +608,36 @@ exports.getUser = async (req, res) => {
   }
 }
 
+exports.updateUsers = (req, res) => {
+  const { userId } = req.params;
+  const { name, email, number } = req.body;
+
+  // SQL query to update the user's name, email, and number based on the userId
+  const sql = 'UPDATE User SET name = ?, email = ?, number = ? WHERE userId = ?';
+
+  // Execute the query with the provided values
+  pool.query(sql, [name, email, number, userId], (err, result) => {
+    if (err) {
+      console.error('Error updating user:', err);
+      res.status(500).send('Server error');
+      return;
+    }
+
+    // If no rows were affected, the user with the specified userId was not found
+    if (result.affectedRows === 0) {
+      res.status(404).send('User not found');
+      return;
+    }
+
+    // Successfully updated the user
+    res.status(200).send('User updated successfully');
+  });
+};
+
+
 exports.getGuides = (req, res) => {
   try {
-    const sql = `SELECT * FROM User u INNER JOIN Guide g ON u.userId = g.userId WHERE u.userId = ?`;
+    const sql = `SELECT * FROM User u INNER JOIN Guide g ON u.userId = g.userId `;
     pool.query(sql, (err, result) => {
       if (err) {
         console.error('Error getting guide data ', err);
@@ -1249,7 +1276,23 @@ exports.getRequestByGuideId = (req, res) => {
   }
 }
 
-
+exports.getRequestByStudentId=(req,res)=>{
+  try {
+    const { studentId } = req.params;
+    const sql = 'SELECT * FROM Requests where studentId=?';
+    pool.query(sql, [studentId], (err, result) => {
+      if (err) {
+        console.log('Error getting Request by studentId', err);
+        res.status(500).send('Server error');
+        return;
+      }
+      res.json(result);
+    });
+  } catch (error) {
+    console.error('Error ', error);
+    res.status(500).send('Error');
+  }
+}
 exports.getDissertationByGuideId = (req, res) => {
   try {
     const { userId } = req.params;

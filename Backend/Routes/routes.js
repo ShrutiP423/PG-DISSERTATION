@@ -19,6 +19,7 @@ router.get('/:userId/meet/meetings', dissertationController.getUserMeetings);
 router.get('/progress/:userId',dissertationController.getProgress);
 router.get("/", dissertationController.homepage)
 router.get('/:userId', dissertationController.getUser)
+router.put('/:userId/updateProfile',dissertationController.updateUsers)
 
 /* Signup Form and Function*/
 router.post('/signup', dissertationController.signup);
@@ -97,6 +98,7 @@ router.get('/dissertation/:studentId', dissertationController.getDissertationByS
 router.get('/dissertation/guideId/:guideId', dissertationController.getDissertationByGuideId);
 router.put('/requests/:studentId/:guideId/decision', dissertationController.updateRequestDecision);
 router.get('/requests/:guideId', dissertationController.getRequestByGuideId);
+router.get('/requests/studentId/:studentId', dissertationController.getRequestByStudentId);
 
 /*Get Tasks */
 //router.get('/tasks',dissertationController.getTasks);

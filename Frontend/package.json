@@ -16,6 +16,7 @@
     "antd": "^5.16.0",
     "axios": "^1.7.7",
     "bootstrap": "^5.3.3",
+    "dotenv": "^16.4.5",
     "firebase": "^10.12.3",
     "frontendpg": "file:",
     "lottie-react": "^2.4.0",
