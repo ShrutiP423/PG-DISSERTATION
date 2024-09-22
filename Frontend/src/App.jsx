@@ -17,7 +17,7 @@ import StudentDashBoard from "./components/Student/StudentDashBoard";
 import WebTeamMain from "./components/WebTeam/WebTeamMain";
 // import Form from "./components/CommonPage/pages/ResearchWorkForm/Form";
 import Experts from "./components/PastWork/Experts";
-// import Template from "./components/Template/Template";
+import Template from "./components/Template/Template";
 import Document from './components/Template/Document';
 import StudentSignUp from "./components/Regsiter/SignupPage/StudentSignUp";
 import ReferenceBookPage from "./components/LandingPage/ReferenceBooks/ReferenceBookPage";
@@ -28,9 +28,11 @@ import AddTools from "./components/admin/AddTools";
 import Tools from "./components/Reservation/Tools";
 import ReservationForm from "./components/Reservation/ReservationForm";
 import ReserveTools from "./components/Reservation/ReserveTools";
-import Profile from "./components/Layout/Profile";
-import EditGuide from "./components/Guide/EditGuide";
-import UserProfile from "./components/Layout/UserProfile";
+import RequestForm from './components/RequestConnection/RequestForm'
+import AddTemplate from "./components/Template/AddTemplate";
+// import Profile from "./components/Layout/Profile";
+// import EditGuide from "./components/Guide/EditGuide";
+// import UserProfile from "./components/Layout/UserProfile";
 
 
 const App = () => {
@@ -96,7 +98,7 @@ const App = () => {
         <Route path="/signup/guide/:userId" element={<GuideSignUp />} />
         <Route path="/signup/student/:userId" element={<StudentSignUp />} />
         {/* <Route path="/studentguide/*" element={<StuGuideDashboard />} />*/}
-        <Route path="/faqs" element={<Faqs />} /> 
+        <Route path="/faqs" element={<Faqs />} />
         {/* <Route path="/trending" element={<MainLayout />} /> */}
         <Route exact path="/studentdashboard/:studentId" element={<StudentDashBoard />} ></Route>
         <Route exact path="/requestform/:studentId" element={<RequestForm />}></Route>
@@ -112,10 +114,11 @@ const App = () => {
         {/* <Route exact path="/paststudentdata" element={<PastStudentData />} ></Route>
         <Route exact path="/ourguidedata" element={<OurGuideData />} ></Route>
         <Route exact path="/pastpage" element={<PastPage />} ></Route> */}
+        <Route exact path="/:adminId/templates/add" element={<AddTemplate />} ></Route>
         <Route exact path="/templates" element={<Template />} ></Route>
-        <Route exact path="/document" element={<Document />} ></Route>
-        <Route exact path='/profile' element={<UserProfile />} />
-        <Route exact path="/edit" element={<EditGuide />} />
+        <Route exact path="/document/:templateId" element={<Document />} ></Route>
+        {/* <Route exact path='/profile' element={<UserProfile />} />
+        <Route exact path="/edit" element={<EditGuide />} /> */}
         <Route exact path="/experts" element={<Experts />} ></Route>
 
       </Routes>

@@ -57,11 +57,11 @@ const MyContacts=()=> {
             if (userRole == 'Student') {
                 const res = await axios.get(`http://localhost:5000/${userId}`);
                 const studentData = res.data;
-                console.log(studentData)
-                const guideRes = await axios.get(`http://localhost:5000/guides/${studentData[0].collegeId}`)
+                console.log('stud',studentData)
+                const guideRes = await axios.get(`http://localhost:5000/guides/${studentData[0].departmentId}`)
                 const contactData = guideRes.data
                 setContacts(contactData);
-                console.log(contactData)
+                console.log('cont',contactData)
             }
         } catch (error) {
             console.error(error.message);

@@ -5,6 +5,7 @@
     flex-direction: column;
     justify-content: center;
     align-content: center;
+    z-index: -1;
 }
 
 .common-pg-progress-circles {
@@ -33,7 +34,7 @@ circle {
 .common-pg-progress {
     fill: none;
     stroke-width: 10;
-    stroke: #3498db;
+    stroke: #30aa00;
     transition: stroke-dasharray 0.5s ease;
 }
 
@@ -189,7 +190,7 @@ progress[value]::-webkit-progress-value {
 }
 
 .common-pg-progress-table {
-    background: var(--surface-color);
+    /* background: var(--surface-color); */
     width: 100%;
     text-align: center;
     border: 1px solid white;
@@ -216,6 +217,7 @@ progress[value]::-webkit-progress-value {
     border-radius: 25px;
     display: flex;
     justify-content: center;
+    color: var(--text-color-black);
 }
 
 .common-pg-download-div {
@@ -249,6 +251,7 @@ progress[value]::-webkit-progress-value {
     font-size: 15px;
     text-align: center;
     vertical-align: middle;
+    background: var(--secondary-color-3);
 }
 
 .common-pg-details-link{

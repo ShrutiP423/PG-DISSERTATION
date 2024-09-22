@@ -6,173 +6,88 @@ import Photo1 from '../../../RequestConnection/face.jpg';
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { useAuth } from '../../../../AuthContext';
+import CircularProgressBar from "../Progress/CircularProgressBar";
+import { Cloudinary } from '@cloudinary/url-gen';
+import { auto } from '@cloudinary/url-gen/actions/resize';
+import { autoGravity } from '@cloudinary/url-gen/qualifiers/gravity';
+import { AdvancedImage } from '@cloudinary/react'
+import { byRadius } from "@cloudinary/url-gen/actions/roundCorners";
+import { message } from "antd";
 
 const Profile = () => {
   const [tasks, setTasks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [progress, setProgress] = useState([]);
-  const [completeTasks, setCompleteTasks] = useState(0);
-  const [totalTasks, setTotalTasks] = useState(0);
-  const [credits, setCredits] = useState(0);
-  const [totalCredits, setTotalCredits] = useState(0);
   const [studentDetails, setStudentDetails] = useState({});
+  const [dissertation, setDissertation] = useState({})
+  const [college, setCollege] = useState({})
+  const [department, setDepartment] = useState({})
   const { userRole } = useAuth()
-  const { studentid, userId } = useParams();
+  const { userId } = useParams();
   // const { userRole } = useAuth();
-  console.log("Role : ", userRole);
-  console.log("student id coming from dashboard : ", studentid);
+  // console.log("Role : ", userRole);
+  // console.log("student id coming from dashboard : ", studentid);
+
+
+  const cld = new Cloudinary({ cloud: { cloudName: 'dc9vb6msz' } });
+
   useEffect(() => {
     fetchStudent();
-  }, [studentid]);
+    fetchEvents(formatDate(new Date()));
+    fetchProgress()
+  }, [userId]);
 
   const fetchStudent = async () => {
     try {
-      console.log("Checking id : ", studentid);
-      const dissresp = await axios.get(`http://localhost:8080/api/auth/dissertations/getmydissertation/${studentid}`);
-      console.log(dissresp.data);
+      const studentResponse = await axios.get(`http://localhost:5000/${userId}`);
+      const student = studentResponse.data[0];
+      setStudentDetails(student);
 
-      const studentval = dissresp.data.studentId;
-      console.log("STUDENT FROM DISSERTATION : ", studentval);
+      const { collegeId, departmentId } = student;
 
-      const stdresp = await axios.get(`http://localhost:8080/api/auth/student/getmongoid/${studentval}`);
-      console.log(stdresp.data);
+      const collegeResponse = await axios.get(`http://localhost:5000/show/colleges/${collegeId}`);
+      setCollege(collegeResponse.data[0]);
 
+      const departmentResponse = await axios.get(`http://localhost:5000/${collegeId}/departments/${departmentId}`);
+      setDepartment(departmentResponse.data[0]);
 
+      const dissertationResponse = await axios.get(`http://localhost:5000/${userId}/dissertation`);
+      setDissertation(dissertationResponse.data[0]);
 
-      // Calculate end date
-      const endDate = new Date(
-        new Date(studentDetails.dstart).getTime() + 365 * 24 * 60 * 60 * 1000
-      );
-
-      // Calculate difference in milliseconds between end date and today's date
-      const timeDifference = endDate.getTime() - new Date().getTime();
-
-      // Convert milliseconds to days
-      const daysRemaining = Math.ceil(timeDifference / (1000 * 60 * 60 * 24));
-      console.log("TIME : ", daysRemaining);
-
-      setStudentDetails({
-        name: stdresp.data.name,
-        branch: stdresp.data.branch,
-        dname: dissresp.data.dissertationName,
-        ddesc: dissresp.data.dissertationDesc,
-        dstart: dissresp.data.drtstartDate,
-        dend: endDate,
-        drem: daysRemaining,
-        image: stdresp.data.image_url
-      });
-
-    }
-    catch (error) {
-      console.log("Error while fetching student details in common page dashboard :", error);
-    }
-  };
-
-
-  const day = 75;
-  const totalDays = 300;
-
-  const fetchEvents = async () => {
-    try {
-      const currentDate = new Date(); // Get the current date
-      const response = await fetch(`http://localhost:8080/${studentid}/studentguide/schedule`);
-      const data = await response.json();
-
-      const formattedDate = currentDate.toLocaleDateString('en-GB', {
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit'
-      }).replace(/\//g, '-');
-      console.log(formattedDate)
-
-      const formattedDateForComparison = formattedDate.split('-').reverse().join('-');
-
-      if (data) {
-        const filteredEvents = data.filter(item => {
-          if (item.event && item.from && item.to) {
-            const eventFromDate = new Date(item.from);
-            const eventToDate = new Date(item.to);
-            return formattedDateForComparison >= eventFromDate.toISOString().slice(0, 10) &&
-              formattedDateForComparison <= eventToDate.toISOString().slice(0, 10);
-          }
-          return false;
-        }).slice(0, 3); // Limit the number of events to 3
-
-        const filteredNotes = data.filter(item => {
-          if (item.notes) {
-            // const noteDate = new Date(item.date);
-            // return formattedDateForComparison === noteDate.toISOString().slice(0, 10);
-            const noteDate = new Date(item.date);
-            noteDate.setDate(noteDate.getDate() - 1); // Subtract one day
-            eventDates.push(noteDate.toDateString());
-          }
-          return false;
-        }).slice(0, 3);
-
-        const filteredTasks = [...filteredEvents, ...filteredNotes];
-
-        if (filteredTasks.length > 0) {
-          console.log('Tasks from API:', filteredTasks); // Log the tasks if they exist
-          setTasks(filteredTasks);
-        } else {
-          console.log('No tasks found for the selected day');
-          setTasks([]);
-        }
-      } else {
-        console.log('No events or notes found in the response');
-        setTasks([]);
-      }
     } catch (error) {
-      console.error('Error fetching events:', error);
+      message.error('Error fetching data:', error);
     }
   };
 
-  useEffect(() => {
-    fetchEvents();
-  }, []);
+  const formatDate = (date) => {
+    if (!(date instanceof Date)) {
+      date = new Date(date)
+    }
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0'); // Months are zero-indexed
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  };
 
+  const fetchEvents = async (day) => {
+    const date = formatDate(day)
+    try {
+      const response = await axios.get(`http://localhost:5000/${userId}/schedule/${date}`);
+      setTasks(response.data)
+      console.log(response.data)
+    } catch (error) {
+      message.error('Error fetching day data:', error);
+    }
+  };
 
-
-  useEffect(() => {
-    const fetchTasks = async () => {
-      try {
-        const response = await fetch(`http://localhost:8080/${studentid}/progress`);
-        if (!response.ok) {
-          throw new Error('Failed to fetch tasks');
-        }
-        const progresses = await response.json();
-        setProgress(progresses);
-      } catch (error) {
-        console.error('Error fetching tasks:', error);
-      }
-    };
-
-    fetchTasks();
-  }, [studentid]);
-  useEffect(() => {
-    let total = progress.length;
-
-    let complete = 0;
-    let credit = 0;
-    let totalCredit = 0
-    tasks.forEach(task => {
-      if (task.approvalStage === 'Approved') {
-        complete++;
-      }
-      credit += task.revCredits;
-      totalCredit += task.maxCredits;
-      setTotalCredits(totalCredit);
-      setCredits(credit);
-      setCompleteTasks(complete);
-      setTotalTasks(total);
-    });
-  })
-
-  const pendingTasks = totalTasks - completeTasks;
-  const completeProgress = (completeTasks / totalTasks) * 100 || 0;
-  const pendingProgress = (pendingTasks / totalTasks) * 100 || 0;
-  const creditProgress = (credits / totalCredits) * 100 || 0;
-  const overallProgress = (((completeProgress) + (pendingProgress * 0.5) + (creditProgress * 2)) / 3).toFixed(2);
+  const fetchProgress = async ()=>{
+    try {
+      const progressRes = await axios.get(`http://localhost:5000/progress/${userId}`)
+      setProgress(progressRes.data[0])
+    } catch (error) {
+      message.error(error)
+    }
+  }
 
   return (
     <div className="common-pg-contents">
@@ -185,7 +100,7 @@ const Profile = () => {
                 <Link to="#">Student</Link>
 
               ) : (
-                <Link to={`/studentdashboard/${studentid}`}>Student</Link>
+                <Link to={`/studentdashboard/${userId}`}>Student</Link>
 
               )}
             </li>
@@ -196,27 +111,33 @@ const Profile = () => {
 
         <div className=' common-pg-project-div'>
           <div className=" common-pg-student-name">
-            <div className="common-pg-profile-img"><img src={Photo1} alt="" className="common-pg-profile-pic" /></div>
+            <div className="common-pg-profile-img"><AdvancedImage cldImg={cld
+              .image(`${studentDetails.image}`)
+              .format('auto')
+              .quality('auto')
+              .resize(auto().gravity(autoGravity()).width(100).height(100))
+              .roundCorners(byRadius(2000))} id='navbar-profile' /></div>
             <div className="common-pg-profile-detail">
-              <h4>name</h4>
-              <p id="common-pg-field">branch</p>
-              <p id="common-pg-college">Maharaja Sayajirao University</p>
+              <h4>{studentDetails.name}</h4>
+              <p id="common-pg-field">{department.departmentName}</p>
+              <p id="common-pg-college">{college.collegeName}</p>
             </div>
 
           </div>
 
+
           <div className=" common-pg-project-details">
-            <h4>Title</h4>
+            <h4>{dissertation.topic}</h4>
             <p style={{ fontWeight: "bold" }}>Description </p>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Et iusto amet architecto officia atque maxime tempore, repellat eius vitae pariatur temporibus maiores aspernatur, nesciunt quia velit itaque a quisquam consectetur recusandae similique consequuntur! Quaerat tempora fugiat omnis et facere fuga ullam, accusamus enim tempore in qui debitis reprehenderit recusandae cupiditate. Lorem, ipsum dolor sit amet consectetur adipisicing elit. Libero dolorum, vel quia quod recusandae blanditiis ex a adipisci obcaecati ipsa laborum, reiciendis error aperiam labore voluptatibus saepe architecto eum quasi ullam incidunt magnam dicta cumque sed inventore. Eos vero quo aliquid a fuga itaque nihil voluptatum quisquam eaque, laborum excepturi doloribus neque sunt in. Distinctio, debitis? Temporibus dignissimos dolor exercitationem accusamus culpa! Voluptatum provident delectus libero numquam corporis dolores sint debitis voluptatem, dignissimos aliquid cupiditate maiores quo nam eligendi quas impedit nemo laudantium, adipisci iste et totam accusamus? Nihil aliquid maxime ea quibusdam ipsam voluptates libero inventore vel excepturi dolores. Lorem ipsum dolor sit amet consectetur adipisicing elit. Deleniti aliquid sunt numquam blanditiis eius dicta sed quo ex temporibus asperiores, cupiditate unde eos, non quia. Soluta cupiditate voluptatum, sequi tenetur eaque aperiam obcaecati a atque nemo nam id? Minima sapiente dolores eligendi! Dolorum, commodi nisi incidunt quod quis eligendi ab!</p>
-            <p><span style={{ fontWeight: "bold" }}>Start Date:</span> <span>{new Date(studentDetails.dstart).toLocaleDateString('en-US', {
+            <p>{dissertation.description}</p>
+            <p><span style={{ fontWeight: "bold" }}>Start Date:</span> <span>{new Date(dissertation.startDate).toLocaleDateString('en-US', {
               day: 'numeric',
               month: 'long',
               year: 'numeric'
             })}&nbsp;&nbsp;&nbsp;</span> <span style={{ fontWeight: "bold" }}>End Date: </span>{" "}
               <span>
                 {new Date(
-                  new Date(studentDetails.dstart).getTime() + 365 * 24 * 60 * 60 * 1000
+                  new Date(dissertation.endDate).getTime()
                 ).toLocaleDateString("en-US", {
                   day: "numeric",
                   month: "long",
@@ -227,20 +148,32 @@ const Profile = () => {
 
           <div className="common-pg-todays-task">
             <h6>Todays Schedule</h6>
-            {tasks.length > 0 ? (
+            {tasks.events?.length > 0 || tasks.notes?.length > 0 ? (
               <ul className='common-pg-today-task-ul'>
-                {tasks.map((task) => (
-                  task.event ? (
-                    <li key={task.id}><FaCaretRight /><span>task.event, task.description &nbsp; &nbsp; {new Date(task.from).toISOString().slice(11, 16)} to {new Date(task.to).toISOString().slice(11, 16)}</span></li>
-                  ) : (
-                    <li key={task.id}><FaCaretRight /><span>task.notes</span></li>
-                  )
+                {/* Render events if they exist */}
+                {tasks.events && tasks.events.map((event) => (
+                  <li key={event.eventId}>
+                    <FaCaretRight />
+                    <span>
+                      {event.event}, {event.description} &nbsp;&nbsp;
+                      {new Date(event.from).toISOString().slice(11, 16)} to {new Date(event.to).toISOString().slice(11, 16)}
+                    </span>
+                  </li>
+                ))}
+
+                {/* Render notes if they exist */}
+                {tasks.notes && tasks.notes.map((note) => (
+                  <li key={note.noteId}>
+                    <FaCaretRight />
+                    <span>{note.note}</span>
+                  </li>
                 ))}
               </ul>
             ) : (
-              <p>No events for today</p>
+              <p>No tasks available for today.</p>
             )}
-            {tasks.length > 0 && (
+
+            {tasks.events?.length > 0 || tasks.notes?.length > 0 && (
               <Link to={`schedule`}><button className="common-pg-view-all">View all <FaChevronRight /></button></Link>
             )}
           </div>
@@ -259,9 +192,10 @@ const Profile = () => {
 
         </div>
         <div className='common-pg-additional-div '>
-          <div className="common-pg-progress-block" id='common-pg-progress-block-1'>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Ratione, perferendis. Lorem ipsum dolor sit, amet consectetur adipisicing elit. Impedit, cumque vero. Maiores, omnis! Officia ea, labore vitae nesciunt qui iure repudiandae velit eius repellendus at accusamus consequuntur vero mollitia hic?</div>
-          <div className="common-pg-progress-block" id='common-pg-progress-block-2'>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Explicabo, fugiat. Lorem ipsum, dolor sit amet consectetur adipisicing elit. Labore necessitatibus ea consequatur fugit quis dolor quo. Distinctio velit quibusdam totam facere ab voluptate dolores dicta, quae molestiae deserunt et obcaecati.</div>
-          <div className="common-pg-progress-block" id='common-pg-progress-block-3'>Lorem ipsum dolor sit amet consectetur adipisicing elit. Tempore, est? Lorem ipsum, dolor sit amet consectetur adipisicing elit. Labore necessitatibus ea consequatur fugit quis dolor quo. Distinctio velit quibusdam totam facere ab voluptate dolores dicta, quae molestiae deserunt et obcaecati.</div>
+        <div className="common-pg-progress-block" id='common-pg-progress-block-3'><CircularProgressBar percentage={progress.overallProgressPercentage} />Overall</div>
+          <div className="common-pg-progress-block" id='common-pg-progress-block-1'><CircularProgressBar percentage={progress.crProgressPercentage} />CR Progress</div>
+          <div className="common-pg-progress-block" id='common-pg-progress-block-2'><CircularProgressBar percentage={progress.completionPercent} />Completion</div>
+
           {/* <div className="common-pg-task-details row">
             <div className=" common-pg-overall-progress col-sm-12 col-md-6 col-lg-6">
               <div class="common-pg-wrapper">

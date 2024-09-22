@@ -278,7 +278,8 @@
 .common-pg-notes-events-form button {
     font-size: 80%;
 }
-.common-pg-notes-events-form button{
+
+.common-pg-notes-events-form button {
     margin-top: 10%;
 }
 
@@ -336,11 +337,13 @@
     margin-left: 10%;
 }
 
-.notify, .notify div{
+.notify,
+.notify div {
     display: flex;
 
 }
-.notify{
+
+.notify {
     margin: 0.5rem 0 0.5rem 0;
 }
 
@@ -372,21 +375,32 @@
 
 .common-pg-edit-form .row input {
     border-radius: 5px;
-    padding: 2%;
+    padding: .5rem;
     width: 90%;
     height: 50%;
     font-size: 1rem;
 }
+
+#from, #to{
+    padding: .5rem !important;
+    width: 80%;
+}
+
 .common-pg-edit-form .row {
     width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: .5rem;
 }
 
-.common-pg-edit-form{
+.common-pg-edit-form {
     align-self: center;
     padding: 1%;
+    width: 50%;
 }
 
-.common-pg-schedule-btns{
+.common-pg-schedule-btns {
     width: 70%;
     height: 100%;
     font-size: 70%;
@@ -401,15 +415,23 @@
 }
 
 
-.common-pg-edit-form textarea{
+.common-pg-edit-form textarea {
     padding: 1%;
     min-width: 250px;
     max-width: 700px;
-resize: horizontal;
+    resize: horizontal;
 }
 
 
-.common-pg-task-cards-extra-btn{
+.common-pg-task-cards-extra-btn {
     border: 1 px solid white;
     color: var(--text-color-white) !important;
+}
+
+#outcome{
+    min-width: 96%;
+    min-height: 100px;
+    max-height: 250px;
+    resize: vertical;
+    background: rgb(24, 24, 24);
 }

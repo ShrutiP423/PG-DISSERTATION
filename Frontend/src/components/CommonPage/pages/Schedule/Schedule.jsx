@@ -7,18 +7,22 @@ import { FaPlus } from 'react-icons/fa';
 import Notes from './Notes';
 import { useAuth } from '../../../../AuthContext'
 import axios from 'axios'
+import { message } from 'antd'
 
 export default function Schedule() {
 
   const [selectedDay, setSelectedDay] = useState(new Date());
   const [note, setNote] = useState('');
   const [eventDetails, setEventDetails] = useState({ title: '', date: '', From: '', to: '', description: '', outcome: '' });
-  const { userId } = useParams();
+  const { userId } = useAuth();
   const [events, setEvents] = useState([]);
   const [data, setData] = useState({ notes: [], events: [] });
 
 
   const formatDate = (date) => {
+    if (!(date instanceof Date)) {
+      date = new Date(date)
+    }
     const year = date.getFullYear();
     const month = String(date.getMonth() + 1).padStart(2, '0'); // Months are zero-indexed
     const day = String(date.getDate()).padStart(2, '0');
@@ -34,7 +38,7 @@ export default function Schedule() {
       const response = await axios.get(`http://localhost:5000/${userId}/schedulebydate`); // Replace with your API URL
       setEvents(response.data)
     } catch (error) {
-      console.error('Error fetching events:', error);
+      message.error('Error fetching events:', error);
     }
   };
 
@@ -44,13 +48,16 @@ export default function Schedule() {
       const response = await axios.get(`http://localhost:5000/${userId}/schedule/${date}`);
       setData(response.data)
     } catch (error) {
-      console.error('Error fetching day data:', error);
+      message.error('Error fetching day data:', error);
     }
   };
 
 
 
   const handleDayClick = (day) => {
+    if (!(day instanceof Date)) {
+      day = new Date(day); // Ensure day is a Date object
+    }
     setSelectedDay(day);
     fetchDayData(day);
   };
@@ -77,7 +84,7 @@ export default function Schedule() {
       notify: notify
     };
 
-    console.log('Event Data:', eventData);
+    // console.log('Event Data:', eventData);
 
     try {
       const response = await fetch(`http://localhost:5000/${userId}/schedule/addEvent`, {
@@ -89,15 +96,16 @@ export default function Schedule() {
       });
 
       if (response.ok) {
-        console.log('Event added successfully!');
+        // console.log('Event added successfully!');
+        message.success('Event added successfully!')
         setSelectedDay(new Date());
         await fetchData(new Date());
         setEventDetails({ title: '', date: '', From: '', to: '', description: '' });
       } else {
-        console.error('Failed to add event');
+        message.error('Failed to add event');
       }
     } catch (error) {
-      console.error('Error adding event:', error);
+      message.error('Error adding event:', error);
     }
   };
 
@@ -117,16 +125,16 @@ export default function Schedule() {
       });
 
       if (response.ok) {
+        message.success('Note added successfully!')
         await fetchDayData(selectedDay);
         setNote('');
       } else {
-        console.error('Failed to add note');
+        message.error('Failed to add note');
       }
     } catch (error) {
-      console.error('Error adding note:', error);
+      message.error('Error adding note:', error);
     }
 
-    console.log(`Note for ${selectedDay}: ${note}`);
   };
 
 
@@ -157,7 +165,7 @@ export default function Schedule() {
         )}
       </div>
       <div className='common-pg-task-container'>
-        <TaskCards selectedDay={formatDate(selectedDay)} data={data} fetchDayData={fetchDayData} fetchData= {fetchData}/>
+        <TaskCards selectedDay={formatDate(selectedDay)} data={data} fetchDayData={fetchDayData} fetchData={fetchData} />
       </div>
     </div>
   );

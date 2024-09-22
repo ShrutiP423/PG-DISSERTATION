@@ -86,7 +86,7 @@ router.put('/:submissionId/credits', dissertationController.addCredits);
 router.get('/show/guides', dissertationController.getGuides);
 router.get('/:userId/guide', dissertationController.getGuideById);
 router.get('/guides/:branch',dissertationController.getGuideByBranch);
-router.get('/guides/:college', dissertationController.getGuideByCollege);
+// router.get('/guides/:college', dissertationController.getGuideByCollege);
 
 /*Get Student*/
 router.get('/show/students', dissertationController.getStudents);
@@ -136,8 +136,9 @@ router.get('/:userId/reservations/:reservationId',dissertationController.getRese
 router.put('/:userId/reservations/:reservationId/editStatus',dissertationController.editReserveStatus);
 
 /*Templates */
+router.post('/:adminId/templates/add', dissertationController.addTemplates);
 router.get('/show/templates', dissertationController.getTemplates);
-router.get('/show/templates/:temlateId', dissertationController.getTemplateById);
+router.get('/show/templates/:templateId', dissertationController.getTemplateById);
 
 
 /**Books */

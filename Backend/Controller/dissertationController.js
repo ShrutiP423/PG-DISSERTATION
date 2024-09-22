@@ -544,9 +544,9 @@ exports.studentRegistration = async (req, res) => {
     const image_id = `${userId}_avatar`
 
     const sql = 'INSERT INTO Student (userId,prn,degree,passingYear) VALUES (?,?,?,?)';
-    
+
     const sql1 = 'UPDATE User SET name=?, number=?, gender=?, image=?, collegeId=?, departmentId=? WHERE userId = ?'
-    
+
     pool.query(sql, [userId, prn, degree, passingYear], (err, result) => {
 
       if (err) {
@@ -680,12 +680,12 @@ exports.getGuideByBranch = (req, res) => {
   }
 }
 
-exports.getStudentById =async (req, res) => {
+exports.getStudentById = async (req, res) => {
   const { userId } = req.params;
 
   try {
     const sql = `SELECT * FROM User u INNER JOIN Student s ON u.userId = s.userId WHERE u.userId = ?`;
-   
+
     pool.query(sql, [userId], (err, result) => {
       if (err) {
         console.log('Error getting Student by id', err);
@@ -1414,33 +1414,33 @@ exports.editTask = async (req, res) => {
 };
 
 exports.deleteTask = async (req, res) => {
-    const {  taskId } = req.params;
+  const { taskId } = req.params;
 
-    try {
-        // Check if the task exists for the given student
-        
-        const task =  pool.query('SELECT * FROM Tasks WHERE  taskId = ?', [ taskId]);
-        console.log(task)
-        if (task.length === 0) {
-            return res.status(404).json({ error: 'Task not found' });
-        }
+  try {
+    // Check if the task exists for the given student
 
-        // Delete the task
-         pool.query('DELETE FROM Tasks WHERE  taskId = ?', [ taskId],(err,result)=>{
-          if (err) {
-            console.error('Error updating task: ', err);
-            res.status(500).send('Server error');
-            return;
-          }
-    
-          // Send the response after both operations are successful
-          res.status(200).send('Submission added and task updated successfully!');
-        });
-
-        } catch (error) {
-        console.error('Error deleting task:', error);
-        res.status(500).json({ error: 'Server error, unable to delete task' });
+    const task = pool.query('SELECT * FROM Tasks WHERE  taskId = ?', [taskId]);
+    console.log(task)
+    if (task.length === 0) {
+      return res.status(404).json({ error: 'Task not found' });
     }
+
+    // Delete the task
+    pool.query('DELETE FROM Tasks WHERE  taskId = ?', [taskId], (err, result) => {
+      if (err) {
+        console.error('Error updating task: ', err);
+        res.status(500).send('Server error');
+        return;
+      }
+
+      // Send the response after both operations are successful
+      res.status(200).send('Submission added and task updated successfully!');
+    });
+
+  } catch (error) {
+    console.error('Error deleting task:', error);
+    res.status(500).json({ error: 'Server error, unable to delete task' });
+  }
 };
 
 
@@ -1724,7 +1724,7 @@ exports.addRequest = async (req, res) => {
   const { studentId, guideId } = req.params;
   try {
     const sql = 'INSERT INTO Requests (studentId, guideId) VALUES (?,?)';
-    pool.query(sql, [ studentId, guideId], (err, result) => {
+    pool.query(sql, [studentId, guideId], (err, result) => {
 
       if (err) {
         console.error('Error inserting Task data: ', err);
@@ -1739,13 +1739,13 @@ exports.addRequest = async (req, res) => {
   }
 }
 
-exports.addTools = async(req,res)=>{
-  const {toolName,	description,	quantity,	location} = req.body;
+exports.addTools = async (req, res) => {
+  const { toolName, description, quantity, location } = req.body;
   const toolId = 'tool' + uniqid();
 
   try {
     const sql = 'INSERT INTO Tools (toolId , toolName,	description,	quantity,		location) VALUES (?,?,?,?,?)';
-    pool.query(sql, [toolId,toolName,	description,	quantity,		location, ], (err, result) => {
+    pool.query(sql, [toolId, toolName, description, quantity, location,], (err, result) => {
 
       if (err) {
         console.error('Error inserting Task data: ', err);
@@ -1777,15 +1777,15 @@ exports.getTools = async (req, res) => {
   }
 };
 
-exports.reserveTool = async(req,res)=>{
-  const {reservedQuantity,reservationDate,returnDate  } = req.body;
-  const {userId, toolId} = req.params;
+exports.reserveTool = async (req, res) => {
+  const { reservedQuantity, reservationDate, returnDate } = req.body;
+  const { userId, toolId } = req.params;
   const reservationId = 'reserve' + uniqid();
   const actionDate = new Date();
 
   try {
     const sql = 'INSERT INTO Reservations (reservationId,userId,toolId,reservedQuantity,reservationDate,actionDate,returnDate) VALUES (?,?,?,?,?,?,?)';
-    pool.query(sql, [reservationId,userId,toolId,reservedQuantity,reservationDate,actionDate,returnDate], (err, result) => {
+    pool.query(sql, [reservationId, userId, toolId, reservedQuantity, reservationDate, actionDate, returnDate], (err, result) => {
 
       if (err) {
         console.error('Error inserting reservation data: ', err);
@@ -1818,11 +1818,11 @@ exports.getReservation = async (req, res) => {
   }
 };
 
-exports.getReserveToolsByToolId=async(req,res)=>{
+exports.getReserveToolsByToolId = async (req, res) => {
   try {
     const { toolId } = req.params;
     const sql = 'SELECT * FROM Tools where toolId=? ';
-    pool.query(sql,[toolId], (err, result) => {
+    pool.query(sql, [toolId], (err, result) => {
       if (err) {
         console.log('Error getting tools:', err);
         res.status(500).send('Server error');
@@ -1856,11 +1856,11 @@ exports.getReservationById = async (req, res) => {
 exports.editReserveStatus = async (req, res) => {
   // const { taskName, description, startDate, endDate, priority, maxCredits } = req.body;
   const { status } = req.body;
-  const {reservationId}=req.params;
-  const{actionDate}=new Date();
+  const { reservationId } = req.params;
+  const { actionDate } = new Date();
   try {
     const sql = 'UPDATE Reservations SET status=?,	actionDate=? WHERE reservationId=?';
-    pool.query(sql, [status,actionDate,reservationId], (err, result) => {
+    pool.query(sql, [status, actionDate, reservationId], (err, result) => {
 
       if (err) {
         console.error('Error updating Task data: ', err);
@@ -1874,6 +1874,27 @@ exports.editReserveStatus = async (req, res) => {
     res.status(500).send('Error!')
   }
 };
+
+exports.addTemplates = async (req, res) => {
+  const { title, adminId, filename, filetype, domain, author } = req.body;
+  const templateId = 'temp' + uniqid();
+
+  try {
+    const sql = 'INSERT INTO Templates (templateId ,adminId,  title, author,	filename,	filetype, domain) VALUES (?,?,?,?,?,?,?)';
+    pool.query(sql, [templateId, adminId, title, author, filename, filetype, domain], (err, result) => {
+
+      if (err) {
+        console.error('Error inserting Task data: ', err);
+        res.status(500).send('Server error');
+        return;
+      }
+      res.status(200).send('Task Added successfully!');
+    });
+  } catch (error) {
+    console.log("Error! ", error)
+    res.status(500).send('Error!')
+  }
+}
 
 exports.getTemplates = async (req, res) => {
   try {
@@ -1911,20 +1932,35 @@ exports.getTemplateById = async (req, res) => {
   }
 };
 
-exports.getProgress = async (req,res)=>{
- try{
-   const {userId}= req.params;
-  const sql= 'SELECT SUM(t.maxCredits) AS totalCreditsSum, SUM(s.credits) AS creditsAchievedSum FROM Tasks t JOIN Submissions s ON t.taskId = s.taskId WHERE s.userId = ? AND s.status = "approved"';
-  pool.query(sql,[userId],(err,result)=>{
-    if(err){
-      console.log('Error getting progress',err);
-      res.status(500).send('Server error');
-      return;
-    }
-    res.json(result);
-  });
- }catch(error){
-  console.error('Error in getting Progress',error);
-  res.status(500).send('Error');
- }
-};
+exports.getProgress = async (req, res) => {
+  try {
+    const { userId } = req.params;
+    const sql = `
+SELECT 
+    ROUND((COALESCE(SUM(CASE WHEN s.status = 'Approved' THEN s.credits END), 0) / SUM(t.maxCredits)) * 100,2) AS crProgressPercentage,
+    ROUND((COALESCE(COUNT(CASE WHEN t.status = 'Approved' THEN 1 WHEN t.status = 'Delayed Approval' THEN 1 END), 0) / COUNT(*)) * 100,2) AS completionPercent,
+    ROUND((
+        (COALESCE(SUM(s.credits), 0) / SUM(t.maxCredits)) * 100 + 
+        (COUNT(CASE WHEN s.status = 'approved' THEN 1 END) / COUNT(t.taskId)) * 100
+    ) / 2,2) AS overallProgressPercentage
+FROM 
+    Tasks t 
+LEFT JOIN 
+    Submissions s ON t.taskId = s.taskId AND s.userId = ?
+WHERE 
+    s.userId = ? OR s.userId IS NULL;
+`;
+
+    pool.query(sql, [userId, userId], (err, result) => {
+      if (err) {
+        console.log('Error getting progress', err);
+        res.status(500).send('Server error');
+        return;
+      }
+      res.json(result);
+    });
+  } catch (error) {
+    console.error('Error in getting Progress', error);
+    res.status(500).send('Error');
+  }
+}

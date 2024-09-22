@@ -1,63 +1,79 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Fuse from 'fuse.js';
 import './template.css';
+import { message } from 'antd';
+import axios from 'axios';
+import CoverPg from './CoverPg';
 
 const Template = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [searchResults, setSearchResults] = useState([]); // To store the results after clicking search
-
+  const [researchData, setResearchDate] = useState([]);
   // Sample data for demonstration
-  const researchData = [
-    {
-      id: 1,
-      image: "https://cdn-images.zety.com/pages/4_pdf_word_resume_modern_1.jpg?1648454089",
-      author: "Soumya Sharma",
-      guide: "Abhishek Patel",
-      publication: "original",
-      domain: "Data science"
-    },
-    {
-      id: 2,
-      image: "https://cdn-images.zety.com/pages/4_pdf_word_resume_modern_1.jpg?1648454089",
-      author: "Soumya Sharma",
-      guide: "Abhishek Patel",
-      publication: "original",
-      domain: "ML"
-    },
-    {
-      id: 3,
-      image: "https://cdn-images.zety.com/pages/4_pdf_word_resume_modern_1.jpg?1648454089",
-      author: "Soumya Sharma",
-      guide: "Abhishek Patel",
-      publication: "online",
-      domain: "Data science"
-    },
-    {
-      id: 4,
-      image: "https://cdn-images.zety.com/pages/4_pdf_word_resume_modern_1.jpg?1648454089",
-      author: "Soumya Sharma",
-      guide: "Abhishek Patel",
-      publication: "online",
-      domain: "Semiconductors"
-    },
-    {
-      id: 5,
-      image: "https://cdn-images.zety.com/pages/4_pdf_word_resume_modern_1.jpg?1648454089",
-      author: "Soumya Sharma",
-      guide: "Abhishek Patel",
-      publication: "original",
-      domain: "AI"
-    },
-    {
-      id: 6,
-      image: "https://cdn-images.zety.com/pages/4_pdf_word_resume_modern_1.jpg?1648454089",
-      author: "Soumya Sharma",
-      guide: "Abhishek Patel",
-      publication: "online",
-      domain: "Cybersecurity"
+  // const researchData = [
+  //   {
+  //     id: 1,
+  //     image: "https://cdn-images.zety.com/pages/4_pdf_word_resume_modern_1.jpg?1648454089",
+  //     author: "Soumya Sharma",
+  //     guide: "Abhishek Patel",
+  //     publication: "original",
+  //     domain: "Data science"
+  //   },
+  //   {
+  //     id: 2,
+  //     image: "https://cdn-images.zety.com/pages/4_pdf_word_resume_modern_1.jpg?1648454089",
+  //     author: "Soumya Sharma",
+  //     guide: "Abhishek Patel",
+  //     publication: "original",
+  //     domain: "ML"
+  //   },
+  //   {
+  //     id: 3,
+  //     image: "https://cdn-images.zety.com/pages/4_pdf_word_resume_modern_1.jpg?1648454089",
+  //     author: "Soumya Sharma",
+  //     guide: "Abhishek Patel",
+  //     publication: "online",
+  //     domain: "Data science"
+  //   },
+  //   {
+  //     id: 4,
+  //     image: "https://cdn-images.zety.com/pages/4_pdf_word_resume_modern_1.jpg?1648454089",
+  //     author: "Soumya Sharma",
+  //     guide: "Abhishek Patel",
+  //     publication: "online",
+  //     domain: "Semiconductors"
+  //   },
+  //   {
+  //     id: 5,
+  //     image: "https://cdn-images.zety.com/pages/4_pdf_word_resume_modern_1.jpg?1648454089",
+  //     author: "Soumya Sharma",
+  //     guide: "Abhishek Patel",
+  //     publication: "original",
+  //     domain: "AI"
+  //   },
+  //   {
+  //     id: 6,
+  //     image: "https://cdn-images.zety.com/pages/4_pdf_word_resume_modern_1.jpg?1648454089",
+  //     author: "Soumya Sharma",
+  //     guide: "Abhishek Patel",
+  //     publication: "online",
+  //     domain: "Cybersecurity"
+  //   }
+  // ];
+
+  useEffect(()=>{
+    fetchTemplate()
+  })
+
+  const fetchTemplate = async(req, res)=>{
+    try {
+      const template = await axios.get('http://localhost:5000/show/templates')
+      setResearchDate(template.data)
+    } catch (error) {
+      message.error(error)
     }
-  ];
+  }
 
   // Fuzzy search options
   const fuse = new Fuse(researchData, {
@@ -95,9 +111,9 @@ const Template = () => {
         <div className="templates">
           <div className="template-contents">
             {(searchResults.length > 0 ? searchResults : researchData).map((research) => (
-              <div className="template-content" key={research.id}>
-                <Link to={'/Document'}>
-                  <img src={research.image} alt={`Research ${research.id}`} className="template-image" />
+              <div className="template-content" key={research.templateId}>
+                <Link to={`/Document/${research.templateId}`}>
+                  <CoverPg pdfUrl = {research.filename}/>
                   <p>{research.domain}</p>
                 </Link>
               </div>

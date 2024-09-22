@@ -1,14 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import './researchWorkForm.css';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate , useParams } from 'react-router-dom';
 import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import { storage } from "../../../../firebase";
 import { v4 } from "uuid";
+import { message } from 'antd';
 
 function UpdateForm() {
   const { studentid, taskid, submissionid } = useParams();
   const [showSuccessAlert, setShowSuccessAlert] = useState(false);
   const [fileUrl, setFileUrl] = useState('');
+  const navigate = useNavigate();
   const [showErrorAlert, setShowErrorAlert] = useState(false);
   const [formData, setFormData] = useState({
     taskName: '',
@@ -34,7 +36,7 @@ function UpdateForm() {
       await uploadBytes(imageRef, file);
       const downloadURL = await getDownloadURL(imageRef);
       setFileUrl(downloadURL);
-      console.log(fileUrl);
+      // console.log(fileUrl);
     }
   };
 
@@ -42,46 +44,47 @@ function UpdateForm() {
     e.preventDefault();
     const currentDate = new Date().toISOString();
     const formData = {
-        taskName: e.target.taskName.value,
-        summary: e.target.abstract.value,
-        references: e.target.references.value,
-        fileSubmitted: fileUrl,
+      taskName: e.target.taskName.value,
+      summary: e.target.abstract.value,
+      references: e.target.references.value,
+      fileSubmitted: fileUrl,
       dateofsubmission: currentDate
     };
 
-    console.log('Form Data:', formData);
+    // console.log('Form Data:', formData);
 
     try {
-        const response = await fetch(`http://localhost:8080/${studentid}/submissions/${taskid}/${submissionid}/update`, {
-            method: 'PUT',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(formData)
-        });
+      const response = await fetch(`http://localhost:8080/${studentid}/submissions/${taskid}/${submissionid}/update`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(formData)
+      });
 
-        if (response.ok) {
-            setFormData({
-                taskName: '',
-                abstract: '',
-                references: '',
-                file: null
-            });
-            console.log('Updated successfully!');
-            fetchSubmission();
-            setShowSuccessAlert(true);
-            setShowErrorAlert(false);
-        } else {
-            console.error('Failed to update work');
-            setShowSuccessAlert(false);
-            setShowErrorAlert(true);
-        }
-    } catch (error) {
-        console.error('Error updating work:', error);
+      if (response.ok) {
+        setFormData({
+          taskName: '',
+          abstract: '',
+          references: '',
+          file: null
+        });
+        message.success('Updated successfully!');
+        navigate('/submissions')
+        fetchSubmission();
+        setShowSuccessAlert(true);
+        setShowErrorAlert(false);
+      } else {
+        console.error('Failed to update work');
         setShowSuccessAlert(false);
         setShowErrorAlert(true);
+      }
+    } catch (error) {
+      console.error('Error updating work:', error);
+      setShowSuccessAlert(false);
+      setShowErrorAlert(true);
     }
-};
+  };
 
 
   const fetchSubmission = async () => {

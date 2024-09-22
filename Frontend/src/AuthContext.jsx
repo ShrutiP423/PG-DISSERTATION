@@ -15,7 +15,8 @@ export const AuthProvider = ({ children }) => {
     setUserRole(userData.role);
     setUseremail(userData.email);
     setUserid(userData.userId);
-    localStorage.setItem('userId', userData.userId); // Save userId to localStorage
+    localStorage.setItem('userId', userData.userId);
+    localStorage.setItem('userRole', userData.role); 
     console.log('User logged in with id:', userData.userId);
   };
 
@@ -25,7 +26,8 @@ export const AuthProvider = ({ children }) => {
     setUserRole(null);
     setUseremail(null);
     setUserid(null);
-    localStorage.removeItem('userId'); // Remove userId from localStorage
+    localStorage.removeItem('userId'); 
+    localStorage.removeItem('userRole');
     console.log('User logged out with id:', userData.userId);
   };
 
