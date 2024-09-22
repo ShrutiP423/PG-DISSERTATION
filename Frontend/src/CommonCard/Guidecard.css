@@ -169,7 +169,8 @@
 }
 
 .req-guides-connect,
-.req-guides-disconnect {
+.req-guides-disconnect,
+.req-guides-requested {
   max-height: 2rem;
   display: flex;
   justify-content: center;

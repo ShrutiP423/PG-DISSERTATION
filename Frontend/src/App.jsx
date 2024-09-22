@@ -101,7 +101,7 @@ const App = () => {
         <Route path="/faqs" element={<Faqs />} />
         {/* <Route path="/trending" element={<MainLayout />} /> */}
         <Route exact path="/studentdashboard/:studentId" element={<StudentDashBoard />} ></Route>
-        <Route exact path="/requestform/:studentId" element={<RequestForm />}></Route>
+        {/**<Route exact path="/requestform/:studentId" element={<RequestForm />}></Route> */}
 
         {/* <Route exact path="/chatroom" element={<ChatRoom />}></Route> */}
 
@@ -119,6 +119,10 @@ const App = () => {
         <Route exact path="/document/:templateId" element={<Document />} ></Route>
         {/* <Route exact path='/profile' element={<UserProfile />} />
         <Route exact path="/edit" element={<EditGuide />} /> */}
+        {/**<Route exact path="/templates" element={<Template />} ></Route> */}
+        <Route exact path="/document" element={<Document />} ></Route>
+        <Route exact path='/profile' element={<UserProfile />} />
+        <Route exact path="/edit" element={<EditGuide />} />
         <Route exact path="/experts" element={<Experts />} ></Route>
 
       </Routes>
