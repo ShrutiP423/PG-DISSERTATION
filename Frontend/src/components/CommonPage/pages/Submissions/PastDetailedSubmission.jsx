@@ -37,8 +37,8 @@ const PastDetailedSubmission = () => {
     <div className="common-pg-contents">
       <nav aria-label="breadcrumb">
         <ol className="breadcrumb">
-          <li className="breadcrumb-item"><Link to={`/${userId}/studentguide`}>Dissertation</Link></li>
-          <li className="breadcrumb-item"><Link to={`/${userId}/studentguide/submissions`}>Submissions</Link></li>
+          <li className="breadcrumb-item"><Link to={`/${userId}/studentdashboard/studentguide`}>Dissertation</Link></li>
+          <li className="breadcrumb-item"><Link to={`/${userId}/studentdashboard/studentguide/submissions`}>Submissions</Link></li>
           <li className="breadcrumb-item active" aria-current="page">Detailed Submission</li>
         </ol>
       </nav>
@@ -60,7 +60,7 @@ const PastDetailedSubmission = () => {
             <div className="common-pg-sub-details common-pg-sub-details-file ">
               <p>
                 <a href={submission[0].filename} target="_blank" rel="noopener noreferrer">{submission[0].filename}</a>
-                <button onClick={() => window.open(submission[0].filename, '_blank')}  id="common-pg-sub-open-btn">Open</button>
+                <button onClick={() => window.open(submission[0].fileURL, '_blank')}  id="common-pg-sub-open-btn">Open</button>
               </p>
             </div>
           </div>

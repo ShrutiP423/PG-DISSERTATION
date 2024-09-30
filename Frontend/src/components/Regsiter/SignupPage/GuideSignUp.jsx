@@ -36,6 +36,7 @@ const GuideSignUp = () => {
     };
     reader.readAsDataURL(file);
   }
+  
   const handleChange = (e) => {
     const file = e.target.files[0]
     if (file) {
@@ -60,7 +61,7 @@ const GuideSignUp = () => {
       const response = await axios.post('http://localhost:5000/signup/guide', requestData);
       if (response.status == 200) {
         console.log('Guide Register succesfully!');
-        navigate(`/${userId}`)
+        navigate(`/login`)
       }
     } catch (err) {
       console.error('Error: ', err);
@@ -168,10 +169,10 @@ const GuideSignUp = () => {
                     name="number"
                     rules={[
                       { required: true, message: 'Please input your phone number!' },
-                      { pattern: /^[0-9]*$/, message: 'Please enter a valid phone number!' },
+                      { pattern: /^[0-9]*(10)$/, message: 'Please enter a valid phone number!' },
                     ]}
                   >
-                    <Input />
+                    <Input /> 
                   </Form.Item>
                 </Col>
                 <Col xs={24} sm={12}>

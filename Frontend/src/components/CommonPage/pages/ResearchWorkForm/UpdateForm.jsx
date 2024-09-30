@@ -115,7 +115,7 @@ function UpdateForm() {
       <nav aria-label="breadcrumb">
         <ol className="breadcrumb">
           <li className="breadcrumb-item"><Link to={`/${studentid}/studentguide`}>Dissertation</Link></li>
-          <li className="breadcrumb-item"><Link to={`/${studentid}/studentguide/submissions`}>Submissions</Link></li>
+          <li className="breadcrumb-item"><Link to={`/${studentid}/studentdashboard/submissions`}>Submissions</Link></li>
           <li className="breadcrumb-item active" aria-current="page">Update Submission</li>
         </ol>
       </nav>

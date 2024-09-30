@@ -16,7 +16,7 @@
     border-radius: 5px;
     padding: 10px;
     background: transparent;
-    background: url('../../../../assests/calendar.jpg');
+    background: url('../../assests/calendar.jpg');
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
@@ -305,7 +305,7 @@
 }
 
 .common-pg-calender-selectedDay {
-    border: 3px solid var(--text-color-white);
+    border: 3px solid rgb(51, 253, 51);
 }
 
 .common-pg-calender-dot {

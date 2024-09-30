@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react'
 import './calender.css'
 import { FaCross, FaEdit, FaRegMinusSquare, FaCheckCircle, FaPlusCircle } from 'react-icons/fa';
 import { Link, useParams } from 'react-router-dom';
-import { useAuth } from '../../../../AuthContext';
+import { useAuth } from '../../AuthContext';
 import { message } from 'antd';
 
 const TaskCards = ({ selectedDay, data, fetchData, fetchDayData }) => {

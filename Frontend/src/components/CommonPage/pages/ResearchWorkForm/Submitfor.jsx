@@ -73,7 +73,7 @@ const SubmitFor = () => {
         <div className='common-pg-contents'>
             <nav aria-label="breadcrumb">
                 <ol className="breadcrumb">
-                    <li className="breadcrumb-item"><Link to={`/${userId}/studentguide`}>Dissertation</Link></li>
+                    <li className="breadcrumb-item"><Link to={`/${userId}/studentdashboard`}>Dissertation</Link></li>
                     <li className="breadcrumb-item active" aria-current="page">Add Submission</li>
                 </ol>
             </nav>

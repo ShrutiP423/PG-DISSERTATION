@@ -143,10 +143,12 @@ const OngoingGuideDissertation = () => {
                                           <AdvancedImage cldImg={img} />
                                        </div>
                                        <div className="guide_ongoing_content">
-                                          <p>Topic: {dissertation.topic}</p>
-                                          <p>Name: {student.name}</p>
-                                          <p>Branch: {student.degree}</p>
-                                          <button>View More</button>
+                                          <div>
+                                             <p><strong>Topic: </strong>{dissertation.topic}</p>
+                                             <p><strong>Name:</strong> {student.name}</p>
+                                             <p><strong>Branch: </strong>{student.degree}</p>
+                                          </div>
+                                          <Link to={`/${dissertation.studentId}/studentguide`}><button>View More</button></Link>
                                           <Link to={`allottask/${dissertation.studentId}`}><button>Add Task</button></Link>
                                        </div>
                                     </div>

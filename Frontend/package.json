@@ -24,6 +24,8 @@
     "frontendpg": "file:",
     "fuse": "^0.12.1",
     "fuse.js": "^7.0.0",
+    "html2canvas": "^1.4.1",
+    "jspdf": "^2.5.2",
     "lottie-react": "^2.4.0",
     "lucide-react": "^0.363.0",
     "moment": "^2.30.1",

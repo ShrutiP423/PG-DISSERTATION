@@ -21,33 +21,6 @@ const Navbar = () => {
     const [notification, setNotification] = useState(null);
     const [read, setRead] = useState();
     const navigate = useNavigate();
-    
-    // const fetchNotifications = async () => {
-    //     try {
-    //         const response = await axios.get(`http://localhost:8080/api/auth/notification/receiverId/${useremail}`);
-    //         console.log(response)
-    //         setNotification(response.data);
-    //         console.log(useremail + notification);
-    //         const unreadNotifications = response.data.filter(notification => !notification.read);
-    //         setUnreadCount(unreadNotifications.length);
-
-    //     }
-    //     catch (error) {
-    //         console.error('Error fetching notifications:', error);
-    //     }
-    // };
-    // useEffect(() => {
-    //     if (useremail && !notification) {
-    //         fetchNotifications();
-    //     };
-    //     const intervalId = setInterval(() => {
-    //         fetchNotifications();
-    //         console.log('refresh');
-    //     }, 2 * 60 * 1000); // Refresh every 2 minutes
-
-    //     // Clean up interval when component unmounts
-    //     return () => clearInterval(intervalId);
-    // }, [useremail, notification]);
 
     useEffect(() => {
         if (!userId) {
@@ -84,22 +57,6 @@ const Navbar = () => {
         .quality('auto')
         .resize(auto().gravity(autoGravity()).width(150).height(150))
         .roundCorners(byRadius(2000));
-
-    // const markAsRead = async (id, notification) => {
-    //     // Update the notifications array to mark the notification as read
-    //     await axios.put(`http://localhost:8080/api/auth/notification/${id}`, notification)
-
-    //         .then(response => {
-    //             // Handle successful update
-    //             console.log('Notification marked as read:', response.data);
-    //             // You may update the UI or perform other actions as needed
-    //         })
-    //         .catch(error => {
-    //             // Handle error
-    //             console.error('Error marking notification as read:', error);
-    //         });
-
-    // };
 
     const toggleMenu = () => {
         setSearchDropdownVisible(false);
@@ -167,60 +124,60 @@ const Navbar = () => {
 
                 <div className={`navbar_menu ${menuVisible ? 'show-menu' : ''}`}>
                     <ul className="navbar_list">
-                        <li class="dropdown__item">
+                        <li className="dropdown__item">
                             <Link
-                                to="/trending"> <span class="nav__link dropdown__button">
+                                to="/trending"> <span className="nav__link dropdown__button">
                                     Trending Topics
                                 </span></Link>
 
 
                         </li>
-                        <li class="dropdown__item">
-                            <Link to="/pastpage">  <span class="nav__link dropdown__button">
+                        <li className="dropdown__item">
+                            <Link to="/pastpage">  <span className="nav__link dropdown__button">
                                 Pastworks
 
                             </span></Link>
 
                         </li>
-                        <li class="dropdown__item">
-                            <Link to="/requestguidepage">   <span class="nav__link dropdown__button">
+                        <li className="dropdown__item">
+                            <Link to="/requestguidepage">   <span className="nav__link dropdown__button">
                                 Experts
                             </span></Link>
 
                         </li>
-                        <li class="dropdown__item">
-                            <Link to="/templates">    <span class="nav__link dropdown__button">
+                        <li className="dropdown__item">
+                            <Link to="/templates">    <span className="nav__link dropdown__button">
                                 Templates
-                                {/* <span class="material-symbols-rounded dropdown__arrow"> expand_more </span> */}
+                                {/* <span className="material-symbols-rounded dropdown__arrow"> expand_more </span> */}
                             </span> </Link>
 
-                            {/* <div class="dropdown__container">
-                                <div class="dropdown__content">
-                                    <div class="dropdown__group">
-                                        <span class="dropdown__title">About us</span>
+                            {/* <div className="dropdown__container">
+                                <div className="dropdown__content">
+                                    <div className="dropdown__group">
+                                        <span className="dropdown__title">About us</span>
     
-                                        <ul class="dropdown__list">
+                                        <ul className="dropdown__list">
                                             <li>
-                                                <a href="#" class="dropdown__link">About us</a>
+                                                <a href="#" className="dropdown__link">About us</a>
                                             </li>
                                             <li>
-                                                <a href="#" class="dropdown__link">Support</a>
+                                                <a href="#" className="dropdown__link">Support</a>
                                             </li>
                                             <li>
-                                                <a href="#" class="dropdown__link">Contact us</a>
+                                                <a href="#" className="dropdown__link">Contact us</a>
                                             </li>
                                         </ul>
                                     </div>
     
-                                    <div class="dropdown__group">
-                                        <span class="dropdown__title">Safety and quality</span>
+                                    <div className="dropdown__group">
+                                        <span className="dropdown__title">Safety and quality</span>
     
-                                        <ul class="dropdown__list">
+                                        <ul className="dropdown__list">
                                             <li>
-                                                <a href="#" class="dropdown__link">Cookie settings</a>
+                                                <a href="#" className="dropdown__link">Cookie settings</a>
                                             </li>
                                             <li>
-                                                <a href="#" class="dropdown__link">Privacy Policy</a>
+                                                <a href="#" className="dropdown__link">Privacy Policy</a>
                                             </li>
                                         </ul>
                                     </div>
@@ -234,11 +191,11 @@ const Navbar = () => {
                     {useremail && notification && <div id='navbar_notification' >
                         <div id='navbar_notification_icon' className='navbar_profile_child_title' onClick={() => toggleDropdown(notificationDropdown, setNotificationDropdown)}>
                             <span className='fas fa-bell fa-xl'></span>
-                            <span class="badge rounded-pill badge-notification bg-danger">{unreadCount}</span>
+                            <span className="badge rounded-pill badge-notification bg-danger">{unreadCount}</span>
                         </div>
                         <div id='navbar_notification_dropdown' className={`${notificationDropdown ? 'visible_dropdown' : 'hide_dropdown'}`}>
                             {notification.map(notification => (
-                                <> {!(notification.read) && <Link to={`${notification.link}`} id="navbar_account_dropdown_login" class="dropList"><div>
+                                <> {!(notification.read) && <Link to={`${notification.link}`} id="navbar_account_dropdown_login" className="dropList"><div>
                                     <p>From: {notification.senderId}</p>
                                     <p>Type: {notification.type}</p>
                                     <button onClick={() => markAsRead(notification.id, notification)}>Mark Read</button>
@@ -256,7 +213,13 @@ const Navbar = () => {
                             </div>
                             <div id="navbar_account_dropdown" className={`${accountDropdownVisible ? 'visible_dropdown' : 'hide_dropdown'}`}>
                                 <Link to="/profile" id="navbar_account_dropdown_profile" className="dropList">Profile</Link>
-                                <Link to={`/${userId}/mentorprofile`} id="navbar_account_dropdown_dashboard" className="dropList">Dashboard</Link>
+                                {userRole === 'Guide' ? (
+                                    <Link to={`/${userId}/mentorprofile`} id="navbar_account_dropdown_dashboard" className="dropList">Dashboard</Link>
+
+                                ) : (
+                                    <Link to={`/${userId}/studentdashboard`} id="navbar_account_dropdown_dashboard" className="dropList">Dashboard</Link>
+
+                                )}
                                 <span onClick={handleLogout} id="navbar_account_dropdown_logout" className="dropList">Logout</span>
                             </div>
                         </div>
@@ -269,7 +232,7 @@ const Navbar = () => {
                             <div id="navbar_account_dropdown" className={`${accountDropdownVisible ? 'visible_dropdown' : 'hide_dropdown'}`}>
                                 <Link to="/login" id="navbar_account_dropdown_login" className="dropList">LOGIN</Link>
                                 <Link to="/signup" id="navbar_account_dropdown_signup" className="dropList">SIGNUP</Link>
-                                <Link to={`/${userId}/mentorprofile`} id="navbar_account_dropdown_dashboard" className="dropList">Dashboard</Link>
+                                <Link to={`/login`} id="navbar_account_dropdown_dashboard" className="dropList">Dashboard</Link>
                                 <span onClick={handleLogout} id="navbar_account_dropdown_logout" className="dropList">Logout</span>
                             </div>
                         </div>

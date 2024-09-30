@@ -14,40 +14,45 @@
   margin-bottom: 3rem;
 }
 
-.common-pg-submissions{
+.common-pg-submissions {
   width: 100%;
   display: flex;
   flex-direction: column;
 }
-.common-pg-submissions-table{
+
+.common-pg-submissions-table {
   align-self: center;
   width: 80%;
   margin-bottom: 2rem;
 
 }
-.common-pg-submissions-table th{
+
+.common-pg-submissions-table th {
   background: var(--secondary-color-3);
   height: 2rem;
   padding: .3rem;
 }
-.common-pg-submissions-table tr td{
+
+.common-pg-submissions-table tr td {
   width: fit-content;
   padding: .5rem;
 }
 
-.common-pg-submissions-table tr{
-  border-bottom: 1px solid gray;
-  height: 3rem;
+.common-pg-submissions-table td {
+  border-bottom: 1px solid gray !important;
+  height: 3rem !important;
 }
 
-@media (max-width: 768px){
-  .common-pg-detailed-submission-row{
+@media (max-width: 768px) {
+  .common-pg-detailed-submission-row {
     flex-direction: column;
   }
+
   .common-pg-latest-sub-form {
     min-width: 100%;
   }
-  .common-pg-submission-details{
+
+  .common-pg-submission-details {
     width: 100%;
     margin-bottom: 3%;
   }
@@ -65,9 +70,9 @@
   width: 100%;
   display: flex;
   /* flex-direction: column; */
-   align-content: center;
-   /* padding: 3%; */
- /* justify-content: center; */
+  align-content: center;
+  /* padding: 3%; */
+  /* justify-content: center; */
 }
 
 .common-pg-guide-approval-form {
@@ -81,11 +86,11 @@
   align-items: center;
 }
 
-.common-pg-guide-approval-form input{
- margin: 1rem;
+.common-pg-guide-approval-form input {
+  margin: 1rem;
 }
 
-.form-group{
+.form-group {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -102,7 +107,7 @@
   flex-direction: column;
   align-items: center;
 }
- 
+
 .common-pg-horizontal-tabs {
   display: flex;
   justify-content: space-around;
@@ -119,12 +124,13 @@
 
 .common-pg-tab.common-pg-active {
   border: 1px solid var(--primary-color);
-} 
+}
 
 
-#common-pg-tasks h6, #common-pg-tasks h3{
-text-align: left;
-color: var(--text-color-white);
+#common-pg-tasks h6,
+#common-pg-tasks h3 {
+  text-align: left;
+  color: var(--text-color-white);
 }
 
 .common-pg-tasks {
@@ -141,19 +147,21 @@ color: var(--text-color-white);
   /* box-shadow: 0 0 5px gray; */
   padding: 1%;
 }
+
 .common-pg-sub-details-file {
   box-shadow: none;
   border: none;
 }
 
-#common-pg-feedback{
+#common-pg-feedback {
   min-width: 25rem;
   min-height: 10rem;
   max-height: 15rem;
   padding: 2%;
   background: var(--surface-color-1);
 }
-.common-pg-approval-submit{
+
+.common-pg-approval-submit {
   width: fit-content;
   font: smaller;
   padding: .5rem;
@@ -161,18 +169,19 @@ color: var(--text-color-white);
   /* border: 1px solid var(--text-color-white); */
   background: var(--background-color);
 }
-.common-pg-approval-submit:hover{
+
+.common-pg-approval-submit:hover {
   color: var(--secondary-color-1);
 }
 
-.form-group .row{
+.form-group .row {
   width: 100%;
   margin: 1%;
   display: flex;
   flex-direction: column;
 }
 
-#common-pg-sub-open-btn{
+#common-pg-sub-open-btn {
   font: small;
   font-weight: normal;
   padding: .5rem;
@@ -183,16 +192,16 @@ color: var(--text-color-white);
   border: 1px solid var(--text-color-white);
 }
 
-#common-pg-sub-open-btn:hover{
+#common-pg-sub-open-btn:hover {
   border: 1px solid var(--secondary-color-1);
 }
 
-#credits{
+#credits {
   display: block;
   padding: .2rem !important;
   font-size: normal !important;
 }
 
-#common-pg-feedback-form{
+#common-pg-feedback-form {
   border-right: 1px solid rgb(68, 68, 68);
 }

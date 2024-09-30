@@ -12,7 +12,7 @@
     margin-bottom: 1rem;
 }
 
-.common-pg-main-chat-container{
+.common-pg-main-chat-container {
     display: flex;
     justify-content: center;
     align-content: center;
@@ -53,7 +53,8 @@
     margin: 0 auto;
 }
 
-.message-sent, .message-received {
+.message-sent,
+.message-received {
     display: flex;
     margin: 5px 0;
 }
@@ -71,7 +72,7 @@
     padding: 10px;
     border-radius: 5px;
     color: #fff;
-    
+
 }
 
 .message-content.sent {
@@ -119,7 +120,7 @@
     margin-right: .5rem;
 }
 
-.chat-input-form{
+.chat-input-form {
     width: 100%;
 }
 
@@ -179,25 +180,27 @@
     justify-content: center;
     align-items: center;
     justify-content: center;
-    overflow-y: auto; /* Enable scrolling if content exceeds container height */
+    /* overflow-y: auto; Enable scrolling if content exceeds container height */
 }
 
 /* Individual contact item styles */
 .contact-item {
     display: flex;
-    background-color: #353535;
+    background-color: #000000;
     padding: 12px;
     align-items: center;
     cursor: pointer;
     align-self: center;
-    width: 50rem;
+    width: calc(100vw - 10rem);
     border-bottom: 2px solid #4f4f4f;
     transition: background-color 0.2s ease-in-out;
+    border-radius: 1rem;
+    margin: .3rem;
 }
 
 /* Hover effect for contact items */
 .contact-item:hover {
-    background-color: #494949;
+    background-color: #1b1b1baf;
 }
 
 /* Avatar (image) styles */
@@ -209,30 +212,68 @@
     max-height: 50px;
 }
 
-/* Contact info container styles */
 .contact-info {
     display: flex;
     flex-grow: 1;
     align-items: center;
-    padding-left: 10px;
     color: white;
 }
 
-/* Contact header styles (name and number) */
 .contact-header {
     display: flex;
+    flex-direction: column;
     justify-content: space-between;
     width: 100%;
+    gap: 2%;
+    align-self: center;
+    text-align: left;
 }
 
 /* Name text styles */
-.contact-header h1 {
+#chat-contact-head{
     font-size: 16px;
     margin: 0;
 }
 
+#chat-contact-msg{
+    font-size: small;
+}
+
+
 /* Contact number text styles */
 .contact-number {
-    font-size: normal;
-    color: #00bfff; /* You can adjust the color as needed */
+    font-size: 12px;
+    color: #00bfff;
+    border-radius: 100%;
+    width: fit-content;
+    height: 1.5rem;
+    padding: .5rem;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    background: var(--secondary-color-3);
+}
+
+.contact-header p{
+    margin-top: .4rem;
+    font-size: smaller;
+    color: var(--text-color-white);
+}
+
+.contact-span{
+    font-size: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: .5em;
+    align-items: flex-end; 
+}
+
+.message-read{
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--secondary-color-1);
+}
+.message-unread{
+    width: 1.5rem;
+    height: 1.5rem;
 }

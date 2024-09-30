@@ -2,10 +2,10 @@
     margin: 4.2em auto;
     background-color: var(--background-color);
     border:none;
-    width: 70%;
+    width: 100%;
     color: var(--primary-color);
     display: flex;
-    flex-direction: column;
+    /* flex-direction: column; */
     justify-content: center;
     align-items: center;
 }
@@ -22,4 +22,8 @@
 }
 .name_guide{
     margin: 0;
+}
+
+.guide-profile-req{
+    padding: 1rem 2rem 0 2rem;
 }

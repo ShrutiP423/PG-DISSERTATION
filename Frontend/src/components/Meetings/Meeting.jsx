@@ -1,12 +1,16 @@
 import React, { useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import './meeting.css';
+import { message } from 'antd';
+import { useAuth } from '../../AuthContext';
 
 export default function Meeting() {
     const [eventDetails, setEventDetails] = useState({ title: '', start: '', durationHours: '', durationMinutes: '', agenda: '', timezone: '' });
     const { userId } = useParams();
-
+    const {userRole} = useAuth()
+    const navigate = useNavigate();
+    
     const handleInputChange = (e) => {
         const { name, value } = e.target;
         setEventDetails({ ...eventDetails, [name]: value });
@@ -15,16 +19,16 @@ export default function Meeting() {
 
     const onSubmitEvent = async (e) => {
         e.preventDefault();
-        
+
         // Extract and combine duration
         const durationHours = parseInt(e.target.durationHours.value) || 0;
         const durationMinutes = parseInt(e.target.durationMinutes.value) || 0;
         const totalDurationInMinutes = durationHours * 60 + durationMinutes;
-        
+
         // Convert start time to UTC
         const fromDate = new Date(e.target.start.value);
         const fromUTCDate = fromDate.toISOString(); // "YYYY-MM-DDTHH:mm:ss.sssZ"
-    
+
         const meetingData = {
             topic: e.target.title.value,
             start: fromUTCDate,
@@ -32,27 +36,35 @@ export default function Meeting() {
             timezone: e.target.timezone.value,
             agenda: e.target.agenda.value
         };
-    
+
         console.log('Meeting Data:', meetingData);
-    
+
         try {
             const response = await axios.post(`http://localhost:5000/${userId}/meet/schedule-meeting`, meetingData);
             if (response.status === 200) { // Check for successful status code
-                console.log('Event added successfully!');
+                message.success('Meeting scheduled successfully!');
+                if (userRole === 'Student') { navigate(`/${userId}/studentdashboard/meetings`) }
+                else { navigate(`/${userId}/mentorprofile/meetings`) }
                 setEventDetails({ title: '', start: '', durationHours: '', durationMinutes: '', agenda: '', timezone: '' });
+
             } else {
-                console.error('Failed to add event');
+                message.error('Failed to schedule meeting');
             }
         } catch (error) {
             console.error('Error adding event:', error);
         }
     };
-    
+
     return (
         <div className='common-pg-contents'>
             <nav aria-label="breadcrumb">
                 <ol className="breadcrumb">
-                    <li className="breadcrumb-item"><Link to={`/${userId}/studentguide`}>Dissertation</Link></li>
+                    {userRole==='Student'?(
+                        <li className="breadcrumb-item"><Link to={`/${userId}/studentdashboard/meetings`}>Meetings</Link></li>
+                    ):(
+                        <li className="breadcrumb-item"><Link to={`/${userId}/mentorprofile/meetings`}>Meetings</Link></li>
+                    )}
+                    
                     <li className="breadcrumb-item active" aria-current="page">Schedule</li>
                 </ol>
             </nav>

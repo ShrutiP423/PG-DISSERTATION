@@ -5,7 +5,7 @@ import { FaChevronRight, FaCaretRight } from "react-icons/fa";
 import Photo1 from '../../../RequestConnection/face.jpg';
 import { useEffect, useState } from "react";
 import axios from "axios";
-import { useAuth } from '../../../../AuthContext';
+import { useAuth } from '../../../../AuthContext'
 import CircularProgressBar from "../Progress/CircularProgressBar";
 import { Cloudinary } from '@cloudinary/url-gen';
 import { auto } from '@cloudinary/url-gen/actions/resize';
@@ -13,6 +13,7 @@ import { autoGravity } from '@cloudinary/url-gen/qualifiers/gravity';
 import { AdvancedImage } from '@cloudinary/react'
 import { byRadius } from "@cloudinary/url-gen/actions/roundCorners";
 import { message } from "antd";
+import PublishModal from './PublishModal'
 
 const Profile = () => {
   const [tasks, setTasks] = useState([]);
@@ -22,11 +23,13 @@ const Profile = () => {
   const [dissertation, setDissertation] = useState({})
   const [college, setCollege] = useState({})
   const [department, setDepartment] = useState({})
-  const { userRole } = useAuth()
+  const { userRole } = useAuth();
   const { userId } = useParams();
-  // const { userRole } = useAuth();
-  // console.log("Role : ", userRole);
-  // console.log("student id coming from dashboard : ", studentid);
+
+  const [isModalOpen, setModalOpen] = useState(false);
+
+  const openModal = () => setModalOpen(true);
+  const closeModal = () => setModalOpen(false);
 
 
   const cld = new Cloudinary({ cloud: { cloudName: 'dc9vb6msz' } });
@@ -57,6 +60,7 @@ const Profile = () => {
     } catch (error) {
       message.error('Error fetching data:', error);
     }
+    setLoading(false)
   };
 
   const formatDate = (date) => {
@@ -80,7 +84,7 @@ const Profile = () => {
     }
   };
 
-  const fetchProgress = async ()=>{
+  const fetchProgress = async () => {
     try {
       const progressRes = await axios.get(`http://localhost:5000/progress/${userId}`)
       setProgress(progressRes.data[0])
@@ -96,11 +100,11 @@ const Profile = () => {
           <ol className="breadcrumb">
             <li className="breadcrumb-item">
               {/* <Link to={`/studentdashboard/${studentid}`}>Student</Link> */}
-              {userRole === 'guide' ? (
+              {userRole === 'Guide' ? (
                 <Link to="#">Student</Link>
 
               ) : (
-                <Link to={`/studentdashboard/${userId}`}>Student</Link>
+                <Link to={`/${userId}/studentdashboard`}>Student</Link>
 
               )}
             </li>
@@ -108,130 +112,92 @@ const Profile = () => {
           </ol>
         </nav></div>
       <div className="common-pg-dashboard-content">
-
-        <div className=' common-pg-project-div'>
-          <div className=" common-pg-student-name">
-            <div className="common-pg-profile-img"><AdvancedImage cldImg={cld
-              .image(`${studentDetails.image}`)
-              .format('auto')
-              .quality('auto')
-              .resize(auto().gravity(autoGravity()).width(100).height(100))
-              .roundCorners(byRadius(2000))} id='navbar-profile' /></div>
-            <div className="common-pg-profile-detail">
-              <h4>{studentDetails.name}</h4>
-              <p id="common-pg-field">{department.departmentName}</p>
-              <p id="common-pg-college">{college.collegeName}</p>
-            </div>
-
-          </div>
-
-
-          <div className=" common-pg-project-details">
-            <h4>{dissertation.topic}</h4>
-            <p style={{ fontWeight: "bold" }}>Description </p>
-            <p>{dissertation.description}</p>
-            <p><span style={{ fontWeight: "bold" }}>Start Date:</span> <span>{new Date(dissertation.startDate).toLocaleDateString('en-US', {
-              day: 'numeric',
-              month: 'long',
-              year: 'numeric'
-            })}&nbsp;&nbsp;&nbsp;</span> <span style={{ fontWeight: "bold" }}>End Date: </span>{" "}
-              <span>
-                {new Date(
-                  new Date(dissertation.endDate).getTime()
-                ).toLocaleDateString("en-US", {
-                  day: "numeric",
-                  month: "long",
-                  year: "numeric"
-                })}
-              </span></p>
-          </div>
-
-          <div className="common-pg-todays-task">
-            <h6>Todays Schedule</h6>
-            {tasks.events?.length > 0 || tasks.notes?.length > 0 ? (
-              <ul className='common-pg-today-task-ul'>
-                {/* Render events if they exist */}
-                {tasks.events && tasks.events.map((event) => (
-                  <li key={event.eventId}>
-                    <FaCaretRight />
-                    <span>
-                      {event.event}, {event.description} &nbsp;&nbsp;
-                      {new Date(event.from).toISOString().slice(11, 16)} to {new Date(event.to).toISOString().slice(11, 16)}
-                    </span>
-                  </li>
-                ))}
-
-                {/* Render notes if they exist */}
-                {tasks.notes && tasks.notes.map((note) => (
-                  <li key={note.noteId}>
-                    <FaCaretRight />
-                    <span>{note.note}</span>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p>No tasks available for today.</p>
-            )}
-
-            {tasks.events?.length > 0 || tasks.notes?.length > 0 && (
-              <Link to={`schedule`}><button className="common-pg-view-all">View all <FaChevronRight /></button></Link>
-            )}
-          </div>
-
-          {/* <div className="common-pg-project-overviews col-sm-12 col-md-2 col-lg-2">Project: <p id="common-pg-project-name">{studentDetails.dname}</p></div> */}
-          {/* <div className="common-pg-project-overviews col-sm-12 col-md-2 col-lg-2">
-            <div className="common-pg-calender-icon">
-              <span className="common-pg-handle-one"></span>
-              <span className="common-pg-handle-two"></span>
-              <div className="common-pg-block"></div>
-              <div className="common-pg-day-left">{studentDetails.drem}</div>
-            </div>
-            <p>days remaining</p>
-          </div>
- */}
-
-        </div>
-        <div className='common-pg-additional-div '>
-        <div className="common-pg-progress-block" id='common-pg-progress-block-3'><CircularProgressBar percentage={progress.overallProgressPercentage} />Overall</div>
-          <div className="common-pg-progress-block" id='common-pg-progress-block-1'><CircularProgressBar percentage={progress.crProgressPercentage} />CR Progress</div>
-          <div className="common-pg-progress-block" id='common-pg-progress-block-2'><CircularProgressBar percentage={progress.completionPercent} />Completion</div>
-
-          {/* <div className="common-pg-task-details row">
-            <div className=" common-pg-overall-progress col-sm-12 col-md-6 col-lg-6">
-              <div class="common-pg-wrapper">
-                <div class="common-pg-lid one"></div>
-                <div class="common-pg-lid two"></div>
-                <div class="common-pg-envelope">Overall Progress</div>
-                <div class="common-pg-letter">
-
-                  <p style={{ display: 'flex', justifyContent: 'center' }}><CircularProgressBar percentage={overallProgress} /></p>
-
+        {loading ? (
+          <p>Loading...</p> // Show loading message
+        ) : (
+          <>
+            <div className=' common-pg-project-div'>
+              <div className=" common-pg-student-name">
+                <div className="common-pg-profile-img">
+                  <AdvancedImage cldImg={cld
+                    .image(`${studentDetails.image}`)
+                    .format('auto')
+                    .quality('auto')
+                    .resize(auto().gravity(autoGravity()).width(300).height(300))
+                    .roundCorners(byRadius(2000))} className='common-pg-profile' /></div>
+                <div className="common-pg-profile-detail">
+                  <h4>{studentDetails.name}</h4>
+                  <p id="common-pg-field">{department.departmentName}</p>
+                  <p id="common-pg-college">{college.collegeName}</p>
                 </div>
+
               </div>
+
+
+              <div className=" common-pg-project-details">
+                <h4>{dissertation.topic}</h4>
+                <p style={{ fontWeight: "bold" }}>Description </p>
+                <p>{dissertation.description}</p>
+                <p><span style={{ fontWeight: "bold" }}>Start Date:</span> <span>{new Date(dissertation.startDate).toLocaleDateString('en-US', {
+                  day: 'numeric',
+                  month: 'long',
+                  year: 'numeric'
+                })}&nbsp;&nbsp;&nbsp;</span> <span style={{ fontWeight: "bold" }}>End Date: </span>{" "}
+                  <span>
+                    {new Date(
+                      new Date(dissertation.endDate).getTime()
+                    ).toLocaleDateString("en-US", {
+                      day: "numeric",
+                      month: "long",
+                      year: "numeric"
+                    })}
+                  </span></p>
+              </div>
+
+              <div className="common-pg-todays-task">
+                <h6>Todays Schedule</h6>
+                {tasks.events?.length > 0 || tasks.notes?.length > 0 ? (
+                  <ul className='common-pg-today-task-ul'>
+                    {/* Render events if they exist */}
+                    {tasks.events && tasks.events.map((event) => (
+                      <li key={event.eventId}>
+                        <FaCaretRight />
+                        <span>
+                          {event.event}, {event.description} &nbsp;&nbsp;
+                          {new Date(event.from).toISOString().slice(11, 16)} to {new Date(event.to).toISOString().slice(11, 16)}
+                        </span>
+                      </li>
+                    ))}
+
+                    {/* Render notes if they exist */}
+                    {tasks.notes && tasks.notes.map((note) => (
+                      <li key={note.noteId}>
+                        <FaCaretRight />
+                        <span>{note.note}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p>No tasks available for today.</p>
+                )}
+
+                {tasks.events?.length > 0 || tasks.notes?.length > 0 && (
+                  <Link to={`schedule`}><button className="common-pg-view-all">View all <FaChevronRight /></button></Link>
+                )}
+              </div>
+
             </div>
-            <div className="common-pg-todays-task col-sm-12 col-md-6 col-lg-6">
-              <h6>Todays Schedule</h6>
-              {tasks.length > 0 ? (
-                <ul className='common-pg-today-task-ul'>
-                  {tasks.map((task) => (
-                    task.event ? (
-                      <li key={task.id}><FaCaretRight /><span>task.event, task.description &nbsp; &nbsp; {new Date(task.from).toISOString().slice(11, 16)} to {new Date(task.to).toISOString().slice(11, 16)}</span></li>
-                    ) : (
-                      <li key={task.id}><FaCaretRight /><span>task.notes</span></li>
-                    )
-                  ))}
-                </ul>
-              ) : (
-                <p>No events for today</p>
-              )}
-              {tasks.length > 0 && (
-                <Link to={`schedule`}><button className="common-pg-view-all">View all <FaChevronRight /></button></Link>
-              )}
+            <div className='common-pg-additional-div '>
+              <div className="common-pg-progress-block" id='common-pg-progress-block-3'><CircularProgressBar percentage={progress.overallProgressPercentage} />Overall</div>
+              <div className="common-pg-progress-block" id='common-pg-progress-block-2'><CircularProgressBar percentage={progress.completionPercent} />Completion</div>
+              <div className="common-pg-progress-block" id='common-pg-progress-block-1'><CircularProgressBar percentage={progress.crProgressPercentage} />CR Progress</div>
             </div>
 
-          </div> */}
-        </div>
-      </div>
+            <button onClick={openModal}>Open Modal</button>
+            <PublishModal isOpen={isModalOpen} closeModal={closeModal} id={userId} name={studentDetails.name} />
+
+          </>
+        )}  </div>
     </div>)
 };
 

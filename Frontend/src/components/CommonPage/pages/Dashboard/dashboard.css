@@ -85,16 +85,16 @@
     border-radius: 100%;
 }
 
-.common-pg-profile-img img {
+.common-pg-profile {
     border-radius: 100%;
 }
 
-.common-pg-profile-pic {
+/* .common-pg-profile-pic {
     width: 100%;
     height: 100%;
     border-radius: 5px;
     box-shadow: 1px 1px 5px black;
-}
+} */
 
 .common-pg-project-overviews h5 {
     color: var(--secondary-color-1);
@@ -240,8 +240,8 @@
 }
 
 #common-pg-progress-block-1 {
-    /* background: #00b15e; */
-    background: linear-gradient(black, yellow, black);
+    background: #6daa8e;
+    /* background: linear-gradient(black, yellow, black); */
 }
 
 #common-pg-progress-block-2 {
@@ -309,4 +309,85 @@
 
 .common-pg-view-all:hover {
     color: var(--secondary-color-1);
+}
+
+.common-pg-profile{
+    width: 100%;
+    height: 100%;
+}
+
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-container {
+    background-color: white;
+    padding: 1rem;
+    width: 400px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-color-black);
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: black;
+    justify-content: right;
+    justify-self: right;
+    display: flex;
+}
+
+.modal-body {
+    margin-top: 10px;
+    color: var(--text-color-black);
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.publish-ul {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.publish-ul li {
+    list-style: disc inside;
+}
+
+.publish-form {
+    display: flex;
+    flex-direction: column;
+    align-self: center;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid black;
+}
+
+.publish-form input {
+    width: fit-content;
+    height: fit-content;
+    font-size: small;
 }

@@ -13,7 +13,7 @@ import GuideSignUp from './components/Regsiter/SignupPage/GuideSignUp';
 import StuGuideDashboard from './components/CommonPage/StuGuideDashboard';
 import { useAuth } from './AuthContext';
 import MainGuideDashboard from './components/Guide/MainGuideDashboard';
-import StudentDashBoard from "./components/Student/StudentDashBoard";
+import StudentMainDashBoard from './components/Student/StudentMainDashboard'
 import WebTeamMain from "./components/WebTeam/WebTeamMain";
 // import Form from "./components/CommonPage/pages/ResearchWorkForm/Form";
 import Experts from "./components/PastWork/Experts";
@@ -31,9 +31,10 @@ import ReserveTools from "./components/Reservation/ReserveTools";
 import RequestForm from './components/RequestConnection/RequestForm'
 import AddTemplate from "./components/Template/AddTemplate";
 // import Profile from "./components/Layout/Profile";
-// import EditGuide from "./components/Guide/EditGuide";
-// import UserProfile from "./components/Layout/UserProfile";
-
+import EditGuide from "./components/Guide/EditGuide";
+import UserProfile from "./components/Layout/UserProfile";
+import Marksheet from "./components/CommonPage/pages/Marksheet/Marksheet";
+import GuideProfile from './components/Guide/GuideProfile'
 
 const App = () => {
   const [user, setUser] = useState();
@@ -48,9 +49,9 @@ const App = () => {
         <Route exact path={`/:userId`} element={<Home />} />
         <Route exact path={`/:userId/mentorprofile/*`} element={<MainGuideDashboard />} />
 
-        <Route exact path={"/:userId/studentdashboard/*"} element={<StudentDashBoard />} ></Route>
-        <Route path="/:userId/studentguide/*" element={< StuGuideDashboard />}></Route>
-        <Route path="/:userId/studentguide" element={<StuGuideDashboard />} />
+        <Route exact path={"/:userId/studentdashboard/*"} element={<StudentMainDashBoard />} ></Route>
+        <Route path="/:userId/studentdashboard/studentguide/*" element={< StuGuideDashboard />}></Route>
+        <Route path="/:userId/studentdashboard/studentguide" element={<StuGuideDashboard />} />
 
         {/* <Route path="/chatlogin" element={<AuthPage onAuth={(user) => setUser(user)} />} /> */}
         {/* <Route path="/chatroom" element={<ChatsPage/>} /> */}
@@ -87,11 +88,6 @@ const App = () => {
         {<Route exact path={`/:toolId/reserve`} element={<ReservationForm />} />}
         {<Route exact path={`/reservedTools/:userId`} element={<ReserveTools />} />}
 
-        {/* <Route exact path={`/mentorprofile/*`} element={<MainGuideDashboard />} /> */}
-
-
-        {<Route exact path="/studentdashboard" element={<StudentDashBoard />} ></Route>}
-
         {/* <Route path="/guide" element={<GuideDashboard />} />
         <Route path="/studentguide/*" element={< StuGuideDashboard />}></Route>
         <Route path="/studentguide" element={<StuGuideDashboard />} /> */}
@@ -100,14 +96,13 @@ const App = () => {
         {/* <Route path="/studentguide/*" element={<StuGuideDashboard />} />*/}
         <Route path="/faqs" element={<Faqs />} />
         {/* <Route path="/trending" element={<MainLayout />} /> */}
-        <Route exact path="/studentdashboard/:studentId" element={<StudentDashBoard />} ></Route>
         {/**<Route exact path="/requestform/:studentId" element={<RequestForm />}></Route> */}
 
         {/* <Route exact path="/chatroom" element={<ChatRoom />}></Route> */}
 
         <Route exact path="/referenceBooks" element={<ReferenceBookPage />}></Route>
         <Route exact path="/webteam" element={<WebTeamMain />} ></Route>
-        <Route exact path="/requestguidepage" element={<RequestGuide />} ></Route>
+        <Route exact path="/:userId/requestguidepage" element={<RequestGuide />} ></Route>
         {/* <Route exact path="/rdfActions/viewrdf/:studentId" element={<ViewRDF />} ></Route>
         <Route exact path="/editprofilepage" element={<ProfilePage />} ></Route> */}
 
@@ -124,6 +119,10 @@ const App = () => {
         <Route exact path='/profile' element={<UserProfile />} />
         <Route exact path="/edit" element={<EditGuide />} />
         <Route exact path="/experts" element={<Experts />} ></Route>
+
+       <Route exact path='/marksheet' element={<Marksheet/>}/>
+
+       <Route path='/:userId/guideprofile' element={<GuideProfile/>}></Route>
 
       </Routes>
     </Router>

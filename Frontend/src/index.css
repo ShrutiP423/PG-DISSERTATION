@@ -17,7 +17,8 @@
   --head-color-2: rgb(202, 240, 248);
 
   --bg-color: #1F2F98;
-  --navbar-color: rgba(160, 160, 160, 0.507);
+  /* --navbar-color: rgba(160, 160, 160, 0.507); */
+  --navbar-color:    rgb(61, 61, 61);
   /* --bg-color: #e6d3fc; */
   --text-color-black: black;
   --text-color-white:rgb(199, 199, 199);;

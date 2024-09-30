@@ -5,7 +5,7 @@ import Calender from './Calender';
 import TaskCards from './TaskCards';
 import { FaPlus } from 'react-icons/fa';
 import Notes from './Notes';
-import { useAuth } from '../../../../AuthContext'
+import { useAuth } from '../../AuthContext'
 import axios from 'axios'
 import { message } from 'antd'
 
@@ -38,7 +38,7 @@ export default function Schedule() {
       const response = await axios.get(`http://localhost:5000/${userId}/schedulebydate`); // Replace with your API URL
       setEvents(response.data)
     } catch (error) {
-      message.error('Error fetching events:', error);
+      console.error('Error fetching events:', error);
     }
   };
 
@@ -48,7 +48,7 @@ export default function Schedule() {
       const response = await axios.get(`http://localhost:5000/${userId}/schedule/${date}`);
       setData(response.data)
     } catch (error) {
-      message.error('Error fetching day data:', error);
+      console.error('Error fetching day data:', error);
     }
   };
 
@@ -70,16 +70,21 @@ export default function Schedule() {
   const onSubmitEvent = async (e) => {
     e.preventDefault();
     const notify = e.target.notify.value === "true";
-    const fromDate = new Date(e.target.From.value);
-    const toDate = new Date(e.target.to.value);
-
-    // Convert to UTC datetime format
-    const fromUTCDate = fromDate.toISOString(); // "YYYY-MM-DDTHH:mm:ss.sssZ"
-    const toUTCDate = toDate.toISOString();
+    const fromDate = e.target.From.value
+    const toDate = e.target.to.value
+    
+    // // Adjust the date to remove the time zone offset and only keep the date part
+    // const fromDateOnly = new Date(fromDate.getFullYear(), fromDate.getMonth(), fromDate.getDate());
+    // const toDateOnly = new Date(toDate.getFullYear(), toDate.getMonth(), toDate.getDate());
+    
+    // // Convert to UTC datetime format
+    // const fromUTCDate = fromDateOnly.toISOString().split('T')[0]; // "YYYY-MM-DD"
+    // const toUTCDate = toDateOnly.toISOString().split('T')[0];
+    
     const eventData = {
       event: e.target.title.value,
-      from: fromUTCDate,
-      to: toUTCDate,
+      from: fromDate,
+      to: toDate,
       description: e.target.description.value,
       notify: notify
     };
@@ -148,7 +153,6 @@ export default function Schedule() {
     <div className='common-pg-contents'>
       <nav aria-label="breadcrumb">
         <ol className="breadcrumb">
-          <li className="breadcrumb-item"><Link to={`/${userId}/studentguide`}>Dissertation</Link></li>
           <li className="breadcrumb-item active" aria-current="page">Schedule</li>
         </ol>
       </nav>

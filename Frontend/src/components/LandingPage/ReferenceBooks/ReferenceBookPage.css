@@ -9,7 +9,7 @@
     justify-content: space-between;
 }
 
-.refBook_search {
+.refBook_search{
     align-items: center;
     justify-content: center;
     width: 80%;
@@ -17,7 +17,13 @@
     align-self: center;
 }
 
-.refBook_search_input {
+#searchby{
+    width: fit-content;
+    margin-right: 1rem;
+    color: rgb(255, 255, 255);
+    background: #000;
+}
+.refBook_search_input, #searchtext{
     background: var(--background-color);
     width: 70%;
     padding: 0.3rem;
@@ -102,4 +108,18 @@ margin-top: -5px;
 
 .refBook_content a{
     color: blue !important;
+}
+
+#refBook_readmore{
+    color: blue;
+    cursor: pointer;
+}
+
+/* .refBook-domain{
+    display: flex;
+    justify-content: flex-start;
+} */
+
+.refBook-link{
+    margin-top: 2100em;
 }

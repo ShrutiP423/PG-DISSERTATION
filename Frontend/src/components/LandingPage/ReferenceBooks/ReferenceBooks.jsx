@@ -5,6 +5,7 @@ import { Form, Input, Button, Upload, message, Row, Col, Select, Checkbox } from
 
 const books = [
   {
+    index:1,
     title: 'Effective Java',
     author: 'Joshua Bloch',
     description: 'A comprehensive guide to best practices in Java programming.',
@@ -12,7 +13,7 @@ const books = [
     publicationDate: 'May 28, 2008',
     publisher: 'Addison-Wesley Professional'
   },
-  {
+  { index:2,
     title: 'Clean Code',
     author: 'Robert C. Martin',
     description: 'A handbook of agile software craftsmanship.',
@@ -20,7 +21,7 @@ const books = [
     publicationDate: 'August 11, 2008',
     publisher: 'Prentice Hall'
   },
-  {
+  { index:3,
     title: 'Design Patterns',
     author: 'Erich Gamma, Richard Helm',
     description: 'Elements of reusable object-oriented software.',
@@ -28,7 +29,7 @@ const books = [
     publicationDate: 'October 31, 1994',
     publisher: 'Addison-Wesley Professional'
   },
-  {
+  { index:4,
     title: 'The Programmer',
     author: 'Andrew Hunt, David Thomas',
     description: 'Your journey to mastery.',
@@ -49,7 +50,7 @@ const ReferenceBooks = () => {
         <div className="refBook_container_home">
           {books.length > 0 ? (
             books.map((book) => (
-              <div className="refBook_card_home">
+              <div className="refBook_card_home" key={book.index}>
                 <div className="refBook_img_home">
                   <img src={book.imgSrc} alt="" id='refBook_img_home' />
                   {/* <div style={{ fontSize: 'small' }}>ISBN: {book.ISBN}</div> */}

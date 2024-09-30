@@ -1,14 +1,14 @@
 import axios from 'axios';
 import React, { useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../../AuthContext';
+import { message } from 'antd';
 import "./AllotTask.css";
 
 function AllotTask() {
-  const [showSuccessAlert, setShowSuccessAlert] = useState(false);
-  const [showErrorAlert, setShowErrorAlert] = useState(false);
   const { studentId } = useParams();
   const { userId } = useAuth();
+  const navigate = useNavigate()
  
   const [formData, setFormData] = useState({
     taskName: '',
@@ -43,8 +43,8 @@ function AllotTask() {
 
       const response = await axios.post(`http://localhost:5000/allottask/${studentId}`, taskData);
       if (response.status === 200) {
-        setShowSuccessAlert(true);
-        setShowErrorAlert(false);
+        message.success('Added Successfully!')
+        navigate(`/${userId}/mentorprofile/ongoing/allottask/${studentId}`)
         setFormData({
           taskName: '',
           taskDescription: '',
@@ -55,8 +55,7 @@ function AllotTask() {
         });
       }
     } catch (err) {
-      setShowErrorAlert(true);
-      setShowSuccessAlert(false);
+      message.error('Error occurred! Retry')
       console.error('Error: ', err);
     }
   };
@@ -67,16 +66,6 @@ function AllotTask() {
         <h2>Task Allotment Form</h2>
         <div className="allot_task_main">
           <form onSubmit={onSubmitForm} className='allot_task_form container-fluid'>
-            {showSuccessAlert && (
-              <div className="alert alert-success" role="alert">
-                Task added successfully!
-              </div>
-            )}
-            {showErrorAlert && (
-              <div className="alert alert-danger" role="alert">
-                Failed to add task.
-              </div>
-            )}
             <div className="row">
               <div className="col-12">
                 <label>
