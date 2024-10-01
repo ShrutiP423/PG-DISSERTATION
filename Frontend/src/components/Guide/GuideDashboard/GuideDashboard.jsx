@@ -120,7 +120,7 @@ const GuideDashboard = () => {
     .quality('auto')
     .resize(auto().gravity(autoGravity()).width(500).height(500));
 
-    const totalStudents = students.length;
+    // const totalStudents = students.length;
     const completedStudents = students.filter(student => student.progress === 100).length;
     const workingStudents = totalStudents - completedStudents;
 

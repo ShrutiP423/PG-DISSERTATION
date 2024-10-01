@@ -28,7 +28,7 @@ import AddTools from "./components/admin/AddTools";
 import Tools from "./components/Reservation/Tools";
 import ReservationForm from "./components/Reservation/ReservationForm";
 import ReserveTools from "./components/Reservation/ReserveTools";
-import RequestForm from './components/RequestConnection/RequestForm'
+// import RequestForm from './components/RequestConnection/RequestForm'
 import AddTemplate from "./components/Template/AddTemplate";
 // import Profile from "./components/Layout/Profile";
 import EditGuide from "./components/Guide/EditGuide";
