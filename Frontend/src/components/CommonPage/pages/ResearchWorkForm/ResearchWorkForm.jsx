@@ -261,7 +261,8 @@ function ResearchWorkForm() {
       setFileUrl(downloadURL);
       const filename = file.name
       setFilename(filename)
-      // console.log('fileURL',fileUrl);
+      console.log(filename)
+      console.log('fileURL', fileUrl);
     }
   };
 
@@ -272,7 +273,7 @@ function ResearchWorkForm() {
       title: formData.title,
       description: formData.abstract,
       fileURL: fileUrl,
-      filename:  filename
+      filename: filename
     };
 
     try {

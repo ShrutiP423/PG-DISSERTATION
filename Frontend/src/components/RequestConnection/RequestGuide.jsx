@@ -4,6 +4,7 @@ import "../../CommonCard/Guidecard.css";
 import axios from "axios";
 import { useAuth } from "../../AuthContext";
 import face from './face.jpg';
+import GuideProfile from "../Guide/GuideProfile";
 
 const RequestGuide = () => {
     const { userId } = useAuth();
@@ -13,6 +14,19 @@ const RequestGuide = () => {
     const [requestStatus, setRequestStatus] = useState({});
     const [searchTerm, setSearchTerm] = useState("");
     const [searchResults, setSearchResults] = useState([]);
+
+    const [isModalOpen, setModalOpen] = useState(false);
+    const [selectedGuide, setSelectedGuide] = useState(null); // State to track the selected guide for the modal
+
+    const openModal = (guide) => {
+        setSelectedGuide(guide);
+        setModalOpen(true);
+    };
+
+    const closeModal = () => {
+        setModalOpen(false);
+        setSelectedGuide(null);
+    };
 
     useEffect(() => {
         const fetchGuides = async () => {
@@ -134,11 +148,9 @@ const RequestGuide = () => {
                                         <p><span className="req-guides-detail">Speciality: </span><span>{guide.specialization}</span></p>
                                         <p><span className="req-guides-detail">Guided: </span><span>{guide.guided}</span></p>
                                     </div>
-                                    <div style={{ display: "flex" }}>
-                                        <div>
-                                            <Link to={`/${guide.userId}/guideprofile`}><button className="req-guides-connect">Profile</button></Link>
-                                        </div>
-                                        &nbsp;
+                                    <div className="guide-req-btns">
+                                        <button onClick={() => openModal(guide)}  className="req-guides-connect">Profile</button>
+
                                         {requestStatus[guide.userId] === 'requested' ? (
                                             <div>
                                                 <button className="req-guides-requested" disabled>Requested</button>
@@ -166,7 +178,16 @@ const RequestGuide = () => {
                         </div>
                     </div>
                 </div>
-            </div></div>
+            </div>
+            {isModalOpen && selectedGuide && (
+                <GuideProfile
+                    isOpen={isModalOpen}
+                    closeModal={closeModal}
+                    userId={selectedGuide.userId}
+                    name={selectedGuide.name}
+                />
+            )}
+        </div>
     );
 };
 

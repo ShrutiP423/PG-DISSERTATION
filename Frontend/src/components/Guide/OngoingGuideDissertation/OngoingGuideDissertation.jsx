@@ -140,7 +140,11 @@ const OngoingGuideDissertation = () => {
                                  {students[dissertation.studentId].map((student, index) => (
                                     <div key={index}>
                                        <div className="guide_ongoing_img">
-                                          <AdvancedImage cldImg={img} />
+                                         <AdvancedImage cldImg={
+                                          cld.image(`${student.image}`)
+                                          .format('auto')
+                                          .quality('auto')
+                                          .resize(auto().gravity(autoGravity()).width(500).height(500))}/>
                                        </div>
                                        <div className="guide_ongoing_content">
                                           <div>
@@ -148,7 +152,7 @@ const OngoingGuideDissertation = () => {
                                              <p><strong>Name:</strong> {student.name}</p>
                                              <p><strong>Branch: </strong>{student.degree}</p>
                                           </div>
-                                          <Link to={`/${dissertation.studentId}/studentguide`}><button>View More</button></Link>
+                                          <Link to={`/${dissertation.studentId}/studentdashboard/studentguide`}><button>View More</button></Link>
                                           <Link to={`allottask/${dissertation.studentId}`}><button>Add Task</button></Link>
                                        </div>
                                     </div>
