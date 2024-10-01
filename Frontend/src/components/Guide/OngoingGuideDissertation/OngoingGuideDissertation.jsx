@@ -140,35 +140,45 @@ const OngoingGuideDissertation = () => {
         
          <div className="guide_ongoing">
             <h2>Ongoing Dissertations</h2>
-            {dissertation.length === 0 ? (
-               <p>No ongoing student found</p>
+            {loading ? (
+               <p>Loading...</p> // Display loading message while fetching data
             ) : (
-               <div className="guide_ongoing_container">
-                  {dissertation.map((dissertation) => (
-                     <div key={dissertation.studentId} className="guide_ongoing_card" >
-                        {Array.isArray(students[dissertation.studentId]) && students[dissertation.studentId].length > 0 ? (
-                           <div>
-                              {students[dissertation.studentId].map((student, index) => (
-                                 <div key={index}>
-                                    <div className="guide_ongoing_img">
-                                       <AdvancedImage cldImg={img} />
+               dissertation.length === 0 ? (
+                  <p>No ongoing student found</p>
+               ) : (
+                  <div className="guide_ongoing_container">
+                     {dissertation.map((dissertation) => (
+                        <div key={dissertation.studentId} className="guide_ongoing_card">
+                           {Array.isArray(students[dissertation.studentId]) && students[dissertation.studentId].length > 0 ? (
+                              <div>
+                                 {students[dissertation.studentId].map((student, index) => (
+                                    <div key={index}>
+                                       <div className="guide_ongoing_img">
+                                         <AdvancedImage cldImg={
+                                          cld.image(`${student.image}`)
+                                          .format('auto')
+                                          .quality('auto')
+                                          .resize(auto().gravity(autoGravity()).width(500).height(500))}/>
+                                       </div>
+                                       <div className="guide_ongoing_content">
+                                          <div>
+                                             <p><strong>Topic: </strong>{dissertation.topic}</p>
+                                             <p><strong>Name:</strong> {student.name}</p>
+                                             <p><strong>Branch: </strong>{student.degree}</p>
+                                          </div>
+                                          <Link to={`/${dissertation.studentId}/studentdashboard/studentguide`}><button>View More</button></Link>
+                                          <Link to={`allottask/${dissertation.studentId}`}><button>Add Task</button></Link>
+                                       </div>
                                     </div>
-                                    <div className="guide_ongoing_content">
-                                       <p>Topic: {dissertation.topic}</p>
-                                       <p>Name: {student.name}</p>
-                                       <p>Branch: {student.branch}</p>
-                                       <button>View More</button>
-                                       <Link to={`allottask/${dissertation.studentId}`}><button>Add Task</button></Link>
-                                    </div>
-                                 </div>
-                              ))}
-                           </div>
-                        ) : (
-                           <p>No students Data found for this id.</p>
-                        )}
-                     </div>
-                  ))}
-               </div>
+                                 ))}
+                              </div>
+                           ) : (
+                              <p>No students data found for this ID.</p>
+                           )}
+                        </div>
+                     ))}
+                  </div>
+               )
             )}
          </div></div>
    )

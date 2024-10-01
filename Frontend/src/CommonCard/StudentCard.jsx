@@ -1,26 +1,68 @@
-import React from 'react'
+import React, { useState } from 'react'
 import './studentcard.css'
 import { Link } from 'react-router-dom'
-const StudentCard = ({ profile, name, desc, link1, link2, img }) => {
-  return (
-        <div className="wrapper_p">
-          <div className="card-img">
-            <img src={profile} alt="NFT Equilibrium card image" />
-          </div>
-          <div className="text-container">
-            <h1><a href="#">{name}</a></h1>
-            <p>{desc}</p>
-            <div className="flex">
-                <Link to='/' className='p_button'>View
-                </Link>
-            </div>
+import axios from 'axios';
+import { IoMdPeople } from 'react-icons/io'
+import { Cloudinary } from '@cloudinary/url-gen';
+import { auto } from '@cloudinary/url-gen/actions/resize';
+import { autoGravity } from '@cloudinary/url-gen/qualifiers/gravity';
+import { AdvancedImage } from '@cloudinary/react'
+import { byRadius } from "@cloudinary/url-gen/actions/roundCorners";
 
-            <div className="creator">
-              <img src={img} alt="Avatar of Jules Wyvern" />
-              <p>Creation of <a href="#">Jules Wyvern</a></p>
-            </div>
-          </div>
+const StudentCard = ({ profile, name, desc, img, title, id, views }) => {
+
+  const MAX_LENGTH = 150;
+  const [isExpanded, setIsExpanded] = useState(false);
+  console.log(profile)
+  const cld = new Cloudinary({ cloud: { cloudName: 'dc9vb6msz' } });
+
+  const toggleExpansion = () => {
+    setIsExpanded((prevState) => !prevState);
+  };
+
+  const handleView = async () => {
+    try {
+      const viewRes = await axios.put(`http://localhost:5000/dissertation/${id}/views`)
+      if (!viewRes) {
+        console.log('Error')
+      }
+    } catch (error) {
+      console.error('Error in update:', error);
+    }
+  }
+
+  return (
+    <div className="wrapper_p">
+      <div className="card-img">
+        <AdvancedImage cldImg={cld
+          .image(`${profile}`)
+          .format('auto')
+          .quality('auto')
+          .resize(auto().gravity(autoGravity()).width(500).height(500))} id='dcover-profile' />
+      </div>
+      <div className="text-container">
+        <h1><a href="#">{title}</a></h1>
+        {/* <span>
+          {isExpanded ? desc : `${desc.slice(0, MAX_LENGTH)}...`}
+        </span>
+        &nbsp;
+        <span onClick={toggleExpansion} className='past-work-more'>
+          {isExpanded ? "Show Less" : "Show More"}
+        </span> */}
+        <div className="flex">
+          <p className='p_button' onClick={handleView}>View
+          </p>
         </div>
+
+        <div className="creator">
+          <img src={img} alt="Avatar of Jules Wyvern" />
+          <p>Creation of <a href="#">{name}</a></p>
+        </div>
+        <div className="past-work-views">
+          <p><IoMdPeople /> {views} views</p>
+        </div>
+      </div>
+    </div>
   )
 }
 

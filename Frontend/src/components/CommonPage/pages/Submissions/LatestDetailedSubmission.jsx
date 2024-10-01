@@ -3,13 +3,12 @@ import { Link, useParams } from "react-router-dom";
 import { FaDownload } from 'react-icons/fa';
 import axios from "axios";
 import { useAuth } from "../../../../AuthContext";
+import { message } from "antd";
 
 const DetailedSubmission = () => {
   const { useremail } = useAuth();
   const [submission, setSubmission] = useState(null);
   const [task, setTask] = useState(null);
-  const [showSuccessAlert, setShowSuccessAlert] = useState(false);
-  const [showErrorAlert, setShowErrorAlert] = useState(false);
   const { userId, submissionId, taskId } = useParams();
   // const { userId } = useAuth()
   const [formData, setFormData] = useState({
@@ -97,16 +96,16 @@ const DetailedSubmission = () => {
       setFeedback('');
       setShowSuccessAlert(true);
       setShowErrorAlert(false);
-      console.log('Feedback submitted successfully');
+      message.success('Feedback submitted successfully');
       const response = axios.post('http://localhost:8080/api/auth/notification', notification);
-      console.log((await response).data);
+      // console.log((await response).data);
       if (response.OK) {
         console.log("Notification added!")
       }
     } catch (error) {
       setShowSuccessAlert(false);
       setShowErrorAlert(true);
-      console.error('Error submitting feedback:', error);
+      message.error('Error submitting feedback:', error);
     }
   };
 
@@ -139,11 +138,11 @@ const DetailedSubmission = () => {
       });
 
       if (response.ok) {
-
+        message.success('Submitted')
         setCredits('');
         setApprovalStatus('');
-        console.log('Guide updated status!');
-        console.log('Work added successfully!');
+        // console.log('Guide updated status!');
+        // console.log('Work added successfully!');
         try {
           const sendNotification = axios.post('http://localhost:8080/api/auth/notification', notification);
           console.log('Notification send');
@@ -154,13 +153,13 @@ const DetailedSubmission = () => {
         setShowSuccessAlert(true);
         setShowErrorAlert(false);
       } else {
-        console.error('Failed to add work');
+        message.error('Failed to add work');
         setShowSuccessAlert(false);
         setShowErrorAlert(true);
       }
     }
     catch (error) {
-      console.error('Error adding work:', error);
+      message.error('Error adding work:', error);
       setShowSuccessAlert(false);
       setShowErrorAlert(true);
     }
@@ -181,8 +180,8 @@ const DetailedSubmission = () => {
     <div className="common-pg-contents">
       <nav aria-label="breadcrumb">
         <ol className="breadcrumb">
-          <li className="breadcrumb-item"><Link to={`/${userId}/studentguide`}>Dissertation</Link></li>
-          <li className="breadcrumb-item"><Link to={`/${userId}/studentguide/submissions`}>Submissions</Link></li>
+          <li className="breadcrumb-item"><Link to={`/${userId}/studentdashboard/studentguide`}>Dissertation</Link></li>
+          <li className="breadcrumb-item"><Link to={`/${userId}/studentdashboard/studentguide/submissions`}>Submissions</Link></li>
           <li className="breadcrumb-item active" aria-current="page">Detailed Submission</li>
         </ol>
       </nav>
@@ -204,8 +203,8 @@ const DetailedSubmission = () => {
             <p><h4><strong>File</strong></h4></p>
             <div className="common-pg-sub-details">
               <p>
-                <a href={submission.fileSubmitted} target="_blank" rel="noopener noreferrer">{submission[0].fileSubmitted}</a>
-                <button onClick={() => window.open(submission[0].filename, '_blank')} id="common-pg-sub-open-btn">Open</button>
+                <a href={submission.filename} target="_blank" rel="noopener noreferrer">{submission[0].filename}</a>
+                <button onClick={() => window.open(submission[0].fileURL, '_blank')} id="common-pg-sub-open-btn">Open</button>
               </p>
             </div>
 
@@ -215,18 +214,7 @@ const DetailedSubmission = () => {
           <hr />
           <div className="common-pg-latest-sub-form">
 
-            {showSuccessAlert && (
-              <div className="alert alert-success" role="alert">
-                Added successfully!
-              </div>
-            )}
-            {showErrorAlert && (
-              <div className="alert alert-danger" role="alert">
-                Add Unsuccessful!
-              </div>
-            )}
-
-            <div className="common-pg-guide-approval-form">
+            <div className="common-pg-guide-approval-form" id="common-pg-feedback-form">
               <form onSubmit={handleFeedbackSubmit} className=''>
                 <h5>Feedback</h5>
                 <div className="form-group">
@@ -282,7 +270,7 @@ const DetailedSubmission = () => {
                   <div>
 
                     <label htmlFor="credits">Credits (Out of {task[0].maxCredits})</label>
-                    <input type='number' id='credits' name='credits' 
+                    <input type='number' id='credits' name='credits'
                       value={credits}
                       onChange={(e) => setCredits(e.target.value)} step="0.1"></input>
                   </div>

@@ -2,10 +2,10 @@
     margin: 4.2em auto;
     background-color: var(--background-color);
     border:none;
-    width: 70%;
+    width: 100%;
     color: var(--primary-color);
     display: flex;
-    flex-direction: column;
+    /* flex-direction: column; */
     justify-content: center;
     align-items: center;
 }
@@ -22,4 +22,90 @@
 }
 .name_guide{
     margin: 0;
+}
+
+.guide-profile-req{
+    padding: 1rem 2rem 0 2rem;
+    background: #838383;
+}
+
+#guide-profile-name{
+color: var(--text-color-black);
+}
+
+.guide-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.guide-modal-container {
+    background: #838383;
+    padding: 1rem;
+    width: 80%;
+    height: 90%;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow-y: scroll;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-color-black);
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: black;
+    justify-content: right;
+    justify-self: right;
+    display: flex;
+}
+
+.modal-body {
+    margin-top: 10px;
+    color: var(--text-color-black);
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.publish-ul {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.publish-ul li {
+    list-style: disc inside;
+}
+
+.publish-form {
+    display: flex;
+    flex-direction: column;
+    align-self: center;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid black;
+}
+
+.publish-form input {
+    width: fit-content;
+    height: fit-content;
+    font-size: small;
 }

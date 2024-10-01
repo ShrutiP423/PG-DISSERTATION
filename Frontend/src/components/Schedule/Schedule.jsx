@@ -5,20 +5,24 @@ import Calender from './Calender';
 import TaskCards from './TaskCards';
 import { FaPlus } from 'react-icons/fa';
 import Notes from './Notes';
-import { useAuth } from '../../../../AuthContext'
+import { useAuth } from '../../AuthContext'
 import axios from 'axios'
+import { message } from 'antd'
 
 export default function Schedule() {
 
   const [selectedDay, setSelectedDay] = useState(new Date());
   const [note, setNote] = useState('');
-  const [eventDetails, setEventDetails] = useState({ title: '', date: '', From: '', to: '', description: '' });
-  const { userId } = useParams();
+  const [eventDetails, setEventDetails] = useState({ title: '', date: '', From: '', to: '', description: '', outcome: '' });
+  const { userId } = useAuth();
   const [events, setEvents] = useState([]);
   const [data, setData] = useState({ notes: [], events: [] });
 
 
   const formatDate = (date) => {
+    if (!(date instanceof Date)) {
+      date = new Date(date)
+    }
     const year = date.getFullYear();
     const month = String(date.getMonth() + 1).padStart(2, '0'); // Months are zero-indexed
     const day = String(date.getDate()).padStart(2, '0');
@@ -51,6 +55,9 @@ export default function Schedule() {
 
 
   const handleDayClick = (day) => {
+    if (!(day instanceof Date)) {
+      day = new Date(day); // Ensure day is a Date object
+    }
     setSelectedDay(day);
     fetchDayData(day);
   };
@@ -63,21 +70,26 @@ export default function Schedule() {
   const onSubmitEvent = async (e) => {
     e.preventDefault();
     const notify = e.target.notify.value === "true";
-    const fromDate = new Date(e.target.From.value);
-    const toDate = new Date(e.target.to.value);
-
-    // Convert to UTC datetime format
-    const fromUTCDate = fromDate.toISOString(); // "YYYY-MM-DDTHH:mm:ss.sssZ"
-    const toUTCDate = toDate.toISOString();
+    const fromDate = e.target.From.value
+    const toDate = e.target.to.value
+    
+    // // Adjust the date to remove the time zone offset and only keep the date part
+    // const fromDateOnly = new Date(fromDate.getFullYear(), fromDate.getMonth(), fromDate.getDate());
+    // const toDateOnly = new Date(toDate.getFullYear(), toDate.getMonth(), toDate.getDate());
+    
+    // // Convert to UTC datetime format
+    // const fromUTCDate = fromDateOnly.toISOString().split('T')[0]; // "YYYY-MM-DD"
+    // const toUTCDate = toDateOnly.toISOString().split('T')[0];
+    
     const eventData = {
       event: e.target.title.value,
-      from: fromUTCDate,
-      to: toUTCDate,
+      from: fromDate,
+      to: toDate,
       description: e.target.description.value,
       notify: notify
     };
 
-    console.log('Event Data:', eventData);
+    // console.log('Event Data:', eventData);
 
     try {
       const response = await fetch(`http://localhost:5000/${userId}/schedule/addEvent`, {
@@ -89,15 +101,16 @@ export default function Schedule() {
       });
 
       if (response.ok) {
-        console.log('Event added successfully!');
+        // console.log('Event added successfully!');
+        message.success('Event added successfully!')
         setSelectedDay(new Date());
         await fetchData(new Date());
         setEventDetails({ title: '', date: '', From: '', to: '', description: '' });
       } else {
-        console.error('Failed to add event');
+        message.error('Failed to add event');
       }
     } catch (error) {
-      console.error('Error adding event:', error);
+      message.error('Error adding event:', error);
     }
   };
 
@@ -117,16 +130,16 @@ export default function Schedule() {
       });
 
       if (response.ok) {
+        message.success('Note added successfully!')
         await fetchDayData(selectedDay);
         setNote('');
       } else {
-        console.error('Failed to add note');
+        message.error('Failed to add note');
       }
     } catch (error) {
-      console.error('Error adding note:', error);
+      message.error('Error adding note:', error);
     }
 
-    console.log(`Note for ${selectedDay}: ${note}`);
   };
 
 
@@ -140,7 +153,6 @@ export default function Schedule() {
     <div className='common-pg-contents'>
       <nav aria-label="breadcrumb">
         <ol className="breadcrumb">
-          <li className="breadcrumb-item"><Link to={`/${userId}/studentguide`}>Dissertation</Link></li>
           <li className="breadcrumb-item active" aria-current="page">Schedule</li>
         </ol>
       </nav>
@@ -157,7 +169,7 @@ export default function Schedule() {
         )}
       </div>
       <div className='common-pg-task-container'>
-        <TaskCards selectedDay={formatDate(selectedDay)} data={data} fetchDayData={fetchDayData} fetchData= {fetchData}/>
+        <TaskCards selectedDay={formatDate(selectedDay)} data={data} fetchDayData={fetchDayData} fetchData={fetchData} />
       </div>
     </div>
   );

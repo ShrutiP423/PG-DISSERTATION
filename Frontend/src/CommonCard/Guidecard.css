@@ -169,7 +169,8 @@
 }
 
 .req-guides-connect,
-.req-guides-disconnect {
+.req-guides-disconnect,
+.req-guides-requested {
   max-height: 2rem;
   display: flex;
   justify-content: center;
@@ -190,4 +191,10 @@
   background: var(--surface-color) !important;
   color: var(--text-color-black) !important;
   box-shadow: 1px 1px 5px 1px var(--background-color) inset;
+}
+
+
+.guide-req-btns{
+  display: flex;
+gap: 5%;
 }

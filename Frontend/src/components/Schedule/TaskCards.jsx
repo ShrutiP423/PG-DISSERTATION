@@ -2,7 +2,8 @@ import React, { useState, useRef, useEffect } from 'react'
 import './calender.css'
 import { FaCross, FaEdit, FaRegMinusSquare, FaCheckCircle, FaPlusCircle } from 'react-icons/fa';
 import { Link, useParams } from 'react-router-dom';
-import { useAuth } from '../../../../AuthContext';
+import { useAuth } from '../../AuthContext';
+import { message } from 'antd';
 
 const TaskCards = ({ selectedDay, data, fetchData, fetchDayData }) => {
   const { studentid, noteid, eventid } = useParams();
@@ -13,7 +14,6 @@ const TaskCards = ({ selectedDay, data, fetchData, fetchDayData }) => {
   if (!data) {
     return <div>No notes available</div>;
   }
-
   useEffect(() => {
     fetchData(selectedDay);
     fetchDayData(selectedDay)
@@ -33,13 +33,12 @@ const TaskCards = ({ selectedDay, data, fetchData, fetchDayData }) => {
       });
 
       if (response.ok) {
-
-        console.log('Deleted successfully');
+        message.success('Deleted successfully!')
       } else {
-        console.error('Failed to delete event');
+        message.error('Failed to delete event');
       }
     } catch (error) {
-      console.error('Error deleting event:', error);
+      message.error('Error deleting event:', error);
     }
   };
 
@@ -53,11 +52,12 @@ const TaskCards = ({ selectedDay, data, fetchData, fetchDayData }) => {
         }
       });
       fetchDayData(selectedDay)
+      message.success('Event done!')
       if (!response.ok) {
-        throw new Error('Failed to mark note as done');
+        message.error('Failed to mark event as done');
       }
     } catch (error) {
-      console.error('Error marking note as done:', error);
+      message.error('Error marking note as done:', error);
     }
   };
 
@@ -70,11 +70,12 @@ const TaskCards = ({ selectedDay, data, fetchData, fetchDayData }) => {
         }
       });
       fetchDayData(selectedDay)
+      message.success('Event done!')
       if (!response.ok) {
-        throw new Error('Failed to mark note as done');
+        message.error('Failed to mark note as done');
       }
     } catch (error) {
-      console.error('Error marking note as done:', error);
+      message.error('Error marking note as done:', error);
     }
   };
 
@@ -104,19 +105,21 @@ const TaskCards = ({ selectedDay, data, fetchData, fetchDayData }) => {
       });
 
       if (response.ok) {
-        console.log('Item updated successfully!');
+        fetchDayData(selectedDay)
+        message.success('Updates successfully!')
         setEditNote(null);
       } else {
-        console.error('Failed to update item');
+        message.error('Failed to update item');
       }
     } catch (error) {
-      console.error('Error updating item:', error);
+      message.error('Error updating item:', error);
     }
   };
 
   return (
     <div ref={formRef} className="common-pg-task-cards common-pg-calender-container-col col-sm-12 col-lg-6 col-md-6">
       <h3>Tasks</h3>
+      <hr />
       {data.notes.length > 0 || data.events.length > 0 ? (
         <>
           {data.notes.map((note) => (
@@ -165,13 +168,17 @@ const TaskCards = ({ selectedDay, data, fetchData, fetchDayData }) => {
                     <div className="col-12"><input type="text" id="description" value={editNote.description} onChange={(e) => setEditNote({ ...editNote, description: e.target.value })} /></div>
                   </div>
                   <div className='row'>
-                    <div className='col-6'>
+                    <div className='col-6 cp-edit-duration'>
                       <label htmlFor="from">From:</label><br />
                       <input type="datetime-local" id="from" value={new Date(editNote.startDate).toISOString().slice(0, 16)} onChange={(e) => setEditNote({ ...editNote, from: e.target.value })} />
                     </div>
-                    <div className='col-6'>
+                    <div className='col-6 cp-edit-duration'>
                       <label htmlFor="to">To:</label><br />
                       <input type="datetime-local" id="to" value={new Date(editNote.endDate).toISOString().slice(0, 16)} onChange={(e) => setEditNote({ ...editNote, to: e.target.value })} />
+                    </div>
+                    <div className="row cp-outcome">
+                      <div className="col-12"><label htmlFor="outcome">Outcome:</label></div>
+                      <div className="col-12"><textarea id="outcome" value={editNote.outcome} onChange={(e) => setEditNote({ ...editNote, outcome: e.target.value })} /></div>
                     </div>
                   </div>
                   <div className="row">
@@ -189,6 +196,7 @@ const TaskCards = ({ selectedDay, data, fetchData, fetchDayData }) => {
                     <details>
                       <summary className="title">{event.event}</summary>
                       <div className="description">Description: {event.description}</div>
+                      <div className="description">Outcome: {event.outcome}</div>
                       <div className="from-to">
                         {new Date(event.startDate).toLocaleDateString('en-US', {
                           day: 'numeric',

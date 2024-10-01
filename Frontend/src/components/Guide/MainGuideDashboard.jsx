@@ -13,7 +13,13 @@ import "./GuideDashboard.css"
 import Sidebar from '../CommonPage/UI/Sidebar/Sidebar';
 import { guidebardata } from '../CommonPage/UI/Sidebar/sidebardata';
 import '../Layout/Navbar/navbar.css'
-import Schedule from '../CommonPage/pages/Schedule/Schedule';
+import Schedule from '../Schedule/Schedule';
+import ChatBox from '../ChatBot/ChatBox';
+import MyContacts from '../ChatBot/MyContacts';
+import MyGuideContacts from '../ChatBot/MyGuideContacts';
+import Meeting from '../Meetings/Meeting';
+import ShowMeetings from '../Meetings/ShowMeetings';
+import Zoom from '../Meetings/Zoom';
 
 const MainGuideDashboard = () => {
 
@@ -42,10 +48,31 @@ const MainGuideDashboard = () => {
               <Route path={`allottask/:studentId/addTask`} element={<AllotTask />}></Route>
               <Route path={`allottask/:studentId/update/:taskId`} element={<UpdateAllotedTask />}></Route>
             </Route>
-            <Route path={'schedule'} element={<Schedule/>}></Route>
+            <Route path={'schedule'} element={<Schedule />}></Route>
             <Route path={`/studentMentored`} element={<StudentMentored />} />
             <Route path="edit" element={<EditGuide />} />
 
+
+            <Route path={`/chats/*`}>
+              <Route index element={<MyContacts />} />
+              <Route path=':receiverId' element={<ChatBox />} />
+
+              <Route path={`guide/guides/*`}>
+                <Route index element={<MyGuideContacts type='Guide' />}></Route>
+                <Route path=':receiverId' element={<ChatBox type='Guide' />} />
+              </Route>
+
+              <Route path={`student/students/*`} >
+                <Route index element={<MyGuideContacts type='Student' />}></Route>
+                <Route path=':receiverId' element={<ChatBox type='Student'/>} />
+              </Route>
+            </Route>
+
+            <Route path="/meetings/*" >
+              <Route path='' element={<ShowMeetings />} />
+              <Route path={`schedule-meeting`} element={<Meeting />} />
+              <Route path={'zoom'} element={<Zoom />} />
+            </Route>
           </Routes>
         </div>
       </div>

@@ -86,7 +86,7 @@ const StudentSignUp = () => {
             const response = await axios.post('http://localhost:5000/signup/student', requestData);
             if (response.status == 200) {
                 console.log('Student Register succesfully!');
-                navigate(`/${userId}`);
+                navigate(`/login`);
             }
         } catch (err) {
             console.error('Error: ', err);

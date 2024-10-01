@@ -223,18 +223,21 @@
 
 
 import React, { useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useNavigate } from 'react-router-dom';
 import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import { storage } from "../../../../firebase";
 import { v4 } from "uuid";
 import './researchWorkForm.css';
 import axios from 'axios';
+import { message } from 'antd';
 
 function ResearchWorkForm() {
   const { userId, taskId } = useParams();
   const [showErrorAlert, setShowErrorAlert] = useState(false);
   const [showSuccessAlert, setShowSuccessAlert] = useState(false);
   const [fileUrl, setFileUrl] = useState('');
+  const [filename, setFilename] = useState('')
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     title: '',
     abstract: ''
@@ -256,16 +259,21 @@ function ResearchWorkForm() {
       await uploadBytes(imageRef, file);
       const downloadURL = await getDownloadURL(imageRef);
       setFileUrl(downloadURL);
-      console.log('fileURL',fileUrl);
+      const filename = file.name
+      setFilename(filename)
+      console.log(filename)
+      console.log('fileURL', fileUrl);
     }
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
     const formDataToSend = {
       title: formData.title,
       description: formData.abstract,
-      filename: fileUrl
+      fileURL: fileUrl,
+      filename: filename
     };
 
     try {
@@ -278,6 +286,8 @@ function ResearchWorkForm() {
       });
 
       if (response.ok) {
+        message.success('Work submitted!')
+        navigate(`/${userId}/studentdashboard/submit-for`)
         const today = new Date();
         try {
           // const notification = {
@@ -300,12 +310,12 @@ function ResearchWorkForm() {
         setShowSuccessAlert(true);
         setShowErrorAlert(false);
       } else {
-        console.error('Failed to add work');
+        message.error('Failed to add work');
         setShowSuccessAlert(false);
         setShowErrorAlert(true);
       }
     } catch (error) {
-      console.error('Error adding work:', error);
+      message.error('Error adding work:', error);
       setShowSuccessAlert(false);
       setShowErrorAlert(true);
     }
@@ -316,7 +326,7 @@ function ResearchWorkForm() {
       <nav aria-label="breadcrumb">
         <ol className="breadcrumb">
           <li className="breadcrumb-item"><Link to={`/${userId}/studentguide`}>Dissertation</Link></li>
-          <li className="breadcrumb-item"><Link to={`/${userId}/studentguide/submit-for`}>Task Submission</Link></li>
+          <li className="breadcrumb-item"><Link to={`/${userId}/studentdashboard/submit-for`}>Task Submission</Link></li>
           <li className="breadcrumb-item active" aria-current="page">ResearchWorkSubmission</li>
         </ol>
       </nav>
@@ -336,39 +346,39 @@ function ResearchWorkForm() {
           <div className="row">
             <label>
               Task Name/Title<sup className='common-pg-necessary-sup'>*</sup></label>
-              <input
-                type="text"
-                name="title"
-                className='common-pg-submit-form-input'
-                value={formData.title}
-                onChange={handleChange}
-                required
-              />
-            
+            <input
+              type="text"
+              name="title"
+              className='common-pg-submit-form-input'
+              value={formData.title}
+              onChange={handleChange}
+              required
+            />
+
           </div>
           <div className="row">
             <label>
               Abstract<sup className='common-pg-necessary-sup'>*</sup> </label>
-              <textarea
-                name="abstract"
-                className='common-pg-submit-form-input'
-                value={formData.abstract}
-                onChange={handleChange}
-                required
-              />
-           
+            <textarea
+              name="abstract"
+              className='common-pg-submit-form-input'
+              value={formData.abstract}
+              onChange={handleChange}
+              required
+            />
+
           </div>
           <div className="row">
             <label>
               Attach Research Paper<sup className='common-pg-necessary-sup'>*</sup> </label>
-              <input
-                type="file"
-                name="files"
-                className='common-pg-submit-form-input'
-                onChange={handleFileChange}
-                required
-              />
-           
+            <input
+              type="file"
+              name="files"
+              className='common-pg-submit-form-input'
+              onChange={handleFileChange}
+              required
+            />
+
           </div>
           <button type="submit" className='common-pg-submit'>Submit</button>
         </form>

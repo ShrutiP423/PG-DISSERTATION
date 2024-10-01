@@ -71,6 +71,10 @@
   width: calc(100% - 4rem);
 }
 
+.input-field input::placeholder{
+  color: rgb(73, 73, 73);
+}
+
 .signup-button,
 .google-button {
   width: calc(100% - 4.7rem);

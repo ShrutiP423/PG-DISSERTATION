@@ -75,7 +75,7 @@ export default function Submissions() {
     <div className='common-pg-contents'>
       <nav aria-label="breadcrumb">
         <ol className="breadcrumb">
-          <li className="breadcrumb-item"><Link to={`/${userId}/studentguide`}>Dissertation</Link></li>
+          <li className="breadcrumb-item"><Link to={`/${userId}/studentdashboard/studentguide`}>Dissertation</Link></li>
           <li className="breadcrumb-item active" aria-current="page">Submissions</li>
         </ol>
       </nav>
@@ -112,11 +112,11 @@ export default function Submissions() {
                     <tr key={selectedTask.submissions[0].submissionId}>
                       <td>{selectedTask.submissions[0].title}
                         <sub className='common-pg-details-link'>
-                          {userRole === 'guide' ? (
+                          {userRole === 'Guide' ? (
                             <Link to={`${selectedTask.submissions[0].taskId}/${selectedTask.submissions[0].submissionId}/latest`}>Details</Link>
 
                           ) : (
-                            <Link to={`${selectedTask.submissions[0].taskId}/${selectedTask.submissions[0].submissionId}/latest`}>Details</Link>
+                            <Link to={`${selectedTask.submissions[0].taskId}/${selectedTask.submissions[0].submissionId}/past`}>Details</Link>
 
                           )}
                         </sub>
