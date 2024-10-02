@@ -1,7 +1,8 @@
 const express = require('express');
 const router = express.Router();
 const dissertationController = require('../Controller/dissertationController.js');
-const booksController = require('../Controller/booksController.js')
+const booksController = require('../Controller/booksController.js');
+const plagiarismController = require('../Controller/plagiarismController.js');
 const msgController = require('../Controller/msgController.js')
 const eventController = require('../Controller/eventController.js')
 const noteController = require('../Controller/noteController.js')
@@ -11,22 +12,40 @@ const submissionController = require('../Controller/submissionController.js')
 const collegeController = require('../Controller/collegeController.js')
 const departmentController = require('../Controller/departmentController.js')
 const multer = require('multer');
-// const upload=multer({dest:'uploads/'});
-const upload = require('../uploads/upload.js');
 const marksheetController = require('../Controller/marksheetController.js');
+const progressController=require('../Controller/progressController.js')
+const templateController=require('../Controller/templateController.js')
+const toolsController=require('../Controller/toolsController.js')
+const taskController=require('../Controller/taskController.js')
+const requestController=require('../Controller/requestController.js')
 
+const upload = multer({ dest: 'uploads/' });
 
-router.get('/progress/:userId',dissertationController.getProgress);
-router.get("/", dissertationController.homepage)
-router.get('/:userId', dissertationController.getUser)
-router.put('/:userId/updateProfile',dissertationController.updateUsers)
+// Define the route for plagiarism check
+router.post('/checkPlagiarism', upload.single('file'), plagiarismController.checkPlagiarismController);
+
+// Dissertation-related routes
+/*router.get('/auth/zoom', dissertationController.getAuthUrl);
+router.get('/auth/zoom/callback', dissertationController.getCallback);
+router.get('/auth/zoom/refresh-token', dissertationController.refreshToken);
+router.post('/join/signature', dissertationController.joinUrl);
+router.get('/getZak/token', dissertationController.getZakToken);
+router.get('/getSignature/token', dissertationController.getSignature);
+
+router.post('/:userId/meet/schedule-meeting', dissertationController.scheduleMeetingsForUsers);
+router.get('/:userId/meet/meetings', dissertationController.getUserMeetings);
+*/
+router.get('/progress/:userId', progressController.getProgress);
+router.get("/", dissertationController.homepage);
+router.get('/:userId', dissertationController.getUser);
+router.put('/:userId/updateProfile', dissertationController.updateUsers);
 
 /* Signup Form and Function*/
 router.post('/signup', dissertationController.signup);
 
 /* Login Form and Function*/
 router.post('/login', dissertationController.login);
-router.post('/logout', dissertationController.logout)
+router.post('/logout', dissertationController.logout);
 
 /* Guide Registration Form */
 router.post('/signup/guide', dissertationController.guideRegistration);
@@ -66,10 +85,12 @@ router.get('/:userId/schedule/:date', scheduleController.scheduleForDate);
 router.get('/:userId/schedule', scheduleController.schedule);
 router.get('/:userId/schedulebydate', scheduleController.scheduleByDate);
 
-
-/*Add Task */
-router.post('/allottask/:userId', dissertationController.addTask);
-router.put('/allottask/:userId/update/:taskId', dissertationController.editTask);
+/*Task */
+router.post('/allottask/:userId', taskController.addTask);
+router.put('/allottask/:userId/update/:taskId', taskController.editTask);
+router.get('/task/taskId/:taskId', taskController.getTaskById);
+router.get('/:userId/tasks', taskController.getAllTaskByUserId);
+router.delete('/allottask/:studentId/delete/:taskId', taskController.deleteTask);
 
 /* Submissions */
 router.post('/:userId/:taskId/addSubmission', submissionController.addSubmission);
@@ -80,34 +101,27 @@ router.get('/:taskId/taskSubmissions', submissionController.getSubmissionByTask)
 router.put('/:submissionId/feedback', submissionController.addFeedback);
 router.put('/:submissionId/credits', submissionController.addCredits);
 
-/*Get User email*/
-//router.get('/user:email',dissertationController.getUserEmail);
-
-/*Get Guide*/
+/* Get Guide */
 router.get('/show/guides', dissertationController.getGuides);
 router.get('/:userId/guide', dissertationController.getGuideById);
 router.get('/guides/:branch',dissertationController.getGuideByBranch);
 // router.get('/guides/:college', dissertationController.getGuideByCollege);
 
-/*Get Student*/
+/* Get Student */
 router.get('/show/students', dissertationController.getStudents);
 router.get('/:userId/student', dissertationController.getStudentById);
 
-
+/* Dissertation Routes */
 router.get('/dissertation/:studentId', dissertationController.getDissertationByStudentId);
 router.get('/dissertation/guideId/:guideId', dissertationController.getDissertationByGuideId);
-router.put('/requests/:studentId/:guideId/decision', dissertationController.updateRequestDecision);
-router.get('/requests/:guideId', dissertationController.getRequestByGuideId);
-router.get('/requests/studentId/:studentId', dissertationController.getRequestByStudentId);
 
-/*Get Tasks */
-//router.get('/tasks',dissertationController.getTasks);
-router.get('/task/taskId/:taskId', dissertationController.getTaskById);
-router.get('/:userId/tasks', dissertationController.getAllTaskByUserId);
+/*Request*/
+router.put('/requests/:studentId/:guideId/decision', requestController.updateRequestDecision);
+router.get('/requests/:guideId', requestController.getRequestByGuideId);
+router.get('/requests/studentId/:studentId', requestController.getRequestByStudentId);
+router.post('/:studentId/addRequest/:guideId', requestController.addRequest);
 
 
-/*Delete Task*/
-router.delete('/allottask/:studentId/delete/:taskId',dissertationController.deleteTask);
 
 // Chat 
 router.post('/sendMsg/:senderId/:receiverId', msgController.sendMessage)
@@ -116,39 +130,33 @@ router.put('/:receiverId/:senderId/seen', msgController.changeSeen)
 router.get('/:receiverId/msg-count', msgController.getUnseenMessageCount)
 // router.get('/:receiverId/msg', msgController.getUnseenMessage)
 
-/*Add Dissertation */
+/* Add Dissertation */
 router.post('/:userId/addDissertation', dissertationController.addDissertation);
+router.get(`/guideId/:userId/dissertations`, dissertationController.getDissertationByGuideId);
 
-router.get(`/guideId/:userId/dissertations`,dissertationController.getDissertationByGuideId);
-// -------------- To be done ----------------
-
-/*Get Dissertations*/
+/* Get Dissertations */
 router.get('/show/dissertations', dissertationController.getDissertations);
 router.get('/:userId/dissertation', dissertationController.getDissertationByStudentId);
 router.get('/show/all/dissertations',dissertationController.getDissertationsWithUser)
 router.put('/dissertation/:studentId/views', dissertationController.updateViews)
 router.put('/dissertation/:studentId/publish', dissertationController.updatePublish)
 
-/*Send Request */
-router.post('/:studentId/addRequest/:guideId', dissertationController.addRequest);
 
 /** Reserve Tools */
-router.post('/tools/addTools',dissertationController.addTools);
-router.get('/show/tools',dissertationController.getTools);
-router.post('/:userId/tools/reserve/:toolId',dissertationController.reserveTool);
-router.get('/:userId/reservation/:toolId',dissertationController.getReserveToolsByToolId);
-
-router.get('/:userId/reservations',dissertationController.getReservation);
-router.get('/:userId/reservations/:reservationId',dissertationController.getReservationById);
-router.put('/:userId/reservations/:reservationId/editStatus',dissertationController.editReserveStatus);
+router.post('/tools/addTools', toolsController.addTools);
+router.get('/show/tools', toolsController.getTools);
+router.post('/:userId/tools/reserve/:toolId', toolsController.reserveTool);
+router.get('/:userId/reservation/:toolId', toolsController.getReserveToolsByToolId);
+router.get('/:userId/reservations', toolsController.getReservation);
+router.get('/:userId/reservations/:reservationId', toolsController.getReservationById);
+router.put('/:userId/reservations/:reservationId/editStatus', toolsController.editReserveStatus);
 
 /*Templates */
-router.post('/:adminId/templates/add', dissertationController.addTemplates);
-router.get('/show/templates', dissertationController.getTemplates);
-router.get('/show/templates/:templateId', dissertationController.getTemplateById);
+router.post('/:adminId/templates/add', templateController.addTemplates);
+router.get('/show/templates', templateController.getTemplates);
+router.get('/show/templates/:templateId', templateController.getTemplateById);
 
-
-/**Books */
+/** Books */
 router.post('/api/getRecommendations', booksController.getRecommendations);
 router.post('/:userId/api/savePreferences', booksController.savePrefer)
 

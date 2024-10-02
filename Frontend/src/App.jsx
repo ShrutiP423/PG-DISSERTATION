@@ -33,6 +33,7 @@ import AddTemplate from "./components/Template/AddTemplate";
 // import Profile from "./components/Layout/Profile";
 import EditGuide from "./components/Guide/EditGuide";
 import UserProfile from "./components/Layout/UserProfile";
+import Plagiarism from "./components/Plagiarism/Plagiarism";
 import Marksheet from "./components/CommonPage/pages/Marksheet/Marksheet";
 import GuideProfile from './components/Guide/GuideProfile'
 
@@ -52,7 +53,7 @@ const App = () => {
         <Route exact path={"/:userId/studentdashboard/*"} element={<StudentMainDashBoard />} ></Route>
         <Route path="/:userId/studentdashboard/studentguide/*" element={< StuGuideDashboard />}></Route>
         <Route path="/:userId/studentdashboard/studentguide" element={<StuGuideDashboard />} />
-
+        <Route path="/plagiarism" element={<Plagiarism/>}/>
         {/* <Route path="/chatlogin" element={<AuthPage onAuth={(user) => setUser(user)} />} /> */}
         {/* <Route path="/chatroom" element={<ChatsPage/>} /> */}
         {/* <Route path="/chatroom" element={<Chatbox />} /> */}

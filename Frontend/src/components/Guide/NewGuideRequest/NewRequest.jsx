@@ -3,11 +3,14 @@ import './NewGuideRequest.css';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
 import { useAuth } from '../../../AuthContext';
+import DissertationModal from './DissertationModel'; // Import the modal component
 
 const NewRequest = () => {
     const [request, setRequests] = useState([]);
     const [dissertations, setDissertations] = useState({});
     const [loading, setLoading] = useState(true);
+    const [selectedDissertation, setSelectedDissertation] = useState(null); // New state for selected dissertation
+    const [isModalOpen, setModalOpen] = useState(false); // New state for modal visibility
     const { userId } = useAuth();
 
     useEffect(() => {
@@ -57,6 +60,16 @@ const NewRequest = () => {
         }
     };
 
+    const openModal = (dissertation) => {
+        setSelectedDissertation(dissertation);
+        setModalOpen(true);
+    };
+
+    const closeModal = () => {
+        setModalOpen(false);
+        setSelectedDissertation(null);
+    };
+
     return (
         <div className='common-pg-contents'>
             <div className='new_request'>
@@ -74,7 +87,14 @@ const NewRequest = () => {
                                         <h2>Student Name: {dissertations[req.studentId][0]?.sname}</h2>
                                         <p>Student Id: {dissertations[req.studentId][0]?.studentId}</p>
                                         <p>Topic: {dissertations[req.studentId][0]?.topic}</p>
-                                        <p>Details: <Link to={`/dissertation/${req.studentId}`}>Open file</Link></p>
+                                        <p>Details: 
+                                            <button onClick={() => openModal({ 
+                                                name: dissertations[req.studentId][0]?.topic,
+                                                description: dissertations[req.studentId][0]?.description 
+                                            })} className='file-button'>
+                                                Open file
+                                            </button>
+                                        </p>
                                     </div>
                                 ) : (
                                     <p>No dissertation data found for this student.</p>
@@ -89,6 +109,11 @@ const NewRequest = () => {
                     </div>
                 )}
             </div>
+            <DissertationModal 
+                isOpen={isModalOpen} 
+                onClose={closeModal} 
+                dissertation={selectedDissertation} 
+            /> {/* Add the modal component here */}
         </div>
     );
 };
