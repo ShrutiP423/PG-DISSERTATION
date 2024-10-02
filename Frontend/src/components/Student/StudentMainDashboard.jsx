@@ -1,0 +1,74 @@
+import React, { useEffect, useState } from 'react'
+import StudentDashboard from './StudentDashBoard';
+import { Routes, Route, useParams } from 'react-router-dom';
+// import Sidebar from '../CommonPage/UI/Sidebar/Sidebar';
+import Sidebar from '../CommonPage/UI/Sidebar/Sidebar';
+import { studentbardata } from '../CommonPage/UI/Sidebar/sidebardata';
+import '../Layout/Navbar/navbar.css'
+import Schedule from '../Schedule/Schedule';
+import ChatBox from '../ChatBot/ChatBox';
+import MyContacts from '../ChatBot/MyContacts';
+import Meeting from '../Meetings/Meeting';
+import ShowMeetings from '../Meetings/ShowMeetings';
+import Zoom from '../Meetings/Zoom';
+import ReqGuide from '../RequestConnection/RequestGuide'
+import ResearchWorkForm from '../CommonPage/pages/ResearchWorkForm/ResearchWorkForm';
+import SubmitFor from '../CommonPage/pages/ResearchWorkForm/Submitfor';
+import UpdateForm from '../CommonPage/pages/ResearchWorkForm/UpdateForm'
+import Submissions from '../CommonPage/pages/Submissions/Submissions';
+import LatestDetailedSubmission from '../CommonPage/pages/Submissions/LatestDetailedSubmission';
+import PastDetailedSubmission from '../CommonPage/pages/Submissions/PastDetailedSubmission';
+import Dashboard from '../CommonPage/pages/Dashboard/Dashboard'
+import ReqForm from '../RequestConnection/RequestForm'
+
+const StudentMainDashboard = () => {
+
+    const [guides, setGuides] = useState(null);
+    const [image, setImage] = useState()
+    const { guideId, userId } = useParams();
+    //const {authenticated, useremail}=useAuth();
+
+
+
+    return (
+        <div>
+            <div className='d-flex'>
+                <Sidebar sidebarData={studentbardata} />
+
+                <div>
+                    <Routes>
+                        <Route path="/" element={<StudentDashboard />} />
+
+                        <Route path={`requestguidepage`} element={<ReqGuide />} />
+
+                        <Route path='/submit-for/:taskId/add-work' element={<ResearchWorkForm />} />
+
+                        <Route path='requestform' element={<ReqForm />}></Route>
+
+                        <Route path='/submit-for' element={<SubmitFor />} />
+                        <Route path='/submissions' element={<Submissions />} />
+                        <Route path='/submissions/:taskId/:submissionId/update' element={<UpdateForm />} />
+                        <Route path='/submissions/:taskId/:submissionId/latest' element={<LatestDetailedSubmission />} />
+                        <Route path='/submissions/:taskId/:submissionId/past' element={<PastDetailedSubmission />} />
+
+                        <Route path='studentguide' element={<Dashboard />}></Route>
+                        <Route path={'schedule'} element={<Schedule />}></Route>
+
+                        <Route path={`/chats/*`}>
+                            <Route index element={<MyContacts />} />
+                            <Route path=':receiverId' element={<ChatBox />} />
+                        </Route>
+
+                        <Route path="/meetings/*" >
+                            <Route path='' element={<ShowMeetings />} />
+                            <Route path={`schedule-meeting`} element={<Meeting />} />
+                            <Route path={'zoom'} element={<Zoom />} />
+                        </Route>
+                    </Routes>
+                </div>
+            </div>
+        </div>
+    )
+}
+
+export default StudentMainDashboard;

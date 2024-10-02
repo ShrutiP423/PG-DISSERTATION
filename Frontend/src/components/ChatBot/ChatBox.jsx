@@ -3,20 +3,21 @@ import './chat.css'
 import moment from 'moment';
 import { Link, useParams, useLocation } from 'react-router-dom';
 import axios from 'axios';
-import { useAuth } from '../../../../AuthContext';
+import { useAuth } from '../../AuthContext';
 import { Cloudinary } from '@cloudinary/url-gen';
 import { auto } from '@cloudinary/url-gen/actions/resize';
 import { autoGravity } from '@cloudinary/url-gen/qualifiers/gravity';
 import { AdvancedImage } from '@cloudinary/react'
 import { byRadius } from "@cloudinary/url-gen/actions/roundCorners";
+import { IoIosDoneAll } from 'react-icons/io';
 
-
-function ChatBox() {
+function ChatBox(props) {
     const { receiverId } = useParams();
     const [formData, setFormData] = useState({ message: '' })
     const [messages, setMessages] = useState([]);
-    const { userId } = useAuth();
+    const { userId, userRole } = useAuth();
     const [receiver, setReceiver] = useState([])
+    const { type } = props;
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -88,11 +89,29 @@ function ChatBox() {
             <div className="common-pg-dashboard-nav">
                 <nav aria-label="breadcrumb">
                     <ol className="breadcrumb">
-                        <li className="breadcrumb-item">
-                            <Link to={`/${userId}/studentguide`}>Dissertation</Link>
-                        </li>
-                        <li className="breadcrumb-item" aria-current="page"><Link to={`/${userId}/studentguide/chats`}>Chats</Link></li>
-                        <li className="breadcrumb-item active" aria-current="page">{receiver.name}</li>
+                        {userRole === 'Student' ? (
+                            <>
+                                <li className="breadcrumb-item" aria-current="page">
+                                    <Link to={`/${userId}/studentdashboard/chats`}>Chats</Link>
+                                </li>
+                                <li className="breadcrumb-item active" aria-current="page">{receiver.name}</li>
+                            </>) : (
+                            <>
+                                <li className="breadcrumb-item" aria-current="page">
+                                    <Link to={`/${userId}/mentorprofile/chats`}>Chats</Link>
+                                </li>
+                                <li className="breadcrumb-item" aria-current="page">
+                                    {type === 'Guide' ? (
+                                        <Link to={`/${userId}/mentorprofile/chats/guide/guides`}>{type}</Link>
+                                    ) : (
+                                        <Link to={`/${userId}/mentorprofile/chats/student/students`}>{type}</Link>
+                                    )}
+
+                                </li>
+                                <li className="breadcrumb-item active" aria-current="page">{receiver.name}</li>
+                            </>
+                        )}
+
                     </ol>
                 </nav>
             </div>
@@ -108,7 +127,7 @@ function ChatBox() {
                                 .roundCorners(byRadius(2000))} id='navbar-profile' />
                             <span className='contact-info'>
                                 <div className='contact-header'>
-                                    <h1>{receiver.name}</h1>
+                                    <h4>{receiver.name}</h4>
                                 </div>
                             </span></>
                         ) : null
@@ -137,6 +156,7 @@ function ChatBox() {
                                                 <p className='message-content sent'>
                                                     <span className='message-text'>{message.message}</span>
                                                     <sub className='message-time'>{formatTime(message.timestamp)}</sub>
+                                                    <IoIosDoneAll className={message.seen === 0 ? 'message-unread' : 'message-read'} />
                                                 </p>
                                             </div>
                                         ) : (

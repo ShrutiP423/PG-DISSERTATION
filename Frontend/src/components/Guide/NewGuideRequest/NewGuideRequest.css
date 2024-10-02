@@ -37,10 +37,10 @@
     border-radius: 8px;
     box-shadow: 6px 6px 10px rgba(0, 0, 0, 0.6);
     /** This shadow is no good... **/
-    box-shadow:
+    /* box-shadow:
         0px 3px 3px var(--surface-color),
-        /** Simulate Direct Light - Color is a darkened shade of blue **/
-        0px 3px 20px var(--surface-color);
+        * Simulate Direct Light - Color is a darkened shade of blue *
+        0px 3px 20px var(--surface-color); */
     margin: 15px;
 
 }

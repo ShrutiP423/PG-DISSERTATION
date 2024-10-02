@@ -3,6 +3,7 @@ import { FaEdit, FaMinusCircle, FaPlus } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../../../AuthContext';
 import axios from 'axios';
+import { message } from 'antd';
 
 const getPriorityColor = (priority) => {
     switch (priority) {
@@ -38,9 +39,9 @@ const SubmitFor = () => {
                             return { taskId: task.taskId, data: subResponse.data };
                         } catch (error) {
                             if (error.response && error.response.status === 404) {
-                                console.log(`Submission not found for submissionId: ${task.submissionId}`);
+                                message.error(`Submission not found for submissionId: ${task.submissionId}`);
                             } else {
-                                console.error(`Error fetching submission for submissionId: ${task.submissionId}`, error);
+                                message.error(`Error fetching submission for submissionId: ${task.submissionId}`);
                             }
                             return { taskId: task.taskId, data: {} };
                         }
@@ -56,7 +57,7 @@ const SubmitFor = () => {
                 setSubmissions(submissionData);
                 setLoading(false);
             } catch (error) {
-                console.error('Error fetching tasks:', error);
+                message.error('Error fetching tasks', error);
                 setLoading(false);
             }
         };
@@ -72,7 +73,7 @@ const SubmitFor = () => {
         <div className='common-pg-contents'>
             <nav aria-label="breadcrumb">
                 <ol className="breadcrumb">
-                    <li className="breadcrumb-item"><Link to={`/${userId}/studentguide`}>Dissertation</Link></li>
+                    <li className="breadcrumb-item"><Link to={`/${userId}/studentdashboard`}>Dissertation</Link></li>
                     <li className="breadcrumb-item active" aria-current="page">Add Submission</li>
                 </ol>
             </nav>

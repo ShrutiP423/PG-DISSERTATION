@@ -76,18 +76,14 @@ function UpdateAllotedTask() {
   const onSubmitForm = async (e) => {
     e.preventDefault();
     try {
-
-      console.log("with status", formData)
       const res = await axios.put(`http://localhost:5000/allottask/${studentId}/update/${taskId}`, formData);
       if (res.status === 200) {
-        setShowSuccessAlert(true);
-        setShowErrorAlert(false);
-        console.log('Task updated successfully');
+        message.success('Updated Successfully!')
+        navigate(`/${userId}/mentorprofile/ongoing/allottask/${studentId}`)
       }
     } catch (error) {
+      message.error('Update Unsuccessfull. Retry!')   
       console.error("Error in updating task", error);
-      setShowSuccessAlert(false);
-      setShowErrorAlert(true);
     }
   };
 
@@ -97,16 +93,6 @@ function UpdateAllotedTask() {
         <h2>Task Updating Form</h2>
         <div className="allot_task_main">
           <form onSubmit={onSubmitForm} className='allot_task_form container-fluid'>
-            {showSuccessAlert && (
-              <div className="alert alert-success" role="alert">
-                Updated successfully!
-              </div>
-            )}
-            {showErrorAlert && (
-              <div className="alert alert-danger" role="alert">
-                Update Unsuccessful!
-              </div>
-            )}
             <div className="row">
               <div className="col-12">
                 <label>

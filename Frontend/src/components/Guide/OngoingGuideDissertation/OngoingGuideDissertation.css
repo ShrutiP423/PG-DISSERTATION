@@ -1,6 +1,5 @@
-
 /*New css*/
-.guide_ongoing{
+.guide_ongoing {
     /* background: var(--background-color); */
     display: flex;
     flex-direction: column;
@@ -10,62 +9,79 @@
     font-family: 'Open Sans', sans-serif;
     margin: 4.2em auto;
 }
-.guide_ongoing h2{
+
+.guide_ongoing h2 {
     font-size: 35px;
-    color:var(--primary-color)
+    color: var(--primary-color)
 }
-.guide_ongoing_container{
+
+.guide_ongoing_container {
     display: flex;
     flex-direction: row;
     width: 68%;
     margin: auto;
-    align-items:start;
+    align-items: start;
     justify-content: start;
     flex-wrap: wrap;
     padding: 20px 0;
 }
-.guide_ongoing_card{
-     background: var(--secondary-color-2);
+
+.guide_ongoing_card {
+    background: var(--secondary-color-2);
     border: 1px solid var(--primary-color);
-     box-shadow: 0 0 2px 2px var(--primary-color);
+    box-shadow: 0 0 2px 2px var(--primary-color);
     border-radius: 10px;
     text-align: center;
     padding: 10px;
     width: 300px;
+    height: 23rem;
     margin: 15px;
     color: var(--text-color-black);
-    
+
 }
-.guide_ongoing_img{
+
+.guide_ongoing_img {
     position: relative;
     left: 30%;
-    top:  10%;
+    top: 10%;
     background: var(--surface-color);
     border-radius: 50%;
     width: 100px;
     height: 100px;
     text-align: center;
 }
-.guide_ongoing_img img{
+
+.guide_ongoing_img img {
     width: 99%;
     height: 99%;
     border-radius: 50%;
     border: 1px solid var(--secondary-color-1);
     box-shadow: 0 0 2px 2px var(--secondary-color-1);
 }
-.guide_ongoing_content{
-   /* background: #d9bff7;*/
+
+.guide_ongoing_content {
+    /* background: #d9bff7;*/
+    margin-top: 1rem;
     padding: 1em 0.5em;
     box-shadow: 0 0 2px 2px var(--primary-color);
     border-bottom-left-radius: 10px;
     border-bottom-right-radius: 10px;
 }
-.guide_ongoing_content button{
+
+.guide_ongoing_content div{
+    height: 10rem;
+}
+
+.guide_ongoing_content button {
+    position: relative;
+    font-size: small;
+    padding: .5rem;
     background: var(--secondary-color-3);
     margin: 5px;
     transition: all 0.3s;
 }
-.guide_ongoing_content button:hover{
+
+.guide_ongoing_content button:hover {
     background: var(--secondary-color-1);
     transform: translateY(-5px);
 }

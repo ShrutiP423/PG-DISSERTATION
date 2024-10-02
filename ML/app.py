@@ -8,17 +8,6 @@ app = Flask(__name__)
 # In-memory user profiles
 user_profiles = {}
 
-def update_user_profile(user_id, title, domain, author):
-    # Initialize the user's profile if not already existing
-    if user_id not in user_profiles:
-        user_profiles[user_id] = {'titles': [], 'domains': [], 'authors': []}
-    
-    # Append the interacted book's attributes to the user's profile
-    user_profiles[user_id]['titles'].append(title)
-    user_profiles[user_id]['domains'].append(domain)
-    user_profiles[user_id]['authors'].append(author)
-
-
 # Load the CSV file with book details
 df = pd.read_csv('post_graduation_books_details.csv')
 
@@ -96,63 +85,93 @@ def get_recommendations(title=None, domain=None, author=None):
     sim_scores = sorted(sim_scores, key=lambda x: x[1], reverse=True)
 
     # Get the indices of the 15 most similar books, excluding the reference book itself
-    sim_scores = sim_scores[0:50]
+    sim_scores = sim_scores[0:20]
 
     # Get the book indices relative to the filtered dataset
     book_indices = [i[0] for i in sim_scores]
 
     # Return the top similar books as a list of dictionaries
-    return search_query.iloc[book_indices][['ISBN', 'Title', 'Domain', 'Authors', 'Link to Read', 'Image']].to_dict(orient='records')
+    return search_query.iloc[book_indices][['ISBN', 'Title', 'Description', 'Domain', 'Authors', 'Link to Read', 'Image']].to_dict(orient='records')
 
-def get_recommendations_for_user(user_id, cosine_sim=cosine_sim):
+
+def update_user_profile(user_id, title, domain, author):
+    # Initialize the user's profile if not already existing
     if user_id not in user_profiles:
-        return None
+        user_profiles[user_id] = {'titles': [], 'domains': [], 'authors': []}
+    
+    # Append the interacted book's attributes to the user's profile
+    user_profiles[user_id]['titles'].append(title)
+    user_profiles[user_id]['domains'].append(domain)
+    user_profiles[user_id]['authors'].append(author)
 
-    # Get user's profile attributes
-    profile_titles = ' '.join(user_profiles[user_id]['titles'])
-    profile_domains = ' '.join(user_profiles[user_id]['domains'])
-    profile_authors = ' '.join(user_profiles[user_id]['authors'])
 
-    # Combine these preferences into a single string
-    profile_combined = f"{profile_titles} {profile_domains} {profile_authors}"
 
-    # Convert the profile into a TF-IDF vector
+def get_recommendations_for_user(titles, authors, domains, top_n=10, similarity_threshold=0.2):
+    # Start with the full dataset
+
+    recommendations_df = df.copy()
+
+    # Filter out books the user has already saved (exact match)
+    for title, author, domain in zip(titles, authors, domains):
+        recommendations_df = recommendations_df[~(
+            (recommendations_df['Title'].str.lower() == title.lower()) &
+            (recommendations_df['Authors'].str.lower() == author.lower()) &
+            (recommendations_df['Domain'].str.lower() == domain.lower())
+        )]
+
+    # Create a combined profile string from saved attributes for filtering
+    profile_combined = ' '.join(titles + authors + domains)
+
+    # Transform the profile into a vector for similarity comparison
     profile_vector = tfidf.transform([profile_combined])
 
-    # Calculate similarity between the user's profile and all books
+    # Calculate cosine similarity between the user's profile and the remaining books
     sim_scores = cosine_similarity(profile_vector, tfidf_matrix).flatten()
 
-    # Get the top 10 book indices based on similarity
-    sim_scores = sorted(enumerate(sim_scores), key=lambda x: x[1], reverse=True)
-    book_indices = [i[0] for i in sim_scores[:10]]
+    # Filter books that have a similarity score above the threshold
+    filtered_books = [(idx, sim_score) for idx, sim_score in enumerate(sim_scores) if sim_score >= similarity_threshold]
 
-    # Return the most similar books
-    return df.iloc[book_indices][['ISBN', 'Title', 'Domain', 'Authors', 'Link to Read', 'Image']].to_dict(orient='records')
+    # Sort books by similarity score (highest first) and select the top N recommendations
+    filtered_books = sorted(filtered_books, key=lambda x: x[1], reverse=True)
+    selected_indices = [i[0] for i in filtered_books[:top_n]]
+
+    # Get the recommended books
+    recommendations = df.iloc[selected_indices][['ISBN', 'Title', 'Domain', 'Authors', 'Link to Read', 'Image']].to_dict(orient='records')
+
+    return recommendations
 
 
 @app.route('/', methods=['GET', 'POST'])
 def index():
-    recommendations = []
-    user_id = '1'  # Assuming user ID is passed, or default for testing
-    
-    if request.method == 'POST':
-        data = request.get_json()
- 
+    recommendations = []  # Assuming user ID is passed, or default for testing
+    data = request.get_json()
+
+    if 'titles' in data or 'authors' in data or 'domains' in data:
+        print('hi')
+        titles = data.get('titles',[])
+        authors = data.get('authors', [])
+        domains = data.get('domains', [])
+        print(titles, authors,domains)
+        recommendations = get_recommendations_for_user(titles=titles, authors=authors, domains=domains) or []
+    elif 'departmentName' in data:
+        print('hey')
+        domain = data.get('departmentName', '')
+        title = ''
+        author = ''
+        recommendations = get_recommendations(title=title, domain=domain, author=author) or []
+    else:
+        # Get search-based recommendations
+        print('hello')
         title = data.get('title', '').strip()  
         author = data.get('author', '').strip()
         domain = data.get('domain', '').strip()
-        # Get search-based recommendations
-
         recommendations = get_recommendations(title=title, domain=domain, author=author) or []
-    else:
-        # If no POST request (e.g., page load), show interest-based recommendations
-        recommendations = get_recommendations_for_user(user_id=user_id) or []
-
+    
     return jsonify(recommendations)
 
 @app.route('/interact', methods=['POST'])
 def interact():
-    user_id = '1'
+    user_id = request.form.get('userId')
     title = request.form.get('title')
     domain = request.form.get('domain')
     author = request.form.get('author')

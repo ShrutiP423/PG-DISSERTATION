@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import "../../CommonCard/Guidecard.css";
 import axios from "axios";
 import { useAuth } from "../../AuthContext";
 import face from './face.jpg';
+import GuideProfile from "../Guide/GuideProfile";
 
 const RequestGuide = () => {
     const { userId } = useAuth();
@@ -12,6 +14,19 @@ const RequestGuide = () => {
     const [requestStatus, setRequestStatus] = useState({});
     const [searchTerm, setSearchTerm] = useState("");
     const [searchResults, setSearchResults] = useState([]);
+
+    const [isModalOpen, setModalOpen] = useState(false);
+    const [selectedGuide, setSelectedGuide] = useState(null); // State to track the selected guide for the modal
+
+    const openModal = (guide) => {
+        setSelectedGuide(guide);
+        setModalOpen(true);
+    };
+
+    const closeModal = () => {
+        setModalOpen(false);
+        setSelectedGuide(null);
+    };
 
     useEffect(() => {
         const fetchGuides = async () => {
@@ -89,77 +104,89 @@ const RequestGuide = () => {
     const displayGuides = searchResults.length > 0 ? searchResults : guides;
 
     return (
-        <div className="req-guides">
-            <div className="req-guides-above">
-                <div className="req-guides-head">
-                    <h2>Experts</h2>
-                </div>
-                <div className="req-guides-search">
-                    <form
-                        onSubmit={(e) => {
-                            e.preventDefault();
-                            handleSearch();
-                        }}
-                    >
-                        <input
-                            type="search"
-                            placeholder="Search by name, speciality, or designation"
-                            value={searchTerm}
-                            onChange={(e) => setSearchTerm(e.target.value)}
-                            className="template-search-input req-guides-search"
-                        />
-                        <button className="template-search-btn" type="submit">
-                            Search
-                        </button>
-                    </form>
-                </div>
-            </div>
-            <div className="req-guides-below">
-                <div className="top-guides">
-                    <div>
-                        <p>Work under the guidance of the expert guides of your university.</p>
+        <div className="common-pg-contents">
+            <div className="req-guides">
+                <div className="req-guides-above">
+                    <div className="req-guides-head">
+                        <h2>Experts</h2>
                     </div>
-                    <div className="top-guides-contents">
-                        {displayGuides.map((guide) => (
-                            <div className="top-guides-content expert-main" key={guide.userId}>
-                                <div className="req-guides-img">
-                                    <img src={face} alt={`guide ${guide.userId}`} className="top-guide-image" />
-                                </div>
-                                <div className="req-guides-details">
-                                    <h6>{guide.name}</h6>
-                                    <p><span className="req-guides-detail">Designation: </span> <span>{guide.qualification}</span></p>
-                                    <p><span className="req-guides-detail">Experience: </span><span>{guide.experience}</span></p>
-                                    <p><span className="req-guides-detail">Speciality: </span><span>{guide.specialization}</span></p>
-                                    <p><span className="req-guides-detail">Guided: </span><span>{guide.guided}</span></p>
-                                </div>
-
-                                {requestStatus[guide.userId] === 'requested' ? (
-                                    <div>
-                                        <button className="req-guides-requested" disabled>Requested</button>
-                                    </div>
-                                ) : guide.availability > 0 ? (
-                                    <div>
-                                        <button
-                                            className="req-guides-connect"
-                                            onClick={(e) => handleRequest(e, guide.userId)}
-                                        >
-                                            Connect
-                                        </button>
-                                    </div>
-                                ) : (
-                                    <div style={{ textAlign: "center" }}>
-                                        <button className="req-guides-disconnect" disabled>
-                                            Connect
-                                        </button>
-                                        <span style={{ color: "red", fontSize: "small", margin: "0" }}>Not available</span>
-                                    </div>
-                                )}
-
-                            </div>
-                        ))}
+                    <div className="req-guides-search">
+                        <form
+                            onSubmit={(e) => {
+                                e.preventDefault();
+                                handleSearch();
+                            }}
+                        >
+                            <input
+                                type="search"
+                                placeholder="Search by name, speciality, or designation"
+                                value={searchTerm}
+                                onChange={(e) => setSearchTerm(e.target.value)}
+                                className="template-search-input req-guides-search"
+                            />
+                            <button className="template-search-btn" type="submit">
+                                Search
+                            </button>
+                        </form>
                     </div>
                 </div>
+                <div className="req-guides-below">
+                    <div className="top-guides">
+                        <div>
+                            <p>Work under the guidance of the expert guides of your university.</p>
+                        </div>
+                        <div className="top-guides-contents">
+                            {displayGuides.map((guide) => (
+                                <div className="top-guides-content expert-main" key={guide.userId}>
+                                    <div className="req-guides-img">
+                                        <img src={face} alt={`guide ${guide.userId}`} className="top-guide-image" />
+                                    </div>
+                                    <div className="req-guides-details">
+                                        <h6>{guide.name}</h6>
+                                        <p><span className="req-guides-detail">Designation: </span> <span>{guide.qualification}</span></p>
+                                        <p><span className="req-guides-detail">Experience: </span><span>{guide.experience}</span></p>
+                                        <p><span className="req-guides-detail">Speciality: </span><span>{guide.specialization}</span></p>
+                                        <p><span className="req-guides-detail">Guided: </span><span>{guide.guided}</span></p>
+                                    </div>
+                                    <div className="guide-req-btns">
+                                        <button onClick={() => openModal(guide)}  className="req-guides-connect">Profile</button>
+
+                                        {requestStatus[guide.userId] === 'requested' ? (
+                                            <div>
+                                                <button className="req-guides-requested" disabled>Requested</button>
+                                            </div>
+                                        ) : guide.availability > 0 ? (
+                                            <div>
+                                                <button
+                                                    className="req-guides-connect"
+                                                    onClick={(e) => handleRequest(e, guide.userId)}
+                                                >
+                                                    Connect
+                                                </button>
+                                            </div>
+                                        ) : (
+                                            <div style={{ textAlign: "center" }}>
+                                                <button className="req-guides-disconnect" disabled>
+                                                    Connect
+                                                </button>
+                                                <span style={{ color: "red", fontSize: "small", margin: "0" }}>Not available</span>
+                                            </div>
+                                        )}</div>
+
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
             </div>
+            {isModalOpen && selectedGuide && (
+                <GuideProfile
+                    isOpen={isModalOpen}
+                    closeModal={closeModal}
+                    userId={selectedGuide.userId}
+                    name={selectedGuide.name}
+                />
+            )}
         </div>
     );
 };

@@ -9,7 +9,8 @@
     margin: 4.2em auto;
     border-radius: 15px;
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-    width: 65%;
+    width: 100%;
+    align-items: center;
 }
 
 .Guide_Dashboard h2 {
@@ -18,9 +19,11 @@
 }
 
 .Guide_Dashboard_overview {
+    align-self: center;
+    height: 100%;
+    padding: 1rem;
     display: flex;
     justify-content: space-around;
-    margin-bottom: 40px;
 }
 
 .Guide_Dashboard_item {
@@ -28,6 +31,7 @@
     border-radius: 15px;
     padding: 20px;
     width: 40%;
+    height: 100%;
     margin-top: 15px;
     color: var(--text-color-black);
     text-align: center;
@@ -50,11 +54,11 @@
     font-weight: bold;
 }
 .Guide_Dashboard_progress_section {
-    margin-top: 30px;
+    width: 50%;
     padding: 20px;
     background-color: var(--surface-color);
     border-radius: 15px;
-    box-shadow: 0 4px 15px var(--primary-color);
+    /* box-shadow: 0 4px 15px var(--primary-color); */
     color: var(--secondary-color-1);
 }
 
@@ -85,4 +89,35 @@
     background-color: var(--secondary-color-2);
     box-shadow: inset 0 -3px 3px rgba(0, 0, 0, 0.3);
     transition: width 0.4s ease-in-out;
+}
+
+.guide_details{
+    background: rgb(46, 46, 46);
+    width: 100%;
+    border-radius: 25px;
+    padding: 2%;
+    align-items: center;
+    justify-content: center;
+    /* max-width: 50%; */
+    display: flex;
+}
+
+.guide-task-stud{
+    width: 100%;
+    display: flex;
+}
+
+.guide-todays-task{
+    border: 1px solid black;
+    text-align: justify;
+    width: 50%;
+    margin-right: 2rem;
+    background: rgba(53, 53, 53, 0.342);
+    border-top: 7px solid var(--secondary-color-1);
+    /* box-shadow: 0px 4px 17px #623a9060; */
+    justify-content: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--text-color-white);
 }

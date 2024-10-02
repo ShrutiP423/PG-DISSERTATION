@@ -2,10 +2,8 @@ import React from 'react';
 import './common.css';
 import Sidebar from './UI/Sidebar/Sidebar';
 import Dashboard from './pages/Dashboard/Dashboard';
-import MentorsCard from './pages/Mentors/MentorsCard';
 import Progress from './pages/Progress/Progress';
-import Schedule from './pages/Schedule/Schedule';
-import Guide from './pages/Guide/Guide';
+import Schedule from '../Schedule/Schedule';
 import { Routes, Route } from 'react-router-dom';
 import ResearchWorkForm from './pages/ResearchWorkForm/ResearchWorkForm';
 import Header from './UI/Header/Header'
@@ -16,12 +14,12 @@ import Submissions from './pages/Submissions/Submissions';
 import LatestDetailedSubmission from './pages/Submissions/LatestDetailedSubmission';
 import PastDetailedSubmission from './pages/Submissions/PastDetailedSubmission';
 import { sidebardata } from './UI/Sidebar/sidebardata';
-import ChatBox from './pages/ChatBot/ChatBox';
-import MyContacts from './pages/ChatBot/MyContacts';
-import MyGuideContacts from './pages/ChatBot/MyGuideContacts';
-import Meeting from './pages/Meetings/Meeting';
-import ShowMeetings from './pages/Meetings/ShowMeetings';
-import Zoom from './pages/Meetings/Zoom';
+import ChatBox from '../ChatBot/ChatBox';
+import MyContacts from '../ChatBot/MyContacts';
+import MyGuideContacts from '../ChatBot/MyGuideContacts';
+import Meeting from '../Meetings/Meeting';
+import ShowMeetings from '../Meetings/ShowMeetings';
+import Zoom from '../Meetings/Zoom';
 // import SidebarOm from './UI/Sidebar/SidebarOm';
 
 const StuGuideDashboard = () => {
@@ -34,7 +32,6 @@ const StuGuideDashboard = () => {
         <div>
           <Routes>
             <Route path="/" element={<Dashboard />} />
-            <Route path="/mentors" element={<MentorsCard />} />
             <Route path="/progress" element={<Progress />} />
             <Route path="/schedule" element={<Schedule />} />
             <Route path="/meetings/*" >

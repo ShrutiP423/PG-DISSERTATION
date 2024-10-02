@@ -1,32 +1,59 @@
 import React, { useEffect, useState } from 'react';
 import './ReferenceBookPage.css';
-import { message } from 'antd'
+import { message } from 'antd';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
-import Title from 'antd/es/skeleton/Title';
+import { useAuth } from '../../../AuthContext';
+
 const ReferenceBookPage = () => {
-    const [references, setReferences] = useState([])
-    const [form, setFormData] = useState({
-        search: ''
+    const [references, setReferences] = useState([]);
+    const [formData, setFormData] = useState({
+        searchby: 'title', // Default value set to 'title'
+        searchtext: ''
     });
-    const domain = ''
-    const title = ''
-    const author = ''
-    const userId = ''
+    const { userId } = useAuth();
+
+    const [expandedBooks, setExpandedBooks] = useState({});
+
+    // Maximum number of characters to show initially
+    const MAX_LENGTH = 150;
+
+    const toggleExpansion = (index) => {
+        setExpandedBooks((prevState) => ({
+            ...prevState,
+            [index]: !prevState[index]
+        }));
+    };
 
     useEffect(() => {
-        fetchBooks()
-    }, [])
+        fetchBooks(); // Fetch books initially
+    }, []);
 
-    const fetchBooks = async () => {
+    const fetchBooks = async (e) => {
+        if (e) e.preventDefault(); // Prevent form submission refresh
+
+        const { searchby, searchtext } = formData; // Destructure formData
+
         try {
-            const responseData = await axios.post('http://localhost:5000/api/getRecommendations', { userId, title, domain, author })
-            const bookData = responseData.data
-            setReferences(bookData)
+            const user = await axios.get(`http://localhost:5000/${userId}`)
+            console.log(user.data)
+            const departmentId = user.data[0].departmentId
+            const collegeId = user.data[0].collegeId
+            const departmentRes = await axios.get(`http://localhost:5000/${collegeId}/departments/${departmentId}`)
+            const departmentName = departmentRes.data[0].departmentName
+            const responseData = await axios.post('http://localhost:5000/api/getRecommendations', {
+                userId,
+                searchby,
+                searchtext,
+                departmentName
+            });
+            const bookData = responseData.data;
+            setReferences(bookData);
         } catch (error) {
-            console.log(error)
+            console.log(error);
+            message.error('Error fetching recommendations');
         }
-    }
+    };
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -36,43 +63,20 @@ const ReferenceBookPage = () => {
         });
     };
 
-
-    const reference = [
-        {
-            Title: 'Effective Java',
-            Authors: 'Joshua Bloch',
-            Domain: 'A comprehensive guide to best practices in Java programming.',
-            Image: 'https://images-na.ssl-images-amazon.com/images/I/618YQosPQTL.jpg',
-            publicationDate: 'May 28, 2008',
-            publisher: 'Addison-Wesley Professional'
-        },
-        {
-            Title: 'Effective Java',
-            Authors: 'Joshua Bloch',
-            Domain: 'A comprehensive guide to best practices in Java programming.',
-            Image: 'https://images-na.ssl-images-amazon.com/images/I/618YQosPQTL.jpg',
-
-            publicationDate: 'August 11, 2008',
-            publisher: 'Prentice Hall'
-        },
-        {
-            Title: 'Effective Java',
-            Authors: 'Joshua Bloch',
-            Domain: 'A comprehensive guide to best practices in Java programming.',
-            Image: 'https://images-na.ssl-images-amazon.com/images/I/618YQosPQTL.jpg',
-            publicationDate: 'October 31, 1994',
-            publisher: 'Addison-Wesley Professional'
-        },
-        {
-            Title: 'Effective Java',
-            Authors: 'Joshua Bloch',
-            Domain: 'A comprehensive guide to best practices in Java programming.',
-            Image: 'https://images-na.ssl-images-amazon.com/images/I/618YQosPQTL.jpg',
-            publicationDate: 'October 30, 1999',
-            publisher: 'Addison-Wesley Professional'
+    const handleRead = async (title, author, domain) => {
+        try {
+            const res = await axios.post(`http://localhost:5000/${userId}/api/savePreferences`, {
+                title,
+                author,
+                domain
+            });
+            if (!res) {
+                message.error('Something went wrong');
+            }
+        } catch (error) {
+            console.log(error);
         }
-        // Add more books as needed
-    ];
+    };
 
     return (
         <div className='refBook_main'>
@@ -82,32 +86,61 @@ const ReferenceBookPage = () => {
                 </div>
                 <div className='refBook_search'>
                     <form action="" onSubmit={fetchBooks}>
-                        <input type="search" placeholder='Search' name='search' className='refBook_search_input' onChange={handleChange} />
+                        <select name="searchby" id="searchby" value={formData.searchby} onChange={handleChange}>
+                            <option value="title">Title</option>
+                            <option value="author">Author</option>
+                            <option value="domain">Domain</option>
+                        </select>
+                        <input
+                            type="text"
+                            placeholder='Type here'
+                            name="searchtext"
+                            id="searchtext"
+                            value={formData.searchtext}
+                            onChange={handleChange}
+                        />
                         <button className='refBook_search_btn'>Search</button>
                     </form>
                 </div>
             </div>
             <div className="refBook_container">
-                {reference.length > 0 ? (
-                    reference.map((book) => (
-                        <div className="refBook_card">
-                            <div className="refBook_img">
-                                <img src={book.Image} alt="" id='refBook_img' />
-                                <div style={{ fontSize: 'small' }}>ISBN: {book.ISBN}</div>
+                {references.length > 0 ? (
+                    references.map((book, index) => {
+                        // Truncate the description if it's too long
+                        const truncatedDescription = book.Description
+                            ? book.Description.slice(0, MAX_LENGTH)
+                            : '';
+
+                        return (
+                            <div className="refBook_card" key={book.ISBN}>
+                                <div className="refBook_img">
+                                    <img src={book.Image} alt="" id='refBook_img' />
+                                    <div style={{ fontSize: 'small' }}>ISBN: {book.ISBN}</div>
+                                </div>
+                                <div className="refBook_content">
+                                    <h5>{book.Title}</h5>
+                                    <p>By: {book.Authors}</p>
+                                    <p className='refBook-domain'>Domain: {book.Domain}</p>
+                                    <span>
+                                        {expandedBooks[index] ? book.Description : `${truncatedDescription}...`}
+                                    </span>
+                                    {/* Only show the button if the description exists and is longer than MAX_LENGTH */}
+                                    {book.Description && book.Description.length > MAX_LENGTH && (
+                                        <span id='refBook_readmore' onClick={() => toggleExpansion(index)}>
+                                            {expandedBooks[index] ? 'Read less' : 'Read more'}
+                                        </span>
+                                    )}
+                                    <p><a href={book["Link to Read"]} className='refBook-link' target='_blank' rel="noreferrer" onClick={() => handleRead(book.Title, book.Authors, book.Domain)}>Read</a></p>
+                                </div>
                             </div>
-                            <div className="refBook_content">
-                                <h5>{book.Title}</h5>
-                                <p>By:  {book.Authors}</p>
-                                <p>{book.Domain}</p>
-                                <p><a href={book["Link to Read"]} target='_blank' alt="No image available">Read</a></p>
-                            </div>
-                        </div>
-                    ))) : (
+                        );
+                    })
+                ) : (
                     <p>No books found</p>
                 )}
             </div>
         </div>
     );
-}
+};
 
 export default ReferenceBookPage;
