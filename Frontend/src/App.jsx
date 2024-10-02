@@ -34,6 +34,7 @@ import AddTemplate from "./components/Template/AddTemplate";
 // import Profile from "./components/Layout/Profile";
 import EditGuide from "./components/Guide/EditGuide";
 import UserProfile from "./components/Layout/UserProfile";
+import Plagiarism from "./components/Plagiarism/Plagiarism";
 import Marksheet from "./components/CommonPage/pages/Marksheet/Marksheet";
 import GuideProfile from './components/Guide/GuideProfile'
 

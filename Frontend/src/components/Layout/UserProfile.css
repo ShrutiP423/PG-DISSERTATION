@@ -8,7 +8,7 @@
     border-top: 3px solid var(--surface-color);
     margin: 1.2em 300px;
     border-radius: 10px;
-    /* box-shadow: 2px 2px 1px 1px var(--secondary-color-2); */
+   /* box-shadow: 2px 2px 1px 1px var(--secondary-color-2);*/
     color: var(--text-color-white);
     display: flex;
     flex-direction: row;
@@ -19,7 +19,7 @@
 .userprofile_main {
     display: flex;
     flex-direction: column;
-    margin: 15px;
+    margin: 55px;
 }
 .userprofile_info{
     padding: 15px 5px;

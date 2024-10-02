@@ -25,69 +25,64 @@ const GuideDashboard = () => {
     fetchEvents(formatDate(new Date()));
   }, [userId]);
 
+
   const fetchData = async () => {
     setLoading(true);
     try {
+    
       const response = await axios.get(`http://localhost:5000/${userId}/guide`);
-      const guide = response.data[0]
-
-
-      const image = guide.image;
-
-      setGuideDetails(guide)
-
-      console.log('g', guideDetails)
-      setImage(image);
-
-      const { collegeId, departmentId } = guide;
-
+    
+    
+      // Check for image
+        setImage(response.data[0].image); // Only set image if it exists
+      // Set guide details (name, college, etc.)
+      setGuideDetails(response.data[0]);
+  
+      const  collegeId=response.data[0].collegeId;
+      const departmentId=response.data[0].departmentId
+  
       const collegeResponse = await axios.get(`http://localhost:5000/show/colleges/${collegeId}`);
       setCollege(collegeResponse.data[0]);
-
+  
       const departmentResponse = await axios.get(`http://localhost:5000/${collegeId}/departments/${departmentId}`);
       setDepartment(departmentResponse.data[0]);
-
+  
       const studentResponse = await axios.get(`http://localhost:5000/guideId/${userId}/dissertations`);
-      const total = (studentResponse.data.length);
-      //console.log(total)
-      setTotalStudents(total)
-      // console.log(totalStudents)
-
+      setTotalStudents(studentResponse.data.length);
+       
       const fetchedStudents = studentResponse.data.filter(student => (student.status).toUpperCase() !== 'COMPLETED') || [];
-
-      // Fetch student details (name) and progress for each student
       const studentPromises = fetchedStudents.map(async (student) => {
         try {
-          // Fetch student name
+          
           const studentDetailsResponse = await axios.get(`http://localhost:5000/${student.studentId}/student`);
           const studentName = studentDetailsResponse.data[0].name;
-
-
-          // Fetch student progress
+           
           const progressResponse = await axios.get(`http://localhost:5000/progress/${student.studentId}`);
-          const { creditsAchievedSum, totalCreditsSum } = progressResponse.data[0];
-          const progress = totalCreditsSum > 0 ? (creditsAchievedSum / totalCreditsSum) * 100 : 0;
-
+          
+          const { overallProgressPercentage } = progressResponse.data[0];
+          const progress = overallProgressPercentage | 0;
           return {
             studentId: student.studentId,
-            name: studentName, // Include name
-            progress: progress.toFixed(2), // Include progress
+            name: studentName,
+            progress: progress.toFixed(2),
           };
         } catch (error) {
           console.error(`Error fetching details for studentId: ${student.studentId}`, error);
-          return null; // In case of an error, return null
+          return null;
         }
       });
-
+  
       const studentResults = await Promise.all(studentPromises);
-      const validStudents = studentResults.filter(student => student !== null); // Filter out any null results
-      setStudents(validStudents); // Set combined student data
-
+      const validStudents = studentResults.filter(student => student !== null);
+      setStudents(validStudents);
+  
     } catch (error) {
-      console.error(error);
+      console.error("Error fetching guide data", error);
     }
     setLoading(false);
   };
+  
+  
 
   const formatDate = (date) => {
     if (!(date instanceof Date)) {
