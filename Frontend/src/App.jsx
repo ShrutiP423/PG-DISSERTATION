@@ -34,7 +34,12 @@ import AddTemplate from "./components/Template/AddTemplate";
 import EditGuide from "./components/Guide/EditGuide";
 import UserProfile from "./components/Layout/UserProfile";
 import Marksheet from "./components/CommonPage/pages/Marksheet/Marksheet";
-import GuideProfile from './components/Guide/GuideProfile'
+import GuideProfile from './components/Guide/GuideProfile';
+import React, { useEffect } from "react";
+
+
+
+
 
 const App = () => {
   const [user, setUser] = useState();
@@ -42,7 +47,7 @@ const App = () => {
   return (
     <Router>
       <Navbar />
-
+      <ToastContainer />
       <Routes>
 
         <Route path="/" element={<Home />} />
