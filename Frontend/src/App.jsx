@@ -28,9 +28,9 @@ import AddTools from "./components/admin/AddTools";
 import Tools from "./components/Reservation/Tools";
 import ReservationForm from "./components/Reservation/ReservationForm";
 import ReserveTools from "./components/Reservation/ReserveTools";
-import Profile from "./components/Layout/Profile";
 import EditGuide from "./components/Guide/EditGuide";
 import UserProfile from "./components/Layout/UserProfile";
+import Plagiarism from "./components/Plagiarism/Plagiarism";
 
 
 const App = () => {
@@ -49,7 +49,7 @@ const App = () => {
         <Route exact path={"/:userId/studentdashboard/*"} element={<StudentDashBoard />} ></Route>
         <Route path="/:userId/studentguide/*" element={< StuGuideDashboard />}></Route>
         <Route path="/:userId/studentguide" element={<StuGuideDashboard />} />
-
+        <Route path="/plagiarism" element={<Plagiarism/>}/>
         {/* <Route path="/chatlogin" element={<AuthPage onAuth={(user) => setUser(user)} />} /> */}
         {/* <Route path="/chatroom" element={<ChatsPage/>} /> */}
         {/* <Route path="/chatroom" element={<Chatbox />} /> */}
