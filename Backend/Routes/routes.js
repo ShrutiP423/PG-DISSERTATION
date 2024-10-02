@@ -18,28 +18,18 @@ const templateController=require('../Controller/templateController.js')
 const toolsController=require('../Controller/toolsController.js')
 const taskController=require('../Controller/taskController.js')
 const requestController=require('../Controller/requestController.js')
+const {requireAuth} = require('../middleware/authMiddleware.js')
 
 const upload = multer({ dest: 'uploads/' });
 
 // Define the route for plagiarism check
 router.post('/checkPlagiarism', upload.single('file'), plagiarismController.checkPlagiarismController);
 
-// Dissertation-related routes
-/*router.get('/auth/zoom', dissertationController.getAuthUrl);
-router.get('/auth/zoom/callback', dissertationController.getCallback);
-router.get('/auth/zoom/refresh-token', dissertationController.refreshToken);
-router.post('/join/signature', dissertationController.joinUrl);
-router.get('/getZak/token', dissertationController.getZakToken);
-router.get('/getSignature/token', dissertationController.getSignature);
 
-router.post('/:userId/meet/schedule-meeting', dissertationController.scheduleMeetingsForUsers);
-router.get('/:userId/meet/meetings', dissertationController.getUserMeetings);
-*/
 router.get('/progress/:userId', progressController.getProgress);
 router.get("/", dissertationController.homepage);
 router.get('/:userId', dissertationController.getUser);
 router.put('/:userId/updateProfile', dissertationController.updateUsers);
-const {requireAuth} = require('../middleware/authMiddleware.js')
 
 
 router.get('/protected-route', requireAuth, dissertationController.auth);
