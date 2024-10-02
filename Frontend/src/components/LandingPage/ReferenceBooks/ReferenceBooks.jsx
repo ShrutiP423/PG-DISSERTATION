@@ -43,8 +43,8 @@ const books = [
 const ReferenceBooks = () => {
   return (
     <div className="refBooks">
-      <div class="refBooks_container">
-        <div class="refBooks_info">
+      <div className="refBooks_container">
+        <div className="refBooks_info">
           <h2>Reference Books</h2>
         </div>
         <div className="refBook_container_home">

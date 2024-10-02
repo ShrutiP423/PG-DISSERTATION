@@ -14,7 +14,10 @@ const multer = require('multer');
 // const upload=multer({dest:'uploads/'});
 const upload = require('../uploads/upload.js');
 const marksheetController = require('../Controller/marksheetController.js');
+const {requireAuth} = require('../middleware/authMiddleware.js')
 
+
+router.get('/protected-route', requireAuth, dissertationController.auth);
 
 router.get('/progress/:userId',dissertationController.getProgress);
 router.get("/", dissertationController.homepage)
@@ -23,6 +26,7 @@ router.put('/:userId/updateProfile',dissertationController.updateUsers)
 
 /* Signup Form and Function*/
 router.post('/signup', dissertationController.signup);
+router.get('/verify', dissertationController.verify);
 
 /* Login Form and Function*/
 router.post('/login', dissertationController.login);

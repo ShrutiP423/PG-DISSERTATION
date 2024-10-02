@@ -306,18 +306,11 @@ function ResearchWorkForm() {
           title: '',
           abstract: ''
         });
-
-        setShowSuccessAlert(true);
-        setShowErrorAlert(false);
       } else {
         message.error('Failed to add work');
-        setShowSuccessAlert(false);
-        setShowErrorAlert(true);
       }
     } catch (error) {
       message.error('Error adding work:', error);
-      setShowSuccessAlert(false);
-      setShowErrorAlert(true);
     }
   };
 
@@ -333,16 +326,6 @@ function ResearchWorkForm() {
       <div className="common-pg-forms">
         <form encType='multipart/form-data' onSubmit={handleSubmit} className='common-pg-add-work-form'>
           <h4>Research Work Submission</h4>
-          {showSuccessAlert && (
-            <div className="alert alert-success" role="alert">
-              Submission Added and notification sent successfully!
-            </div>
-          )}
-          {showErrorAlert && (
-            <div className="alert alert-danger" role="alert">
-              Add Unsuccessful!
-            </div>
-          )}
           <div className="row">
             <label>
               Task Name/Title<sup className='common-pg-necessary-sup'>*</sup></label>

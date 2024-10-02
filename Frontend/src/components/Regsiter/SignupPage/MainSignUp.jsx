@@ -26,7 +26,7 @@ const MainSignUp = () => {
       if (!reg_pwd.test(values.password)) {
         console.error('Password should contain at least 8 characters including one lowercase letter, one uppercase letter, one digit, and one special character.');
         message.error('Password should contain at least 8 characters including one lowercase letter, one uppercase letter, one digit, and one special character.');
-        return; 
+        return;
       }
 
       if (values.password !== values.confirmPassword) {
@@ -39,11 +39,14 @@ const MainSignUp = () => {
         username: values.username,
         email: values.email,
         password: values.password,
-        roles: role, 
+        roles: role,
+      }, {
+        withCredentials: true, // Include this option to allow cookies
       });
 
       if (response.status === 200) {
         console.log('User signed up successfully');
+        // console.log(response.data)
         if (role.match('guide')) {
           navigate(`/signup/guide/${response.data.userId}`);
         } else {
@@ -54,7 +57,7 @@ const MainSignUp = () => {
         message.error('Unexpected error occurred. Please try again.');
       }
 
-      console.log('Response data:', response.data);
+      // console.log('Response data:', response.data);
 
     } catch (error) {
       if (error.response) {
@@ -67,143 +70,143 @@ const MainSignUp = () => {
         console.error('Error setting up request:', error.message);
         message.error('An unexpected error occurred. Please try again.');
       }
-    
+
     }
-};
+  };
 
-return (
-  <div className="form-main-signup">
-    <div className="form-right">
-      <div className="signup-form-content">
-        <h3>Sign Up</h3>
-        <Form form={form} onFinish={handleSignUp}>
+  return (
+    <div className="form-main-signup">
+      <div className="form-right">
+        <div className="signup-form-content">
+          <h3>Sign Up</h3>
+          <Form form={form} onFinish={handleSignUp}>
 
-          <Form.Item
-            className='input-field'
-            hasFeedback
-            name="username"
-            validateTrigger="onBlur"
-            rules={[
-              {
-                required: true,
-                type: 'username',
-                message: 'Please input your username!',
-              },
-            ]}
-          >
-            <Input
-              size='medium'
-              prefix={<UserOutlined className="site-form-item-icon" />}
-              placeholder="Username"
-              style={inputStyle}
-            />
-          </Form.Item>
-
-          <Form.Item
-            className='input-field'
-            hasFeedback
-            name="email"
-            validateTrigger="onBlur"
-            rules={[
-              {
-                required: true,
-                type: 'email',
-                message: 'Please input your Email!',
-              },
-            ]}
-          >
-            <Input
-              size='medium'
-              prefix={<UserOutlined className="site-form-item-icon" />}
-              placeholder="Email"
-              style={inputStyle}
-            />
-          </Form.Item>
-
-          <Form.Item
-            className='input-field'
-            hasFeedback
-            name="password"
-            validateTrigger="onBlur"
-            rules={[
-              {
-                required: true,
-                message: 'Please input your Password!',
-              },
-            ]}
-          >
-            <Input
-              size='medium'
-              prefix={<LockOutlined className="site-form-item-icon" />}
-              type="password"
-              placeholder="Password"
-              style={inputStyle}
-            />
-          </Form.Item>
-
-          <Form.Item
-            className='input-field'
-            hasFeedback
-            name="confirmPassword"
-            validateTrigger="onBlur"
-            rules={[
-              {
-                required: true,
-                message: 'Please confirm your Password!',
-              },
-              ({ getFieldValue }) => ({
-                validator(_, value) {
-                  if (!value || getFieldValue('password') === value) {
-                    return Promise.resolve();
-                  }
-                  return Promise.reject(new Error('The two passwords that you entered do not match!'));
+            <Form.Item
+              className='input-field'
+              hasFeedback
+              name="username"
+              validateTrigger="onBlur"
+              rules={[
+                {
+                  required: true,
+                  type: 'username',
+                  message: 'Please input your username!',
                 },
-              }),
-            ]}
-          >
-            <Input
-              size='medium'
-              prefix={<LockOutlined className="site-form-item-icon" />}
-              type="password"
-              placeholder="Confirm Password"
-              style={inputStyle}
-            />
-          </Form.Item>
-
-          <Form.Item className='input-field'>
-            <div className="role-container">
-              <div className="role-label" >Role :</div>
-              <Radio.Group onChange={(e) => setRole(e.target.value)} value={role}>
-                <Radio className="radio-item" value="student">Student</Radio>
-                <Radio className="radio-item" value="guide">Guide</Radio>
-              </Radio.Group>
-            </div>
-          </Form.Item>
-
-          <Form.Item className='signup-remember-me'>
-            <Form.Item name="remember" valuePropName="checked" noStyle>
-              <Checkbox className='remember' style={{ color: '#8230C6', fontWeight: '500' }}>Remember me</Checkbox>
+              ]}
+            >
+              <Input
+                size='medium'
+                prefix={<UserOutlined className="site-form-item-icon" />}
+                placeholder="Username"
+                style={inputStyle}
+              />
             </Form.Item>
-          </Form.Item>
 
-          <Form.Item className='signup-btn'>
-            <Button type="primary" htmlType="submit" className="signup-button">
-              Sign Up
-            </Button>
-          </Form.Item>
-          <span className='signup-or'>- OR -</span>
-          <Form.Item className='signup-btn'>
-            <Button type="primary" htmlType="submit" className="google-button">
-              Continue with Google
-            </Button>
-          </Form.Item>
+            <Form.Item
+              className='input-field'
+              hasFeedback
+              name="email"
+              validateTrigger="onBlur"
+              rules={[
+                {
+                  required: true,
+                  type: 'email',
+                  message: 'Please input your Email!',
+                },
+              ]}
+            >
+              <Input
+                size='medium'
+                prefix={<UserOutlined className="site-form-item-icon" />}
+                placeholder="Email"
+                style={inputStyle}
+              />
+            </Form.Item>
+
+            <Form.Item
+              className='input-field'
+              hasFeedback
+              name="password"
+              validateTrigger="onBlur"
+              rules={[
+                {
+                  required: true,
+                  message: 'Please input your Password!',
+                },
+              ]}
+            >
+              <Input
+                size='medium'
+                prefix={<LockOutlined className="site-form-item-icon" />}
+                type="password"
+                placeholder="Password"
+                style={inputStyle}
+              />
+            </Form.Item>
+
+            <Form.Item
+              className='input-field'
+              hasFeedback
+              name="confirmPassword"
+              validateTrigger="onBlur"
+              rules={[
+                {
+                  required: true,
+                  message: 'Please confirm your Password!',
+                },
+                ({ getFieldValue }) => ({
+                  validator(_, value) {
+                    if (!value || getFieldValue('password') === value) {
+                      return Promise.resolve();
+                    }
+                    return Promise.reject(new Error('The two passwords that you entered do not match!'));
+                  },
+                }),
+              ]}
+            >
+              <Input
+                size='medium'
+                prefix={<LockOutlined className="site-form-item-icon" />}
+                type="password"
+                placeholder="Confirm Password"
+                style={inputStyle}
+              />
+            </Form.Item>
+
+            <Form.Item className='input-field'>
+              <div className="role-container">
+                <div className="role-label" >Role :</div>
+                <Radio.Group onChange={(e) => setRole(e.target.value)} value={role}>
+                  <Radio className="radio-item" value="student">Student</Radio>
+                  <Radio className="radio-item" value="guide">Guide</Radio>
+                </Radio.Group>
+              </div>
+            </Form.Item>
+
+            <Form.Item className='signup-remember-me'>
+              <Form.Item name="remember" valuePropName="checked" noStyle>
+                <Checkbox className='remember' style={{ color: '#8230C6', fontWeight: '500' }}>Remember me</Checkbox>
+              </Form.Item>
+            </Form.Item>
+
+            <Form.Item className='signup-btn'>
+              <Button type="primary" htmlType="submit" className="signup-button">
+                Sign Up
+              </Button>
+            </Form.Item>
+            <span className='signup-or'>- OR -</span>
+            <Form.Item className='signup-btn'>
+              <Button type="primary" htmlType="submit" className="google-button">
+                Continue with Google
+              </Button>
+            </Form.Item>
 
 
-        </Form>
+          </Form>
+        </div>
       </div>
     </div>
-  </div>
-);
+  );
 };
 
 export default MainSignUp;

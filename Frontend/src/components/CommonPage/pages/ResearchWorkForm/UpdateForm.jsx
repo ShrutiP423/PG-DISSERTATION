@@ -72,17 +72,11 @@ function UpdateForm() {
         message.success('Updated successfully!');
         navigate('/submissions')
         fetchSubmission();
-        setShowSuccessAlert(true);
-        setShowErrorAlert(false);
       } else {
         console.error('Failed to update work');
-        setShowSuccessAlert(false);
-        setShowErrorAlert(true);
       }
     } catch (error) {
       console.error('Error updating work:', error);
-      setShowSuccessAlert(false);
-      setShowErrorAlert(true);
     }
   };
 
@@ -122,16 +116,7 @@ function UpdateForm() {
       <div className="common-pg-forms">
         <form onSubmit={handleSubmit} className='common-pg-add-work-form'>
           <h4 style={{ alignSelf: 'center', color: 'purple' }}>Submission Update</h4>
-          {showSuccessAlert && (
-            <div className="alert alert-success" role="alert">
-              Updated successfully!
-            </div>
-          )}
-          {showErrorAlert && (
-            <div className="alert alert-danger" role="alert">
-              Update Unsuccessful!
-            </div>
-          )}
+    
           <div className="row">
             <label>
               Task Name/Title<sup className='common-pg-necessary-sup'>*</sup>

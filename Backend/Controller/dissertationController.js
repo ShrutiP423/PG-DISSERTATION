@@ -6,22 +6,30 @@ const { validationResult } = require('express-validator');
 const uniqid = require('uniqid');
 const cloudinary = require('cloudinary').v2;
 const util = require('util');
-
-// const multer = require('multer');
-// const path = require('path');
-// const axios = require('axios');
-// const querystring = require('querystring');
-// const tokenURL = 'https://zoom.us/oauth/token';
-// const clientId = process.env.ZOOM_CLIENT_ID;
-// const clientSecret = process.env.ZOOM_CLIENT_SECRET;
-// const redirectURI = process.env.REDIRECT_URI;
-// const KJUR = require('jsrsasign');
-// const jwt = require('jsonwebtoken');
-
-
+// const createToken = require('./authController')
+const cookie = require('cookie')
+const { sendVerificationEmail } = require('../config/sendEmail');
+const jwt = require('jsonwebtoken')
+const secret = 'Dissertation is my secret'
+const crypto = require('crypto')
 const query = util.promisify(pool.query).bind(pool);
+
 exports.homepage = async (req, res) => {
   res.send("Hello")
+}
+
+exports.auth = async (req, res) => {
+  console.log('Auth function called');
+  res.send('Hello');
+}
+
+const generateAccessToken = (id) => {
+  if (!id) {
+    console.log('Payload required.')
+  }
+  const maxAge = 3 * 24 * 60 * 60 * 1000
+  const token = jwt.sign({ id }, secret, { expiresIn: maxAge });
+  return token;
 }
 
 exports.signup = async (req, res) => {
@@ -58,17 +66,59 @@ exports.signup = async (req, res) => {
 
         // Insert data into the database
         const sql = 'INSERT INTO User (userId, username, email, password, role) VALUES (?, ?, ?, ?, ?)';
-        pool.query(sql, [userId, username, email, final_password, roles], (err, result) => {
+        pool.query(sql, [userId, username, email, final_password, roles], async (err, result) => {
           if (err) {
             console.error('Error inserting data:', err);
             return res.status(500).json({ message: 'Error inserting data.' });
           }
-          return res.status(200).json({ success: true, userId: userId });
+          const token = generateAccessToken(userId);
+
+          // sendVerificationEmail(email, token)
+          //   .then(() => {
+          //     res.status(200).json({ message: 'Signup successful! Please check your email to verify your account.' });
+          //   })
+          //   .catch(emailErr => {
+          //     console.error('Error sending email:', emailErr);
+          //     res.status(500).json({ message: 'Error sending verification email.' });
+          //   });
+
+          console.log('Generated Token:', token);  // Log the token to see if it's being created
+          res.cookie('jwt', token);
+
+          return res.status(200).json({ success: true, userId: userId, token: token });
         });
       });
     });
   });
 };
+
+exports.verify = async (req, res) => {
+  const { token } = req.query;
+
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const userId = decoded.id;
+
+    // Update the verified status in the User table
+    const updateQuery = 'UPDATE User SET verified = TRUE WHERE id = ?';
+    db.query(updateQuery, [userId], (err, result) => {
+      if (err) {
+        console.error(err);
+        return res.status(500).json({ message: 'Error verifying email.' });
+      }
+
+      if (result.affectedRows > 0) {
+        res.status(200).json({ message: 'Email verified successfully!' });
+      } else {
+        res.status(404).json({ message: 'User not found or already verified.' });
+      }
+    });
+  } catch (error) {
+    console.error('Verification error:', error);
+    res.status(400).json({ message: 'Invalid or expired token.' });
+  }
+}
+
 
 exports.login = async (req, res) => {
   try {
@@ -104,7 +154,10 @@ exports.login = async (req, res) => {
         }
 
         console.log("Login success!");
-        return res.status(200).json({ success: true, user: user });
+        const token = generateAccessToken(user.userId);
+        console.log('Generated Token:', token);  // Log the token to see if it's being created
+        res.cookie('jwt', token);
+        return res.status(200).json({ success: true, user: user, token: token });
       } catch (bcryptErr) {
         console.error('Bcrypt error:', bcryptErr);
         return res.status(500).send('Server error.');
