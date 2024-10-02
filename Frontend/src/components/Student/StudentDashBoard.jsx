@@ -348,7 +348,8 @@ const StudentDashboard = () => {
   return (
     <div className="common-pg-contents">
       <div className="sd-main-bg">
-
+       
+       
         <div
           className="sd-main-content"
           style={{ width: showCalendar ? "60%" : "100%" }}
@@ -382,19 +383,25 @@ const StudentDashboard = () => {
             </ul>
           </div>
           <hr></hr>
-          <h4 className="sd-dhead">Dissertations</h4>
+          <h4 className="sd-dhead"></h4>
+         
 
           <section className="sd-currently-working sd-notification">
-            <div className="sd-notititle">{details?.dname || "Dissertation Name"}</div>
+            <div className="sd-notititle">{details?.dname || "About"}</div>
             <br />
-            <div className="sd-notibody">Guide :  &nbsp;<span>{details?.dguide || "Guide Name here"}</span></div>
+            <div className="sd-notibody">Name :  &nbsp;<span>{details?.dguide || "Student Name"}</span></div>
             <br />
-            <div className="sd-notibody">Date of Starting : &nbsp;<span>{details?.dstart || "Starting date"}</span></div>
+            <div className="sd-notibody">PRN : &nbsp;<span>{details?.dstart || "prn"}</span></div>
             <br />
-            <div className="sd-notibody">Status :  &nbsp;<span>{details?.dstatus || "status of dissertation"}</span></div>
+            <div className="sd-notibody">Department :  &nbsp;<span>{details?.dstatus || "depart"}</span></div>
             <br />
-          </section>
+            <div className="sd-notibody">College :  &nbsp;<span>{details?.dstatus || "clg"}</span></div>
+            <br />
+            <div className="sd-notibody">Passing Year :  &nbsp;<span>{details?.dstatus || "yr"}</span></div>
+            <br />
 
+          </section>
+         
           {/* {!showCalendar && (
           <button className="sd-bring-back-btn" onClick={showCalendarAgain}>
             Notifications
