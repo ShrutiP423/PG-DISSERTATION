@@ -146,3 +146,7 @@ img {
 .button.button-secondary:hover {
     background: #a1a1a1;
 }
+.file-button{
+    background: transparent;
+    color: var(--secondary-color-1);
+}
