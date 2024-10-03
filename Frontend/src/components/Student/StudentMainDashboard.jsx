@@ -19,7 +19,9 @@ import Submissions from '../CommonPage/pages/Submissions/Submissions';
 import LatestDetailedSubmission from '../CommonPage/pages/Submissions/LatestDetailedSubmission';
 import PastDetailedSubmission from '../CommonPage/pages/Submissions/PastDetailedSubmission';
 import Dashboard from '../CommonPage/pages/Dashboard/Dashboard'
-import ReqForm from '../RequestConnection/RequestForm'
+import ReqForm from '../RequestConnection/RequestForm';
+
+
 
 const StudentMainDashboard = () => {
 

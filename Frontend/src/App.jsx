@@ -36,7 +36,11 @@ import UserProfile from "./components/Layout/UserProfile";
 import Marksheet from "./components/CommonPage/pages/Marksheet/Marksheet";
 import GuideProfile from './components/Guide/GuideProfile';
 import React, { useEffect } from "react";
-
+import io from "socket.io-client";
+import { ToastContainer, toast } from "react-toastify";
+import 'react-toastify/dist/ReactToastify.css';
+import TemplateForm from "./components/Template/TemplateForm";
+import DepartmentForm from "./components/Forms/DepartmentForm";
 
 
 
@@ -44,6 +48,18 @@ import React, { useEffect } from "react";
 const App = () => {
   const [user, setUser] = useState();
   const { authenticated, userRole, useremail, userId } = useAuth();
+  useEffect(() => {
+    const socket = io("http://localhost:5000"); // Backend server URL
+
+    socket.on("notification", (data) => {
+      // Display the notification using toast
+      toast.info(data.message);
+    });
+
+    return () => {
+      socket.disconnect(); // Clean up the connection on component unmount
+    };
+  }, []);
   return (
     <Router>
       <Navbar />
@@ -114,7 +130,7 @@ const App = () => {
         {/* <Route exact path="/paststudentdata" element={<PastStudentData />} ></Route>
         <Route exact path="/ourguidedata" element={<OurGuideData />} ></Route>
         <Route exact path="/pastpage" element={<PastPage />} ></Route> */}
-        <Route exact path="/:adminId/templates/add" element={<AddTemplate />} ></Route>
+        {/* <Route exact path="/:adminId/templates/add" element={<AddTemplate />} ></Route> */}
         <Route exact path="/templates" element={<Template />} ></Route>
         <Route exact path="/document/:templateId" element={<Document />} ></Route>
         {/* <Route exact path='/profile' element={<UserProfile />} />
@@ -128,7 +144,8 @@ const App = () => {
        <Route exact path='/marksheet' element={<Marksheet/>}/>
 
        <Route path='/:userId/guideprofile' element={<GuideProfile/>}></Route>
-
+       <Route path = '/:adminId/templates/add' element = {<TemplateForm/>}> </Route>
+       <Route path = '/department_form' element = {<DepartmentForm/>}></Route>
       </Routes>
     </Router>
   );

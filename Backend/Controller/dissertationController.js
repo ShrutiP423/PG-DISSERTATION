@@ -886,12 +886,13 @@ exports.editReserveStatus = async (req, res) => {
 };
 
 exports.addTemplates = async (req, res) => {
-  const { title, adminId, filename, filetype, domain, author } = req.body;
+  const userId = req.params
+  const { title, filename, filetype, domain, author } = req.body;
   const templateId = 'temp' + uniqid();
 
   try {
     const sql = 'INSERT INTO Templates (templateId ,adminId,  title, author,	filename,	filetype, domain) VALUES (?,?,?,?,?,?,?)';
-    pool.query(sql, [templateId, adminId, title, author, filename, filetype, domain], (err, result) => {
+    pool.query(sql, [templateId, userId, title, author, filename, filetype, domain], (err, result) => {
 
       if (err) {
         console.error('Error inserting Task data: ', err);
