@@ -6,22 +6,30 @@ const { validationResult } = require('express-validator');
 const uniqid = require('uniqid');
 const cloudinary = require('cloudinary').v2;
 const util = require('util');
-
-// const multer = require('multer');
-// const path = require('path');
-// const axios = require('axios');
-// const querystring = require('querystring');
-// const tokenURL = 'https://zoom.us/oauth/token';
-// const clientId = process.env.ZOOM_CLIENT_ID;
-// const clientSecret = process.env.ZOOM_CLIENT_SECRET;
-// const redirectURI = process.env.REDIRECT_URI;
-// const KJUR = require('jsrsasign');
-// const jwt = require('jsonwebtoken');
-
-
+// const createToken = require('./authController')
+const cookie = require('cookie')
+const { sendVerificationEmail } = require('../config/sendEmail');
+const jwt = require('jsonwebtoken')
+const secret = 'Dissertation is my secret'
+const crypto = require('crypto')
 const query = util.promisify(pool.query).bind(pool);
+
 exports.homepage = async (req, res) => {
   res.send("Hello")
+}
+
+exports.auth = async (req, res) => {
+  console.log('Auth function called');
+  res.status(200).send('Hello');
+}
+
+const generateAccessToken = (id) => {
+  if (!id) {
+    console.log('Payload required.')
+  }
+  const maxAge = 3 * 24 * 60 * 60 * 1000
+  const token = jwt.sign({ id }, secret, { expiresIn: maxAge });
+  return token;
 }
 
 exports.signup = async (req, res) => {
@@ -58,17 +66,59 @@ exports.signup = async (req, res) => {
 
         // Insert data into the database
         const sql = 'INSERT INTO User (userId, username, email, password, role) VALUES (?, ?, ?, ?, ?)';
-        pool.query(sql, [userId, username, email, final_password, roles], (err, result) => {
+        pool.query(sql, [userId, username, email, final_password, roles], async (err, result) => {
           if (err) {
             console.error('Error inserting data:', err);
             return res.status(500).json({ message: 'Error inserting data.' });
           }
-          return res.status(200).json({ success: true, userId: userId });
+          const token = generateAccessToken(userId);
+
+          // sendVerificationEmail(email, token)
+          //   .then(() => {
+          //     res.status(200).json({ message: 'Signup successful! Please check your email to verify your account.' });
+          //   })
+          //   .catch(emailErr => {
+          //     console.error('Error sending email:', emailErr);
+          //     res.status(500).json({ message: 'Error sending verification email.' });
+          //   });
+
+          console.log('Generated Token:', token);  // Log the token to see if it's being created
+          res.cookie('jwt', token);
+
+          return res.status(200).json({ success: true, userId: userId, token: token });
         });
       });
     });
   });
 };
+
+exports.verify = async (req, res) => {
+  const { token } = req.query;
+
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const userId = decoded.id;
+
+    // Update the verified status in the User table
+    const updateQuery = 'UPDATE User SET verified = TRUE WHERE id = ?';
+    db.query(updateQuery, [userId], (err, result) => {
+      if (err) {
+        console.error(err);
+        return res.status(500).json({ message: 'Error verifying email.' });
+      }
+
+      if (result.affectedRows > 0) {
+        res.status(200).json({ message: 'Email verified successfully!' });
+      } else {
+        res.status(404).json({ message: 'User not found or already verified.' });
+      }
+    });
+  } catch (error) {
+    console.error('Verification error:', error);
+    res.status(400).json({ message: 'Invalid or expired token.' });
+  }
+}
+
 
 exports.login = async (req, res) => {
   try {
@@ -104,7 +154,10 @@ exports.login = async (req, res) => {
         }
 
         console.log("Login success!");
-        return res.status(200).json({ success: true, user: user });
+        const token = generateAccessToken(user.userId);
+        console.log('Generated Token:', token);  // Log the token to see if it's being created
+        res.cookie('jwt', token);
+        return res.status(200).json({ success: true, user: user, token: token });
       } catch (bcryptErr) {
         console.error('Bcrypt error:', bcryptErr);
         return res.status(500).send('Server error.');
@@ -374,43 +427,6 @@ exports.getGuideByCollege = async (req, res) => {
   }
 }
 
-
-
-exports.getRequestByGuideId = (req, res) => {
-  try {
-    const { guideId } = req.params;
-    const sql = 'SELECT * FROM Requests where guideId=?';
-    pool.query(sql, [guideId], (err, result) => {
-      if (err) {
-        console.log('Error getting Request by guideid', err);
-        res.status(500).send('Server error');
-        return;
-      }
-      res.json(result);
-    });
-  } catch (error) {
-    console.error('Error ', error);
-    res.status(500).send('Error');
-  }
-}
-
-exports.getRequestByStudentId = (req, res) => {
-  try {
-    const { studentId } = req.params;
-    const sql = 'SELECT * FROM Requests where studentId=?';
-    pool.query(sql, [studentId], (err, result) => {
-      if (err) {
-        console.log('Error getting Request by studentId', err);
-        res.status(500).send('Server error');
-        return;
-      }
-      res.json(result);
-    });
-  } catch (error) {
-    console.error('Error ', error);
-    res.status(500).send('Error');
-  }
-}
 exports.getDissertationByGuideId = (req, res) => {
   try {
     const { userId } = req.params;
@@ -428,193 +444,6 @@ exports.getDissertationByGuideId = (req, res) => {
     res.status(500).send('Error');
   }
 }
-exports.updateRequestDecision = async (req, res) => {
-  const { studentId, guideId } = req.params;
-  const { decision } = req.body;
-
-  try {
-    // Start a transaction
-    await query('START TRANSACTION');
-
-    // Check if the request exists
-    const request = await query('SELECT * FROM Requests WHERE studentId = ? AND guideId = ?', [studentId, guideId]);
-
-    if (request.length === 0) {
-      // Rollback transaction if request not found
-      await query('ROLLBACK');
-      return res.status(404).json({ error: 'Request not found' });
-    }
-
-    if (decision === 1) {
-      // Accept this request and reject all other requests from the same student
-      await query('UPDATE Requests SET acceptance = 1 WHERE studentId = ? AND guideId = ?', [studentId, guideId]);
-      await query('UPDATE Requests SET acceptance = 2 WHERE studentId = ? AND guideId != ?', [studentId, guideId]);
-
-      // Update guide availability
-      const result = await query('UPDATE Guide SET availability = availability - 1 WHERE userId = ?', [guideId]);
-      if (result.affectedRows === 0) {
-        await query('ROLLBACK');
-        return res.status(500).json({ error: 'Failed to update guide availability' });
-      }
-
-      const taskId = 't' + uniqid()
-      const taskName = 'Final Submission'
-      const description = 'Submit a final dissertation paper including all the approved tasks submission.'
-      const priority = 'High'
-      const finalSub = await query('INSERT INTO Tasks ( taskId, userId, taskName,	description, priority) VALUES (?,?,?,?,?)', [taskId, studentId, taskName, description, priority])
-      if (finalSub.length === 0) {
-        // Rollback transaction if request not found
-        await query('ROLLBACK');
-        return res.status(404).json({ error: 'Request not found' });
-      }
-      // Add or update guideId in the Dissertation table
-      const dissertation = await query('SELECT * FROM Dissertations WHERE studentId = ?', [studentId]);
-      if (dissertation.length > 0) {
-        const updateResult = await query('UPDATE Dissertations SET guideId = ?, status = ? WHERE studentId = ?', [guideId, "started", studentId]);
-        if (updateResult.affectedRows === 0) {
-          await query('ROLLBACK');
-          return res.status(500).json({ error: 'Failed to update dissertation' });
-        }
-      } else {
-        const insertResult = await query('INSERT INTO Dissertations (studentId, guideId) VALUES (?, ?)', [studentId, guideId]);
-        if (insertResult.affectedRows === 0) {
-          await query('ROLLBACK');
-          return res.status(500).json({ error: 'Failed to insert dissertation' });
-        }
-      }
-
-      // Commit the transaction if all queries succeed
-      await query('COMMIT');
-      return res.json({ message: 'Request accepted, other requests rejected, and guide availability updated' });
-
-    } else if (decision === 2) {
-      // Reject the request
-      await query('UPDATE Requests SET acceptance = 2 WHERE studentId = ? AND guideId = ?', [studentId, guideId]);
-
-      // Commit the transaction
-      await query('COMMIT');
-      return res.json({ message: 'Request rejected' });
-
-    } else {
-      // Rollback transaction for invalid decision
-      await query('ROLLBACK');
-      return res.status(400).json({ error: 'Invalid decision' });
-    }
-
-  } catch (error) {
-    // Rollback transaction in case of an error
-    await query('ROLLBACK');
-    console.error('Error updating request:', error);
-    return res.status(500).json({ error: 'An error occurred while updating the request' });
-  }
-};
-
-exports.addTask = (req, res) => {
-  const { taskName, description, startDate, endDate, priority, status, maxCredits, guideId } = req.body;
-  const { userId } = req.params;
-  const taskId = 't' + uniqid()
-  try {
-    const sql = 'INSERT INTO Tasks ( taskId,userId,guideId, taskName,	description,	startDate,	endDate,	priority,	status,	maxCredits) VALUES (?,?,?,?,?,?,?,?,?,?)';
-    pool.query(sql, [taskId, userId, guideId, taskName, description, startDate, endDate, priority, status, maxCredits], (err, result) => {
-
-      if (err) {
-        console.error('Error inserting Task data: ', err);
-        res.status(500).send('Server error');
-        return;
-      }
-      res.status(200).send('Task Added successfully!');
-    });
-  } catch (error) {
-    console.log("Error! ", error)
-    res.status(500).send('Error!')
-  }
-
-};
-exports.getAllTaskByUserId = (req, res) => {
-  try {
-    const { userId } = req.params;
-    const sql = 'SELECT * FROM Tasks where userId=?';
-    pool.query(sql, [userId], (err, result) => {
-      if (err) {
-        console.log('Error getting Task by studentid', err);
-        res.status(500).send('Server error');
-        return;
-      }
-      res.json(result);
-    });
-  } catch (error) {
-    console.error('Error ', error);
-    res.status(500).send('Error');
-  }
-}
-exports.getTaskById = (req, res) => {
-  try {
-    const { userId, taskId } = req.params;
-    const sql = 'SELECT * FROM Tasks where taskId=?';
-    pool.query(sql, [taskId], (err, result) => {
-      if (err) {
-        console.log('Error getting Task by taskId', err);
-        res.status(500).send('Server error');
-        return;
-      }
-      res.json(result);
-    });
-  } catch (error) {
-    console.error('Error ', error);
-    res.status(500).send('Error');
-  }
-}
-exports.editTask = async (req, res) => {
-  const { taskName, description, startDate, endDate, priority, maxCredits } = req.body;
-  const { status } = 'Pending';
-  try {
-    const sql = 'UPDATE Tasks SET taskName=?,	description=?,	startDate=?,	endDate=?,	priority=?,	status=?,	maxCredits=? WHERE taskId=?';
-    pool.query(sql, [taskName, description, startDate, endDate, priority, status, maxCredits, req.params.taskId], (err, result) => {
-
-      if (err) {
-        console.error('Error updating Task data: ', err);
-        res.status(500).send('Server error');
-        return;
-      }
-      res.status(200).send('Task Updated successfully!');
-    });
-  } catch (error) {
-    console.log("Error! ", error)
-    res.status(500).send('Error!')
-  }
-};
-
-exports.deleteTask = async (req, res) => {
-  const { taskId } = req.params;
-
-  try {
-    // Check if the task exists for the given student
-
-    const task = pool.query('SELECT * FROM Tasks WHERE  taskId = ?', [taskId]);
-    console.log(task)
-    if (task.length === 0) {
-      return res.status(404).json({ error: 'Task not found' });
-    }
-
-    // Delete the task
-    pool.query('DELETE FROM Tasks WHERE  taskId = ?', [taskId], (err, result) => {
-      if (err) {
-        console.error('Error updating task: ', err);
-        res.status(500).send('Server error');
-        return;
-      }
-
-      // Send the response after both operations are successful
-      res.status(200).send('Submission added and task updated successfully!');
-    });
-
-  } catch (error) {
-    console.error('Error deleting task:', error);
-    res.status(500).json({ error: 'Server error, unable to delete task' });
-  }
-};
-
-
 exports.addDissertation = async (req, res) => {
   const { studentName, topic, description } = req.body;
   const { userId } = req.params;
@@ -652,7 +481,6 @@ exports.getDissertations = async (req, res) => {
     res.status(500).send('Error');
   }
 };
-
 
 exports.getDissertationByStudentId = async (req, res) => {
   try {
@@ -730,248 +558,10 @@ exports.updatePublish = async (req, res) => {
   }
 }
 
-exports.addRequest = async (req, res) => {
-  const { studentId, guideId } = req.params;
-  try {
-    const sql = 'INSERT INTO Requests (studentId, guideId) VALUES (?,?)';
-    pool.query(sql, [studentId, guideId], (err, result) => {
 
-      if (err) {
-        console.error('Error inserting Task data: ', err);
-        res.status(500).send('Server error');
-        return;
-      }
-      res.status(200).send('Task Added successfully!');
-    });
-  } catch (error) {
-    console.log("Error! ", error)
-    res.status(500).send('Error!')
-  }
-}
 
-exports.addTools = async (req, res) => {
-  const { toolName, description, quantity, location } = req.body;
-  const toolId = 'tool' + uniqid();
 
-  try {
-    const sql = 'INSERT INTO Tools (toolId , toolName,	description,	quantity,		location) VALUES (?,?,?,?,?)';
-    pool.query(sql, [toolId, toolName, description, quantity, location,], (err, result) => {
 
-      if (err) {
-        console.error('Error inserting Task data: ', err);
-        res.status(500).send('Server error');
-        return;
-      }
-      res.status(200).send('Task Added successfully!');
-    });
-  } catch (error) {
-    console.log("Error! ", error)
-    res.status(500).send('Error!')
-  }
-}
 
-exports.getTools = async (req, res) => {
-  try {
-    const sql = 'SELECT * FROM Tools';
-    pool.query(sql, (err, result) => {
-      if (err) {
-        console.log('Error getting tools:', err);
-        res.status(500).send('Server error');
-        return;
-      }
-      res.json(result);
-    });
-  } catch (error) {
-    console.error('Error in gettools:', error);
-    res.status(500).send('Error');
-  }
-};
 
-exports.reserveTool = async (req, res) => {
-  const { reservedQuantity, reservationDate, returnDate } = req.body;
-  const { userId, toolId } = req.params;
-  const reservationId = 'reserve' + uniqid();
-  const actionDate = new Date();
 
-  try {
-    const sql = 'INSERT INTO Reservations (reservationId,userId,toolId,reservedQuantity,reservationDate,actionDate,returnDate) VALUES (?,?,?,?,?,?,?)';
-    pool.query(sql, [reservationId, userId, toolId, reservedQuantity, reservationDate, actionDate, returnDate], (err, result) => {
-
-      if (err) {
-        console.error('Error inserting reservation data: ', err);
-        res.status(500).send('Server error');
-        return;
-      }
-      res.status(200).send('Reserved successfully!');
-    });
-  } catch (error) {
-    console.log("Error! ", error)
-    res.status(500).send('Error!')
-  }
-}
-
-exports.getReservation = async (req, res) => {
-  try {
-    const { userId } = req.params;
-    const sql = 'SELECT * FROM Reservations WHERE userId = ?';
-    pool.query(sql, [userId], (err, result) => {
-      if (err) {
-        console.log('Error getting reservation:', err);
-        res.status(500).send('Server error');
-        return;
-      }
-      res.json(result);
-    });
-  } catch (error) {
-    console.error('Error in getReservation:', error);
-    res.status(500).send('Error');
-  }
-};
-
-exports.getReserveToolsByToolId = async (req, res) => {
-  try {
-    const { toolId } = req.params;
-    const sql = 'SELECT * FROM Tools where toolId=? ';
-    pool.query(sql, [toolId], (err, result) => {
-      if (err) {
-        console.log('Error getting tools:', err);
-        res.status(500).send('Server error');
-        return;
-      }
-      res.json(result);
-    });
-  } catch (error) {
-    console.error('Error in getTools:', error);
-    res.status(500).send('Error');
-  }
-}
-exports.getReservationById = async (req, res) => {
-  try {
-    const { reservationId } = req.params;
-    const sql = 'SELECT * FROM Reservations where reservationId=? ';
-    pool.query(sql, [reservationId], (err, result) => {
-      if (err) {
-        console.log('Error getting dissertations:', err);
-        res.status(500).send('Server error');
-        return;
-      }
-      res.json(result);
-    });
-  } catch (error) {
-    console.error('Error in getDissertations:', error);
-    res.status(500).send('Error');
-  }
-};
-
-exports.editReserveStatus = async (req, res) => {
-  // const { taskName, description, startDate, endDate, priority, maxCredits } = req.body;
-  const { status } = req.body;
-  const { reservationId } = req.params;
-  const { actionDate } = new Date();
-  try {
-    const sql = 'UPDATE Reservations SET status=?,	actionDate=? WHERE reservationId=?';
-    pool.query(sql, [status, actionDate, reservationId], (err, result) => {
-
-      if (err) {
-        console.error('Error updating Task data: ', err);
-        res.status(500).send('Server error');
-        return;
-      }
-      res.status(200).send('Task Updated successfully!');
-    });
-  } catch (error) {
-    console.log("Error! ", error)
-    res.status(500).send('Error!')
-  }
-};
-
-exports.addTemplates = async (req, res) => {
-  const userId = req.params
-  const { title, filename, filetype, domain, author } = req.body;
-  const templateId = 'temp' + uniqid();
-
-  try {
-    const sql = 'INSERT INTO Templates (templateId ,adminId,  title, author,	filename,	filetype, domain) VALUES (?,?,?,?,?,?,?)';
-    pool.query(sql, [templateId, userId, title, author, filename, filetype, domain], (err, result) => {
-
-      if (err) {
-        console.error('Error inserting Task data: ', err);
-        res.status(500).send('Server error');
-        return;
-      }
-      res.status(200).send('Task Added successfully!');
-    });
-  } catch (error) {
-    console.log("Error! ", error)
-    res.status(500).send('Error!')
-  }
-}
-
-exports.getTemplates = async (req, res) => {
-  try {
-    //const {userId} = req.params;
-    const sql = 'SELECT * FROM Templates ';
-    pool.query(sql, (err, result) => {
-      if (err) {
-        console.log('Error getting reservation:', err);
-        res.status(500).send('Server error');
-        return;
-      }
-      res.json(result);
-    });
-  } catch (error) {
-    console.error('Error in getReservation:', error);
-    res.status(500).send('Error');
-  }
-};
-
-exports.getTemplateById = async (req, res) => {
-  try {
-    const { templateId } = req.params;
-    const sql = 'SELECT * FROM Templates where templateId=? ';
-    pool.query(sql, [templateId], (err, result) => {
-      if (err) {
-        console.log('Error getting dissertations:', err);
-        res.status(500).send('Server error');
-        return;
-      }
-      res.json(result);
-    });
-  } catch (error) {
-    console.error('Error in getDissertations:', error);
-    res.status(500).send('Error');
-  }
-};
-
-exports.getProgress = async (req, res) => {
-  try {
-    const { userId } = req.params;
-    const sql = `
-SELECT 
-    ROUND((COALESCE(SUM(CASE WHEN s.status = 'Approved' THEN s.credits END), 0) / SUM(t.maxCredits)) * 100,2) AS crProgressPercentage,
-    ROUND((COALESCE(COUNT(CASE WHEN t.status = 'Approved' THEN 1 WHEN t.status = 'Delayed Approval' THEN 1 END), 0) / COUNT(*)) * 100,2) AS completionPercent,
-    ROUND((
-        (COALESCE(SUM(s.credits), 0) / SUM(t.maxCredits)) * 100 + 
-        (COUNT(CASE WHEN s.status = 'approved' THEN 1 END) / COUNT(t.taskId)) * 100
-    ) / 2,2) AS overallProgressPercentage
-FROM 
-    Tasks t 
-LEFT JOIN 
-    Submissions s ON t.taskId = s.taskId AND s.userId = ?
-WHERE 
-    s.userId = ? OR s.userId IS NULL;
-`;
-
-    pool.query(sql, [userId, userId], (err, result) => {
-      if (err) {
-        console.log('Error getting progress', err);
-        res.status(500).send('Server error');
-        return;
-      }
-      res.json(result);
-    });
-  } catch (error) {
-    console.error('Error in getting Progress', error);
-    res.status(500).send('Error');
-  }
-}

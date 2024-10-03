@@ -24,7 +24,7 @@ const Template = () => {
             guide: "Abhishek Patel"
         },
         {
-            id: 3,
+            id: 4,
             image: "https://cdn-images.zety.com/pages/4_pdf_word_resume_modern_1.jpg?1648454089",
             author: "Soumya Sharma",
             guide: "Abhishek Patel"

@@ -5,6 +5,7 @@ import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import './App.css'
 import { useState } from "react";
 import Navbar from './components/Layout/Navbar/navbar';
+import { Navigate } from "react-router-dom";
 import Home from './screens/home';
 // import Chatbox from "./components/CommonPage/pages/Chat/chatbox";
 import MainSignUp from './components/Regsiter/SignupPage/MainSignUp';
@@ -16,7 +17,7 @@ import MainGuideDashboard from './components/Guide/MainGuideDashboard';
 import StudentMainDashBoard from './components/Student/StudentMainDashboard'
 import WebTeamMain from "./components/WebTeam/WebTeamMain";
 // import Form from "./components/CommonPage/pages/ResearchWorkForm/Form";
-import Experts from "./components/PastWork/Experts";
+// import Experts from "./components/PastWork/Experts";
 import Template from "./components/Template/Template";
 import Document from './components/Template/Document';
 import StudentSignUp from "./components/Regsiter/SignupPage/StudentSignUp";
@@ -33,6 +34,7 @@ import AddTemplate from "./components/Template/AddTemplate";
 // import Profile from "./components/Layout/Profile";
 import EditGuide from "./components/Guide/EditGuide";
 import UserProfile from "./components/Layout/UserProfile";
+import Plagiarism from "./components/Plagiarism/Plagiarism";
 import Marksheet from "./components/CommonPage/pages/Marksheet/Marksheet";
 import GuideProfile from './components/Guide/GuideProfile';
 import React, { useEffect } from "react";
@@ -44,22 +46,16 @@ import DepartmentForm from "./components/Forms/DepartmentForm";
 
 
 
+import PastDissertation from "./components/PastWork/PastDissertation";
 
 const App = () => {
   const [user, setUser] = useState();
-  const { authenticated, userRole, useremail, userId } = useAuth();
-  useEffect(() => {
-    const socket = io("http://localhost:5000"); // Backend server URL
+  const { authenticated, userRole, useremail, userId, admin, loading } = useAuth();
 
-    socket.on("notification", (data) => {
-      // Display the notification using toast
-      toast.info(data.message);
-    });
+  if (loading) {
+    return <div>Loading...</div>; // Show loading while fetching user role
+  }
 
-    return () => {
-      socket.disconnect(); // Clean up the connection on component unmount
-    };
-  }, []);
   return (
     <Router>
       <Navbar />
@@ -67,28 +63,109 @@ const App = () => {
       <Routes>
 
         <Route path="/" element={<Home />} />
-        <Route exact path={`/:userId`} element={<Home />} />
-        <Route exact path={`/:userId/mentorprofile/*`} element={<MainGuideDashboard />} />
 
-        <Route exact path={"/:userId/studentdashboard/*"} element={<StudentMainDashBoard />} ></Route>
-        <Route path="/:userId/studentdashboard/studentguide/*" element={< StuGuideDashboard />}></Route>
-        <Route path="/:userId/studentdashboard/studentguide" element={<StuGuideDashboard />} />
+        {authenticated && userRole === 'Guide' ? (
+          <Route path="/signup/guide/:userId" element={<GuideSignUp />} />
+        ) : (
+          <Route path="/signup/guide/:userId" element={<Navigate to="/login" />} />
+        )}
+
+        {authenticated && userRole === 'Student' ? (
+          <Route path="/signup/student/:userId" element={<StudentSignUp />} />
+        ) : (
+          <Route path="/signup/student/:userId" element={<Navigate to="/login" />} />
+        )}
+
+        {authenticated && userRole === 'Guide' ? (
+          <Route exact path={`/:userId/mentorprofile/*`} element={<MainGuideDashboard />} />
+        ) : (
+          <Route path="/:userId/mentorprofile/*" element={<Navigate to="/login" />} />
+        )}
+
+        {authenticated && userRole === 'Student' ? (
+          <Route exact path={"/:userId/studentdashboard/*"} element={<StudentMainDashBoard />} ></Route>
+        ) : (
+          <Route path="/:userId/studentdashboard/*" element={<Navigate to="/login" />} />
+        )}
+
+
+
+        {authenticated ? (
+          <>
+            <Route exact path={`/:userId`} element={<Home />} />
+            <Route path="/:userId/studentdashboard/studentguide/*" element={<StuGuideDashboard />} />
+            <Route exact path="/showTools" element={<Tools />} />
+            <Route exact path={`/:toolId/reserve`} element={<ReservationForm />} />
+            <Route exact path={`/reservedTools/:userId`} element={<ReserveTools />} />
+            <Route path="/faqs" element={<Faqs />} />
+            <Route exact path="/webteam" element={<WebTeamMain />} ></Route>
+            <Route exact path="/:userId/requestguidepage" element={<RequestGuide />} ></Route>
+            <Route exact path="/document" element={<Document />} ></Route>
+            <Route exact path='/profile' element={<UserProfile />} />
+            <Route exact path="/edit" element={<EditGuide />} />
+            {/* <Route exact path="/experts" element={<Experts />} ></Route> */}
+            <Route path="/refBooks" element={<ReferenceBookPage />} />
+            <Route exact path="/templates" element={<Template />} ></Route>
+            <Route exact path="/document/:templateId" element={<Document />} ></Route>
+            <Route exact path='/marksheet' element={<Marksheet />} />
+            <Route path='/:userId/guideprofile' element={<GuideProfile />}></Route>
+            <Route path='/:userId/pastwork' element={<PastDissertation />}></Route>
+          </>
+        ) : (
+          <>
+            <Route exact path={`/:userId`} element={<Navigate to='/login' />} />
+            <Route path="/:userId/studentdashboard/studentguide/*" element={<Navigate to="/login" />} />
+            <Route exact path="/showTools" element={<Navigate to="/login" />} />
+            <Route exact path={`/:toolId/reserve`} element={<Navigate to="/login" />} />
+            <Route exact path={`/reservedTools/:userId`} element={<Navigate to="/login" />} />
+            <Route path="/faqs" element={<Navigate to="/login" />} />
+            <Route exact path="/webteam" element={<Navigate to="/login" />} ></Route>
+            <Route exact path="/:userId/requestguidepage" element={<Navigate to="/login" />} ></Route>
+            <Route exact path="/document" element={<Navigate to="/login" />} ></Route>
+            <Route exact path='/profile' element={<Navigate to="/login" />} />
+            <Route exact path="/edit" element={<Navigate to="/login" />} />
+            {/* <Route exact path="/experts" element={<Navigate to="/login" />} ></Route> */}
+            <Route path="/refBooks" element={<Navigate to="/login" />} />
+            <Route exact path="/templates" element={<Navigate to="/login" />} ></Route>
+            <Route exact path="/document/:templateId" element={<Navigate to="/login" />} ></Route>
+            <Route exact path='/marksheet' element={<Navigate to="/login" />} />
+            <Route path='/:userId/guideprofile' element={<Navigate to="/login" />}></Route>
+            <Route path='/:userId/pastwork' element={<Navigate to={'/login'} />}></Route>
+          </>
+        )}
+
+        {authenticated && admin === 'Admin' ? (
+          <>
+            <Route exact path="/addTools" element={<AddTools />} />
+            <Route exact path="/:adminId/templates/add" element={<AddTemplate />} ></Route>
+          </>
+        ) : (
+          <>
+            <Route exact path="/addTools" element={<Navigate to="/login" />} />
+            <Route exact path="/:adminId/templates/add" element={<Navigate to="/login" />} ></Route>
+
+          </>
+        )}
+
+        {/* <Route exact path={"/:userId/studentdashboard/*"} element={<StudentMainDashBoard />} ></Route> */}
+        {/* <Route path="/:userId/studentdashboard/studentguide/*" element={< StuGuideDashboard />}></Route> */}
+        {/* <Route path="/:userId/studentdashboard/studentguide" element={<StuGuideDashboard />} /> */}
 
         {/* <Route path="/chatlogin" element={<AuthPage onAuth={(user) => setUser(user)} />} /> */}
         {/* <Route path="/chatroom" element={<ChatsPage/>} /> */}
         {/* <Route path="/chatroom" element={<Chatbox />} /> */}
         <Route path="/signup" element={<MainSignUp />} />
         <Route path="/login" element={<Login />} />
-        <Route path="/refBooks" element={<ReferenceBookPage />} />
+
         {/* {authenticated && userRole === 'guide' ? (
           <Route path="/signup/guide" element={<GuideSignUp />} />
         ) : (
-          <Route path="/signup/guide" element={<Navigate to="/" />} />
+          <Route path="/signup/guide" element={<Navigate to="/login" />} />
         )}
         {authenticated && userRole === 'student' ? (
           <Route path="/signup/student" element={<Signup />} />
         ) : (
-          <Route path="/signup/student" element={<Navigate to="/" />} />
+          <Route path="/signup/student" element={<Navigate to="/login" />} />
         )}
         <Route path="/studentguide/*" element={<StuGuideDashboard />} />
         <Route path="/faqs" element={<Faqs />} />
@@ -96,54 +173,43 @@ const App = () => {
         {authenticated && userRole === 'guide' && useremail? (
           <Route path={`/mentorprofile/:userId`} element={<MainGuideDashboard />} />
         ) : (
-          <Route path="/mentorprofile" element={<Navigate to="/" />} />
+          <Route path="/mentorprofile" element={<Navigate to="/login" />} />
         )}
         {authenticated && userRole === 'student' ? (
           <Route exact path="/studentdashboard" element={<StudentDashBoard />} ></Route>
         ) : (
-          <Route path="/studentdashboard" element={<Navigate to="/" />} />
+          <Route path="/studentdashboard" element={<Navigate to="/login" />} />
         )}  */}
 
-        {<Route exact path="/addTools" element={<AddTools />} />}
-        {<Route exact path="/showTools" element={<Tools />} />}
-        {<Route exact path={`/:toolId/reserve`} element={<ReservationForm />} />}
-        {<Route exact path={`/reservedTools/:userId`} element={<ReserveTools />} />}
+
 
         {/* <Route path="/guide" element={<GuideDashboard />} />
         <Route path="/studentguide/*" element={< StuGuideDashboard />}></Route>
         <Route path="/studentguide" element={<StuGuideDashboard />} /> */}
-        <Route path="/signup/guide/:userId" element={<GuideSignUp />} />
-        <Route path="/signup/student/:userId" element={<StudentSignUp />} />
+        {/* <Route path="/signup/guide/:userId" element={<GuideSignUp />} />
+        <Route path="/signup/student/:userId" element={<StudentSignUp />} /> */}
         {/* <Route path="/studentguide/*" element={<StuGuideDashboard />} />*/}
-        <Route path="/faqs" element={<Faqs />} />
+
         {/* <Route path="/trending" element={<MainLayout />} /> */}
         {/**<Route exact path="/requestform/:studentId" element={<RequestForm />}></Route> */}
 
         {/* <Route exact path="/chatroom" element={<ChatRoom />}></Route> */}
 
-        <Route exact path="/referenceBooks" element={<ReferenceBookPage />}></Route>
-        <Route exact path="/webteam" element={<WebTeamMain />} ></Route>
-        <Route exact path="/:userId/requestguidepage" element={<RequestGuide />} ></Route>
+        {/* <Route exact path="/referenceBooks" element={<ReferenceBookPage />}></Route> */}
         {/* <Route exact path="/rdfActions/viewrdf/:studentId" element={<ViewRDF />} ></Route>
         <Route exact path="/editprofilepage" element={<ProfilePage />} ></Route> */}
 
         {/* <Route exact path="/paststudentdata" element={<PastStudentData />} ></Route>
         <Route exact path="/ourguidedata" element={<OurGuideData />} ></Route>
         <Route exact path="/pastpage" element={<PastPage />} ></Route> */}
-        {/* <Route exact path="/:adminId/templates/add" element={<AddTemplate />} ></Route> */}
-        <Route exact path="/templates" element={<Template />} ></Route>
-        <Route exact path="/document/:templateId" element={<Document />} ></Route>
+
+
         {/* <Route exact path='/profile' element={<UserProfile />} />
         <Route exact path="/edit" element={<EditGuide />} /> */}
         {/**<Route exact path="/templates" element={<Template />} ></Route> */}
-        <Route exact path="/document" element={<Document />} ></Route>
-        <Route exact path='/profile' element={<UserProfile />} />
-        <Route exact path="/edit" element={<EditGuide />} />
-        <Route exact path="/experts" element={<Experts />} ></Route>
 
-       <Route exact path='/marksheet' element={<Marksheet/>}/>
 
-       <Route path='/:userId/guideprofile' element={<GuideProfile/>}></Route>
+
        <Route path = '/:adminId/templates/add' element = {<TemplateForm/>}> </Route>
        <Route path = '/department_form' element = {<DepartmentForm/>}></Route>
       </Routes>

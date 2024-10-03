@@ -5,6 +5,12 @@ import axios from "axios";
 import { useAuth } from "../../AuthContext";
 import face from './face.jpg';
 import GuideProfile from "../Guide/GuideProfile";
+import { color } from "@cloudinary/url-gen/qualifiers/background";
+import { Cloudinary } from '@cloudinary/url-gen';
+import { auto } from '@cloudinary/url-gen/actions/resize';
+import { autoGravity } from '@cloudinary/url-gen/qualifiers/gravity';
+import { AdvancedImage } from '@cloudinary/react'
+import { byRadius } from "@cloudinary/url-gen/actions/roundCorners";
 
 const RequestGuide = () => {
     const { userId } = useAuth();
@@ -14,9 +20,9 @@ const RequestGuide = () => {
     const [requestStatus, setRequestStatus] = useState({});
     const [searchTerm, setSearchTerm] = useState("");
     const [searchResults, setSearchResults] = useState([]);
-
     const [isModalOpen, setModalOpen] = useState(false);
-    const [selectedGuide, setSelectedGuide] = useState(null); // State to track the selected guide for the modal
+    const [selectedGuide, setSelectedGuide] = useState(null);
+    const [hasAcceptedGuide, setHasAcceptedGuide] = useState(false); // New state
 
     const openModal = (guide) => {
         setSelectedGuide(guide);
@@ -28,6 +34,7 @@ const RequestGuide = () => {
         setSelectedGuide(null);
     };
 
+    const cld = new Cloudinary({ cloud: { cloudName: 'dc9vb6msz' } });
     useEffect(() => {
         const fetchGuides = async () => {
             try {
@@ -44,7 +51,10 @@ const RequestGuide = () => {
                     const requests = await axios.get(`http://localhost:5000/requests/studentId/${userId}`);
                     const requestMap = {};
                     requests.data.forEach((request) => {
-                        requestMap[request.guideId] = 'requested';
+                        requestMap[request.guideId] = request.accepted; // Store acceptance status
+                        if (request.acceptance === 1) {
+                            setHasAcceptedGuide(true); // Set accepted guide status
+                        }
                     });
                     setRequestStatus(requestMap);
                 } else {
@@ -61,10 +71,9 @@ const RequestGuide = () => {
         };
 
         fetchGuides();
-    }, []);
+    }, [userId]);
 
-
-    const handleRequest = (e, gid) => {
+    const handleRequest = async (e, gid) => {
         e.preventDefault();
 
         if (!userId) {
@@ -74,14 +83,13 @@ const RequestGuide = () => {
 
         try {
             // Sending the request to the backend if the user is logged in
-            axios.post(`http://localhost:5000/${userId}/addRequest/${gid}`).then(() => {
-                // Update request status to 'requested' for this guide
-                setRequestStatus((prevStatus) => ({
-                    ...prevStatus,
-                    [gid]: 'requested',
-                }));
-                console.log("Request Sent");
-            });
+            await axios.post(`http://localhost:5000/${userId}/addRequest/${gid}`);
+            // Update request status to 'requested' for this guide
+            setRequestStatus((prevStatus) => ({
+                ...prevStatus,
+                [gid]: 'requested',
+            }));
+            console.log("Request Sent");
         } catch (error) {
             console.error("Error while sending request:", error);
         }
@@ -95,7 +103,6 @@ const RequestGuide = () => {
         );
         setSearchResults(filteredResults);
     };
-
 
     if (loading) {
         return <div>Loading...</div>; // Show loading while fetching data
@@ -131,50 +138,58 @@ const RequestGuide = () => {
                     </div>
                 </div>
                 <div className="req-guides-below">
-                    <div className="top-guides">
+                    <div className="top-guides" >
                         <div>
-                            <p>Work under the guidance of the expert guides of your university.</p>
+                            <p style={{color:"white"}}>Work under the guidance of the expert guides of your university.</p>
                         </div>
                         <div className="top-guides-contents">
-                            {displayGuides.map((guide) => (
-                                <div className="top-guides-content expert-main" key={guide.userId}>
-                                    <div className="req-guides-img">
-                                        <img src={face} alt={`guide ${guide.userId}`} className="top-guide-image" />
+                            {hasAcceptedGuide ? ( // Check if a guide request has been accepted
+                                <p style={{color:'white'}}>Guide has accepted your request.</p>
+                            ) : (
+                                displayGuides.map((guide) => (
+                                    <div className="top-guides-content expert-main" key={guide.userId}>
+                                        <div className="req-guides-img">
+                                        <AdvancedImage cldImg={cld
+                                            .image(`${guide.image}`)
+                                            .format('auto')
+                                            .quality('auto')
+                                            .resize(auto().gravity(autoGravity()).width(300).height(300))
+                                            .roundCorners(byRadius(2000))} className='navbar-profile' />
+                                        </div>
+                                        <div className="req-guides-details">
+                                            <h6>{guide.name}</h6>
+                                            <p><span className="req-guides-detail">Designation: </span> <span>{guide.qualification}</span></p>
+                                            <p><span className="req-guides-detail">Experience: </span><span>{guide.experience}</span></p>
+                                            <p><span className="req-guides-detail">Speciality: </span><span>{guide.specialization}</span></p>
+                                            <p><span className="req-guides-detail">Guided: </span><span>{guide.guided}</span></p>
+                                        </div>
+                                        <div className="guide-req-btns">
+                                            <button onClick={() => openModal(guide)} className="req-guides-connect">Profile</button>
+                                            {requestStatus[guide.userId] === 'requested' ? (
+                                                <div>
+                                                    <button className="req-guides-requested" disabled>Requested</button>
+                                                </div>
+                                            ) : guide.availability > 0 ? (
+                                                <div>
+                                                    <button
+                                                        className="req-guides-connect"
+                                                        onClick={(e) => handleRequest(e, guide.userId)}
+                                                    >
+                                                        Connect
+                                                    </button>
+                                                </div>
+                                            ) : (
+                                                <div style={{ textAlign: "center" }}>
+                                                    <button className="req-guides-disconnect" disabled>
+                                                        Connect
+                                                    </button>
+                                                    <span style={{ color: "red", fontSize: "small", margin: "0" }}>Not available</span>
+                                                </div>
+                                            )}
+                                        </div>
                                     </div>
-                                    <div className="req-guides-details">
-                                        <h6>{guide.name}</h6>
-                                        <p><span className="req-guides-detail">Designation: </span> <span>{guide.qualification}</span></p>
-                                        <p><span className="req-guides-detail">Experience: </span><span>{guide.experience}</span></p>
-                                        <p><span className="req-guides-detail">Speciality: </span><span>{guide.specialization}</span></p>
-                                        <p><span className="req-guides-detail">Guided: </span><span>{guide.guided}</span></p>
-                                    </div>
-                                    <div className="guide-req-btns">
-                                        <button onClick={() => openModal(guide)}  className="req-guides-connect">Profile</button>
-
-                                        {requestStatus[guide.userId] === 'requested' ? (
-                                            <div>
-                                                <button className="req-guides-requested" disabled>Requested</button>
-                                            </div>
-                                        ) : guide.availability > 0 ? (
-                                            <div>
-                                                <button
-                                                    className="req-guides-connect"
-                                                    onClick={(e) => handleRequest(e, guide.userId)}
-                                                >
-                                                    Connect
-                                                </button>
-                                            </div>
-                                        ) : (
-                                            <div style={{ textAlign: "center" }}>
-                                                <button className="req-guides-disconnect" disabled>
-                                                    Connect
-                                                </button>
-                                                <span style={{ color: "red", fontSize: "small", margin: "0" }}>Not available</span>
-                                            </div>
-                                        )}</div>
-
-                                </div>
-                            ))}
+                                ))
+                            )}
                         </div>
                     </div>
                 </div>

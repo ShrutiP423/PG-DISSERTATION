@@ -50,8 +50,8 @@ const StudentCard = ({ profile, name, desc, img, title, id, views }) => {
           {isExpanded ? "Show Less" : "Show More"}
         </span> */}
         <div className="flex">
-          <p className='p_button' onClick={handleView}>View
-          </p>
+          <Link to={`/${id}/pastwork`} className='p_button' onClick={handleView}>View
+          </Link>
         </div>
 
         <div className="creator">

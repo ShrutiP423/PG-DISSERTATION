@@ -7,6 +7,7 @@ import Lottie from 'lottie-react';
 import HeadAnim from '../../../assests/HeadAnimation.json';
 import './Login.css';
 import { useAuth } from '../../../AuthContext';
+import { FaRotateLeft } from 'react-icons/fa6';
 
 
 const Login = () => {
@@ -18,13 +19,14 @@ const Login = () => {
   }
   const handleSubmit = async (values) => {
     try {
-      console.log(values.password)
       const response = await axios.post('http://localhost:5000/login', {
         username: values.username,
         password: values.password,
+      }, {
+        withCredentials: true, // Include this option to allow cookies
       });
 
-      console.log(response);
+      // console.log(response);
 
       // if (response.status === 200) {
       // const jwtToken = response.data.token;
@@ -34,42 +36,44 @@ const Login = () => {
       const { role, userId } = response.data.user;
       // console.log(response.data)
 
-      const roles = role ? 'guide' : 'student';
+      const roles = role === 'Guide' ? 'Guide' : 'Student';
 
       //  login({ username, role, email, token });
       const userData = response.data.user;
-      console.log(userData)
-      login(userData); 
-      console.log('Login successful with id:', userId);
+      const token = response.data.token
+      // console.log(userData)
+
+      login(userData, token);
+      // console.log('Login successful with id:', userId);
 
 
-      if (roles === "guide") {
+      if (roles === "Guide") {
         try {
 
           const checkResponse = await axios.get(`http://localhost:5000/${userId}/guide`);
-          if (checkResponse.status === 200 ) {
+          if (checkResponse.status === 200) {
 
-            // navigate(`/mentorprofile/${userId}`);
-            navigate(`/${userId}`);
+            navigate(`/${userId}/mentorprofile`);
+            // navigate(`/signup/guide/${userId}`);
           } else {
 
-            navigate('/signup/guides');
+            navigate(`/login`);
           }
         } catch (error) {
           console.error('Error checking email:', error);
         }
-      } else if (roles === "student") {
+      } else if (roles === "Student") {
         try {
 
           const checkResponse = await axios.get(`http://localhost:5000/${userId}/student`);
 
-          if (checkResponse.status === 200 && checkResponse.data.exists) {
+          if (checkResponse.status === 200) {
 
-            // navigate(`/studentdashboard/${userId}`);
-            navigate(`/${userId}`);
+            navigate(`/${userId}/studentdashboard`);
+            // navigate(`/signup/student/${userId}`);
           } else {
 
-            navigate('/signup/students');
+            navigate('/login');
           }
         } catch (error) {
           message.error(error)
@@ -93,85 +97,85 @@ const Login = () => {
   return (
     <>
       <div className="form-main-login">
-       <div className='login-form-inside-main'>
-        <div className="form-lefttt">
-          <div className="anim-div">
-            <Lottie animationData={HeadAnim} />
+        <div className='login-form-inside-main'>
+          <div className="form-lefttt">
+            <div className="anim-div">
+              <Lottie animationData={HeadAnim} />
+            </div>
           </div>
-        </div>
 
-        <div className="form-righttt">
-          <div className="form-content">
-            <h3 className="login_h1">Login</h3>
-            <Form onFinish={handleSubmit}>
+          <div className="form-righttt">
+            <div className="form-content">
+              <h3 className="login_h1">Login</h3>
+              <Form onFinish={handleSubmit}>
 
-              <Form.Item
-                className='input-field'
-                hasFeedback
-                name="username"
-                validateTrigger="onBlur"
-                rules={[
-                  {
-                    required: true,
-                    type: 'username',
-                    message: 'Please input your Username!',
-                  },
-                ]}
-              >
-                <Input
-                  size='large'
-                  prefix={<UserOutlined className="site-form-item-icon" />}
-                  placeholder="Username"
-                  style={inputStyle}
-                />
-              </Form.Item>
-
-              <Form.Item
-                className='input-field'
-                hasFeedback
-                name="password"
-                validateTrigger="onBlur"
-                rules={[
-                  {
-                    required: true,
-                    message: 'Please input your Password!',
-                  },
-                ]}
-              >
-                <Input
-                  size='large'
-                  prefix={<LockOutlined className="site-form-item-icon" />}
-                  type="password"
-                  placeholder="Password"
-                  style={inputStyle}
-                />
-              </Form.Item>
-
-              <Form.Item>
-                <Form.Item name="remember" valuePropName="checked" noStyle>
-                  <Checkbox className='remember' style={{ color: '#8230C6', fontWeight: '500' }}>Remember me</Checkbox>
+                <Form.Item
+                  className='input-field'
+                  hasFeedback
+                  name="username"
+                  validateTrigger="onBlur"
+                  rules={[
+                    {
+                      required: true,
+                      type: 'username',
+                      message: 'Please input your Username!',
+                    },
+                  ]}
+                >
+                  <Input
+                    size='large'
+                    prefix={<UserOutlined className="site-form-item-icon" />}
+                    placeholder="Username"
+                    style={inputStyle}
+                  />
                 </Form.Item>
-                {/* <a className="login-form-forgot" href="">
+
+                <Form.Item
+                  className='input-field'
+                  hasFeedback
+                  name="password"
+                  validateTrigger="onBlur"
+                  rules={[
+                    {
+                      required: true,
+                      message: 'Please input your Password!',
+                    },
+                  ]}
+                >
+                  <Input
+                    size='large'
+                    prefix={<LockOutlined className="site-form-item-icon" />}
+                    type="password"
+                    placeholder="Password"
+                    style={inputStyle}
+                  />
+                </Form.Item>
+
+                <Form.Item>
+                  <Form.Item name="remember" valuePropName="checked" noStyle>
+                    <Checkbox className='remember' style={{ color: '#8230C6', fontWeight: '500' }}>Remember me</Checkbox>
+                  </Form.Item>
+                  {/* <a className="login-form-forgot" href="">
                   Forgot password ?
                 </a> */}
-              </Form.Item>
+                </Form.Item>
 
-              <Form.Item>
-                <div className="login_set">
-                <Button type="primary" htmlType="submit" className="login-form-button">
-                  Log in
-                </Button>
+                <Form.Item>
+                  <div className="login_set">
+                    <Button type="primary" htmlType="submit" className="login-form-button">
+                      Log in
+                    </Button>
+                  </div>
+                </Form.Item>
+                <div className="last_option">
+                  <span onClick={handlesignupnavigation}>
+                    or  &nbsp;<a href="/signup" className='register-link'> Sign up</a>
+                  </span>
                 </div>
-              </Form.Item>
-              <div className="last_option">
-              <span onClick={handlesignupnavigation}>
-                or  &nbsp;<a href="/signup" className='register-link'> Sign up</a>
-              </span>
-              </div>
-            </Form>
+              </Form>
+            </div>
           </div>
-        </div>
-      </div></div>
+        </div></div>
     </>
   )
 }
