@@ -39,7 +39,7 @@ html {
 }
 
 .wrapper_p {
-  width: 35%;
+  width: 100%;
   margin: 2rem 1rem;
   padding: 1rem;
   /* background-color: var(--borderColor); */

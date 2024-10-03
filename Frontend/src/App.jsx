@@ -17,7 +17,7 @@ import MainGuideDashboard from './components/Guide/MainGuideDashboard';
 import StudentMainDashBoard from './components/Student/StudentMainDashboard'
 import WebTeamMain from "./components/WebTeam/WebTeamMain";
 // import Form from "./components/CommonPage/pages/ResearchWorkForm/Form";
-import Experts from "./components/PastWork/Experts";
+// import Experts from "./components/PastWork/Experts";
 import Template from "./components/Template/Template";
 import Document from './components/Template/Document';
 import StudentSignUp from "./components/Regsiter/SignupPage/StudentSignUp";
@@ -37,6 +37,7 @@ import UserProfile from "./components/Layout/UserProfile";
 import Plagiarism from "./components/Plagiarism/Plagiarism";
 import Marksheet from "./components/CommonPage/pages/Marksheet/Marksheet";
 import GuideProfile from './components/Guide/GuideProfile'
+import PastDissertation from "./components/PastWork/PastDissertation";
 
 const App = () => {
   const [user, setUser] = useState();
@@ -78,6 +79,8 @@ const App = () => {
           <Route path="/:userId/studentdashboard/*" element={<Navigate to="/login" />} />
         )}
 
+
+
         {authenticated ? (
           <>
             <Route exact path={`/:userId`} element={<Home />} />
@@ -91,12 +94,13 @@ const App = () => {
             <Route exact path="/document" element={<Document />} ></Route>
             <Route exact path='/profile' element={<UserProfile />} />
             <Route exact path="/edit" element={<EditGuide />} />
-            <Route exact path="/experts" element={<Experts />} ></Route>
+            {/* <Route exact path="/experts" element={<Experts />} ></Route> */}
             <Route path="/refBooks" element={<ReferenceBookPage />} />
             <Route exact path="/templates" element={<Template />} ></Route>
             <Route exact path="/document/:templateId" element={<Document />} ></Route>
             <Route exact path='/marksheet' element={<Marksheet />} />
             <Route path='/:userId/guideprofile' element={<GuideProfile />}></Route>
+            <Route path='/:userId/pastwork' element={<PastDissertation />}></Route>
           </>
         ) : (
           <>
@@ -111,12 +115,13 @@ const App = () => {
             <Route exact path="/document" element={<Navigate to="/login" />} ></Route>
             <Route exact path='/profile' element={<Navigate to="/login" />} />
             <Route exact path="/edit" element={<Navigate to="/login" />} />
-            <Route exact path="/experts" element={<Navigate to="/login" />} ></Route>
+            {/* <Route exact path="/experts" element={<Navigate to="/login" />} ></Route> */}
             <Route path="/refBooks" element={<Navigate to="/login" />} />
             <Route exact path="/templates" element={<Navigate to="/login" />} ></Route>
             <Route exact path="/document/:templateId" element={<Navigate to="/login" />} ></Route>
             <Route exact path='/marksheet' element={<Navigate to="/login" />} />
             <Route path='/:userId/guideprofile' element={<Navigate to="/login" />}></Route>
+            <Route path='/:userId/pastwork' element={<Navigate to={'/login'} />}></Route>
           </>
         )}
 

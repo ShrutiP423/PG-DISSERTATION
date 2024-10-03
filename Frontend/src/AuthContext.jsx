@@ -38,7 +38,10 @@ export const AuthProvider = ({ children }) => {
             headers: { Authorization: `Bearer ${token}` },
         });
         // If response is successful, set authenticated state
-        setAuthenticated(true);
+        if(response.status === 200){
+
+          console.log('authen')
+        setAuthenticated(true);}
         // setUsername(response.data.username); // Adjust based on your backend response
         // setUserRole(response.data.role); // Adjust based on your backend response
     } catch (error) {

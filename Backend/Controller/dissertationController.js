@@ -20,7 +20,7 @@ exports.homepage = async (req, res) => {
 
 exports.auth = async (req, res) => {
   console.log('Auth function called');
-  res.send('Hello');
+  res.status(200).send('Hello');
 }
 
 const generateAccessToken = (id) => {

@@ -7,6 +7,7 @@ import Lottie from 'lottie-react';
 import HeadAnim from '../../../assests/HeadAnimation.json';
 import './Login.css';
 import { useAuth } from '../../../AuthContext';
+import { FaRotateLeft } from 'react-icons/fa6';
 
 
 const Login = () => {
@@ -35,7 +36,7 @@ const Login = () => {
       const { role, userId } = response.data.user;
       // console.log(response.data)
 
-      const roles = role ? 'guide' : 'student';
+      const roles = role === 'Guide' ? 'Guide' : 'Student';
 
       //  login({ username, role, email, token });
       const userData = response.data.user;
@@ -46,14 +47,14 @@ const Login = () => {
       // console.log('Login successful with id:', userId);
 
 
-      if (roles === "guide") {
+      if (roles === "Guide") {
         try {
 
           const checkResponse = await axios.get(`http://localhost:5000/${userId}/guide`);
           if (checkResponse.status === 200) {
 
-            // navigate(`/mentorprofile/${userId}`);
-            navigate(`/signup/guide/${userId}`);
+            navigate(`/${userId}/mentorprofile`);
+            // navigate(`/signup/guide/${userId}`);
           } else {
 
             navigate(`/login`);
@@ -61,15 +62,15 @@ const Login = () => {
         } catch (error) {
           console.error('Error checking email:', error);
         }
-      } else if (roles === "student") {
+      } else if (roles === "Student") {
         try {
 
           const checkResponse = await axios.get(`http://localhost:5000/${userId}/student`);
 
-          if (checkResponse.status === 200 && checkResponse.data.exists) {
+          if (checkResponse.status === 200) {
 
-            // navigate(`/studentdashboard/${userId}`);
-            navigate(`/signup/student/${userId}`);
+            navigate(`/${userId}/studentdashboard`);
+            // navigate(`/signup/student/${userId}`);
           } else {
 
             navigate('/login');

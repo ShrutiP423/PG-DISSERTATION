@@ -87,7 +87,7 @@
 // import './TopResearcher.css';
 
 // const TopResearcher = () => {
-//   const researchData = [
+//   const guideData = [
 //     {
 //       id: 1,
 //       content: "Lorem ipsum dolor sit amet consectetur, adipisicing elit.",
@@ -119,11 +119,11 @@
 //       <div className="topResearches">
 //         <h2>Templates</h2>
 //         <div className="trContents">
-//           {researchData.map((research) => (
-//             <div className="trContent" key={research.id}>
-//               <p>{research.content}</p>
-//               <p>-by {research.author}</p>
-//               <p>-guided by {research.guide}</p>
+//           {guideData.map((guide) => (
+//             <div className="trContent" key={guide.id}>
+//               <p>{guide.content}</p>
+//               <p>-by {guide.author}</p>
+//               <p>-guided by {guide.guide}</p>
 //               <button>Details</button>
 //             </div>
 //           ))}
@@ -136,78 +136,109 @@
 
 // export default TopResearcher;
 
-import React from 'react';
-import face from '../components/RequestConnection/face.jpg'
+import React, { useState, useEffect } from 'react';
 import './Guidecard.css';
-
+import { useAuth } from '../AuthContext';
 import { Link } from "react-router-dom";
+import axios from 'axios'
+import { Cloudinary } from '@cloudinary/url-gen';
+import { auto } from '@cloudinary/url-gen/actions/resize';
+import { autoGravity } from '@cloudinary/url-gen/qualifiers/gravity';
+import { AdvancedImage } from '@cloudinary/react'
+import { byRadius } from "@cloudinary/url-gen/actions/roundCorners";
+import GuideProfile from '../components/Guide/GuideProfile';
 
 const GuideCard = () => {
+  const { userId } = useAuth();
+  const [department, setDepartment] = useState(null);
+  const [guides, setGuides] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [requestStatus, setRequestStatus] = useState({});
+  const [searchTerm, setSearchTerm] = useState("");
+  const [searchResults, setSearchResults] = useState([]);
+  const [isModalOpen, setModalOpen] = useState(false);
+  const [selectedGuide, setSelectedGuide] = useState(null);
+  const [hasAcceptedGuide, setHasAcceptedGuide] = useState(false); // New state
+
+  const openModal = (guide) => {
+      setSelectedGuide(guide);
+      setModalOpen(true);
+  };
+
+  const closeModal = () => {
+      setModalOpen(false);
+      setSelectedGuide(null);
+  };
+
   // Sample data for demonstration
-  const researchData = [
-    {
-      id: 1,
-      image: face,
-      author: "Prof. (Dr.) Aaravi Shah",
-      designation: "Professor",
-      college: "MSU",
-      studentGuided: '100+',
-      department: 'CSE',
-      speciality: 'Web development',
-      availability: 0,
-    },
-    {
-      id: 2,
-      image: face,
-      author: "Prof. (Dr.) Aaravi Shah",
-      designation: "Professor",
-      college: "MSU",
-      studentGuided: '100+',
-      department: 'CSE',
-      speciality: 'Web development',
-      availability: 2,
-    },
-    {
-      id: 3,
-      image: face,
-      author: "Prof. (Dr.) Aaravi Shah",
-      designation: "Professor",
-      college: "MSU",
-      studentGuided: '100+',
-      department: 'CSE',
-      speciality: 'Web development',
-      availability: 3,
-    },
-    {
-      id: 4,
-      image: face,
-      author: "Prof. (Dr.) Aaravi Shah",
-      designation: "Professor",
-      college: "MSU",
-      studentGuided: '100+',
-      department: 'CSE',
-      speciality: 'Web development',
-      availability: 0,
-    }
-  ];
+  const cld = new Cloudinary({ cloud: { cloudName: 'dc9vb6msz' } });
+
+  useEffect(() => {
+    const fetchGuides = async () => {
+      try {
+        let guidesResponse;
+        if (userId) {
+          const Sdepartment = await axios.get(`http://localhost:5000/${userId}/student`);
+          const departmentId = Sdepartment.data[0]?.departmentId;
+          setDepartment(departmentId);
+
+          if (departmentId) {
+            guidesResponse = await axios.get(`http://localhost:5000/guides/${departmentId}`);
+          }
+
+          const requests = await axios.get(`http://localhost:5000/requests/studentId/${userId}`);
+          const requestMap = {};
+          requests.data.forEach((request) => {
+            requestMap[request.guideId] = request.accepted; // Store acceptance status
+            if (request.acceptance === 1) {
+              setHasAcceptedGuide(true); // Set accepted guide status
+            }
+          });
+          setRequestStatus(requestMap);
+        } else {
+          // Fetching all guides if userId is not present
+          guidesResponse = await axios.get(`http://localhost:5000/show/guides`);
+        }
+
+        setGuides(guidesResponse.data);
+        setLoading(false);
+      } catch (err) {
+        console.log(err);
+        setLoading(false);
+      }
+    };
+
+    fetchGuides();
+  }, [userId]);
+
+
   return (
     <div className="top-guides">
       <h2>Experts</h2>
       <div className="top-guides-contents">
-        {researchData.map((research) => (
-          <div className="top-guides-content" key={research.id}>
+        {guides.map((guide) => (
+          <div className="top-guides-content" key={guide.id}>
 
-            <div className='req-guides-img'><img src={research.image} alt={`Research ${research.id}`} className="top-guide-image" /></div>
+            <div className='req-guides-img'>
+              <AdvancedImage cldImg={cld
+                .image(`${guide.image}`)
+                .format('auto')
+                .quality('auto')
+                .resize(auto().gravity(autoGravity()).width(300).height(300))
+                .roundCorners(byRadius(2000))} className='navbar-profile' />
+            </div>
             <div className="req-guides-details">
-              <h6> {research.author}</h6>
-              <p><span className="req-guides-detail">Designation: </span> <span>{research.designation}</span></p>
-              <p><span className="req-guides-detail">College:</span> <span>{research.college}</span></p>
-              <p><span className="req-guides-detail">Department: </span><span>{research.department}</span></p>
-              <p><span className="req-guides-detail">Speciality: </span><span>{research.speciality}</span></p>
-              <p><span className="req-guides-detail">Guided: </span><span>{research.studentGuided}</span></p>
+              <h6> {guide.name}</h6>
+              <p><span className="req-guides-detail">Designation: </span> <span>{guide.designation}</span></p>
+              <p><span className="req-guides-detail">College:</span> <span>{guide.college}</span></p>
+              <p><span className="req-guides-detail">Department: </span><span>{guide.department}</span></p>
+              <p><span className="req-guides-detail">Speciality: </span><span>{guide.speciality}</span></p>
+              <p><span className="req-guides-detail">Guided: </span><span>{guide.studentGuided}</span></p>
 
             </div>
-            {research.availability > 0 ? (
+            <div className="guide-req-btns">
+            <button onClick={() => openModal(guide)} className="req-guides-connect">Profile</button>
+            {guide.availability > 0 ? (
               <div>
                 <button className="req-guides-connect">Connect</button>
               </div>
@@ -217,14 +248,22 @@ const GuideCard = () => {
                 <span style={{ color: 'red', fontSize: 'small', margin: '0' }}>Not available</span>
               </div>
             )}
-
+</div>
           </div>
         ))}
 
       </div>
       <div>
-        <Link to="/requestguidepage"  className='faqs-more-faqs'>View More</Link>
+        <Link to="/requestguidepage" className='faqs-more-faqs'>View More</Link>
       </div>
+      {isModalOpen && selectedGuide && (
+                <GuideProfile
+                    isOpen={isModalOpen}
+                    closeModal={closeModal}
+                    userId={selectedGuide.userId}
+                    name={selectedGuide.name}
+                />
+            )}
     </div>
   );
 };

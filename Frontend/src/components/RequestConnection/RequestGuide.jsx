@@ -6,6 +6,11 @@ import { useAuth } from "../../AuthContext";
 import face from './face.jpg';
 import GuideProfile from "../Guide/GuideProfile";
 import { color } from "@cloudinary/url-gen/qualifiers/background";
+import { Cloudinary } from '@cloudinary/url-gen';
+import { auto } from '@cloudinary/url-gen/actions/resize';
+import { autoGravity } from '@cloudinary/url-gen/qualifiers/gravity';
+import { AdvancedImage } from '@cloudinary/react'
+import { byRadius } from "@cloudinary/url-gen/actions/roundCorners";
 
 const RequestGuide = () => {
     const { userId } = useAuth();
@@ -29,6 +34,7 @@ const RequestGuide = () => {
         setSelectedGuide(null);
     };
 
+    const cld = new Cloudinary({ cloud: { cloudName: 'dc9vb6msz' } });
     useEffect(() => {
         const fetchGuides = async () => {
             try {
@@ -143,7 +149,12 @@ const RequestGuide = () => {
                                 displayGuides.map((guide) => (
                                     <div className="top-guides-content expert-main" key={guide.userId}>
                                         <div className="req-guides-img">
-                                            <img src={face} alt={`guide ${guide.userId}`} className="top-guide-image" />
+                                        <AdvancedImage cldImg={cld
+                                            .image(`${guide.image}`)
+                                            .format('auto')
+                                            .quality('auto')
+                                            .resize(auto().gravity(autoGravity()).width(300).height(300))
+                                            .roundCorners(byRadius(2000))} className='navbar-profile' />
                                         </div>
                                         <div className="req-guides-details">
                                             <h6>{guide.name}</h6>

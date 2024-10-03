@@ -25,16 +25,9 @@ const upload = multer({ dest: 'uploads/' });
 // Define the route for plagiarism check
 router.post('/checkPlagiarism', upload.single('file'), plagiarismController.checkPlagiarismController);
 
-
-router.get('/progress/:userId', progressController.getProgress);
-router.get("/", dissertationController.homepage);
-router.get('/:userId', dissertationController.getUser);
-router.put('/:userId/updateProfile', dissertationController.updateUsers);
-
-
 router.get('/protected-route', requireAuth, dissertationController.auth);
 
-router.get('/progress/:userId',dissertationController.getProgress);
+router.get('/progress/:userId',progressController.getProgress);
 router.get("/", dissertationController.homepage)
 router.get('/:userId', dissertationController.getUser)
 router.put('/:userId/updateProfile',dissertationController.updateUsers)
