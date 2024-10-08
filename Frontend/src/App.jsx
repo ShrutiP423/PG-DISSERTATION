@@ -101,6 +101,7 @@ const App = () => {
             <Route exact path='/marksheet' element={<Marksheet />} />
             <Route path='/:userId/guideprofile' element={<GuideProfile />}></Route>
             <Route path='/:userId/pastwork' element={<PastDissertation />}></Route>
+            <Route path="/plagiarism" element={<Plagiarism/>}/>
           </>
         ) : (
           <>
@@ -122,6 +123,7 @@ const App = () => {
             <Route exact path='/marksheet' element={<Navigate to="/login" />} />
             <Route path='/:userId/guideprofile' element={<Navigate to="/login" />}></Route>
             <Route path='/:userId/pastwork' element={<Navigate to={'/login'} />}></Route>
+            <Route path="/plagiarism" element={<Plagiarism/>}/>
           </>
         )}
 
