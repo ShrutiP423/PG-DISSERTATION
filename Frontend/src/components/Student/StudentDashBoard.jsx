@@ -29,10 +29,12 @@ const StudentDashboard = () => {
   const [image, setImage] = useState();
   const [greeting, setGreeting] = useState();
   const [notification, setNotification] = useState();
-  const [t1, setT1] = useState(0); // Initialize with default value 0
-  const [t2, setT2] = useState(0); // Initialize with default value 0
-  const [t3, setT3] = useState(0); // Initialize with default value 0
-  const [t4, setT4] = useState(0); // Initialize with default value 0
+  const [t1, setT1] = useState(0); 
+  const [t2, setT2] = useState(0); 
+  const [t3, setT3] = useState(0); 
+  const [t4, setT4] = useState(0); 
+  const [college, setCollege] = useState({})
+  const [department, setDepartment] = useState({})
 
 
   const { studentId } = useParams();
@@ -110,6 +112,14 @@ const StudentDashboard = () => {
         setstudentDetails(response.data[0]);
         setImage(response.data[0].image);
         
+        const  collegeId=response.data[0].collegeId;
+        const departmentId=response.data[0].departmentId
+    
+        const collegeResponse = await axios.get(`http://localhost:5000/show/colleges/${collegeId}`);
+        setCollege(collegeResponse.data[0]);
+    
+        const departmentResponse = await axios.get(`http://localhost:5000/${collegeId}/departments/${departmentId}`);
+        setDepartment(departmentResponse.data[0]);
         // Fetching dissertation details
         const dissertationResponse = await axios.get(`http://localhost:5000/${userId}/dissertation`);
         const dissertationData = dissertationResponse.data[0];
@@ -404,7 +414,8 @@ const img = cld
   return (
     <div className="common-pg-contents">
       <div className="sd-main-bg">
-
+       
+       
         <div
           className="sd-main-content"
           style={{ width: showCalendar ? "60%" : "100%" }}
@@ -439,19 +450,26 @@ const img = cld
             </ul>
           </div>
           <hr></hr>
-          <h4 className="sd-dhead">Dissertations</h4>
+          <h4 className="sd-dhead"></h4>
+         
 
           <section className="sd-currently-working sd-notification">
-            <div className="sd-notititle">{dissertation?.topic || "Dissertation Name"}</div>
+            <div className="sd-notititle">{dissertation?.topic || "About"}</div>
             <br />
-            <div className="sd-notibody">Guide :  &nbsp;<span>{studentDetails?.dguide || "Guide Name here"}</span></div>
+            <div className="sd-notibody">Name :  &nbsp;<span>{studentDetails?.name || "Student Name"}</span></div>
             <br />
-            <div className="sd-notibody">Date of Starting : &nbsp;<span>{dissertation?.startDate || "Starting date"}</span></div>
+            <div className="sd-notibody">PRN : &nbsp;<span>{studentDetails?.prn || "prn"}</span></div>
+            <br />
+            <div className="sd-notibody">Department :  &nbsp;<span>{department.departmentName || "depart"}</span></div>
+            <br />
+            <div className="sd-notibody">College :  &nbsp;<span>{college.collegeName || "clg"}</span></div>
             <br />
             <div className="sd-notibody">Status :  &nbsp;<span>{dissertation?.status || "status of dissertation"}</span></div>
+            
             <br />
-          </section>
 
+          </section>
+         
           {/* {!showCalendar && (
           <button className="sd-bring-back-btn" onClick={showCalendarAgain}>
             Notifications

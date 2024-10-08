@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora&family=Nunito&display=swap');
+
+.req-depart-main-bg {
+    max-width: 99vw;
+    height: 89vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: url('../../assests/ThesisHub_bg.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    align-items: center;
+}
+
+.req-card {
+    margin: 3%;
+    padding: 3%;
+    background-color: #f9f9f98e;
+    border-radius: 3%;
+    text-align: left;
+    color: var(--text-color-black);
+}
+
+.req-card h1 {
+    text-align: center;
+    font-family: Nunito;
+    font-size: 50px;
+    margin-bottom: 2%;
+}
+
+
+.req-card label {
+    margin-top: 3%;
+    font-size: 20px;
+    font-family: Nunito;
+}
+
+.req-btnlocal {
+    background-color: var(--secondary-color-1);
+    color: white;
+    display: block;
+    width: 100%;
+    margin-top: 8%;
+}
+
+.req-btnlocal:hover {
+    background-color: var(--secondary-color-1);
+    color: white;
+    transform: scale(1.1);
+    transition: all .5s ease;
+}
+
+.req-btn-cont {
+    display: flex;
+    justify-content: right;
+}
+
+.req-edit-btn {
+    background-color: var(--secondary-color-1);
+    color: white;
+    margin-right: 5%;
+}
+
+.req-edit-btn:hover {
+    background-color: var(--secondary-color-1);
+    color: white;
+    transform: scale(1.1);
+    transition: all .5s ease;
+}

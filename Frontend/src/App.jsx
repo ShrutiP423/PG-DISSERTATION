@@ -36,7 +36,16 @@ import EditGuide from "./components/Guide/EditGuide";
 import UserProfile from "./components/Layout/UserProfile";
 import Plagiarism from "./components/Plagiarism/Plagiarism";
 import Marksheet from "./components/CommonPage/pages/Marksheet/Marksheet";
-import GuideProfile from './components/Guide/GuideProfile'
+import GuideProfile from './components/Guide/GuideProfile';
+import React, { useEffect } from "react";
+import io from "socket.io-client";
+import { ToastContainer, toast } from "react-toastify";
+import 'react-toastify/dist/ReactToastify.css';
+import TemplateForm from "./components/Template/TemplateForm";
+import DepartmentForm from "./components/Forms/DepartmentForm";
+
+
+
 import PastDissertation from "./components/PastWork/PastDissertation";
 
 const App = () => {
@@ -50,7 +59,7 @@ const App = () => {
   return (
     <Router>
       <Navbar />
-
+      <ToastContainer />
       <Routes>
 
         <Route path="/" element={<Home />} />
@@ -203,7 +212,8 @@ const App = () => {
 
 
 
-
+       <Route path = '/:adminId/templates/add' element = {<TemplateForm/>}> </Route>
+       <Route path = '/department_form' element = {<DepartmentForm/>}></Route>
       </Routes>
     </Router>
   );

@@ -4,7 +4,14 @@ const bodyParser = require("body-parser");
 const cookieParser = require('cookie-parser')
 
 const app = express();
-
+/*const server = http.createServer(app);
+const io = socketIo(server, {
+  cors: {
+    origin: "http://localhost:5000", // Adjust to your React frontend URL
+    methods: ["GET", "POST"]
+  }
+});
+*/
 app.use(express.json({ limit: '10mb' }));
 app.use(cors({origin: 'http://localhost:5173', // Your frontend URL
     credentials: true,}));
@@ -14,6 +21,17 @@ app.use(cookieParser())
 const useRoutes = require('./Routes/routes.js')
 app.use("/", useRoutes);
 
+/*io.on("connection", (socket) => {
+    console.log("New client connected");
+  
+    // Emit a test notification
+    socket.emit("notification", { message: "Hello! You've got a new notification!" });
+  
+    socket.on("disconnect", () => {
+      console.log("Client disconnected");
+    });
+  });
+*/
 const port = process.env.PORT || 5000;
 
 app.listen(port, (req, res) => {
