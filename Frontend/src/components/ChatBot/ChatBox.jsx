@@ -154,7 +154,8 @@ function ChatBox(props) {
                                         {message.senderId === userId ? (
                                             <div className='message-sent'>
                                                 <p className='message-content sent'>
-                                                    <span className='message-text'>{message.message}</span>
+                                                <span className='message-text' dangerouslySetInnerHTML={{ __html: message.message }} />
+                                                    {/* <span className='message-text'>{message.message}</span> */}
                                                     <sub className='message-time'>{formatTime(message.timestamp)}</sub>
                                                     <IoIosDoneAll className={message.seen === 0 ? 'message-unread' : 'message-read'} />
                                                 </p>
@@ -162,7 +163,8 @@ function ChatBox(props) {
                                         ) : (
                                             <div className='message-received'>
                                                 <p className='message-content received'>
-                                                    <span className='message-text'>{message.message}</span>
+                                                <span className='message-text' dangerouslySetInnerHTML={{ __html: message.message }} />
+                                                    {/* <span className='message-text'>{message.message}</span> */}
                                                     <sub className='message-time'>{formatTime(message.timestamp)}</sub>
                                                 </p>
                                             </div>

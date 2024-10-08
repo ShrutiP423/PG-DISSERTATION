@@ -67,59 +67,74 @@ exports.changeSeen = async (req, res) => {
 
 exports.getUnseenMessageCount = async (req, res) => {
     try {
-        const { receiverId } = req.params
-        const count = []
-        const sql = `SELECT 
-    m.senderId,
-    COUNT(CASE WHEN m.seen = 0 THEN 1 END) AS count, 
-    (SELECT msg.message
-     FROM Messages msg 
-     WHERE msg.senderId = m.senderId 
-     AND msg.receiverId = m.receiverId 
-     ORDER BY msg.timestamp DESC 
-     LIMIT 1) AS latestMessage,
-    (SELECT msg.timestamp
-     FROM Messages msg 
-     WHERE msg.senderId = m.senderId 
-     AND msg.receiverId = m.receiverId 
-     ORDER BY msg.timestamp DESC 
-     LIMIT 1) AS latestTimestamp
-FROM Messages m
-WHERE m.receiverId = ?
-GROUP BY m.senderId;
+        const { receiverId } = req.params;  // current user id
+        const unseenSql = `
+            SELECT 
+                senderId,
+                COUNT(CASE WHEN seen = 0 THEN 1 END) AS count
+            FROM Messages 
+            WHERE receiverId = ?
+            GROUP BY senderId
+        `;
 
-        `
-        pool.query(sql, [receiverId], (err, result) => {
+        // Fetch unseen message counts
+        pool.query(unseenSql, [receiverId], (err, unseenResults) => {
             if (err) {
-                console.log(err)
-                res.status(500).send('Error')
+                console.error(err);
+                return res.status(500).send('Error');
             }
-            result.map((message) => {
-                count.push(message)
-            })
-            res.json(result)
-        })
+
+            res.json(unseenResults)
+        });
     } catch (error) {
-        console.error('Error in getmsg:', error);
+        console.error('Error in getUnseenMessageCount:', error);
         res.status(500).send('Error');
     }
+};
+
+
+
+
+exports.getUnseenMessage = async (req, res) => {
+    try {
+        const { receiverId } = req.params;
+        const latestMessageSql = `
+       SELECT 
+    CASE 
+        WHEN m.senderId = ? THEN m.receiverId
+        ELSE m.senderId
+    END AS contactId,
+    m.senderId,
+    m.message,
+    m.timestamp,
+    m.seen
+FROM Messages m
+WHERE 
+    (m.senderId = ? OR m.receiverId = ?)  -- Messages involving user A
+    AND m.timestamp IN (
+        SELECT MAX(m2.timestamp)
+        FROM Messages m2
+        WHERE 
+            (m2.senderId = m.senderId OR m2.receiverId = m.senderId)  -- Check for messages to/from each contact
+            AND (m2.senderId = ? OR m2.receiverId = ?)  -- Messages involving user A
+        GROUP BY CASE 
+            WHEN m2.senderId = ? THEN m2.receiverId
+            ELSE m2.senderId
+        END
+    )
+ORDER BY contactId;  -- Order results by contact
+
+    `;
+        // Fetch latest messages for each conversation
+        pool.query(latestMessageSql, [receiverId, receiverId, receiverId, receiverId, receiverId, receiverId], (err, latestResults) => {
+            if (err) {
+                console.error(err);
+                return res.status(500).send('Error');
+            }
+
+            res.json(latestResults);
+        });
+    } catch (error) {
+
+    }
 }
-
-// exports.getUnseenMessage = async (req, res) => {
-//     try {
-//         const { receiverId } = req.params;
-//         const detailsSql = `SELECT m.senderId, m.message, m.timestamp FROM Messages m WHERE m.receiverId = 's90ms5fx9390m043ay6a' AND m.timestamp IN (SELECT MAX(msg.timestamp) FROM Messages msg WHERE m.receiverId = msg.receiverId AND m.senderId = msg.senderId)`;
-
-//         pool.query(detailsSql, [receiverId], (err, messageDetails) => {
-//             if (err) {
-//                 console.error(err);
-//                 return res.status(500).send('Error fetching message details');
-//             }
-
-//             // Responding with both unseen message count and message details
-//             res.json(messageDetails[0]);
-//         });
-//     } catch (error) {
-
-//     }
-// }

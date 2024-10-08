@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Form, Input, Button, Upload, message, Row, Col, Select, Checkbox } from 'antd';
+import { Form, Input, Button, Upload, message, Row, Col, Select, Checkbox, Radio } from 'antd';
 import { UserOutlined, UploadOutlined } from '@ant-design/icons';
 import { useAuth } from '../../../AuthContext';
 import Lottie from 'lottie-react';
@@ -139,18 +139,17 @@ const StudentSignUp = () => {
                                     </Form.Item>
                                 </Col>
                                 <Col xs={24} sm={12}>
-                                    <Form.Item
-                                        label="Gender :"
-                                        name="gender"
-                                        rules={[{ required: true, message: 'Please select your gender!' }]}
-
-                                    >
-                                        <Select placeholder="Select gender" id='student_sign_select' >
-                                            <Option value="male" >Male</Option>
-                                            <Option value="female">Female</Option>
-                                            <Option value="other">Other</Option>
-                                        </Select>
-                                    </Form.Item>
+                                <Form.Item
+                    label="Gender :"
+                    name="gender"
+                    rules={[{ required: true, message: 'Please select your gender!' }]}
+                  >
+                    <Radio.Group>
+                      <Radio value="male">Male</Radio>
+                      <Radio value="female">Female</Radio>
+                      <Radio value="other">Other</Radio>
+                    </Radio.Group>
+                  </Form.Item>
                                 </Col>
                                 <Col xs={24} sm={12} >
                                     <Form.Item

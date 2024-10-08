@@ -4,7 +4,7 @@ const bcrypt = require('bcryptjs');
 const exp = require('constants');
 const { validationResult } = require('express-validator');
 const uniqid = require('uniqid');
-const cloudinary = require('cloudinary').v2;
+const cloudinary = require('../uploads/upload');
 const util = require('util');
 // const createToken = require('./authController')
 const cookie = require('cookie')
@@ -225,8 +225,13 @@ exports.studentRegistration = async (req, res) => {
 
 
   try {
+    console.log('Cloud Name:', process.env.CLOUDINARY_CLOUD_NAME);
+console.log('API Key:', process.env.CLOUDINARY_API_KEY);
+console.log('API Secret:', process.env.CLOUDINARY_API_SECRET);
 
-    await cloudinary.uploader.upload(
+
+
+    const result = await cloudinary.uploader.upload(
       image, {
       upload_preset: 'pic_upload',
       public_id: `${userId}_avatar`,
@@ -235,7 +240,7 @@ exports.studentRegistration = async (req, res) => {
     )
       .catch((error) => {
         console.log(error);
-      });
+      }); 
     const image_id = `${userId}_avatar`
 
     const sql = 'INSERT INTO Student (userId,prn,degree,passingYear) VALUES (?,?,?,?)';

@@ -42,13 +42,15 @@ export default function Meeting() {
         try {
             const response = await axios.post(`http://localhost:5000/${userId}/meet/schedule-meeting`, meetingData);
             if (response.status === 200) { // Check for successful status code
-                message.success('Meeting scheduled successfully!');
+                // message.success('Meeting scheduled successfully!');
                 if (userRole === 'Student') { navigate(`/${userId}/studentdashboard/meetings`) }
                 else { navigate(`/${userId}/mentorprofile/meetings`) }
                 setEventDetails({ title: '', start: '', durationHours: '', durationMinutes: '', agenda: '', timezone: '' });
 
             } else {
-                message.error('Failed to schedule meeting');
+                message.error({
+                    content: 'Failed to schedule meeting',
+                    duration: 3});
             }
         } catch (error) {
             console.error('Error adding event:', error);
