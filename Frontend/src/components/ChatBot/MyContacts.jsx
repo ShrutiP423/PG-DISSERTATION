@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import { IoIosDoneAll, IoMdDoneAll } from 'react-icons/io';
 import axios from 'axios';
 import './chat.css'; // Import the CSS file
 import { message } from 'antd';
@@ -8,20 +9,20 @@ import { Cloudinary } from '@cloudinary/url-gen';
 import { auto } from '@cloudinary/url-gen/actions/resize';
 import { autoGravity } from '@cloudinary/url-gen/qualifiers/gravity';
 import { AdvancedImage } from '@cloudinary/react'
-import {byRadius} from "@cloudinary/url-gen/actions/roundCorners";
+import { byRadius } from "@cloudinary/url-gen/actions/roundCorners";
 
 const MyContacts = () => {
     const { userId } = useParams();
     const { userRole } = useAuth();
     const [contacts, setContacts] = useState([]);
     const [unseenCounts, setUnseenCounts] = useState([]);
-    const [message, setMessage] = useState([])
+    const [messages, setMessages] = useState([]);
     const cld = new Cloudinary({ cloud: { cloudName: 'dc9vb6msz' } });
 
     useEffect(() => {
         fetchContacts();
         getCount();
-        // getUnseenMessage()
+        fetchLatestMsg()
     }, [userId]);
 
     const fetchContacts = async () => {
@@ -49,13 +50,51 @@ const MyContacts = () => {
                 throw new Error(res.statusText);
             }
             const counts = res.data
-            const countMap = counts.reduce((acc, { senderId, count, latestMessage, latestTimestamp }) => {
-                acc[senderId] = { count, latestMessage, latestTimestamp };
+
+            const unseenCountsMap = counts.reduce((acc, item) => {
+                const { senderId, count } = item; // Destructure only senderId and unseenCount
+
+                // Populate the accumulator with senderId as the key
+                acc[senderId] = {
+                    count, // Store the unseen count
+                };
+
                 return acc;
             }, {});
-            setUnseenCounts(countMap);
+
+            console.log('unseenCountsMap', unseenCountsMap);
+
+            // Update state securely
+            setUnseenCounts(unseenCountsMap);
+
+
         } catch (error) {
             console.error("Error fetching messages:", error);
+        }
+    }
+
+    const fetchLatestMsg = async () => {
+        try {
+            const latestmsg = await axios.get(`http://localhost:5000/${userId}/latest-msg`)
+            const msg = latestmsg.data
+
+            const latestmsgMap = msg.reduce((acc, item) => {
+                const { senderId, timestamp, message, seen, contactId } = item; // Destructure only senderId and unseenCount
+
+                // Populate the accumulator with senderId as the key
+                acc[contactId] = {
+                    senderId,
+                    message,
+                    timestamp,
+                    seen // Store the unseen count
+                };
+
+                return acc;
+            }, {});
+            // Update state securely
+            setMessages(latestmsgMap);
+        } catch (error) {
+
         }
     }
 
@@ -111,13 +150,26 @@ const MyContacts = () => {
                                 <div className='contact-info'>
                                     <div className='contact-header'>
                                         <span id='chat-contact-head'>{contact.name}</span>
-                                        <span id='chat-contact-msg'>{unseenCounts[contact.userId]?.latestMessage}</span>
+                                        {messages[contact.userId] && (
+                                            <div>
+
+                                                {messages[contact.userId].senderId && messages[contact.userId].senderId === userId && (
+                                                    <IoIosDoneAll className={messages[contact.userId].seen === 0 ? 'message-unread' : 'message-read'} />
+                                                )}
+
+
+                                                <span id='chat-contact-msg'>{messages[contact.userId]?.message}</span>
+                                            </div>
+                                        )}
+
+
+
                                     </div>
                                 </div>
                                 <div className='chat-contact-date'>
                                     <div className='contact-span'>
-                                        {unseenCounts[contact.userId]?.latestTimestamp && (
-                                            <span id='contact-time'>{formatTimestamp(unseenCounts[contact.userId].latestTimestamp)}</span>
+                                        {messages[contact.userId]?.timestamp && (
+                                            <span id='contact-time'>{formatTimestamp(messages[contact.userId].timestamp)}</span>
                                         )}
                                         {unseenCounts[contact.userId]?.count > 0 ? (
 

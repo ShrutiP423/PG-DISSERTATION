@@ -96,16 +96,18 @@ const DetailedSubmission = () => {
       setFeedback('');
       setShowSuccessAlert(true);
       setShowErrorAlert(false);
-      message.success('Feedback submitted successfully');
+      message.success({
+        content:'Feedback submitted successfully',
+      duration: 3});
       const response = axios.post('http://localhost:8080/api/auth/notification', notification);
       // console.log((await response).data);
       if (response.OK) {
         console.log("Notification added!")
       }
     } catch (error) {
-      setShowSuccessAlert(false);
-      setShowErrorAlert(true);
-      message.error('Error submitting feedback:', error);
+      message.error({
+        content: 'Error submitting feedback',
+        duration: 3});
     }
   };
 
@@ -138,7 +140,9 @@ const DetailedSubmission = () => {
       });
 
       if (response.ok) {
-        message.success('Submitted')
+        message.success({
+          content:'Submitted',
+        duration: 3})
         setCredits('');
         setApprovalStatus('');
         // console.log('Guide updated status!');
@@ -150,18 +154,18 @@ const DetailedSubmission = () => {
         catch (e) {
           console.log(e);
         }
-        setShowSuccessAlert(true);
-        setShowErrorAlert(false);
+    
       } else {
-        message.error('Failed to add work');
-        setShowSuccessAlert(false);
-        setShowErrorAlert(true);
+        message.error({
+          content: 'Failed to send approval status',
+          duration: 3});
       }
     }
     catch (error) {
-      message.error('Error adding work:', error);
-      setShowSuccessAlert(false);
-      setShowErrorAlert(true);
+      message.error({
+        content: 'Error adding approval',
+        duration: 3});
+    
     }
 
   };

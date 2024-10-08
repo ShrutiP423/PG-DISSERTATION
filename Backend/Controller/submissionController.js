@@ -31,6 +31,32 @@ exports.addSubmission = async (req, res) => {
 
 }
 
+exports.finalSubmission = async (req, res) => {
+    const {userId} = req.params
+    let tasks = [];
+    pool.query('SELECT * FROM Tasks WHERE userId=? and taskName != "Final Submission"', [userId], (err, task) => {
+        if (err) {
+            return res.status(500).send('Server error. Error getting tasks.');
+        }
+        tasks = task;
+        console.log(tasks)
+
+        // Check if all tasks are approved or delayed approval
+        const allApproved = tasks.every(taskData => {
+            const taskStatus = taskData.status.toLowerCase();
+            return taskStatus === 'approved' || taskStatus === 'delayed approval';
+        });
+
+        if (!allApproved) {
+            return res.status(200).json({ allowed: '0' });
+        }
+        else{
+            return res.status(200).json({allowed: '1'})
+        }
+
+    })
+}
+
 exports.editSubmission = async (req, res) => {
     const { submissionId } = req.params;
     const { title, description, filename } = req.body;

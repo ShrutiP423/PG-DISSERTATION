@@ -11,7 +11,7 @@ import { useNavigate } from 'react-router-dom';
 const MainSignUp = () => {
   const navigate = useNavigate();
   const [form] = Form.useForm();
-  const [role, setRole] = useState('student'); // Default role is student
+  const [role, setRole] = useState('Student'); // Default role is student
 
   const inputStyle = {
     borderColor: '#D1AEF9',
@@ -47,7 +47,7 @@ const MainSignUp = () => {
       if (response.status === 200) {
         console.log('User signed up successfully');
         // console.log(response.data)
-        if (role.match('guide')) {
+        if (role.match('Guide')) {
           navigate(`/signup/guide/${response.data.userId}`);
         } else {
           navigate(`/signup/student/${response.data.userId}`);
@@ -177,8 +177,8 @@ const MainSignUp = () => {
               <div className="role-container">
                 <div className="role-label" >Role :</div>
                 <Radio.Group onChange={(e) => setRole(e.target.value)} value={role}>
-                  <Radio className="radio-item" value="student">Student</Radio>
-                  <Radio className="radio-item" value="guide">Guide</Radio>
+                  <Radio className="radio-item" value="Student">Student</Radio>
+                  <Radio className="radio-item" value="Guide">Guide</Radio>
                 </Radio.Group>
               </div>
             </Form.Item>

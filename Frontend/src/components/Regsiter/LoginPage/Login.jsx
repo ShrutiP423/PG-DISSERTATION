@@ -52,9 +52,13 @@ const Login = () => {
 
           const checkResponse = await axios.get(`http://localhost:5000/${userId}/guide`);
           if (checkResponse.status === 200) {
-
-            navigate(`/${userId}/mentorprofile`);
-            // navigate(`/signup/guide/${userId}`);
+            if (checkResponse.data[0].image != null) {
+              navigate(`/${userId}/mentorprofile`);
+            }
+            else {
+              navigate(`/signup/guide/${userId}`);
+            }
+            // 
           } else {
 
             navigate(`/login`);
@@ -68,9 +72,14 @@ const Login = () => {
           const checkResponse = await axios.get(`http://localhost:5000/${userId}/student`);
 
           if (checkResponse.status === 200) {
-
-            navigate(`/${userId}/studentdashboard`);
-            // navigate(`/signup/student/${userId}`);
+            
+            if (checkResponse.data[0].image != null) {
+              navigate(`/${userId}/studentdashboard`);
+            }
+            else {
+              navigate(`/signup/student/${userId}`);
+            }
+            //
           } else {
 
             navigate('/login');

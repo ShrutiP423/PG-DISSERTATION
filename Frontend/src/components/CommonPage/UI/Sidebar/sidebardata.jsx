@@ -27,15 +27,15 @@ export const guidebardata = [
 ];
 
 export const studentbardata = [
-  { path: 'submit-for', text: "Add Work", icon: <IoMdAddCircle style={{ width: '25', height: '25' }} /> },
-  { path: "", text: "Dashboard", icon: <MdDashboard  style={{ width: '25', height: '25' }} /> },
-  { path: "requestguidepage", text: "Request Guides", icon: <FaIcons.FaChalkboardTeacher style={{ width: '25', height: '25' }} /> },
-  { path: "requestform", text: "Dissertation Form", icon: <SiGoogleforms style={{ width: '25', height: '25' }} /> },
-  { path: "studentguide", text: "My Dissertation", icon: <FaLaptopFile style={{ width: '25', height: '25' }} /> },
-  { path: 'chats', text: "Chat", icon: <IoIosChatbubbles style={{ width: '25', height: '25' }} /> },
-  { path: "schedule", text: "Schedule", icon: <IoMdCalendar style={{ width: '25', height: '25' }} /> },
+  { path: 'submit-for', text: "Add Work", icon: <IoMdAddCircle style={{width:'17', height:'17'}} /> },
+  { path: "", text: "Dashboard", icon: <MdDashboard   /> },
+  { path: "requestguidepage", text: "Request Guides", icon: <FaIcons.FaChalkboardTeacher  /> },
+  { path: "requestform", text: "Dissertation Form", icon: <SiGoogleforms  /> },
+  { path: "studentguide", text: "My Dissertation", icon: <FaLaptopFile  /> },
+  { path: 'chats', text: "Chat", icon: <IoIosChatbubbles  /> },
+  { path: "schedule", text: "Schedule", icon: <IoMdCalendar  /> },
   // { path: "/editprofilepage", text: "Edit Student Profile", icon: <FaIcons.FaUserEdit /> },
-  { path: "meetings", text: "Meetings", icon: <IoMdVideocam style={{ width: '25', height: '25' }} /> }
+  { path: "meetings", text: "Meetings", icon: <IoMdVideocam  /> }
 ];
 
 

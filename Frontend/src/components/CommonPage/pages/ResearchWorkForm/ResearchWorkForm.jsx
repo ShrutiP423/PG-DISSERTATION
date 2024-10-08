@@ -286,7 +286,7 @@ function ResearchWorkForm() {
       });
 
       if (response.ok) {
-        message.success('Work submitted!')
+        // message.success('Work submitted!')
         navigate(`/${userId}/studentdashboard/submit-for`)
         const today = new Date();
         try {
@@ -307,10 +307,14 @@ function ResearchWorkForm() {
           abstract: ''
         });
       } else {
-        message.error('Failed to add work');
+        message.error({
+          content: 'Failed to add work',
+          duration: 3});
       }
     } catch (error) {
-      message.error('Error adding work:', error);
+      message.error({
+        content: 'Error adding work',
+        duration: 3});
     }
   };
 

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Form, Input, Button, Upload, message, Row, Col, Select, Checkbox } from 'antd';
+import { Form, Input, Button, Upload, message, Row, Col, Select, Checkbox, Radio } from 'antd';
 import { UserOutlined, UploadOutlined } from '@ant-design/icons';
 import { useAuth } from '../../../AuthContext';
 import Lottie from 'lottie-react';
@@ -36,7 +36,7 @@ const GuideSignUp = () => {
     };
     reader.readAsDataURL(file);
   }
-  
+
   const handleChange = (e) => {
     const file = e.target.files[0]
     if (file) {
@@ -156,11 +156,11 @@ const GuideSignUp = () => {
                     name="gender"
                     rules={[{ required: true, message: 'Please select your gender!' }]}
                   >
-                    <Select placeholder="Select gender" >
-                      <Option value="male">Male</Option>
-                      <Option value="female">Female</Option>
-                      <Option value="other">Other</Option>
-                    </Select>
+                    <Radio.Group>
+                      <Radio value="male">Male</Radio>
+                      <Radio value="female">Female</Radio>
+                      <Radio value="other">Other</Radio>
+                    </Radio.Group>
                   </Form.Item>
                 </Col>
                 <Col xs={24} sm={12}>
@@ -172,7 +172,7 @@ const GuideSignUp = () => {
                       { pattern: /^[0-9]*$/, message: 'Please enter a valid phone number!' },
                     ]}
                   >
-                    <Input /> 
+                    <Input />
                   </Form.Item>
                 </Col>
                 <Col xs={24} sm={12}>

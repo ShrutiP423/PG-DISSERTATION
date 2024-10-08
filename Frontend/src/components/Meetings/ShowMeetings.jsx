@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import {Link } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../../AuthContext';
 import axios from 'axios';
-import { IoMdCopy } from 'react-icons/io';
+import { IoMdCopy, IoMdShare } from 'react-icons/io';
 import { message } from 'antd';
 
 export default function ShowMeetings() {
@@ -26,14 +26,16 @@ export default function ShowMeetings() {
         fetchData();
     }, [userId]);
 
-    const copyToClipboard = async (link) => {
+    const copyToClipboard = async (link, id, pwd) => {
         try {
-            await navigator.clipboard.writeText(link);
-            message.success('Link copied to clipboard!');
+            const textToCopy = `Link: ${link}<br>Meeting Number: ${id}<br>Password: ${pwd}`;
+            await navigator.clipboard.writeText(textToCopy);
+            message.success('Link, ID, and Password copied to clipboard!');
         } catch (err) {
             message.error('Failed to copy');
         }
     };
+
 
     const formatDate = (dateString) => {
         const date = new Date(dateString);
@@ -61,7 +63,12 @@ export default function ShowMeetings() {
                 ) : (
                     <>
                         <div className="common-pg-submissions">
-                            <div className='common-pg-submissions-header'><h6>Meetings</h6><button className='meeting-btn'><Link to={`schedule-meeting`}>Add</Link></button>
+                            <div className='common-pg-submissions-header'>
+                                <h6>Meetings</h6>
+                                <div>
+                                    <button className='meeting-btn'><Link to={`schedule-meeting`}>Add</Link></button>
+                                    <button className='meeting-btn' id='join-meeting'><a href='http://localhost:3000' target='_blank'>Join</a></button>
+                                </div>
                             </div>
                             <hr />
                             {meeting ? (
@@ -76,15 +83,16 @@ export default function ShowMeetings() {
                                             <th>Agenda</th>
                                             <th>invite link</th>
                                             <th>Start URL</th>
+                                            <th>Share</th>
                                             {/* <th>Outcome</th> */}
                                         </tr>
                                     </thead>
                                     {/* cdn.html?name=V2luMTAjY2hyb21lLzEyOC4wLjAuMA%3D%3D&mn=89850380799&email=&pwd=S5DN9s&role=0&lang=en-US&signature=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzZGtLZXkiOiI3NGdMVlR0NVF4bXFLdjdpSUZvYUlBIiwiaWF0IjoxNzI1MjIxMzM0LCJleHAiOjE3MjUyMjg1MzQsIm1uIjo4OTg1MDM4MDc5OSwicm9sZSI6MH0.vgSej_uES_PKU6HTp2Dq2_tKLOSfIeNuQS4bBC7wjPk&china=0&sdkKey=74gLVTt5QxmqKv7iIFoaIA */}
                                     <tbody>
                                         {meeting.map((meet) => (
-                                            <tr key={meet.id}> {/* Assuming each meeting has a unique id */}
+                                            <tr key={meet.meetId}> {/* Assuming each meeting has a unique id */}
                                                 <td>{meet.topic}</td>
-                                                <td>{meet.id}</td>
+                                                <td>{meet.meetId}</td>
                                                 <td>{meet.password}</td>
                                                 <td>{formatDate(meet.start_time)}</td>
                                                 <td>{meet.duration}</td>
@@ -95,17 +103,17 @@ export default function ShowMeetings() {
                                                             {meet.join_url.slice(0, 20)}
                                                         </a>
                                                     </div>
-                                                    <div>
-                                                        <IoMdCopy className='meet-copy-link' onClick={() => copyToClipboard(meet.join_url)} />
-                                                    </div>
+
                                                 </td>
                                                 <td>
                                                     <div>
                                                         <a href={meet.start_url} target='_blank'>{meet.start_url.slice(0, 20)}</a>
                                                     </div>
-                                                    <div>
-                                                        <IoMdCopy className='meet-copy-link' onClick={() => copyToClipboard(meet.start_url)} />
-                                                    </div>
+
+                                                </td>
+                                                <td>
+                                                    <IoMdShare className='meet-copy-link' onClick={() => copyToClipboard(meet.join_url, meet.meetId, meet.password)} />
+
                                                 </td>
                                                 {/* <td>
                                             <form>
