@@ -64,12 +64,11 @@
     width: 80%;
     height: max-content;
   }
-  
+ 
   .sd-addressing {
     background-color: white;
     color: black;
     font-size: 15px;
-    border-radius: 10px;
     margin: 20px;
     padding: 10px;
     display: flex;

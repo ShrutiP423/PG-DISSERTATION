@@ -1,227 +1,3 @@
-// import React, { useState, useEffect } from 'react';
-// import {
-//   ref,
-//   uploadBytes,
-//   getDownloadURL,
-//   listAll,
-//   list,
-// } from "firebase/storage";
-// import { storage } from "../../../../firebase";
-// import { v4 } from "uuid";
-// import './researchWorkForm.css';
-// // import 'bootstrap/dist/css/bootstrap.min.css';
-// import {Link, useParams } from 'react-router-dom';
-// import axios from 'axios';
-
-
-// function ResearchWorkForm() {
-
-//   const [imageUrls, setImageUrls] = useState([]);
-//   const imagesListRef = ref(storage, "images/");
-
-//   const { studentid, taskid } = useParams();
-//   const [showErrorAlert, setShowErrorAlert] = useState(false);
-//   const [showSuccessAlert, setShowSuccessAlert] = useState(false);
-//   const [File, setFile] = useState(null);
-//   const [formData, setFormData] = useState({
-//     taskName: '',
-//     abstract: '',
-//     references: '',
-//     files: '',
-//   });
-//   const [notification,setNotification]=useState(null);
-
-//   const uploadFile = () => {
-//     if (File == null) return;
-//     const imageRef = ref(storage, `images/${File.name + v4()}`);
-//     uploadBytes(imageRef, File).then((snapshot) => {
-//       getDownloadURL(snapshot.ref).then((url) => {
-//         setImageUrls((prev) => [...prev, url]);
-//         console.log(imageUrls);
-//       });
-//     });
-//   };
-
-//   const handleChange = (e) => {
-//     const { name, value } = e.target;
-//     setFormData({
-//       ...formData,
-//       [name]: value
-//     });
-//   };
-
-//   const handleFileChange = (e) => {
-//    setFile(e.target.files[0]);
-
-//    uploadFile();
-//   };
-
-//   const handleSubmit = async (e) => {
-
-
-//     e.preventDefault();
-//     const currentDate = new Date();
-//     const currentDateTimeString = currentDate.toISOString();
-//     const formData = {
-//         taskName: e.target.taskName.value,
-//         summary: e.target.abstract.value,
-//         references: e.target.references.value,
-//         fileSubmitted: imageUrls,
-//         dateofsubmission: currentDateTimeString
-//     };
-
-//     console.log('Form Data:', formData);
-
-//     try {
-
-//       // const formDatas = new FormData();
-//       // formDatas.append('file', File);
-
-
-//       // const fileResponse = await axios.post('http://localhost:8080/api/auth/upload', formDatas);
-//       // if(fileResponse.ok){
-//       //   console.log("success");
-//       // }
-//       // else{
-//       //   console.log("error");
-//       // }
-
-//         const response = await fetch(`http://localhost:8080/${studentid}/submit-for/${taskid}/add-work`, {
-//             method: 'POST',
-//             headers: {
-//                 'Content-Type': 'application/json'
-//             },
-//             body: JSON.stringify(formData)
-//         });
-
-//         if (response.ok) {
-//           const today=new Date();
-//           try {
-//             const notification={
-//               senderId:studentid,
-//               receiverId:'guideId',
-//               createdAt:today,
-//               type:'Task Submitted',
-//               link:`http://localhost:5173/guideId/studentguide/submissions`
-//           }
-//           const res=axios.post('http://localhost:8080/api/auth/notification',notification);
-//         }
-//         catch(e){
-//           console.log(e);
-//         }
-//         console.log(notification);
-//         // window.location.href = `/${studentid}/submit-for`;
-//           setFormData({
-//             taskName: '',
-//             abstract: '',
-//             references: '',
-//             file: ''
-//           });
-//           console.log('Work added successfully!');
-//           setShowSuccessAlert(true);
-//           setShowErrorAlert(false);
-//         } else {
-//             console.error('Failed to add work');
-//             setShowSuccessAlert(false);
-//             setShowErrorAlert(true);
-//         }
-//     } catch (error) {
-//         console.error('Error adding work:', error);
-//         setShowSuccessAlert(false);
-//         setShowErrorAlert(true);
-//     }
-// };
-
-
-//   return (
-//     <div className="common-pg-contents">
-//       <nav aria-label="breadcrumb">
-//         <ol className="breadcrumb">
-//           <li className="breadcrumb-item"><Link to={`/${studentid}/studentguide`}>Dissertation</Link></li>
-//           <li className="breadcrumb-item"><Link to={`/${studentid}/studentguide/submit-for`}>Task Submission</Link></li>
-//           <li className="breadcrumb-item active" aria-current="page">ResearchWorkSubmission</li>
-//         </ol>
-//       </nav>
-//       <div className="common-pg-forms">
-//       <form encType='multipart/form-data' onSubmit={handleSubmit} className='common-pg-add-work-form'>
-
-//           <h4 style={{ alignSelf: 'center', color: 'purple' }}>Research Work Submission</h4>
-//           {showSuccessAlert && (
-//             <div className="alert alert-success" role="alert">
-//               Submission Added and notification sent successfully!
-//             </div>
-//           )}
-//           {showErrorAlert && (
-//             <div className="alert alert-danger" role="alert">
-//               Add Unsuccessful!
-//             </div>
-//           )}
-//           <div className="row">
-//             <label>
-//               Task Name/Title<sup className='common-pg-necessary-sup'>*</sup>
-//               <input
-//                 type="text"
-//                 name="taskName"
-//                 className='common-pg-submit-form-input'
-//                 value={formData.taskName}
-//                 onChange={handleChange}
-//                 required
-//               />
-//             </label></div>
-//           <div className="row">
-//             <label>
-//               Abstract<sup className='common-pg-necessary-sup'>*</sup>
-//               <textarea
-//                 name="abstract"
-//                 className='common-pg-submit-form-input'
-//                 value={formData.abstract}
-//                 onChange={handleChange}
-//                 required
-//               />
-//             </label></div>
-//           <div className="row">
-//             <label>
-//               References<sup className='common-pg-necessary-sup'>*</sup>
-//               <textarea
-//                 name="references"
-//                 value={formData.references}
-//                 className='common-pg-submit-form-input'
-//                 onChange={handleChange}
-//                 required
-//               />
-//             </label></div>
-//           <div className="row"> <label>
-//             Attach Research Paper<sup className='common-pg-necessary-sup'>*</sup>
-//             <input
-//               type="file"
-//               name="files"
-//               className='common-pg-submit-form-input'
-//               onChange={handleFileChange}
-//               required
-//             />
-//           </label></div>
-//           {/* <div className="row">
-//             <label>
-//               File Name<sup className='common-pg-necessary-sup'>*</sup>
-//               <input
-//               type='text'
-//                 name="file"
-//                 className='common-pg-submit-form-input'
-//                 value={formData.filename}
-//                 onChange={handleChange}
-//                 required
-//               />
-//             </label></div> */}
-//           <button type="submit" className='submit'>Submit</button>
-//         </form>
-//       </div>
-//     </div>
-//   );
-// }
-
-// export default ResearchWorkForm;
-
-
 import React, { useState } from 'react';
 import { Link, useParams, useNavigate } from 'react-router-dom';
 import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
@@ -233,15 +9,17 @@ import { message } from 'antd';
 
 function ResearchWorkForm() {
   const { userId, taskId } = useParams();
-  const [showErrorAlert, setShowErrorAlert] = useState(false);
-  const [showSuccessAlert, setShowSuccessAlert] = useState(false);
   const [fileUrl, setFileUrl] = useState('');
-  const [filename, setFilename] = useState('')
-  const navigate = useNavigate();
+  const [filename, setFilename] = useState('');
   const [formData, setFormData] = useState({
     title: '',
     abstract: ''
   });
+  const [file, setFile] = useState(null);
+  const [plagiarismResult, setPlagiarismResult] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [plagiarismChecked, setPlagiarismChecked] = useState(false);
+  const navigate = useNavigate();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -253,21 +31,63 @@ function ResearchWorkForm() {
 
   const handleFileChange = async (e) => {
     const file = e.target.files[0];
+    setFile(file);
     setFileUrl('');
     if (file) {
       const imageRef = ref(storage, `files/${file.name + '_' + v4()}`);
       await uploadBytes(imageRef, file);
       const downloadURL = await getDownloadURL(imageRef);
       setFileUrl(downloadURL);
-      const filename = file.name
-      setFilename(filename)
-      console.log(filename)
-      console.log('fileURL', fileUrl);
+      const filename = file.name;
+      setFilename(filename);
+      setPlagiarismChecked(false);
+      setPlagiarismResult(null);
+    }
+  };
+
+  const checkPlagiarism = async () => {
+    if (!file) {
+      message.error('Please upload a file before checking for plagiarism.');
+      return;
+    }
+
+    setLoading(true);
+    setPlagiarismResult(null);
+
+    const formData = new FormData();
+    formData.append('file', file);
+
+    try {
+      const response = await axios.post('http://localhost:5000/checkPlagiarism', formData, {
+        headers: {
+          'Content-Type': 'multipart/form-data',
+        },
+      });
+
+      setPlagiarismResult(response.data.plagiarismResults);
+      setPlagiarismChecked(true);
+    } catch (error) {
+      console.error('Error checking plagiarism', error);
+      message.error('An error occurred while checking plagiarism.');
+    } finally {
+      setLoading(false);
     }
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (!plagiarismChecked) {
+      message.error('Please check for plagiarism before submitting.');
+      return;
+    }
+
+    const highestPercentage = Math.max(...plagiarismResult.map(result => result.percentage));
+
+    if (highestPercentage > 50) {
+      message.error('Plagiarism found! Submission blocked.');
+      return;
+    }
 
     const formDataToSend = {
       title: formData.title,
@@ -286,22 +106,8 @@ function ResearchWorkForm() {
       });
 
       if (response.ok) {
-        message.success('Work submitted!')
-        navigate(`/${userId}/studentdashboard/submit-for`)
-        const today = new Date();
-        try {
-          // const notification = {
-          //   senderId: studentid,
-          //   receiverId: 'guideId',
-          //   createdAt: today,
-          //   type: 'Task Submitted',
-          //   link: `http://localhost:5173/guideId/studentguide/submissions`
-          // }
-          // await axios.post('http://localhost:8080/api/auth/notification', notification);
-        } catch (e) {
-          console.log(e);
-        }
-
+        message.success('Work submitted!');
+        navigate(`/${userId}/studentdashboard/submit-for`);
         setFormData({
           title: '',
           abstract: ''
@@ -314,13 +120,25 @@ function ResearchWorkForm() {
     }
   };
 
+  // Calculate the highest percentage if plagiarism results are available
+  const highestPercentage = plagiarismResult
+    ? Math.max(...plagiarismResult.map(result => result.percentage))
+    : 0;
+
+  // Custom click handler to show message when the button is disabled
+  const handleDisabledSubmitClick = () => {
+    if (highestPercentage > 50) {
+      message.error('Plagiarism found! You cannot submit this work.');
+    }
+  };
+
   return (
     <div className="common-pg-contents">
       <nav aria-label="breadcrumb">
         <ol className="breadcrumb">
           <li className="breadcrumb-item"><Link to={`/${userId}/studentguide`}>Dissertation</Link></li>
           <li className="breadcrumb-item"><Link to={`/${userId}/studentdashboard/submit-for`}>Task Submission</Link></li>
-          <li className="breadcrumb-item active" aria-current="page">ResearchWorkSubmission</li>
+          <li className="breadcrumb-item active" aria-current="page">Research Work Submission</li>
         </ol>
       </nav>
       <div className="common-pg-forms">
@@ -328,7 +146,8 @@ function ResearchWorkForm() {
           <h4>Research Work Submission</h4>
           <div className="row">
             <label>
-              Task Name/Title<sup className='common-pg-necessary-sup'>*</sup></label>
+              Task Name/Title<sup className={`common-pg-necessary-sup ${formData.title ? '' : 'red'}`}>*</sup>
+            </label>
             <input
               type="text"
               name="title"
@@ -337,11 +156,11 @@ function ResearchWorkForm() {
               onChange={handleChange}
               required
             />
-
           </div>
           <div className="row">
             <label>
-              Abstract<sup className='common-pg-necessary-sup'>*</sup> </label>
+              Abstract<sup className={`common-pg-necessary-sup ${formData.abstract ? '' : 'red'}`}>*</sup>
+            </label>
             <textarea
               name="abstract"
               className='common-pg-submit-form-input'
@@ -349,11 +168,11 @@ function ResearchWorkForm() {
               onChange={handleChange}
               required
             />
-
           </div>
           <div className="row">
             <label>
-              Attach Research Paper<sup className='common-pg-necessary-sup'>*</sup> </label>
+              Attach Research Paper<sup className='common-pg-necessary-sup'>*</sup>
+            </label>
             <input
               type="file"
               name="files"
@@ -361,9 +180,36 @@ function ResearchWorkForm() {
               onChange={handleFileChange}
               required
             />
-
           </div>
-          <button type="submit" className='common-pg-submit'>Submit</button>
+          
+          {/* Plagiarism Checker Button */}
+          <button type="button" onClick={checkPlagiarism} className='common-pg-submit'>
+            {loading ? 'Checking Plagiarism...' : 'Check Plagiarism'}
+          </button>
+
+          {/* Display Plagiarism Results */}
+          {plagiarismChecked && plagiarismResult && (
+            <div className="plagiarism-results">
+              <h5>Highest Plagiarism Found: {highestPercentage}%</h5>
+            </div>
+          )}
+
+          {/* Conditionally render submit button */}
+          <div onClick={highestPercentage > 50 ? handleDisabledSubmitClick : null}>
+            <button 
+              type="submit" 
+              className='common-pg-submit'
+              disabled={highestPercentage > 50}
+              style={{background:'black', cursor: (highestPercentage > 50) ? 'not-allowed' : 'pointer'}}
+            >
+              Submit
+            </button>
+          </div>
+
+          {/* Show message if submit button is disabled */}
+          {!plagiarismChecked && (
+            <p className="submit-warning">Please check for plagiarism before submitting.</p>
+          )}
         </form>
       </div>
     </div>
