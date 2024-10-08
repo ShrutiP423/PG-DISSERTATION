@@ -79,7 +79,7 @@ const Navbar = () => {
         // Adding a brief delay before hiding the dropdown
         setTimeout(() => {
             setAccountDropdownVisible(false);
-        }, 1000); // Adjust the delay time as needed
+        }, 5000); // Adjust the delay time as needed
     };
 
 

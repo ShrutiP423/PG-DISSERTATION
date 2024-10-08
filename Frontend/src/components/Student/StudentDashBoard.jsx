@@ -10,27 +10,36 @@ import { SiGoogleforms } from "react-icons/si";
 import axios from "axios";
 import { Link } from 'react-router-dom';
 import { useParams } from "react-router-dom";
+import { Cloudinary } from '@cloudinary/url-gen';
+import { auto } from '@cloudinary/url-gen/actions/resize';
+import { autoGravity } from '@cloudinary/url-gen/qualifiers/gravity';
+import { AdvancedImage } from '@cloudinary/react';
 
 
 import Sidebar from "../CommonPage/UI/Sidebar/Sidebar";
 import { studentbardata } from "../CommonPage/UI/Sidebar/sidebardata";
+import { useAuth } from "../../AuthContext";
 
 const StudentDashboard = () => {
   const [showCalendar, setShowCalendar] = useState(true);
   const [notify, setNotify] = useState([]);
   const [events, setEvents] = useState([]);
-  const [details, setDetails] = useState();
+  const [studentDetails, setstudentDetails] = useState();
+  const [dissertation,setDissertation]=useState();
+  const [image, setImage] = useState();
   const [greeting, setGreeting] = useState();
   const [notification, setNotification] = useState();
-  const [t1, setT1] = useState(0); // Initialize with default value 0
-  const [t2, setT2] = useState(0); // Initialize with default value 0
-  const [t3, setT3] = useState(0); // Initialize with default value 0
-  const [t4, setT4] = useState(0); // Initialize with default value 0
+  const [t1, setT1] = useState(0); 
+  const [t2, setT2] = useState(0); 
+  const [t3, setT3] = useState(0); 
+  const [t4, setT4] = useState(0); 
+  const [college, setCollege] = useState({})
+  const [department, setDepartment] = useState({})
 
 
   const { studentId } = useParams();
   console.log(studentId);
-
+  const {userId}=useAuth()
   const hideCalendar = () => {
     setShowCalendar(false);
   };
@@ -39,10 +48,10 @@ const StudentDashboard = () => {
     setShowCalendar(true);
   };
   let count = 0;
-  useEffect(() => {
+ /** useEffect(() => {
     const fetchNotification = async () => {
       try {
-        const res = await axios.get('http://localhost:8080/xyz/studentguide/schedule/events');
+        const res = await axios.get('http://localhost:5000/xyz/studentguide/schedule/events');
         setEvents(res.data);
         console.log(events.length)
         events.forEach(async date => {
@@ -61,7 +70,7 @@ const StudentDashboard = () => {
               link: `Event added`
             }
 
-            try {
+    /**        try {
               const getNotification = async () => {
                 const res = await axios.get('http://localhost:8080/api/auth/notification/receiverId/abc@gmail.com');
                 setNotify(res.data);
@@ -73,7 +82,7 @@ const StudentDashboard = () => {
               getNotification();
             } catch (error) {
               console.log(error)
-            }
+            } */
 
 
             /**notify.forEach(async data=>{
@@ -82,7 +91,7 @@ const StudentDashboard = () => {
                 console.log((await response).data);       
                   console.log('notify!!');
                }
-            }); */
+            }); 
 
           }
           console.log(count);
@@ -94,16 +103,66 @@ const StudentDashboard = () => {
     };
     fetchNotification();
 
-  }, [])
+  }, []) */
 
   useEffect(() => {
-    console.log("Loading Student Dashboard Details.......");
-    console.log("UseEffect mein se values are sabse pehle :", t1, t2, t3, t4);
-    fetchDetails();
-    console.log("UseEffect mein se values are baadmein :", t1, t2, t3, t4);
-  }, [studentId]);
-
-  const fetchDetails = async () => {
+    const fetchStudentDetails = async () => {
+      try {
+        const response = await axios.get(`http://localhost:5000/${userId}/student`);
+        setstudentDetails(response.data[0]);
+        setImage(response.data[0].image);
+        
+        const  collegeId=response.data[0].collegeId;
+        const departmentId=response.data[0].departmentId
+    
+        const collegeResponse = await axios.get(`http://localhost:5000/show/colleges/${collegeId}`);
+        setCollege(collegeResponse.data[0]);
+    
+        const departmentResponse = await axios.get(`http://localhost:5000/${collegeId}/departments/${departmentId}`);
+        setDepartment(departmentResponse.data[0]);
+        // Fetching dissertation details
+        const dissertationResponse = await axios.get(`http://localhost:5000/${userId}/dissertation`);
+        const dissertationData = dissertationResponse.data[0];
+        setDissertation(dissertationData);
+        
+        // Step 1: Guide assigned
+        if (dissertationData?.guideId) {
+          setT1(1);
+        }
+        
+        // Step 2: Submission done
+        const submissionResponse = await axios.get(`http://localhost:5000/${userId}/submissions`);
+        console.log(submissionResponse)
+        if (submissionResponse.data && submissionResponse.data.length > 0) {
+          setT2(1);
+        }
+  
+        // Step 3: Halfway through dissertation time
+        const startDate = new Date(dissertationData.startDate);
+        const endDate = new Date(dissertationData.endDate); // Assuming you have an end date
+        const currentDate = new Date();
+        
+        const totalDuration = endDate - startDate;
+        const elapsedDuration = currentDate - startDate;
+  
+        if (elapsedDuration >= totalDuration / 2) {
+          setT3(1);
+        }
+  
+        // Step 4: Dissertation completed
+        if (dissertationData.status === "Complete") {
+          setT4(1);
+        }
+  
+      } catch (error) {
+        console.error(error);
+      }
+    };
+  
+    fetchStudentDetails();
+  }, [userId]);
+  
+ /* const fetchstudentDetails = async () => {
     try {
       console.log("Hello before api");
       const response = await axios.get(
@@ -140,7 +199,7 @@ const StudentDashboard = () => {
         const dissresp = await axios.get(`http://localhost:8080/api/auth/dissertations/getmydissertation/${studentId}`)
         console.log(dissresp.data);
 
-        setDetails({
+        setstudentDetails({
           ...response.data,
           stdname: name,
           dname: dissresp.data.dissertationName,
@@ -336,13 +395,20 @@ const StudentDashboard = () => {
 
       } else if (response.status === 404) {
         console.log(response.data);
-        setDetails(null); // or set empty object based on your requirements
+        setstudentDetails(null); // or set empty object based on your requirements
       }
     } catch (error) {
-      console.log("Error while fetching details in student dashboard:", error);
+      console.log("Error while fetching studentDetails in student dashboard:", error);
     }
   };
+*/
+const cld = new Cloudinary({ cloud: { cloudName: 'dc9vb6msz' } });
 
+const img = cld
+  .image(`${image}`)
+  .format('auto')
+  .quality('auto')
+  .resize(auto().gravity(autoGravity()).width(500).height(500));
 
 
   return (
@@ -355,8 +421,9 @@ const StudentDashboard = () => {
           style={{ width: showCalendar ? "60%" : "100%" }}
         >
           <section className="sd-addressing">
-            <img src={details ? details.image : "Student"} alt="userimg" className="sd-userimage"></img>
-            <h2>Hello {details ? details.stdname : "Student"}, {greeting}</h2>
+          <div className="common-pg-profile-img">
+          <AdvancedImage cldImg={img} id='navbar-profile' /></div>
+            <h2>Hello {studentDetails ? studentDetails.name : "Student"}, {greeting}</h2>
           </section>
 
           <div className="sd-status">
@@ -387,17 +454,18 @@ const StudentDashboard = () => {
          
 
           <section className="sd-currently-working sd-notification">
-            <div className="sd-notititle">{details?.dname || "About"}</div>
+            <div className="sd-notititle">{dissertation?.topic || "About"}</div>
             <br />
-            <div className="sd-notibody">Name :  &nbsp;<span>{details?.dguide || "Student Name"}</span></div>
+            <div className="sd-notibody">Name :  &nbsp;<span>{studentDetails?.name || "Student Name"}</span></div>
             <br />
-            <div className="sd-notibody">PRN : &nbsp;<span>{details?.dstart || "prn"}</span></div>
+            <div className="sd-notibody">PRN : &nbsp;<span>{studentDetails?.prn || "prn"}</span></div>
             <br />
-            <div className="sd-notibody">Department :  &nbsp;<span>{details?.dstatus || "depart"}</span></div>
+            <div className="sd-notibody">Department :  &nbsp;<span>{department.departmentName || "depart"}</span></div>
             <br />
-            <div className="sd-notibody">College :  &nbsp;<span>{details?.dstatus || "clg"}</span></div>
+            <div className="sd-notibody">College :  &nbsp;<span>{college.collegeName || "clg"}</span></div>
             <br />
-            <div className="sd-notibody">Passing Year :  &nbsp;<span>{details?.dstatus || "yr"}</span></div>
+            <div className="sd-notibody">Status :  &nbsp;<span>{dissertation?.status || "status of dissertation"}</span></div>
+            
             <br />
 
           </section>

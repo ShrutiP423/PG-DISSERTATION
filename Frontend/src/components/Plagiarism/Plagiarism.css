@@ -1,6 +1,3 @@
-/* App.css */
-
-  
   .Plagiarism {
     background-color: var(--background-color);
     border-radius: 8px;
@@ -57,7 +54,7 @@
     color: var(--text-color-white);
   }
 
- .result .highlight {
-    color: red; /* Use the --secondary-color-1 variable */
+ .highlight {
+    color: red;
   }
   

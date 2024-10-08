@@ -139,7 +139,7 @@
 import React, { useState, useEffect } from 'react';
 import './Guidecard.css';
 import { useAuth } from '../AuthContext';
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import axios from 'axios'
 import { Cloudinary } from '@cloudinary/url-gen';
 import { auto } from '@cloudinary/url-gen/actions/resize';
@@ -159,15 +159,16 @@ const GuideCard = () => {
   const [isModalOpen, setModalOpen] = useState(false);
   const [selectedGuide, setSelectedGuide] = useState(null);
   const [hasAcceptedGuide, setHasAcceptedGuide] = useState(false); // New state
+  const navigate = useNavigate();
 
   const openModal = (guide) => {
-      setSelectedGuide(guide);
-      setModalOpen(true);
+    setSelectedGuide(guide);
+    setModalOpen(true);
   };
 
   const closeModal = () => {
-      setModalOpen(false);
-      setSelectedGuide(null);
+    setModalOpen(false);
+    setSelectedGuide(null);
   };
 
   // Sample data for demonstration
@@ -210,7 +211,27 @@ const GuideCard = () => {
 
     fetchGuides();
   }, [userId]);
+  const handleRequest = async (e, gid) => {
+    e.preventDefault();
 
+    if (!userId) {
+        navigate('/login'); // Show a message if the user is not logged in
+        
+    }
+
+    try {
+        // Sending the request to the backend if the user is logged in
+        await axios.post(`http://localhost:5000/${userId}/addRequest/${gid}`);
+        // Update request status to 'requested' for this guide
+        setRequestStatus((prevStatus) => ({
+            ...prevStatus,
+            [gid]: 'requested',
+        }));
+        console.log("Request Sent");
+    } catch (error) {
+        console.error("Error while sending request:", error);
+    }
+};
 
   return (
     <div className="top-guides">
@@ -229,26 +250,25 @@ const GuideCard = () => {
             </div>
             <div className="req-guides-details">
               <h6> {guide.name}</h6>
-              <p><span className="req-guides-detail">Designation: </span> <span>{guide.designation}</span></p>
-              <p><span className="req-guides-detail">College:</span> <span>{guide.college}</span></p>
-              <p><span className="req-guides-detail">Department: </span><span>{guide.department}</span></p>
-              <p><span className="req-guides-detail">Speciality: </span><span>{guide.speciality}</span></p>
-              <p><span className="req-guides-detail">Guided: </span><span>{guide.studentGuided}</span></p>
+              <p><span className="req-guides-detail">Designation: </span> <span>{guide.qualification}</span></p>
+              <p><span className="req-guides-detail">Experience: </span><span>{guide.experience}</span></p>
+              <p><span className="req-guides-detail">Speciality: </span><span>{guide.specialization}</span></p>
+              <p><span className="req-guides-detail">Guided: </span><span>{guide.guided}</span></p>
 
             </div>
             <div className="guide-req-btns">
-            <button onClick={() => openModal(guide)} className="req-guides-connect">Profile</button>
-            {guide.availability > 0 ? (
-              <div>
-                <button className="req-guides-connect">Connect</button>
-              </div>
-            ) : (
-              <div style={{ textAlign: 'center' }}>
-                <button className="req-guides-disconnect">Connect</button>
-                <span style={{ color: 'red', fontSize: 'small', margin: '0' }}>Not available</span>
-              </div>
-            )}
-</div>
+              <button onClick={() => openModal(guide)} className="req-guides-connect">Profile</button>
+              {guide.availability > 0 ? (
+                <div>
+                  <button className="req-guides-connect" onClick={(e) => handleRequest(e, guide.userId)}>Connect</button>
+                </div>
+              ) : (
+                <div style={{ textAlign: 'center' }}>
+                  <button className="req-guides-disconnect">Connect</button>
+                  <span style={{ color: 'red', fontSize: 'small', margin: '0' }}>Not available</span>
+                </div>
+              )}
+            </div>
           </div>
         ))}
 
@@ -257,13 +277,13 @@ const GuideCard = () => {
         <Link to="/requestguidepage" className='faqs-more-faqs'>View More</Link>
       </div>
       {isModalOpen && selectedGuide && (
-                <GuideProfile
-                    isOpen={isModalOpen}
-                    closeModal={closeModal}
-                    userId={selectedGuide.userId}
-                    name={selectedGuide.name}
-                />
-            )}
+        <GuideProfile
+          isOpen={isModalOpen}
+          closeModal={closeModal}
+          userId={selectedGuide.userId}
+          name={selectedGuide.name}
+        />
+      )}
     </div>
   );
 };
