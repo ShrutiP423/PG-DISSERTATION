@@ -51,8 +51,10 @@ const Login = () => {
         try {
 
           const checkResponse = await axios.get(`http://localhost:5000/${userId}/guide`);
+          console.log(checkResponse.data)
+          const number = checkResponse.data[0].number
           if (checkResponse.status === 200) {
-            if (checkResponse.data[0].image != null) {
+            if (number != null) {
               navigate(`/${userId}/mentorprofile`);
             }
             else {
@@ -70,10 +72,11 @@ const Login = () => {
         try {
 
           const checkResponse = await axios.get(`http://localhost:5000/${userId}/student`);
-
+          console.log(checkResponse.data[0])
+const number = checkResponse.data[0].number
           if (checkResponse.status === 200) {
             
-            if (checkResponse.data[0].image != null) {
+            if (number != null) {
               navigate(`/${userId}/studentdashboard`);
             }
             else {

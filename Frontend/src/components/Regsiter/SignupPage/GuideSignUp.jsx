@@ -61,7 +61,7 @@ const GuideSignUp = () => {
       const response = await axios.post('http://localhost:5000/signup/guide', requestData);
       if (response.status == 200) {
         console.log('Guide Register succesfully!');
-        navigate(`/login`)
+        navigate(`/${userId}/mentorprofile`);
       }
     } catch (err) {
       console.error('Error: ', err);
@@ -150,26 +150,14 @@ const GuideSignUp = () => {
                 </Col>
 
 
-                <Col xs={24} sm={12}>
-                  <Form.Item
-                    label="Gender :"
-                    name="gender"
-                    rules={[{ required: true, message: 'Please select your gender!' }]}
-                  >
-                    <Radio.Group>
-                      <Radio value="male">Male</Radio>
-                      <Radio value="female">Female</Radio>
-                      <Radio value="other">Other</Radio>
-                    </Radio.Group>
-                  </Form.Item>
-                </Col>
+                
                 <Col xs={24} sm={12}>
                   <Form.Item
                     label="Phone Number :"
                     name="number"
                     rules={[
                       { required: true, message: 'Please input your phone number!' },
-                      { pattern: /^[0-9]*$/, message: 'Please enter a valid phone number!' },
+                      { pattern: /^\d{10}$/, message: 'Please enter a valid phone number!' },
                     ]}
                   >
                     <Input />
@@ -241,6 +229,19 @@ const GuideSignUp = () => {
                     ]}
                   >
                     <Input />
+                  </Form.Item>
+                </Col>
+                <Col xs={24} sm={12}>
+                  <Form.Item
+                    label="Gender :"
+                    name="gender"
+                    rules={[{ required: true, message: 'Please select your gender!' }]}
+                  >
+                    <Radio.Group>
+                      <Radio value="male">Male</Radio>
+                      <Radio value="female">Female</Radio>
+                      <Radio value="other">Other</Radio>
+                    </Radio.Group>
                   </Form.Item>
                 </Col>
 

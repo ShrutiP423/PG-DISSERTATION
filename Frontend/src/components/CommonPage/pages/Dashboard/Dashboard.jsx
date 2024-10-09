@@ -154,38 +154,6 @@ const Profile = () => {
                   </span></p>
               </div>
 
-              <div className="common-pg-todays-task">
-                <h6>Todays Schedule</h6>
-                {tasks.events?.length > 0 || tasks.notes?.length > 0 ? (
-                  <ul className='common-pg-today-task-ul'>
-                    {/* Render events if they exist */}
-                    {tasks.events && tasks.events.map((event) => (
-                      <li key={event.eventId}>
-                        <FaCaretRight />
-                        <span>
-                          {event.event}, {event.description} &nbsp;&nbsp;
-                          {new Date(event.from).toISOString().slice(11, 16)} to {new Date(event.to).toISOString().slice(11, 16)}
-                        </span>
-                      </li>
-                    ))}
-
-                    {/* Render notes if they exist */}
-                    {tasks.notes && tasks.notes.map((note) => (
-                      <li key={note.noteId}>
-                        <FaCaretRight />
-                        <span>{note.note}</span>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p>No tasks available for today.</p>
-                )}
-
-                {tasks.events?.length > 0 || tasks.notes?.length > 0 && (
-                  <Link to={`schedule`}><button className="common-pg-view-all">View all <FaChevronRight /></button></Link>
-                )}
-              </div>
-
             </div>
             <div className='common-pg-additional-div '>
               <div className="common-pg-progress-block" id='common-pg-progress-block-3'><CircularProgressBar percentage={progress.overallProgressPercentage} />Overall</div>
