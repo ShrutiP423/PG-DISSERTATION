@@ -231,8 +231,8 @@ exports.scheduleMeetingsForUsers = async (req, res) => {
 // console.log(meetingData)
     // Save meeting details to the database
     pool.query(
-      'INSERT INTO meet (userId, meetId) VALUES (?,?)',
-      [userId, meetingData.id],
+      'INSERT INTO meet (userId, meetId, password,topic, agenda, start_time, duration, start_url, join_url) VALUES (?,?,?,?,?,?,?,?,?)',
+      [userId, meetingData.id, meetingData.password, meetingData.topic, meetingData.agenda, meetingData.start_time, meetingData.duration, meetingData.start_url, meetingData.join_url],
       (err, results) => {
         if (err) {
           console.error(`Error saving meeting details for user ${userId}:`, err.message);
@@ -255,38 +255,38 @@ exports.getUserMeetings = async (req, res) => {
     const accessToken = await ensureValidAccessToken();
 
     // Query the database to get meeting IDs for the given userId
-    pool.query("SELECT meetId FROM meet WHERE userId = ?", [userId], async (err, rows) => {
+    pool.query("SELECT * FROM meet WHERE userId = ?", [userId], async (err, meetings) => {
       if (err) {
         console.error('Error fetching meeting IDs from database:', err);
         return res.status(500).send('Internal Server Error');
       }
-      if (!rows || rows.length === 0) {
-        return res.status(404).send('No meetings found for the given user');
-      }
+      // if (!rows || rows.length === 0) {
+      //   return res.status(404).send('No meetings found for the given user');
+      // }
 
       // Extract meeting IDs from the database query results
-      const meetingIds = rows.map(row => row.meetId);
+      // const meetingIds = rows.map(row => row.meetId);
       // console.log(meetingIds)
       // Query the database to get the access token
 
 
       // Construct a list of promises for fetching meeting details
-      const meetingPromises = meetingIds.map(meetingId => {
-        const meetingUrl = `https://api.zoom.us/v2/meetings/${meetingId}`;
-        const meetingHeaders = {
-          Authorization: `Bearer ${accessToken}`,
-          'Content-Type': 'application/json'
-        };
+      // const meetingPromises = meetingIds.map(meetingId => {
+      //   const meetingUrl = `https://api.zoom.us/v2/meetings/${meetingId}`;
+      //   const meetingHeaders = {
+      //     Authorization: `Bearer ${accessToken}`,
+      //     'Content-Type': 'application/json'
+      //   };
 
-        return axios.get(meetingUrl, { headers: meetingHeaders });
-      });
+      //   return axios.get(meetingUrl, { headers: meetingHeaders });
+      // });
 
       try {
-        // Wait for all the meeting detail requests to complete
-        const meetingResponses = await Promise.all(meetingPromises);
+        // // Wait for all the meeting detail requests to complete
+        // const meetingResponses = await Promise.all(meetingPromises);
 
-        // Extract meeting data from responses
-        const meetings = meetingResponses.map(response => response.data);
+        // // Extract meeting data from responses
+        // const meetings = meetingResponses.map(response => response.data);
 
         // Send back the meeting details
         res.json(meetings);

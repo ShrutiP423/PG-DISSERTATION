@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Form, Input, Button, Upload, message, Row, Col, Select, Checkbox } from 'antd';
+import { Form, Input, Button, Upload, message, Row, Col, Select, Checkbox, Radio } from 'antd';
 import { UserOutlined, UploadOutlined } from '@ant-design/icons';
 import { useAuth } from '../../../AuthContext';
 import Lottie from 'lottie-react';
@@ -36,7 +36,7 @@ const GuideSignUp = () => {
     };
     reader.readAsDataURL(file);
   }
-  
+
   const handleChange = (e) => {
     const file = e.target.files[0]
     if (file) {
@@ -61,7 +61,7 @@ const GuideSignUp = () => {
       const response = await axios.post('http://localhost:5000/signup/guide', requestData);
       if (response.status == 200) {
         console.log('Guide Register succesfully!');
-        navigate(`/login`)
+        navigate(`/${userId}/mentorprofile`);
       }
     } catch (err) {
       console.error('Error: ', err);
@@ -150,29 +150,17 @@ const GuideSignUp = () => {
                 </Col>
 
 
-                <Col xs={24} sm={12}>
-                  <Form.Item
-                    label="Gender :"
-                    name="gender"
-                    rules={[{ required: true, message: 'Please select your gender!' }]}
-                  >
-                    <Select placeholder="Select gender" >
-                      <Option value="male">Male</Option>
-                      <Option value="female">Female</Option>
-                      <Option value="other">Other</Option>
-                    </Select>
-                  </Form.Item>
-                </Col>
+                
                 <Col xs={24} sm={12}>
                   <Form.Item
                     label="Phone Number :"
                     name="number"
                     rules={[
                       { required: true, message: 'Please input your phone number!' },
-                      { pattern: /^[0-9]*$/, message: 'Please enter a valid phone number!' },
+                      { pattern: /^\d{10}$/, message: 'Please enter a valid phone number!' },
                     ]}
                   >
-                    <Input /> 
+                    <Input />
                   </Form.Item>
                 </Col>
                 <Col xs={24} sm={12}>
@@ -241,6 +229,19 @@ const GuideSignUp = () => {
                     ]}
                   >
                     <Input />
+                  </Form.Item>
+                </Col>
+                <Col xs={24} sm={12}>
+                  <Form.Item
+                    label="Gender :"
+                    name="gender"
+                    rules={[{ required: true, message: 'Please select your gender!' }]}
+                  >
+                    <Radio.Group>
+                      <Radio value="male">Male</Radio>
+                      <Radio value="female">Female</Radio>
+                      <Radio value="other">Other</Radio>
+                    </Radio.Group>
                   </Form.Item>
                 </Col>
 

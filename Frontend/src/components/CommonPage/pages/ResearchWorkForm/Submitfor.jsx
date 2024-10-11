@@ -5,22 +5,10 @@ import { useAuth } from '../../../../AuthContext';
 import axios from 'axios';
 import { message } from 'antd';
 
-const getPriorityColor = (priority) => {
-    switch (priority) {
-        case 'High':
-            return 'red';
-        case 'Medium':
-            return 'orange';
-        case 'Low':
-            return 'yellow';
-        default:
-            return 'grey';
-    }
-};
-
 const SubmitFor = () => {
     const [tasks, setTasks] = useState([]);
     const [submissions, setSubmissions] = useState({});
+    const [allowed, setAllowed] = useState(false); // Change to boolean
     const [loading, setLoading] = useState(true);
     const { userId } = useAuth();
 
@@ -55,9 +43,16 @@ const SubmitFor = () => {
                     return acc;
                 }, {});
                 setSubmissions(submissionData);
+
+                // Fetch allowed status for final submission
+                const finalSubResponse = await axios.get(`http://localhost:5000/${userId}/final-submission`);
+                setAllowed(finalSubResponse.data.allowed === '1'); // Check if allowed is '1' or not
                 setLoading(false);
+                console.log('allow:', allowed)
             } catch (error) {
-                message.error('Error fetching tasks', error);
+                message.error({
+                    content: 'Error fetching tasks',
+                    duration: 3});
                 setLoading(false);
             }
         };
@@ -107,23 +102,37 @@ const SubmitFor = () => {
                                             minute: 'numeric'
                                         })}</td>
                                         <td>
-                                            {Array.isArray(submissions[task.taskId]) && submissions[task.taskId].length > 0 ? (
-                                                submissions[task.taskId].map((sub, index) => (
-                                                    sub.status == 'Pending' ? (
-                                                        <span key={index}>Last submission not checked</span>
-                                                    ) : (
-                                                        task.status !== 'Approved' ? (
-                                                            <span key={index}><Link to={`${task.taskId}/add-work`}><FaPlus /></Link></span>
+                                            {
+                                                Array.isArray(submissions[task.taskId]) && submissions[task.taskId].length > 0 ? (
+                                                    submissions[task.taskId].map((sub, index) => (
+                                                        sub.status === 'Pending' ? (
+                                                            <span key={index}>Last submission not checked</span>
                                                         ) : (
-                                                            <span key={index}>Approved</span>
+                                                            task.status !== 'Approved' ? (
+                                                                <span key={index}>
+                                                                    {task.taskName === 'Final Submission' && allowed ? (
+                                                                        <Link to={`${task.taskId}/add-work`}><FaPlus /></Link>
+                                                                    ) : (
+                                                                        <Link to={`${task.taskId}/add-work`}><FaPlus /></Link> // Always show plus for other tasks
+                                                                    )}
+                                                                </span>
+                                                            ) : (
+                                                                <span key={index}>Approved</span>
+                                                            )
                                                         )
+                                                    ))
+                                                ) : (
+                                                    task.taskName === 'Final Submission' ? (
+                                                        allowed ? (
+                                                            <Link to={`${task.taskId}/add-work`}><FaPlus /></Link>
+                                                        ) : (
+                                                            <div>Not allowed yet</div>
+                                                        )) : (
+                                                        <Link to={`${task.taskId}/add-work`}><FaPlus /></Link> // Always show plus for other tasks
                                                     )
-                                                ))
-                                            ) : (
-                                                <Link to={`${task.taskId}/add-work`}><FaPlus /></Link>
-                                            )}
+                                                )
+                                            }
                                         </td>
-
                                         <td>{task.submissionId ? 'Submitted' : 'Pending'}</td>
                                     </tr>
                                 );

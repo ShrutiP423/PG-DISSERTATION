@@ -22,35 +22,36 @@ export const AuthProvider = ({ children }) => {
     setToken(token)
     localStorage.setItem('userId', userData.userId);
     localStorage.setItem('userRole', userData.role);
-    localStorage.setItem('jwt', token); 
+    localStorage.setItem('jwt', token);
     console.log('User logged in with id:', userData.userId);
   };
 
   const verifyToken = async () => {
     const token = localStorage.getItem('jwt');
     if (!token) {
-        setLoading(false);
-        return; // No token found
+      setLoading(false);
+      return; // No token found
     }
 
     try {
-        const response = await axios.get('/protected-route', { // Replace with your protected route
-            headers: { Authorization: `Bearer ${token}` },
-        });
-        // If response is successful, set authenticated state
-        if(response.status === 200){
+      const response = await axios.get('/protected-route', { // Replace with your protected route
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      // If response is successful, set authenticated state
+      if (response.status === 200) {
 
-          console.log('authen')
-        setAuthenticated(true);}
-        // setUsername(response.data.username); // Adjust based on your backend response
-        // setUserRole(response.data.role); // Adjust based on your backend response
+        console.log('authen')
+        setAuthenticated(true);
+      }
+      // setUsername(response.data.username); // Adjust based on your backend response
+      // setUserRole(response.data.role); // Adjust based on your backend response
     } catch (error) {
-        console.error('Token verification failed:', error);
-        setAuthenticated(false); // Set authenticated to false on failure
+      console.error('Token verification failed:', error);
+      setAuthenticated(false); // Set authenticated to false on failure
     } finally {
-        setLoading(false); // Set loading to false after verification
+      setLoading(false); // Set loading to false after verification
     }
-};
+  };
 
 
   useEffect(() => {

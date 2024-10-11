@@ -70,17 +70,18 @@ const App = () => {
         <Route exact path="/templates/add" element={<AddTemplate />} ></Route>
         <Route path="/admin/addedTemplates" element={<AddedTemplates/>}/>
 
-        {authenticated && userRole === 'Guide' ? (
+        
           <Route path="/signup/guide/:userId" element={<GuideSignUp />} />
-        ) : (
-          <Route path="/signup/guide/:userId" element={<Navigate to="/login" />} />
-        )}
+       
+         {/* //: (
+        //   <Route path="/signup/guide/:userId" element={<Navigate to="/login" />} />
+        // )} */}
 
-        {authenticated && userRole === 'Student' ? (
+        {/* {userRole === 'Student' ? ( */}
           <Route path="/signup/student/:userId" element={<StudentSignUp />} />
-        ) : (
+        {/* ) : (
           <Route path="/signup/student/:userId" element={<Navigate to="/login" />} />
-        )}
+        )} */}
 
         {authenticated && userRole === 'Guide' ? (
           <Route exact path={`/:userId/mentorprofile/*`} element={<MainGuideDashboard />} />

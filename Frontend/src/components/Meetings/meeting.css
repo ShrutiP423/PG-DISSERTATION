@@ -21,13 +21,21 @@
 }
 
 .meeting-btn {
-    width: 5%;
+    width: fit-content;
     font-size: small;
 }
 
 .common-pg-submissions-header {
     display: flex;
     justify-content: space-around;
+}
+
+.common-pg-submissions-header div{
+    width: 50%;
+    display: flex;
+    gap: 5%;
+    align-items: center;
+    justify-content: flex-end;
 }
 
 .meet-copy-link {
@@ -45,4 +53,8 @@
     align-self: center;
     width: 80%;
     margin-bottom: 2rem;
+}
+
+#join-meeting{
+    background: var(--secondary-color-3);
 }

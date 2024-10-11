@@ -3,6 +3,7 @@ const cors = require("cors");
 const bodyParser = require("body-parser");
 const cookieParser = require('cookie-parser')
 
+
 const app = express();
 /*const server = http.createServer(app);
 const io = socketIo(server, {
@@ -21,17 +22,17 @@ app.use(cookieParser())
 const useRoutes = require('./Routes/routes.js')
 app.use("/", useRoutes);
 
-/*io.on("connection", (socket) => {
-    console.log("New client connected");
+// io.on("connection", (socket) => {
+//     console.log("New client connected");
   
-    // Emit a test notification
-    socket.emit("notification", { message: "Hello! You've got a new notification!" });
+//     // Emit a test notification
+//     socket.emit("notification", { message: "Hello! You've got a new notification!" });
   
-    socket.on("disconnect", () => {
-      console.log("Client disconnected");
-    });
-  });
-*/
+//     socket.on("disconnect", () => {
+//       console.log("Client disconnected");
+//     });
+//   });
+
 const port = process.env.PORT || 5000;
 
 app.listen(port, (req, res) => {

@@ -57,6 +57,7 @@
 .message-received {
     display: flex;
     margin: 5px 0;
+    text-align: left;
 }
 
 .message-sent {

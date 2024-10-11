@@ -93,6 +93,7 @@ router.get('/submissions/:submissionId', submissionController.getSubmissionById)
 router.get('/:taskId/taskSubmissions', submissionController.getSubmissionByTask);
 router.put('/:submissionId/feedback', submissionController.addFeedback);
 router.put('/:submissionId/credits', submissionController.addCredits);
+router.get('/:userId/final-submission', submissionController.finalSubmission)
 
 /* Get Guide */
 router.get('/show/guides', dissertationController.getGuides);
@@ -121,7 +122,7 @@ router.post('/sendMsg/:senderId/:receiverId', msgController.sendMessage)
 router.get('/getMsg/:receiverId/:senderId', msgController.getMessageBySenderId)
 router.put('/:receiverId/:senderId/seen', msgController.changeSeen)
 router.get('/:receiverId/msg-count', msgController.getUnseenMessageCount)
-// router.get('/:receiverId/msg', msgController.getUnseenMessage)
+ router.get('/:receiverId/latest-msg', msgController.getUnseenMessage)
 
 /* Add Dissertation */
 router.post('/:userId/addDissertation', dissertationController.addDissertation);

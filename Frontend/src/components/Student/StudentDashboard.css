@@ -7,6 +7,7 @@
   .sd-main-bg {
     background-color: rgba(22, 22, 22, 0.92);
     display: flex;
+    flex-direction: column;
     padding: 0px;
   }
   
@@ -61,9 +62,19 @@
   .sd-main-content {
     background-color: var(--border-color);
     color: black;
-    width: 80%;
-    height: max-content;
+    width: 100%;
+    display: flex;
+    gap: 3%;
   }
+
+  .sd-task-status{
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 50%;
+    padding: 1rem;
+  }
+  
  
   .sd-addressing {
     background-color: rgba(22, 22, 22, 0.92);;
@@ -91,7 +102,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    width: auto;
+    width: 100%;
     height: 30%;
   }
   
@@ -105,7 +116,6 @@
     position: relative;
     z-index: 10;
     max-width: 100%;
-    margin-left: 150px;
   }
   
   .sd-step-wizard-item {
@@ -210,6 +220,10 @@
     text-align: left;
     margin: 10px;
     border-radius: 10px;
+    width: 50%;
+    background: rgba(86, 83, 83, 0.786);
+    --gradient: linear-gradient(to bottom, #8fbbd8, #6899ee, #3a11f2);
+    --color: #1CA7EC;
   }
   
   .sd-notification {

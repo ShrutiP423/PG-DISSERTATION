@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Form, Input, Button, Upload, message, Row, Col, Select, Checkbox } from 'antd';
+import { Form, Input, Button, Upload, message, Row, Col, Select, Checkbox, Radio } from 'antd';
 import { UserOutlined, UploadOutlined } from '@ant-design/icons';
 import { useAuth } from '../../../AuthContext';
 import Lottie from 'lottie-react';
@@ -25,31 +25,31 @@ const StudentSignUp = () => {
 
     useEffect(() => {
         const fetchData = async () => {
-          try {
-            const collegeResponse = await axios.get(`http://localhost:5000/show/colleges`);
-            setCollege(collegeResponse.data)
-          } catch (error) {
-            message.error('Failed to fetch colleges');
-            console.error('Error fetching data:', error);
-          }
+            try {
+                const collegeResponse = await axios.get(`http://localhost:5000/show/colleges`);
+                setCollege(collegeResponse.data)
+            } catch (error) {
+                message.error('Failed to fetch colleges');
+                console.error('Error fetching data:', error);
+            }
         };
-    
+
         fetchData();
-      }, [userId])
-    
-    
-      const handleCollegeChange = async (value) => {
+    }, [userId])
+
+
+    const handleCollegeChange = async (value) => {
         setLoading(true);
         try {
-          const departmentResponse = await axios.get(`http://localhost:5000/${value}/show/departments`);
-          setDepartments(departmentResponse.data);
+            const departmentResponse = await axios.get(`http://localhost:5000/${value}/show/departments`);
+            setDepartments(departmentResponse.data);
         } catch (error) {
-          message.error('Failed to fetch departments');
-          console.error(error);
+            message.error('Failed to fetch departments');
+            console.error(error);
         } finally {
-          setLoading(false);
+            setLoading(false);
         }
-      };
+    };
 
     function previewFiles(file) {
         const reader = new FileReader();
@@ -86,7 +86,7 @@ const StudentSignUp = () => {
             const response = await axios.post('http://localhost:5000/signup/student', requestData);
             if (response.status == 200) {
                 console.log('Student Register succesfully!');
-                navigate(`/login`);
+                navigate(`/${userId}/studentdashboard`);
             }
         } catch (err) {
             console.error('Error: ', err);
@@ -138,20 +138,7 @@ const StudentSignUp = () => {
                                         />
                                     </Form.Item>
                                 </Col>
-                                <Col xs={24} sm={12}>
-                                    <Form.Item
-                                        label="Gender :"
-                                        name="gender"
-                                        rules={[{ required: true, message: 'Please select your gender!' }]}
-
-                                    >
-                                        <Select placeholder="Select gender" id='student_sign_select' >
-                                            <Option value="male" >Male</Option>
-                                            <Option value="female">Female</Option>
-                                            <Option value="other">Other</Option>
-                                        </Select>
-                                    </Form.Item>
-                                </Col>
+                               
                                 <Col xs={24} sm={12} >
                                     <Form.Item
                                         label="PRN :"
@@ -167,9 +154,18 @@ const StudentSignUp = () => {
                                     <Form.Item
                                         label="Degree :"
                                         name="degree"
-                                        rules={[{ required: true, message: 'Please input your degree' }]}
+                                        rules={[
+                                            { required: true, message: 'Please input your degree name!' },
+                                        ]}
                                     >
-                                        <Input />
+                                        <Select placeholder="Select your degree">
+                                           
+                                        <Option value='BE'>
+                                                BE
+                                            </Option>
+                                            <Option value='ME'>ME</Option>
+                                            <Option value='MSC'>MSC</Option>
+                                        </Select>
                                     </Form.Item>
                                 </Col>
                                 <Col xs={24} sm={12}>
@@ -210,7 +206,7 @@ const StudentSignUp = () => {
                                         name="number"
                                         rules={[
                                             { required: true, message: 'Please input your phone number!' },
-                                            { pattern: /^[0-9]+$/, message: 'Please enter a valid phone number!' },
+                                            { pattern: /^\d{10}$/, message: 'Please enter a valid phone number!' },
                                         ]}
                                     >
                                         <Input />
@@ -225,6 +221,19 @@ const StudentSignUp = () => {
                                         ]}
                                     >
                                         <Input />
+                                    </Form.Item>
+                                </Col>
+                                <Col xs={24} sm={12}>
+                                    <Form.Item
+                                        label="Gender :"
+                                        name="gender"
+                                        rules={[{ required: true, message: 'Please select your gender!' }]}
+                                    >
+                                        <Radio.Group>
+                                            <Radio value="male">Male</Radio>
+                                            <Radio value="female">Female</Radio>
+                                            <Radio value="other">Other</Radio>
+                                        </Radio.Group>
                                     </Form.Item>
                                 </Col>
 
