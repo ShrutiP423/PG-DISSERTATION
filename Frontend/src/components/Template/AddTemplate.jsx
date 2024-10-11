@@ -4,11 +4,13 @@ import { useParams } from 'react-router-dom';
 import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import { storage } from "../../firebase";
 import { v4 } from "uuid";
+import { useAuth } from '../../AuthContext';
 
 function AddTemplate() {
-    const { adminId } = useParams();
+    const { userId } = useAuth();
     const [fileUrl, setFileUrl] = useState('');
     const [formData, setFormData] = useState({
+        adminId:'',
         title: '',
         author:'',
         domain: '',
@@ -19,7 +21,8 @@ function AddTemplate() {
         const { name, value } = e.target;
         setFormData({
             ...formData,
-            [name]: value
+            [name]: value,
+            adminId:userId
         });
     };
 
@@ -38,7 +41,7 @@ function AddTemplate() {
     const handleSubmit = async (e) => {
         e.preventDefault();
         const formDataToSend = {
-            adminId: adminId,
+            adminId: userId,
             domain: formData.domain,
             author: formData.author,
             title: formData.title,
@@ -47,7 +50,7 @@ function AddTemplate() {
         };
 
         try {
-            const response = await fetch(`http://localhost:5000/${adminId}/templates/add`, {
+            const response = await fetch(`http://localhost:5000/${userId}/templates/add`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -59,6 +62,7 @@ function AddTemplate() {
                 message.success('Work submitted!')
 
                 setFormData({
+                    adminId:'',
                     title: '',
                     domain: '',
                     filetype: '',
