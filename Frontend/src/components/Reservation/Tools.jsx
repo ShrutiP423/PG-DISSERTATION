@@ -27,6 +27,7 @@ function Tools() {
                             <h3>{tool.toolName}</h3>
                             <p>{tool.description}</p>
                             <p>Location: {tool.location}</p>
+                  
                         </div>
                         <div>
                             <Link to={`/${tool.toolid}/reserve`}><button className="reserve-button">Reserve</button></Link>
