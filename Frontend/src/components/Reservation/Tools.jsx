@@ -25,7 +25,9 @@ function Tools() {
                     <div key={index} className="tool-item">
                         <div>
                             <h3>{tool.toolName}</h3>
+                            <hr />
                             <p>{tool.description}</p>
+                            <p>Quantity: {tool.quantity}</p>
                             <p>Location: {tool.location}</p>
                         </div>
                         <div>
