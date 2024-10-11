@@ -43,10 +43,10 @@ import { ToastContainer, toast } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
 import TemplateForm from "./components/Template/TemplateForm";
 import DepartmentForm from "./components/Forms/DepartmentForm";
-
-
-
 import PastDissertation from "./components/PastWork/PastDissertation";
+import AdminDashboard from "./components/admin/AdminDashboard";
+import ToolsTable from "./components/admin/ToolsTable";
+import AddedTemplates from "./components/admin/AddedTemplates";
 
 const App = () => {
   const [user, setUser] = useState();
@@ -60,9 +60,15 @@ const App = () => {
     <Router>
       <Navbar />
       <ToastContainer />
+    
       <Routes>
-
         <Route path="/" element={<Home />} />
+        <Route path="/admin" element={<AdminDashboard/>}/>
+        <Route path="/admin/allTools" element={<ToolsTable/>}/>
+        <Route exact path="/addTools" element={<AddTools />} />
+        <Route exact path="/templates" element={<Template />} ></Route>
+        <Route exact path="/templates/add" element={<AddTemplate />} ></Route>
+        <Route path="/admin/addedTemplates" element={<AddedTemplates/>}/>
 
 
         <Route path="/signup/guide/:userId" element={<GuideSignUp />} />
@@ -107,7 +113,7 @@ const App = () => {
             <Route exact path="/edit" element={<EditGuide />} />
             {/* <Route exact path="/experts" element={<Experts />} ></Route> */}
             <Route path="/refBooks" element={<ReferenceBookPage />} />
-            <Route exact path="/templates" element={<Template />} ></Route>
+            
             <Route exact path="/document/:templateId" element={<Document />} ></Route>
             <Route exact path='/marksheet' element={<Marksheet />} />
             <Route path='/:userId/guideprofile' element={<GuideProfile />}></Route>
@@ -140,8 +146,6 @@ const App = () => {
 
         {authenticated && admin === 'Admin' ? (
           <>
-            <Route exact path="/addTools" element={<AddTools />} />
-            <Route exact path="/:adminId/templates/add" element={<AddTemplate />} ></Route>
           </>
         ) : (
           <>
