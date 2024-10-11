@@ -5,6 +5,10 @@ import './template.css';
 import { message } from 'antd';
 import axios from 'axios';
 import CoverPg from './CoverPg';
+import { Cloudinary } from '@cloudinary/url-gen';
+import { auto } from '@cloudinary/url-gen/actions/resize';
+import { autoGravity } from '@cloudinary/url-gen/qualifiers/gravity';
+import { AdvancedImage } from '@cloudinary/react'
 
 const Template = () => {
   const [searchTerm, setSearchTerm] = useState('');
@@ -62,11 +66,13 @@ const Template = () => {
   //   }
   // ];
 
-  useEffect(()=>{
+  const cld = new Cloudinary({ cloud: { cloudName: 'dc9vb6msz' } });
+
+  useEffect(() => {
     fetchTemplate()
   })
 
-  const fetchTemplate = async(req, res)=>{
+  const fetchTemplate = async (req, res) => {
     try {
       const template = await axios.get('http://localhost:5000/show/templates')
       setResearchDate(template.data)
@@ -113,8 +119,13 @@ const Template = () => {
             {(searchResults.length > 0 ? searchResults : researchData).map((research) => (
               <div className="template-content" key={research.templateId}>
                 <Link to={`/Document/${research.templateId}`}>
-                  <CoverPg pdfUrl = {research.filename}/>
-                  <p>{research.domain}</p>
+                  <AdvancedImage cldImg={cld
+                    .image(`${research.image}`)
+                    .format('auto')
+                    .quality('auto')
+                    .resize(auto().gravity(autoGravity()).width(300).height(300))}
+                   className='template-image' />
+                  <p>{research.title}</p>
                 </Link>
               </div>
             ))}

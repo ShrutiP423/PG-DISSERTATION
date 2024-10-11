@@ -69,6 +69,12 @@ const App = () => {
         <Route exact path="/templates" element={<Template />} ></Route>
         <Route exact path="/templates/add" element={<AddTemplate />} ></Route>
         <Route path="/admin/addedTemplates" element={<AddedTemplates/>}/>
+        <Route path='/:adminId/templates/add' element={<TemplateForm />}> </Route>
+        <Route path='/department_form' element={<DepartmentForm />}></Route>
+        <Route exact path={`/reservedTools/:userId`} element={<ReserveTools />} />
+        <Route exact path="/showTools" element={<Tools />} />
+        <Route exact path={`/:toolId/reserve`} element={<ReservationForm />} />
+        <Route exact path="/document/:templateId" element={<Document />} ></Route>
 
 
         <Route path="/signup/guide/:userId" element={<GuideSignUp />} />
@@ -95,9 +101,7 @@ const App = () => {
           <Route path="/:userId/studentdashboard/*" element={<Navigate to="/login" />} />
         )}
 
-        <Route exact path={`/reservedTools/:userId`} element={<ReserveTools />} />
-        <Route exact path="/showTools" element={<Tools />} />
-        <Route exact path={`/:toolId/reserve`} element={<ReservationForm />} />
+
 
         {authenticated ? (
           <>
@@ -114,7 +118,7 @@ const App = () => {
             {/* <Route exact path="/experts" element={<Experts />} ></Route> */}
             <Route path="/refBooks" element={<ReferenceBookPage />} />
             
-            <Route exact path="/document/:templateId" element={<Document />} ></Route>
+
             <Route exact path='/marksheet' element={<Marksheet />} />
             <Route path='/:userId/guideprofile' element={<GuideProfile />}></Route>
             <Route path='/:userId/pastwork' element={<PastDissertation />}></Route>
@@ -217,9 +221,6 @@ const App = () => {
         {/**<Route exact path="/templates" element={<Template />} ></Route> */}
 
 
-
-        <Route path='/:adminId/templates/add' element={<TemplateForm />}> </Route>
-        <Route path='/department_form' element={<DepartmentForm />}></Route>
       </Routes>
     </Router>
   );
