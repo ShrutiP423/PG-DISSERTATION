@@ -1,94 +1,222 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Link, useParams } from 'react-router-dom';
-import "./ReservationForm.css";
+import { IoIosRemoveCircle } from 'react-icons/io';
+import './ReservationForm.css';
+import { message } from 'antd';
 
 function ReservationForm() {
-    const userId = localStorage.getItem('userId')
-    const {toolId}=useParams()
-    const [formData, setFormData] = useState({
-        reservedQuantity: '',
-        reservationDate: '',
-        returnDate: '',
-    });
+    const userId = localStorage.getItem('userId'); // Fetch userId from local storage
+    const { toolId } = useParams(); // Get toolId from the URL
 
-    const handleChange = (e) => {
-        const { name, value } = e.target;
-        setFormData({
-            ...formData,
-            [name]: value
-        });
+    // Manage multiple time slots
+    const [timeSlots, setTimeSlots] = useState([{ reservationDate: '', returnDate: '' }]);
+    const [conflictingSlots, setConflictingSlots] = useState([]);
+    const [totalPrice, setTotalPrice] = useState(0); // Initialize as a number
+
+    // Initialize reservedQuantity as a number (0)
+    const [reservedQuantity, setReservedQuantity] = useState(0);
+
+    const [tools, setTools] = useState([]);
+
+    useEffect(() => {
+        axios.get(`http://localhost:5000/get/${toolId}`)
+            .then(response => {
+                setTools(response.data);
+            })
+            .catch(error => {
+                console.error('There was an error fetching the tools!', error);
+            });
+    }, [toolId]);
+
+    // Function to handle changes in date-time inputs for each time slot
+    const handleTimeSlotChange = (index, field, value) => {
+        const updatedTimeSlots = [...timeSlots];
+        updatedTimeSlots[index][field] = value;
+        setTimeSlots(updatedTimeSlots);
     };
 
+    // Function to add a new time slot row
+    const addTimeSlot = () => {
+        setTimeSlots([...timeSlots, { reservationDate: '', returnDate: '' }]);
+    };
+
+    // Function to remove a time slot row
+    const removeTimeSlot = (index) => {
+        const updatedTimeSlots = timeSlots.filter((_, i) => i !== index);
+        setTimeSlots(updatedTimeSlots);
+    };
+
+    // Form submission
     const onSubmitForm = async (e) => {
         e.preventDefault();
         try {
+            const formData = {
+                reservedQuantity,
+                timeSlots // Send all time slots
+            };
+
+            // Send the reservation data to the backend API
             const response = await axios.post(`http://localhost:5000/${userId}/tools/reserve/${toolId}`, formData);
             if (response.status === 200) {
                 console.log('Tool reserved successfully');
+                message.success(response.data.message);
+                // Optionally, you can redirect or display a success message
             }
-        } catch (err) {
-            console.error('Error: ', err);
+
+        } catch (error) {
+            if (error.response && error.response.status === 400) {
+                const slots = error.response.data.conflictingSlots;
+                setConflictingSlots(slots);
+                console.log(conflictingSlots);
+                message.error(error.response.data.message); // Show error message
+
+            } else {
+                message.error('An unexpected error occurred'); // General error message
+            }
         }
     };
+
+    const calculateTotalPrice = () => {
+        const pricePerHour = tools.length > 0 ? tools[0].price_per_hour : 0;
+        const pricePerQuantity = tools.length > 0 ? tools[0].price_per_quantity : 0;
+        let totalDurationPrice = 0;
+        let totalQuantityPrice = 0;
+
+        // Calculate total duration price
+        timeSlots.forEach(slot => {
+            const reservationDate = new Date(slot.reservationDate);
+            const returnDate = new Date(slot.returnDate);
+            if (!isNaN(reservationDate.getTime()) && !isNaN(returnDate.getTime())) {
+                const durationInHours = (returnDate - reservationDate) / (1000 * 60 * 60);
+                if (durationInHours > 0) {
+                    totalDurationPrice += durationInHours * pricePerHour;
+                }
+            }
+        });
+
+        // Calculate total quantity price
+        totalQuantityPrice = reservedQuantity * pricePerQuantity;
+
+        // Set total price
+        setTotalPrice(totalDurationPrice + totalQuantityPrice);
+    };
+
+    useEffect(() => {
+        calculateTotalPrice();
+    }, [timeSlots, reservedQuantity, tools]);
 
     return (
         <div className="common-pg-contents">
             <div className="reservation_form">
-                <h2>Tool Reservation</h2>
-                <div className="reservation_form_main">
-                    <form onSubmit={onSubmitForm} className='reservation_form_form container-fluid'>
-                            <div className="col-12">
-                                <label>
-                                    Reserved Quantity<sup className='common-pg-necessary-sup'>*</sup>
-                                </label>
-                                <input
-                                    type="text"
-                                    name="reservedQuantity"
-                                    className='form-control'
-                                    value={formData.reservedQuantity}
-                                    onChange={handleChange}
-                                    required
-                                />
+                <div className='reserve-form-details'>
+                    {tools.map((tool) => (
+                        <div className="reservation_form_main" key={tool.id}>
+                            <div>
+                                <h2>{tool.toolName} Reservation</h2>
+                                <hr />
+                                <p>{tool.description}</p>
+                                <p>Available quantity: {tool.available_quantity}</p>
+                                <p>Location: {tool.location}</p>
+                                <p>Price per hour: {tool.price_per_hour}</p>
+                                <p>Price per quantity: {tool.price_per_quantity}</p>
                             </div>
-                      
-                                <div className="col-12">
-                                    <label>
-                                        Reservation Date<sup className='common-pg-necessary-sup'>*</sup>
-                                    </label>
+                        </div>
+                    ))}
+                    <form onSubmit={onSubmitForm} className='reservation_form_form container-fluid'>
+                        <div className="col-12">
+                            <label>Reserved Quantity:<sup className='common-pg-necessary-sup'>* </sup></label>&nbsp;
+                            <input
+                                type="number"
+                                name="reservedQuantity"
+                                className='reserve-form-control'
+                                id='reserved-qty'
+                                value={reservedQuantity}
+                                onChange={(e) => setReservedQuantity(Number(e.target.value) || 0)} // Convert to number
+                                min={0}
+                                max={tools.length > 0 ? tools[0].available_quantity : 0}
+                                required
+                            />
+                        </div>
+
+                        {timeSlots.map((slot, index) => (
+                            <div key={index} className="time-slot row">
+                                <div className="col-5">
+                                    <label>Reservation Date<sup className='common-pg-necessary-sup'>*</sup></label>
                                     <input
                                         type="datetime-local"
                                         name="reservationDate"
-                                        className='form-control'
-                                        value={formData.reservationDate}
-                                        onChange={handleChange}
+                                        className='reserve-form-control'
+                                        value={slot.reservationDate}
+                                        onChange={(e) => handleTimeSlotChange(index, 'reservationDate', e.target.value)}
                                         required
                                     />
                                 </div>
-                            
-                            <div className="col-12">
-                                <label>
-                                    Return Date<sup className='common-pg-necessary-sup'>*</sup>
-                                </label>
-                                <input
-                                    type="datetime-local"
-                                    name="returnDate"
-                                    className='form-control'
-                                    value={formData.returnDate}
-                                    onChange={handleChange}
-                                    required
-                                />
+                                <div className="col-5">
+                                    <label>Return Date<sup className='common-pg-necessary-sup'>*</sup></label>
+                                    <input
+                                        type="datetime-local"
+                                        name="returnDate"
+                                        className='reserve-form-control'
+                                        value={slot.returnDate}
+                                        onChange={(e) => handleTimeSlotChange(index, 'returnDate', e.target.value)}
+                                        required
+                                    />
+                                </div>
+                                {timeSlots.length > 1 && (
+                                    <div className="col-2">
+                                        <IoIosRemoveCircle
+                                            className='remove-time-slot'
+                                            onClick={() => removeTimeSlot(index)}
+                                        />
+                                    </div>
+                                )}
                             </div>
-                       
+                        ))}
+
+                        <div className="add-time-slot-btn">
+                            <button type="button" onClick={addTimeSlot} className='add-time-slot'>
+                                Add Another Time Slot
+                            </button>
+                        </div>
+                        <hr className='reserve-form-hr'/>
+                        <div className='row'>
+                            <div className='col-12'>Total Price: &#8377; {totalPrice.toFixed(2)}</div> {/* Display total price */}
+                        </div>
+                        <hr className='reserve-form-hr'/>
                         <div className="reservation_form_button">
                             <Link to={`/showtools`}><button type="reset" className='back'>Back</button></Link>
                             <button type="submit" className='submit'>Submit</button>
                         </div>
                     </form>
+
                 </div>
+
+                {conflictingSlots.length ? (
+                    <div className='common-pg-submissions'>
+                        <h3>Conflicting slots</h3>
+                        <hr />
+                        <table className='common-pg-submissions-table tool-reserve-conflict'>
+                            <thead>
+                                <tr>
+                                    <th>Reservation Date</th>
+                                    <th>Return Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {conflictingSlots.map((slot, index) => (
+                                    <tr key={index}>
+                                        <td>{slot.reservationDate}</td>
+                                        <td>{slot.returnDate}</td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                ) : null}
             </div>
         </div>
     );
 }
 
-export default ReservationForm;
+export default ReservationForm

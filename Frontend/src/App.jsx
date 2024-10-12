@@ -30,7 +30,6 @@ import Tools from "./components/Reservation/Tools";
 import ReservationForm from "./components/Reservation/ReservationForm";
 import ReserveTools from "./components/Reservation/ReserveTools";
 import RequestForm from './components/RequestConnection/RequestForm'
-import AddTemplate from "./components/Template/AddTemplate";
 // import Profile from "./components/Layout/Profile";
 import EditGuide from "./components/Guide/EditGuide";
 import UserProfile from "./components/Layout/UserProfile";
@@ -47,6 +46,8 @@ import PastDissertation from "./components/PastWork/PastDissertation";
 import AdminDashboard from "./components/admin/AdminDashboard";
 import ToolsTable from "./components/admin/ToolsTable";
 import AddedTemplates from "./components/admin/AddedTemplates";
+import ToolAvailabilityCalendar from './components/Reservation/ToolAvailabilityCalendar'
+import PaymentForm from './components/Reservation/PaymentForm'
 
 const App = () => {
   const [user, setUser] = useState();
@@ -67,7 +68,6 @@ const App = () => {
         <Route path="/admin/allTools" element={<ToolsTable/>}/>
         <Route exact path="/addTools" element={<AddTools />} />
         <Route exact path="/templates" element={<Template />} ></Route>
-        <Route exact path="/templates/add" element={<AddTemplate />} ></Route>
         <Route path="/admin/addedTemplates" element={<AddedTemplates/>}/>
         <Route path='/:adminId/templates/add' element={<TemplateForm />}> </Route>
         <Route path='/department_form' element={<DepartmentForm />}></Route>
@@ -75,8 +75,8 @@ const App = () => {
         <Route exact path="/showTools" element={<Tools />} />
         <Route exact path={`/:toolId/reserve`} element={<ReservationForm />} />
         <Route exact path="/document/:templateId" element={<Document />} ></Route>
-
-
+        <Route path='/toolCalendar' element={<ToolAvailabilityCalendar />}></Route>
+<Route path='/payment' element={<PaymentForm/>} ></Route>
         <Route path="/signup/guide/:userId" element={<GuideSignUp />} />
 
         {/* //: (

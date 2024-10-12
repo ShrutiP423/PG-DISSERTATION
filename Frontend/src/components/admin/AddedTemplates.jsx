@@ -4,7 +4,6 @@ import Fuse from 'fuse.js';
 import './AddedTemplates.css';
 import { message } from 'antd';
 import axios from 'axios';
-import CoverPg from '../Template/CoverPg';
 import { useAuth } from '../../AuthContext'; // Assuming you're using AuthContext to get userId
 
 const AddedTemplates = () => {
@@ -52,7 +51,7 @@ const AddedTemplates = () => {
             {(searchResults.length > 0 ? searchResults : researchData).map((research) => (
               <div className="AddedTemplates-content" key={research.AddedTemplatesId}>
                 <Link to={`/Document/${research.AddedTemplatesId}`}>
-                  <CoverPg pdfUrl={research.filename} />
+                  {/* <CoverPg pdfUrl={research.filename} /> */}
                   <p>{research.domain}</p>
                 </Link>
               </div>

@@ -18,6 +18,7 @@ const templateController=require('../Controller/templateController.js')
 const toolsController=require('../Controller/toolsController.js')
 const taskController=require('../Controller/taskController.js')
 const requestController=require('../Controller/requestController.js')
+const paymentContoller = require('../Controller/paymentController.js')
 const {requireAuth} = require('../middleware/authMiddleware.js')
 
 const upload = multer({ dest: 'uploads/' });
@@ -139,6 +140,8 @@ router.put('/dissertation/:studentId/publish', dissertationController.updatePubl
 /** Reserve Tools */
 router.post('/tools/addTools', toolsController.addTools);
 router.get('/show/tools', toolsController.getTools);
+router.get('/get/:toolId', toolsController.getToolById);
+router.get('/show/:toolId/reservations', toolsController.checkReservations);
 router.post('/:userId/tools/reserve/:toolId', toolsController.reserveTool);
 router.get('/:userId/reservation/:toolId', toolsController.getReserveToolsByToolId);
 router.get('/:userId/reservations', toolsController.getReservation);
@@ -157,6 +160,8 @@ router.post('/:userId/api/savePreferences', booksController.savePrefer)
 
 /* Marksheet*/
 router.get('/:studentId/get/marks', marksheetController.getMarksheet)
+
+router.post('/create-payment-intent', paymentContoller.pay)
 
 
 router.get('/auth/zoom', zoomController.getAuthUrl);

@@ -4,7 +4,6 @@ import Fuse from 'fuse.js';
 import './template.css';
 import { message } from 'antd';
 import axios from 'axios';
-import CoverPg from './CoverPg';
 import { Cloudinary } from '@cloudinary/url-gen';
 import { auto } from '@cloudinary/url-gen/actions/resize';
 import { autoGravity } from '@cloudinary/url-gen/qualifiers/gravity';

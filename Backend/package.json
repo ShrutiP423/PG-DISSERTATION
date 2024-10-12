@@ -44,6 +44,7 @@
     "socket.io": "^4.8.0",
     "socketio": "^1.0.0",
     "string-similarity": "^4.0.4",
+    "stripe": "^17.2.0",
     "textract": "^2.5.0",
     "uniqid": "^5.4.0"
   }
