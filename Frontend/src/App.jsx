@@ -47,7 +47,9 @@ import AdminDashboard from "./components/admin/AdminDashboard";
 import ToolsTable from "./components/admin/ToolsTable";
 import AddedTemplates from "./components/admin/AddedTemplates";
 import ToolAvailabilityCalendar from './components/Reservation/ToolAvailabilityCalendar'
-import PaymentForm from './components/Reservation/PaymentForm'
+import SuccessfulPayment from "./components/Reservation/SuccessfulPayment";
+import UnsuccessfulPayment from "./components/Reservation/UnsuccessfulPayment";
+import PaymentHistory from "./components/Reservation/PaymentHistory";
 
 const App = () => {
   const [user, setUser] = useState();
@@ -61,14 +63,14 @@ const App = () => {
     <Router>
       <Navbar />
       <ToastContainer />
-    
+
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/admin" element={<AdminDashboard/>}/>
-        <Route path="/admin/allTools" element={<ToolsTable/>}/>
+        <Route path="/admin" element={<AdminDashboard />} />
+        <Route path="/admin/allTools" element={<ToolsTable />} />
         <Route exact path="/addTools" element={<AddTools />} />
         <Route exact path="/templates" element={<Template />} ></Route>
-        <Route path="/admin/addedTemplates" element={<AddedTemplates/>}/>
+        <Route path="/admin/addedTemplates" element={<AddedTemplates />} />
         <Route path='/:adminId/templates/add' element={<TemplateForm />}> </Route>
         <Route path='/department_form' element={<DepartmentForm />}></Route>
         <Route exact path={`/reservedTools/:userId`} element={<ReserveTools />} />
@@ -76,8 +78,10 @@ const App = () => {
         <Route exact path={`/:toolId/reserve`} element={<ReservationForm />} />
         <Route exact path="/document/:templateId" element={<Document />} ></Route>
         <Route path='/toolCalendar' element={<ToolAvailabilityCalendar />}></Route>
-<Route path='/payment' element={<PaymentForm/>} ></Route>
+        <Route path='/payment/success' element={<SuccessfulPayment />}></Route>
+        <Route path='/payment/unsuccess' element={<UnsuccessfulPayment />}></Route>
         <Route path="/signup/guide/:userId" element={<GuideSignUp />} />
+        <Route path='/payment-history/:pi' element={<PaymentHistory/>}></Route>
 
         {/* //: (
         //   <Route path="/signup/guide/:userId" element={<Navigate to="/login" />} />
@@ -117,7 +121,7 @@ const App = () => {
             <Route exact path="/edit" element={<EditGuide />} />
             {/* <Route exact path="/experts" element={<Experts />} ></Route> */}
             <Route path="/refBooks" element={<ReferenceBookPage />} />
-            
+
 
             <Route exact path='/marksheet' element={<Marksheet />} />
             <Route path='/:userId/guideprofile' element={<GuideProfile />}></Route>

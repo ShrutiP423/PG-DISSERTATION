@@ -4,6 +4,7 @@ import { Link, useParams } from 'react-router-dom';
 import { IoIosRemoveCircle } from 'react-icons/io';
 import './ReservationForm.css';
 import { message } from 'antd';
+import { loadStripe } from '@stripe/stripe-js';
 
 function ReservationForm() {
     const userId = localStorage.getItem('userId'); // Fetch userId from local storage
@@ -51,18 +52,35 @@ function ReservationForm() {
     const onSubmitForm = async (e) => {
         e.preventDefault();
         try {
+            const stripe = await loadStripe('pk_test_51Q9BKVGj1T0lkc2SgCG8V9CFlcK5BeyUKDrjNX3r4CV1EQL6sORQLIxWggKtbyl76HQAwygAhXQK9smPaelZxmXk00bQL1dhI9')
+           console.log('stripe:',stripe)
             const formData = {
                 reservedQuantity,
-                timeSlots // Send all time slots
+                timeSlots, // Send all time slots
+                totalPrice: parseFloat(totalPrice).toFixed(2),
+                toolName: tools.length > 0 ? tools[0].toolName : ''
             };
 
-            // Send the reservation data to the backend API
-            const response = await axios.post(`http://localhost:5000/${userId}/tools/reserve/${toolId}`, formData);
-            if (response.status === 200) {
-                console.log('Tool reserved successfully');
-                message.success(response.data.message);
-                // Optionally, you can redirect or display a success message
+            const response1 = await axios.post(`http://localhost:5000/${userId}/${toolId}/create-checkout-session`, formData);
+        
+            // No need to parse the response with .json() in Axios, just access response.data
+            const session = response1.data;
+    
+            const result = await stripe.redirectToCheckout({
+                sessionId: session.id
+            });
+    
+            if (result.error) {
+                console.error(result.error);
             }
+
+            // // Send the reservation data to the backend API
+            // const response = await axios.post(`http://localhost:5000/${userId}/tools/reserve/${toolId}`, formData);
+            // if (response.status === 200) {
+            //     console.log('Tool reserved successfully');
+            //     message.success(response.data.message);
+            //     // Optionally, you can redirect or display a success message
+            // }
 
         } catch (error) {
             if (error.response && error.response.status === 400) {
@@ -72,6 +90,7 @@ function ReservationForm() {
                 message.error(error.response.data.message); // Show error message
 
             } else {
+                console.log(error)
                 message.error('An unexpected error occurred'); // General error message
             }
         }
@@ -186,7 +205,7 @@ function ReservationForm() {
                         <hr className='reserve-form-hr'/>
                         <div className="reservation_form_button">
                             <Link to={`/showtools`}><button type="reset" className='back'>Back</button></Link>
-                            <button type="submit" className='submit'>Submit</button>
+                            <button type="submit" className='submit' >Pay</button>
                         </div>
                     </form>
 

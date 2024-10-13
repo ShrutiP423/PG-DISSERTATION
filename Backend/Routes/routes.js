@@ -142,9 +142,10 @@ router.post('/tools/addTools', toolsController.addTools);
 router.get('/show/tools', toolsController.getTools);
 router.get('/get/:toolId', toolsController.getToolById);
 router.get('/show/:toolId/reservations', toolsController.checkReservations);
-router.post('/:userId/tools/reserve/:toolId', toolsController.reserveTool);
+// router.post('/:userId/tools/reserve/:toolId', toolsController.reserveTool);
 router.get('/:userId/reservation/:toolId', toolsController.getReserveToolsByToolId);
 router.get('/:userId/reservations', toolsController.getReservation);
+router.get('/:reservationId/reservationTimes', toolsController.getTimeslotsByReservationId)
 router.get('/:userId/reservations/:reservationId', toolsController.getReservationById);
 router.put('/:userId/reservations/:reservationId/editStatus', toolsController.editReserveStatus);
 
@@ -161,7 +162,9 @@ router.post('/:userId/api/savePreferences', booksController.savePrefer)
 /* Marksheet*/
 router.get('/:studentId/get/marks', marksheetController.getMarksheet)
 
-router.post('/create-payment-intent', paymentContoller.pay)
+router.post('/:userId/:toolId/create-checkout-session', paymentContoller.pay)
+router.get('/:userId/:toolId/payment/success/:sessionId', paymentContoller.paymentSuccess)
+router.get('/payment-history/:pi',paymentContoller.getPaymentHistory)
 
 
 router.get('/auth/zoom', zoomController.getAuthUrl);
