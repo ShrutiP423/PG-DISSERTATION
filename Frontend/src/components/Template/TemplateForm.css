@@ -6,13 +6,13 @@
     align-items: center; */
     /* background-color: var(--background-color);
     padding: 5% 15%; */
-    margin:-1%;
+    /* margin:-1%;
     margin-left: -10%;
-    margin-right: -2%;
+    margin-right: -2%; */
     background: url('../../src/assests/ThesisHub_bg.jpg');
-    background-position:100%;
+    background-position:center center;
     background-repeat: no-repeat;
-    background-size:100%;
+    background-size:cover;
     display: flex;
     justify-content: center;
     align-items: center;

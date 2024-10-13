@@ -39,6 +39,7 @@
     padding: 1rem;
     border-radius: 10px;
     margin-right: 2%;
+    color: var(--text-color-white);
 }
 
 .template-content p:hover{
@@ -53,8 +54,8 @@
 
 .template-image {
     position: relative;
-    width: 100%;
-    height: auto;
+    width: 70%;
+    height: 90%;
     border-radius: inherit;
     margin-bottom: 1rem;
     box-shadow: 1px 1px 2px 2px rgba(255, 255, 255, 0.74);
@@ -111,7 +112,7 @@
 
 .template-document {
     width: 100%;
-    margin-top: 5%;
+    /* margin-top: 7%; */
     /* justify-content: center; */
     align-items: center;
     padding: 1rem;
@@ -200,4 +201,9 @@
     right: -15px;
     font-family: 'Raleway', sans-serif;
     z-index: 2;
+  }
+
+  .doc-cover-image{
+    width: 50%;
+    height: 100%;
   }

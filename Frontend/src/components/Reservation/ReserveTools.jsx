@@ -14,7 +14,8 @@ const ReserveTools = () => {
             setLoading(true);
             try {
                 const response = await axios.get(`http://localhost:5000/${userId}/reservations`);
-                setReservation(response.data);
+                const reservationData = response.data
+                setReservation(reservationData);
                 console.log(response.data)
                 console.log("reservations", reservation);
 
@@ -59,21 +60,24 @@ const ReserveTools = () => {
             <div className="tools-list">
                 {reservation.map((reservation) => (
                     <div key={reservation.toolId} className="tool-item">
-                        {Array.isArray(tools[reservation.toolId]) && tools[reservation.toolId].length>0?(
+                        {Array.isArray(tools[reservation.toolId]) && tools[reservation.toolId].length > 0 ? (
                             <div>
-                                {tools[reservation.toolId].map((tools,index)=>(
+                                {tools[reservation.toolId].map((tools, index) => (
                                     <div key={index}>
                                         <div>
-                                            <h3>Tool: {tools.toolName}</h3>
+                                            <h5>{tools.toolName}</h5>
                                             <p>Location: {tools.location}</p>
                                             <p>Quantity reserved: {reservation.reservedQuantity}</p>
                                             <p>Return Date: {reservation.returnDate}</p>
                                         </div>
                                     </div>
                                 ))}
+                                <div>
+                                    <button className="reserve-button" onClick={()=>handleReturn}>Return</button>
+                                </div>
                             </div>
-                            
-                        ):(
+
+                        ) : (
                             <p>No Tools reserved!</p>
                         )}
                     </div>

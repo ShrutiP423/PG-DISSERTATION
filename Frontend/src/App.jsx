@@ -69,16 +69,22 @@ const App = () => {
         <Route exact path="/templates" element={<Template />} ></Route>
         <Route exact path="/templates/add" element={<AddTemplate />} ></Route>
         <Route path="/admin/addedTemplates" element={<AddedTemplates/>}/>
+        <Route path='/:adminId/templates/add' element={<TemplateForm />}> </Route>
+        <Route path='/department_form' element={<DepartmentForm />}></Route>
+        <Route exact path={`/reservedTools/:userId`} element={<ReserveTools />} />
+        <Route exact path="/showTools" element={<Tools />} />
+        <Route exact path={`/:toolId/reserve`} element={<ReservationForm />} />
+        <Route exact path="/document/:templateId" element={<Document />} ></Route>
 
-        
-          <Route path="/signup/guide/:userId" element={<GuideSignUp />} />
-       
-         {/* //: (
+
+        <Route path="/signup/guide/:userId" element={<GuideSignUp />} />
+
+        {/* //: (
         //   <Route path="/signup/guide/:userId" element={<Navigate to="/login" />} />
         // )} */}
 
         {/* {userRole === 'Student' ? ( */}
-          <Route path="/signup/student/:userId" element={<StudentSignUp />} />
+        <Route path="/signup/student/:userId" element={<StudentSignUp />} />
         {/* ) : (
           <Route path="/signup/student/:userId" element={<Navigate to="/login" />} />
         )} */}
@@ -101,9 +107,8 @@ const App = () => {
           <>
             <Route exact path={`/:userId`} element={<Home />} />
             <Route path="/:userId/studentdashboard/studentguide/*" element={<StuGuideDashboard />} />
-            <Route exact path="/showTools" element={<Tools />} />
-            <Route exact path={`/:toolId/reserve`} element={<ReservationForm />} />
-            <Route exact path={`/reservedTools/:userId`} element={<ReserveTools />} />
+
+
             <Route path="/faqs" element={<Faqs />} />
             <Route exact path="/webteam" element={<WebTeamMain />} ></Route>
             <Route exact path="/:userId/requestguidepage" element={<RequestGuide />} ></Route>
@@ -113,11 +118,11 @@ const App = () => {
             {/* <Route exact path="/experts" element={<Experts />} ></Route> */}
             <Route path="/refBooks" element={<ReferenceBookPage />} />
             
-            <Route exact path="/document/:templateId" element={<Document />} ></Route>
+
             <Route exact path='/marksheet' element={<Marksheet />} />
             <Route path='/:userId/guideprofile' element={<GuideProfile />}></Route>
             <Route path='/:userId/pastwork' element={<PastDissertation />}></Route>
-            <Route path="/plagiarism" element={<Plagiarism/>}/>
+            <Route path="/plagiarism" element={<Plagiarism />} />
           </>
         ) : (
           <>
@@ -139,7 +144,7 @@ const App = () => {
             <Route exact path='/marksheet' element={<Navigate to="/login" />} />
             <Route path='/:userId/guideprofile' element={<Navigate to="/login" />}></Route>
             <Route path='/:userId/pastwork' element={<Navigate to={'/login'} />}></Route>
-            <Route path="/plagiarism" element={<Plagiarism/>}/>
+            <Route path="/plagiarism" element={<Plagiarism />} />
           </>
         )}
 
@@ -216,9 +221,6 @@ const App = () => {
         {/**<Route exact path="/templates" element={<Template />} ></Route> */}
 
 
-
-       <Route path = '/:adminId/templates/add' element = {<TemplateForm/>}> </Route>
-       <Route path = '/department_form' element = {<DepartmentForm/>}></Route>
       </Routes>
     </Router>
   );
