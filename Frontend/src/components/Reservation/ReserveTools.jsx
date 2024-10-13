@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { Link , useNavigate} from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import './ReserveTools.css';
 import { useAuth } from '../../AuthContext';
-import {message} from 'antd'
+import { message } from 'antd'
 
 const ReserveTools = () => {
     const [reservation, setReservation] = useState([]);
@@ -43,8 +43,8 @@ const ReserveTools = () => {
                 const toolPromises = reservationData.map(async (reservation) => {
                     try {
                         const toolResponse = await axios.get(`http://localhost:5000/${userId}/reservation/${reservation.toolId}`);
-                        console.log("rese.toolId", reservation.toolId);
-                        console.log("tool", toolResponse.data);
+                        // console.log("rese.toolId", reservation.toolId);
+                        // console.log("tool", toolResponse.data);
                         return { toolId: reservation.toolId, data: toolResponse.data };
                     } catch (error) {
                         if (error.response && error.response.status === 404) {
@@ -63,7 +63,7 @@ const ReserveTools = () => {
                     return acc;
                 }, {});
                 setTools(toolData);
-                console.log("tools", toolData);
+                // console.log("tools", toolData);
 
                 const timeslotResults = await Promise.all(timeSlotPromises);
                 const timeslotData = timeslotResults.reduce((acc, result) => {
@@ -71,7 +71,7 @@ const ReserveTools = () => {
                     return acc;
                 }, {});
                 setTimeSlot(timeslotData);
-                console.log("timeSlot", timeslotData);
+                // console.log("timeSlot", timeslotData);
             } catch (error) {
                 console.error("Error fetching reservation: ", error);
             }
@@ -80,19 +80,23 @@ const ReserveTools = () => {
         fetchData();
     }, [userId]);
 
-    const handleReturn = async() => {
+    const handleReturn = async (id) => {
         // Handle the return of tools (implementation pending)
         const formData = {
             status: 'Returned'
         }
         try {
-            const response = await axios.put(`http://localhost:5000/${userId}/reservations/${reservationId}/editStatus`, formData)
-            if (response.status === 200){
+            const response = await axios.put(`http://localhost:5000/${userId}/reservations/${id}/editStatus`, formData)
+            if (response.status === 200) {
                 message.success('Update successful')
             }
-           
+
         } catch (error) {
-            message.error("Error updating reservation status to returned", error);
+            console.log(error)
+            message.error({
+                content: "Error updating reservation status to returned",
+                duration: 3
+            });
         }
     };
 
@@ -105,17 +109,17 @@ const ReserveTools = () => {
     //         if (response.status === 200){
     //             message.success('Update successful')
     //         }
-           
+
     //     } catch (error) {
     //         message.error("Error updating reservation status to cancelled", error);
     //     }
     // }
 
-    const handleInvoice = async (value)=>{
+    const handleInvoice = async (value) => {
         try {
             const response = await axios.get(`http://localhost:5000/payment-history/${value}`);
-            const invoice = response.data.invoice; 
-            window.open(invoice, '_blank') 
+            const invoice = response.data.invoice;
+            window.open(invoice, '_blank')
         } catch (error) {
             console.error("Error fetching reservation: ", error);
         }
@@ -150,7 +154,7 @@ const ReserveTools = () => {
                                 <th>Tool Name</th>
                                 <th>Location</th>
                                 <th>Quantity Reserved</th>
-                                <th>Return Date</th>
+                                <th>Status</th>
                                 <th>Reserved Time Slots</th>
                                 <th>Payment history</th>
                                 <th>Action</th>
@@ -181,6 +185,7 @@ const ReserveTools = () => {
                                                 {/* Add return date if available */}
                                                 {/* Placeholder for now */}
                                                 <p>{/* Return Date */}</p>
+                                                {reservation.status}
                                             </td>
 
                                             {/* Timeslot Information */}
@@ -195,9 +200,9 @@ const ReserveTools = () => {
                                                     <p>No Timeslots available!</p>
                                                 )}
                                             </td>
-                                            <td><span onClick={()=>handleInvoice(reservation.transactionId)} className='payment-invoice'>  {reservation.transactionId ? reservation.transactionId.slice(0, 20) : 'N/A'}...</span></td>
+                                            <td><span onClick={() => handleInvoice(reservation.transactionId)} className='payment-invoice'>  {reservation.transactionId ? reservation.transactionId.slice(0, 20) : 'N/A'}...</span></td>
                                             <td>
-                                                <button className="reserve-button" onClick={handleReturn}>Return</button>
+                                                <button className="reserve-button" onClick={()=>handleReturn(reservation.reservationId)}>Return</button>
                                                 {/* <button className="reserve-button" onClick={handleCancel}>Cancel</button> */}
                                             </td>
                                         </>

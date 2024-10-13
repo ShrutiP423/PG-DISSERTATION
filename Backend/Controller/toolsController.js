@@ -234,9 +234,9 @@ exports.editReserveStatus = async (req, res) => {
   // const { taskName, description, startDate, endDate, priority, maxCredits } = req.body;
   const { status } = req.body;
   const { reservationId } = req.params;
-  const { actionDate } = new Date();
+  const  actionDate  = new Date();
   try {
-    const sql = 'UPDATE Reservations SET status=?,	actionDate=? WHERE reservationId=?';
+    const sql = 'UPDATE Reservations SET status=?,	updatedAt=? WHERE reservationId=?';
     pool.query(sql, [status, actionDate, reservationId], (err, result) => {
 
       if (err) {
