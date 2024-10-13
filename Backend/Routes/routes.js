@@ -141,6 +141,7 @@ router.put('/dissertation/:studentId/publish', dissertationController.updatePubl
 router.post('/tools/addTools', toolsController.addTools);
 router.get('/show/tools', toolsController.getTools);
 router.get('/get/:toolId', toolsController.getToolById);
+router.put('/:toolId/edit/tool-status', toolsController.editToolStatus);
 router.get('/show/:toolId/reservations', toolsController.checkReservations);
 // router.post('/:userId/tools/reserve/:toolId', toolsController.reserveTool);
 router.get('/:userId/reservation/:toolId', toolsController.getReserveToolsByToolId);

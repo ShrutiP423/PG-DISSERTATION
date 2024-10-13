@@ -18,6 +18,7 @@
     height: 100px;
     border-radius: 10px;
     text-align: center;
+    color: var(--text-color-black);
 }
 .admin_guide p, .admin_student p{
     font-size: 1.4em;

@@ -125,6 +125,10 @@ function ReservationForm() {
         calculateTotalPrice();
     }, [timeSlots, reservedQuantity, tools]);
 
+    const handleBack = async()=>{
+        window.history.back()
+    }
+
     return (
         <div className="common-pg-contents">
             <div className="reservation_form">
@@ -204,7 +208,7 @@ function ReservationForm() {
                         </div>
                         <hr className='reserve-form-hr'/>
                         <div className="reservation_form_button">
-                            <Link to={`/showtools`}><button type="reset" className='back'>Back</button></Link>
+                            <button type="reset" className='back' onClick={handleBack}>Back</button>
                             <button type="submit" className='submit' >Pay</button>
                         </div>
                     </form>

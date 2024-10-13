@@ -34,7 +34,7 @@ const ToolsTable = () => {
 
 
     return (
-        <div className="admin-dashboard">
+        <div className="admin-dashboard common-pg-contents">
             {/* Header with Back and Add Tool buttons */}
             <div className="dashboard-header">
                 <h2>Admin Dashboard</h2>

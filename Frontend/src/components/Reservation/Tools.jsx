@@ -19,7 +19,7 @@ function Tools() {
     }, []);
 
     return (
-        <div className="tools-container">
+        <div className="common-pg-contents">
             <h2 className="tools-title">Tools</h2>
             <div className="tools-list">
                 {tools.map((tool) => (
@@ -32,10 +32,10 @@ function Tools() {
                             <p>Location: {tool.location}</p>
                             <p>Price per hour: {tool.price_per_hour}</p>
                             <p>Price per quantity: {tool.price_per_quantity}</p>
-                            <p>View Availabitity <Link to={`/toolCalendar?toolId=${tool.toolid}`}><IoIosCalendar /></Link></p>
+                            <p>View Availabitity <Link to={`toolCalendar?toolId=${tool.toolid}`}><IoIosCalendar /></Link></p>
                         </div>
                         <div>
-                            <Link to={`/${tool.toolid}/reserve`}><button className="reserve-button">Reserve</button></Link>
+                            <Link to={`${tool.toolid}/reserve-tool`}><button className="reserve-button">Reserve</button></Link>
                         </div>
                     </div>
                 ))}

@@ -62,9 +62,14 @@ const ToolAvailabilityCalendar = () => {
     fetchToolAvailability(start, end);
   };
 
+  const handleBack = async()=>{
+    window.history.back()
+}
+
   return (
     <div className='common-pg-contents'>
       <h2>Tool Availability Calendar</h2>
+      <button type="reset" className='back' onClick={handleBack}>Back</button>
       <Calendar
         localizer={localizer}
         events={events}

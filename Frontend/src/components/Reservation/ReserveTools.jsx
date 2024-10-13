@@ -1,14 +1,16 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link , useNavigate} from 'react-router-dom';
 import axios from 'axios';
 import './ReserveTools.css';
 import { useAuth } from '../../AuthContext';
+import {message} from 'antd'
 
 const ReserveTools = () => {
     const [reservation, setReservation] = useState([]);
     const [tools, setTools] = useState({});
     const [timeSlot, setTimeSlot] = useState({});
     const [loading, setLoading] = useState(true);
+    const navigate = useNavigate()
     const { userId } = useAuth();
 
     useEffect(() => {
@@ -78,9 +80,46 @@ const ReserveTools = () => {
         fetchData();
     }, [userId]);
 
-    const handleReturn = () => {
+    const handleReturn = async() => {
         // Handle the return of tools (implementation pending)
+        const formData = {
+            status: 'Returned'
+        }
+        try {
+            const response = await axios.put(`http://localhost:5000/${userId}/reservations/${reservationId}/editStatus`, formData)
+            if (response.status === 200){
+                message.success('Update successful')
+            }
+           
+        } catch (error) {
+            message.error("Error updating reservation status to returned", error);
+        }
     };
+
+    // const handleCancel = async ()=>{
+    //     const formData = {
+    //         status: 'Cancelled'
+    //     }
+    //     try {
+    //         const response = await axios.put(`http://localhost:5000/${userId}/reservations/${reservationId}/editStatus`, formData)
+    //         if (response.status === 200){
+    //             message.success('Update successful')
+    //         }
+           
+    //     } catch (error) {
+    //         message.error("Error updating reservation status to cancelled", error);
+    //     }
+    // }
+
+    const handleInvoice = async (value)=>{
+        try {
+            const response = await axios.get(`http://localhost:5000/payment-history/${value}`);
+            const invoice = response.data.invoice; 
+            window.open(invoice, '_blank') 
+        } catch (error) {
+            console.error("Error fetching reservation: ", error);
+        }
+    }
 
     if (loading) {
         return <div>Loading...</div>;
@@ -100,8 +139,9 @@ const ReserveTools = () => {
     };
 
     return (
-        <div className="reserve-items-container">
+        <div className="common-pg-contents">
             <h2 className="reserve-items-title">Reserved Tools</h2>
+            <Link to='showTools'><button className="add-tool-button">View Tools</button></Link>
             <div className="tools-list">
                 {reservation.length > 0 ? (
                     <table className="tool-table">
@@ -155,9 +195,10 @@ const ReserveTools = () => {
                                                     <p>No Timeslots available!</p>
                                                 )}
                                             </td>
-                                            <td><Link to={`/payment-history/${reservation.transactionId}`}>{reservation.transactionId}</Link></td>
+                                            <td><span onClick={()=>handleInvoice(reservation.transactionId)} className='payment-invoice'>  {reservation.transactionId ? reservation.transactionId.slice(0, 20) : 'N/A'}...</span></td>
                                             <td>
                                                 <button className="reserve-button" onClick={handleReturn}>Return</button>
+                                                {/* <button className="reserve-button" onClick={handleCancel}>Cancel</button> */}
                                             </td>
                                         </>
                                     ) : (

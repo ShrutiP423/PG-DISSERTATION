@@ -50,6 +50,7 @@ import ToolAvailabilityCalendar from './components/Reservation/ToolAvailabilityC
 import SuccessfulPayment from "./components/Reservation/SuccessfulPayment";
 import UnsuccessfulPayment from "./components/Reservation/UnsuccessfulPayment";
 import PaymentHistory from "./components/Reservation/PaymentHistory";
+import AdminMainDashboard from './components/admin/AdminMainDashboard'
 
 const App = () => {
   const [user, setUser] = useState();
@@ -73,15 +74,7 @@ const App = () => {
         <Route path="/admin/addedTemplates" element={<AddedTemplates />} />
         <Route path='/:adminId/templates/add' element={<TemplateForm />}> </Route>
         <Route path='/department_form' element={<DepartmentForm />}></Route>
-        <Route exact path={`/reservedTools/:userId`} element={<ReserveTools />} />
-        <Route exact path="/showTools" element={<Tools />} />
-        <Route exact path={`/:toolId/reserve`} element={<ReservationForm />} />
-        <Route exact path="/document/:templateId" element={<Document />} ></Route>
-        <Route path='/toolCalendar' element={<ToolAvailabilityCalendar />}></Route>
-        <Route path='/payment/success' element={<SuccessfulPayment />}></Route>
-        <Route path='/payment/unsuccess' element={<UnsuccessfulPayment />}></Route>
-        <Route path="/signup/guide/:userId" element={<GuideSignUp />} />
-        <Route path='/payment-history/:pi' element={<PaymentHistory/>}></Route>
+
 
         {/* //: (
         //   <Route path="/signup/guide/:userId" element={<Navigate to="/login" />} />
@@ -91,6 +84,13 @@ const App = () => {
         <Route path="/signup/student/:userId" element={<StudentSignUp />} />
         {/* ) : (
           <Route path="/signup/student/:userId" element={<Navigate to="/login" />} />
+        )} */}
+         <Route exact path={`/:userId/admin/*`} element={<AdminMainDashboard />} />
+
+{/* { admin === 'Admin' ? (
+          <Route exact path={`/:userId/admin/*`} element={<AdminMainDashboard />} />
+        ) : (
+          <Route path="/:userId/admin/*" element={<Navigate to="/login" />} />
         )} */}
 
         {authenticated && userRole === 'Guide' ? (
@@ -111,8 +111,15 @@ const App = () => {
           <>
             <Route exact path={`/:userId`} element={<Home />} />
             <Route path="/:userId/studentdashboard/studentguide/*" element={<StuGuideDashboard />} />
-
-
+            {/* <Route exact path={`/reservedTools/:userId`} element={<ReserveTools />} />
+            <Route exact path="/showTools" element={<Tools />} />
+            <Route exact path={`/:toolId/reserve`} element={<ReservationForm />} /> */}
+            <Route exact path="/document/:templateId" element={<Document />} ></Route>
+            <Route path='/toolCalendar' element={<ToolAvailabilityCalendar />}></Route>
+            <Route path='/payment/success' element={<SuccessfulPayment />}></Route>
+            <Route path='/payment/unsuccess' element={<UnsuccessfulPayment />}></Route>
+            <Route path="/signup/guide/:userId" element={<GuideSignUp />} />
+            <Route path='/payment-history/:pi' element={<PaymentHistory />}></Route>
             <Route path="/faqs" element={<Faqs />} />
             <Route exact path="/webteam" element={<WebTeamMain />} ></Route>
             <Route exact path="/:userId/requestguidepage" element={<RequestGuide />} ></Route>

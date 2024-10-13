@@ -5,6 +5,10 @@ import './AddedTemplates.css';
 import { message } from 'antd';
 import axios from 'axios';
 import { useAuth } from '../../AuthContext'; // Assuming you're using AuthContext to get userId
+import { Cloudinary } from '@cloudinary/url-gen';
+import { auto } from '@cloudinary/url-gen/actions/resize';
+import { autoGravity } from '@cloudinary/url-gen/qualifiers/gravity';
+import { AdvancedImage } from '@cloudinary/react'
 
 const AddedTemplates = () => {
   const { userId } = useAuth(); // Get the admin's userId
@@ -30,10 +34,15 @@ const AddedTemplates = () => {
   const handleBack = () => {
     window.history.back(); 
 };
+const handleDelete = ()=>{
+
+}
+
+const cld = new Cloudinary({ cloud: { cloudName: 'dc9vb6msz' } });
 
 
   return (
-    <div className="more-AddedTemplatess">
+    <div className="common-pg-contents">
       <div className="AddedTemplatess-above">
         <div className="AddedTemplatess-head">
           <h2>Added Templates</h2>
@@ -50,10 +59,18 @@ const AddedTemplates = () => {
           <div className="AddedTemplates-contents">
             {(searchResults.length > 0 ? searchResults : researchData).map((research) => (
               <div className="AddedTemplates-content" key={research.AddedTemplatesId}>
-                <Link to={`/Document/${research.AddedTemplatesId}`}>
+                <Link to={`/Document/${research.templateId}`}>
                   {/* <CoverPg pdfUrl={research.filename} /> */}
+                  <AdvancedImage cldImg={cld
+                    .image(`${research.image}`)
+                    .format('auto')
+                    .quality('auto')
+                    .resize(auto().gravity(autoGravity()).width(300).height(300))}
+                   className='add-template-image' />
+                  <p>{research.title}</p>
                   <p>{research.domain}</p>
                 </Link>
+                <button className='del-templates-btn' onClick={()=>handleDelete}>Delete</button>
               </div>
             ))}
           </div>

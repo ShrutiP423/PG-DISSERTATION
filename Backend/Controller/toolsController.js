@@ -40,17 +40,33 @@ exports.getTools = async (req, res) => {
 };
 
 
-exports.getToolById = async (req, res)=>{
+exports.getToolById = async (req, res) => {
   try {
-    const {toolId} = req.params
-    pool.query('SELECT * FROM Tools WHERE toolid = ?',[toolId],(err, result)=>{
-      if(err){
+    const { toolId } = req.params
+    pool.query('SELECT * FROM Tools WHERE toolid = ?', [toolId], (err, result) => {
+      if (err) {
         console.log(err)
       }
       res.status(200).json(result)
     })
   } catch (error) {
     console.error('Error in gettools:', error);
+    res.status(500).send('Error');
+  }
+}
+
+exports.editToolStatus = async (req, res) => {
+  const { status } = req.body
+  const { toolId } = req.params;
+  try {
+    pool.query('UPDATE Tools SET status = ? WHERE toolId = ?', [status, toolId], (err, result) => {
+      if (err) {
+        res.status(404).json({ message: 'Error occurred' })
+      }
+      res.status(200).json({ message: 'Tool updated successfully' })
+    })
+  } catch (error) {
+    console.error('Error in editting tool:', error);
     res.status(500).send('Error');
   }
 }
@@ -198,16 +214,16 @@ exports.getReservationById = async (req, res) => {
   }
 };
 
-exports.getTimeslotsByReservationId = async(req, res)=>{
+exports.getTimeslotsByReservationId = async (req, res) => {
   try {
-    const {reservationId} = req.params
-    pool.query('SELECT * FROM ReservationTimeSlots WHERE reservationId=?',[reservationId],(err, tiemslots)=>{
-      if(err){
-        res.status(404).json({message: 'Error occurred'})
+    const { reservationId } = req.params
+    pool.query('SELECT * FROM ReservationTimeSlots WHERE reservationId=?', [reservationId], (err, tiemslots) => {
+      if (err) {
+        res.status(404).json({ message: 'Error occurred' })
       }
       res.json(tiemslots)
     })
-    
+
   } catch (error) {
     console.error('Error in getting timeslots:', error);
     res.status(500).send('Error');

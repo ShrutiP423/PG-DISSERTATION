@@ -78,7 +78,7 @@ exports.pay = async (req, res) => {
       },
       mode: 'payment',
       success_url: `http://localhost:5000/${userId}/${toolId}/payment/success/{CHECKOUT_SESSION_ID}`,
-      cancel_url: 'http://localhost:5173/payment/unsuccess',
+      cancel_url: `http://localhost:5173/${userId}/studentdashboard/reserve/payment/unsuccess`,
       metadata: {
         toolName, // Include tool name
         reservedQuantity, // Include reserved quantity
@@ -148,7 +148,7 @@ exports.paymentSuccess = async (req, res) => {
                 return res.status(500).json({ message: 'Error updating tool quantity.' });
               }
               // res.status(200).json({ message: 'Tool reserved successfully' });
-              res.redirect('http://localhost:5173/payment/success');
+              res.redirect(`http://localhost:5173/${userId}/studentdashboard/reserve/payment/success`);
             });
           })
           .catch((insertErr) => {
@@ -177,32 +177,33 @@ exports.getPaymentHistory = async (req, res) => {
   const { pi } = req.params;
 
   try {
-      // Retrieve the Payment Intent
-      const paymentIntent = await stripe.paymentIntents.retrieve(pi);
+    // Retrieve the Payment Intent
+    const paymentIntent = await stripe.paymentIntents.retrieve(pi);
 
-      // Initialize chargeDetails
-      const chargeDetails = {
-          chargeId: paymentIntent.id,
-          amount: paymentIntent.amount,
-          currency: paymentIntent.currency,
-          status: paymentIntent.status,
-          receiptUrl: null, // Default to null in case there's no invoice
-          created: new Date(paymentIntent.created * 1000).toLocaleString(),
-      };
+    // Initialize chargeDetails
+    // const chargeDetails = {
+    //   // chargeId: paymentIntent.id,
+    //   // amount: paymentIntent.amount,
+    //   // currency: paymentIntent.currency,
+    //   // status: paymentIntent.status,
+    //   receiptUrl: null, // Default to null in case there's no invoice
+    //   // created: new Date(paymentIntent.created * 1000).toLocaleString(),
+    // };
 
-      // Check for associated invoice
-      if (paymentIntent.invoice) {
-          // Retrieve the associated invoice
-          const invoice = await stripe.invoices.retrieve(paymentIntent.invoice);
+    // Check for associated invoice
+    if (paymentIntent.invoice) {
+      // Retrieve the associated invoice
+      const invoice = await stripe.invoices.retrieve(paymentIntent.invoice);
 
-          // Populate chargeDetails with invoice information
-          chargeDetails.receiptUrl = invoice.hosted_invoice_url || null; // Use hosted invoice URL if available
-      }
+      // Populate chargeDetails with invoice information
 
-      // Send chargeDetails back as a response
-      res.json({ chargeDetails });
+      res.json({ invoice: invoice.hosted_invoice_url  });
+    }
+
+    // Send chargeDetails back as a response
+
   } catch (error) {
-      console.error('Error fetching payment history for Payment Intent:', error);
-      res.status(500).send('Error fetching payment history');
+    console.error('Error fetching payment history for Payment Intent:', error);
+    res.status(500).send('Error fetching payment history');
   }
 }
