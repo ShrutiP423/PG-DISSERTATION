@@ -28,7 +28,7 @@ function Tools() {
                             <h3>{tool.toolName}</h3>
                             <hr />
                             <p>{tool.description}</p>
-                            <p>Quantity: {tool.quantity}</p>
+                            <p>Quantity: {tool.available_quantity}</p>
                             <p>Location: {tool.location}</p>
                             <p>Price per hour: {tool.price_per_hour}</p>
                             <p>Price per quantity: {tool.price_per_quantity}</p>

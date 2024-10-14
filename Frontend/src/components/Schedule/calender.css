@@ -160,7 +160,7 @@
 
 .common-pg-event-notes {
     position: relative;
-    min-height: 100%;
+    height: 26rem;
     width: 50%;
 }
 
@@ -168,21 +168,19 @@
     position: absolute;
     top: 1.5%;
     width: 100%;
-    background: var(--secondary-color-3);
-    margin-bottom: 0.5%;
+    background: var(--secondary-color-1);
+    margin-bottom: 1%;
     color: var(--text-color-white);
 }
 
 .common-pg-flip-card {
     position: relative;
     background-color: transparent;
-    align-self: center;
     width: 100%;
     height: 100%;
     perspective: 1000px;
     margin: auto;
 }
-
 .common-pg-flip-card-inner {
     position: relative;
     width: 100%;
@@ -198,52 +196,49 @@
 
 .common-pg-flip-card form {
     min-width: 100%;
+    height: 100%;
     position: relative;
     margin-top: 7%;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
+    color: var(--text-color-white);
 }
-
 .common-pg-flip-card form .row {
     min-width: 80%;
 }
 
-
 .common-pg-flip-card-front,
 .common-pg-flip-card-back {
-    width: 90%;
+    width: 100%;
     height: 100%;
     backface-visibility: hidden;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    align-self: center;
     position: absolute;
     top: 0;
     left: 0;
-    border: 1px solid rgba(73, 73, 73, 0.555);
-    color: var(--text-color-white);
 }
+
 
 .common-pg-flip-card-front {
     /* background-color: var(--secondary-color-2); */
-    color: var(--text-color-white);
-    margin-left: 4%;
-    overflow: hidden;
-    /* box-shadow: 1px 1px 5px var(--secondary-color-2); */
+    color: black;
+    box-shadow: 0px 1px 1px var(--text-color-white);
 }
 
 .common-pg-flip-card-back {
     /* background-color: var(--secondary-color-2); */
-    color: var(--text-color-white);
+    color: white;
     transform: rotateY(180deg);
+    box-shadow: 0px 1px 1px var(--text-color-white);
 }
 
-/* Additional styling for button and form */
 .common-pg-notes-events-form button {
-    margin: 2% 1% 0 1%;
+    margin: 2% 1% 3% 1%;
     padding: 4%;
     border-radius: 5px;
     border: none;
@@ -256,12 +251,10 @@
 .common-pg-notes-events-form input {
     width: 100%;
     margin-bottom: 3%;
-    position: relative;
     padding: 2%;
     border: 1px solid #ccc;
     border-radius: 5px;
     font-size: 80%;
-    margin-bottom: 1.3rem;
 }
 
 .common-pg-notes-events-form textarea {
@@ -277,10 +270,6 @@
 .common-pg-notes-events-form label,
 .common-pg-notes-events-form button {
     font-size: 80%;
-}
-
-.common-pg-notes-events-form button {
-    margin-top: 10%;
 }
 
 .common-pg-notes-events-form button:hover {

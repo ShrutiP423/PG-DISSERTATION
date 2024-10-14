@@ -80,10 +80,13 @@ const ReserveTools = () => {
         fetchData();
     }, [userId]);
 
-    const handleReturn = async (id) => {
+    const handleReturn = async (id, qty, reusability, toolId) => {
         // Handle the return of tools (implementation pending)
         const formData = {
-            status: 'Returned'
+            status: 'Returned',
+            quantity: qty,
+            reusability: reusability,
+            toolId: toolId
         }
         try {
             const response = await axios.put(`http://localhost:5000/${userId}/reservations/${id}/editStatus`, formData)
@@ -173,38 +176,38 @@ const ReserveTools = () => {
                                                     </div>
                                                 ))}
                                             </td>
-                                            <td>
-                                                {tools[reservation.toolId].map((tool, index) => (
-                                                    <div key={index}>
-                                                        <p>{tool.location}</p>
-                                                    </div>
-                                                ))}
-                                            </td>
-                                            <td>{reservation.reservedQuantity}</td>
-                                            <td>
-                                                {/* Add return date if available */}
-                                                {/* Placeholder for now */}
-                                                <p>{/* Return Date */}</p>
-                                                {reservation.status}
-                                            </td>
+                                            {tools[reservation.toolId].map((tool, index) => (<> <td>
 
-                                            {/* Timeslot Information */}
-                                            <td>
-                                                {Array.isArray(timeSlot[reservation.reservationId]) && timeSlot[reservation.reservationId].length > 0 ? (
-                                                    <ul>
-                                                        {timeSlot[reservation.reservationId].map((slot, index) => (
-                                                            <li key={index}>{formatDate(slot.reservationDate)} to {formatDate(slot.returnDate)}</li>
-                                                        ))}
-                                                    </ul>
-                                                ) : (
-                                                    <p>No Timeslots available!</p>
-                                                )}
+                                                <div key={index}>
+                                                    <p>{tool.location}</p>
+                                                </div>
+
                                             </td>
-                                            <td><span onClick={() => handleInvoice(reservation.transactionId)} className='payment-invoice'>  {reservation.transactionId ? reservation.transactionId.slice(0, 20) : 'N/A'}...</span></td>
-                                            <td>
-                                                <button className="reserve-button" onClick={()=>handleReturn(reservation.reservationId)}>Return</button>
-                                                {/* <button className="reserve-button" onClick={handleCancel}>Cancel</button> */}
-                                            </td>
+                                                <td>{reservation.reservedQuantity}</td>
+                                                <td>
+                                                    {/* Add return date if available */}
+                                                    {/* Placeholder for now */}
+                                                    <p>{/* Return Date */}</p>
+                                                    {reservation.status}
+                                                </td>
+
+                                                {/* Timeslot Information */}
+                                                <td>
+                                                    {Array.isArray(timeSlot[reservation.reservationId]) && timeSlot[reservation.reservationId].length > 0 ? (
+                                                        <ul>
+                                                            {timeSlot[reservation.reservationId].map((slot, index) => (
+                                                                <li key={index}>{formatDate(slot.reservationDate)} to {formatDate(slot.returnDate)}</li>
+                                                            ))}
+                                                        </ul>
+                                                    ) : (
+                                                        <p>No Timeslots available!</p>
+                                                    )}
+                                                </td>
+                                                <td><span onClick={() => handleInvoice(reservation.transactionId)} className='payment-invoice'>  {reservation.transactionId ? reservation.transactionId.slice(0, 20) : 'N/A'}...</span></td>
+                                                <td>
+                                                    <button className="reserve-button" onClick={() => handleReturn(reservation.reservationId, reservation.reservedQuantity, tool.reusability, tool.toolId)}>Return</button>
+                                                    {/* <button className="reserve-button" onClick={handleCancel}>Cancel</button> */}
+                                                </td>  </>))}
                                         </>
                                     ) : (
                                         <td colSpan="6">

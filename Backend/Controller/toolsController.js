@@ -232,10 +232,12 @@ exports.getTimeslotsByReservationId = async (req, res) => {
 
 exports.editReserveStatus = async (req, res) => {
   // const { taskName, description, startDate, endDate, priority, maxCredits } = req.body;
-  const { status } = req.body;
+  const { status, quantity, reusability, toolId } = req.body;
   const { reservationId } = req.params;
-  const  actionDate  = new Date();
+  const actionDate = new Date();
+  console.log(quantity, toolId)
   try {
+
     const sql = 'UPDATE Reservations SET status=?,	updatedAt=? WHERE reservationId=?';
     pool.query(sql, [status, actionDate, reservationId], (err, result) => {
 
@@ -243,6 +245,14 @@ exports.editReserveStatus = async (req, res) => {
         console.error('Error updating Task data: ', err);
         res.status(500).send('Server error');
         return;
+      }
+      if (reusability) {
+        const updateqty = 'UPDATE Tools SET available_quantity = available_quantity + ? WHERE toolId = ?'
+        pool.query(updateqty, [quantity, toolId], (err, result) => {
+          if (err) {
+            res.status(404).json({ message: 'Error occurred' })
+          }
+        })
       }
       res.status(200).send('Task Updated successfully!');
     });
