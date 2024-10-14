@@ -2,10 +2,10 @@ import React, { useState, useEffect } from 'react';
 import './AdminDashboard.css';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
-import { useAuth } from '../../AuthContext'; 
+import { useAuth } from '../../AuthContext';
 
 const AdminDashboard = () => {
-  const { userId } = useAuth(); 
+  const { userId } = useAuth();
   const [collegeId, setCollegeId] = useState(null);
   const [guides, setGuides] = useState([]);
   const [students, setStudents] = useState([]);
@@ -24,17 +24,14 @@ const AdminDashboard = () => {
     fetchUser();
   }, [userId]);
 
-  // Fetch guides and students once we have the collegeId
   useEffect(() => {
     const fetchGuidesAndStudents = async () => {
       if (collegeId) {
         try {
-          // Fetch all guides
           const guidesResponse = await axios.get('http://localhost:5000/show/guides');
           const filteredGuides = guidesResponse.data.filter(guide => guide.collegeId === collegeId);
           setGuides(filteredGuides);
           console.log(guidesResponse)
-          // Fetch all students
           const studentsResponse = await axios.get('http://localhost:5000/show/students');
           const filteredStudents = studentsResponse.data.filter(student => student.collegeId === collegeId);
           setStudents(filteredStudents);
@@ -59,7 +56,7 @@ const AdminDashboard = () => {
       </div>
       <Link to='/admin/allTools'><button>Tools</button></Link>
       <Link to='/admin/addedTemplates'><button>Templates</button></Link>
-      <button>Departments</button>
+      <Link to='/admin/addedDepartments'><button>Departments</button></Link>
     </div>
   );
 }
