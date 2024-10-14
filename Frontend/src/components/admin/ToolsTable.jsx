@@ -14,7 +14,7 @@ const ToolsTable = () => {
                 const response = await axios.get('http://localhost:5000/show/tools');
                 const filteredTools = response.data.filter(tool => tool.adminId === userId);
                 setTools(filteredTools);
-                console.log(tools)
+                console.log(filteredTools)
             } catch (error) {
                 console.error('Error fetching tools:', error);
             }
@@ -30,7 +30,7 @@ const ToolsTable = () => {
 
     return (
         <div className="admin-dashboard common-pg-contents">
-            {/* Header with Back and Add Tool buttons */}
+
             <div className="dashboard-header">
                 <h2>Admin Dashboard</h2>
             </div>
@@ -50,6 +50,9 @@ const ToolsTable = () => {
                             <th>Description</th>
                             <th>Quantity</th>
                             <th>Location</th>
+                            <th>Price per hour</th>
+                            <th>Price per quantity</th>
+                            <th>Reusability</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -61,6 +64,9 @@ const ToolsTable = () => {
                                     <td>{tool.description}</td>
                                     <td>{tool.quantity}</td>
                                     <td>{tool.location}</td>
+                                    <td>{tool.price_per_hour}</td>
+                                    <td>{tool.price_per_quantity}</td>
+                                    <td>{tool.reusability}</td>
                                 </tr>
                             ))
                         ) : (

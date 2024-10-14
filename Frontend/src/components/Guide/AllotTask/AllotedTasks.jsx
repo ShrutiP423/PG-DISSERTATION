@@ -14,7 +14,7 @@ const getPriorityColor = (priority) => {
         case 'Low':
             return 'yellow';
         default:
-            return 'grey'; // fallback in case priority isn't set
+            return 'grey'; 
     }
 };
 
@@ -40,7 +40,6 @@ const AllotedTasks = () => {
         fetchTasks();
     }, [studentId]);
 
-    // Delete a Task
     const onDelete = async (taskId) => {
         try {
             console.log(taskId)

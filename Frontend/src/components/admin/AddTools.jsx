@@ -14,6 +14,9 @@ function AddTools() {
     description: '',
     quantity: '',
     location: '',
+    pricePerHour: '',
+    pricePerQuantity: '',
+    reusability: 1, 
   });
 
   const handleChange = (e) => {
@@ -21,6 +24,13 @@ function AddTools() {
     setFormData({
       ...formData,
       [name]: value,
+    });
+  };
+
+  const handleRadioChange = (e) => {
+    setFormData({
+      ...formData,
+      reusability: parseInt(e.target.value), 
     });
   };
 
@@ -94,6 +104,67 @@ function AddTools() {
                 required
               />
             </div>
+
+            <div className="col-12">
+              <label>
+                Price Per Hour<sup className="common-pg-necessary-sup">*</sup>
+              </label>
+              <input
+                type="number"
+                name="pricePerHour"
+                className="form-control"
+                value={formData.pricePerHour}
+                onChange={handleChange}
+                step="0.001" 
+                min="0"
+                required
+              />
+            </div>
+
+            <div className="col-12">
+              <label>
+                Price Per Quantity<sup className="common-pg-necessary-sup">*</sup>
+              </label>
+              <input
+                type="number"
+                name="pricePerQuantity"
+                className="form-control"
+                value={formData.pricePerQuantity}
+                onChange={handleChange}
+                step="0.001" 
+                min="0" 
+                required
+              />
+            </div>
+
+            <div className="col-12">
+              <label>
+                Reusability<sup className="common-pg-necessary-sup">*</sup>
+              </label>
+              <div>
+                <label className="radio-label">
+                  <input
+                    type="radio"
+                    name="reusability"
+                    value="1"
+                    checked={formData.reusability === 1}
+                    onChange={handleRadioChange}
+                  />
+                  Yes
+                </label>
+                <label className="radio-label">
+                  <input
+                    type="radio"
+                    name="reusability"
+                    value="0"
+                    checked={formData.reusability === 0}
+                    onChange={handleRadioChange}
+                  />
+                  No
+                </label>
+              </div>
+            </div>
+
             <div className="add_tools_button">
               <button type="submit" className="submit">Submit</button>
             </div>

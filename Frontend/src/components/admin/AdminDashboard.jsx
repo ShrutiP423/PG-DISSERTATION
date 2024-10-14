@@ -54,7 +54,7 @@ const AdminDashboard = () => {
           <p>Students</p> <p>{students.length}</p>
         </div>
       </div>
-      {/* <Link to='/admin/allTools'><button>Tools</button></Link>
+       <Link to='/admin/allTools'><button>Tools</button></Link>
       <Link to='/admin/addedTemplates'><button>Templates</button></Link>
       <Link to='/admin/addedDepartments'><button>Departments</button></Link>
     </div>
