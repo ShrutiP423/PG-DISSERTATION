@@ -4,11 +4,11 @@ import Fuse from 'fuse.js';
 import './template.css';
 import { message } from 'antd';
 import axios from 'axios';
+import { useAuth } from '../../AuthContext'; // Assuming you're using AuthContext to get userId
 import { Cloudinary } from '@cloudinary/url-gen';
 import { auto } from '@cloudinary/url-gen/actions/resize';
 import { autoGravity } from '@cloudinary/url-gen/qualifiers/gravity';
-import { AdvancedImage } from '@cloudinary/react';
-import { useAuth } from '../../AuthContext';  // Import useAuth to get the adminId
+import { AdvancedImage } from '@cloudinary/react'
 
 const Template = () => {
   const { userId } = useAuth();  // Assuming userId corresponds to adminId
@@ -17,9 +17,10 @@ const Template = () => {
   const [researchData, setResearchDate] = useState([]);
   const [filteredData, setFilteredData] = useState([]);
 
-  const cld = new Cloudinary({ cloud: { cloudName: 'dc9vb6msz' } });
+  
 
   useEffect(() => {
+    const cld = new Cloudinary({ cloud: { cloudName: 'dc9vb6msz' } });
     fetchTemplate();
   }, [userId]);  // Fetch templates based on adminId
 
@@ -33,27 +34,24 @@ const Template = () => {
       setResearchDate(filteredTemplates);
       setFilteredData(filteredTemplates);  // Set initial filtered data to display
     } catch (error) {
-      message.error(error);
+      message.error('Error fetching templates: ' + error);
     }
   };
+  const handleBack = () => {
+    window.history.back(); 
+};
+const handleDelete = ()=>{
 
-  // Fuzzy search options
-  const fuse = new Fuse(filteredData, {
-    keys: ['domain'],
-    threshold: 0.4, // Controls fuzzy matching; lower value = stricter match
-  });
+}
 
-  const handleSearch = (e) => {
-    e.preventDefault(); // Prevent form submission behavior
-    const results = fuse.search(searchTerm).map(result => result.item);
-    setSearchResults(results); // Update the state with search results
-  };
+const cld = new Cloudinary({ cloud: { cloudName: 'dc9vb6msz' } });
+
 
   return (
-    <div className="more-templates">
-      <div className='templates-above'>
-        <div className='templates-head'>
-          <h2>Templates</h2>
+    <div className="common-pg-contents">
+      <div className="AddedTemplatess-above">
+        <div className="AddedTemplatess-head">
+          <h2>Added Templates</h2>
         </div>
         <div className='templates-search'>
           <form onSubmit={handleSearch}>
@@ -73,16 +71,19 @@ const Template = () => {
         <div className="templates">
           <div className="template-contents">
             {(searchResults.length > 0 ? searchResults : researchData).map((research) => (
-              <div className="template-content" key={research.templateId}>
+              <div className="AddedTemplates-content" key={research.AddedTemplatesId}>
                 <Link to={`/Document/${research.templateId}`}>
+                  {/* <CoverPg pdfUrl={research.filename} /> */}
                   <AdvancedImage cldImg={cld
                     .image(`${research.image}`)
                     .format('auto')
                     .quality('auto')
                     .resize(auto().gravity(autoGravity()).width(300).height(300))}
-                   className='template-image' />
+                   className='add-template-image' />
                   <p>{research.title}</p>
+                  <p>{research.domain}</p>
                 </Link>
+                <button className='del-templates-btn' onClick={()=>handleDelete}>Delete</button>
               </div>
             ))}
           </div>

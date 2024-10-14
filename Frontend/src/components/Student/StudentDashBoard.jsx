@@ -113,14 +113,19 @@ fetchNotification();
         setstudentDetails(response.data[0]);
         setImage(response.data[0].image);
 
+        console.log(studentDetails)
+
         const collegeId = response.data[0].collegeId;
         const departmentId = response.data[0].departmentId
 
         const collegeResponse = await axios.get(`http://localhost:5000/show/colleges/${collegeId}`);
         setCollege(collegeResponse.data[0]);
 
+        console.log(college)
+
         const departmentResponse = await axios.get(`http://localhost:5000/${collegeId}/departments/${departmentId}`);
         setDepartment(departmentResponse.data[0]);
+        console.log(department)
         // Fetching dissertation details
         const dissertationResponse = await axios.get(`http://localhost:5000/${userId}/dissertation`);
         const dissertationData = dissertationResponse.data[0];
@@ -132,28 +137,28 @@ fetchNotification();
         }
 
         // Step 2: Submission done
-        const submissionResponse = await axios.get(`http://localhost:5000/${userId}/submissions`);
-        console.log(submissionResponse)
-        if (submissionResponse.data && submissionResponse.data.length > 0) {
-          setT2(1);
-        }
+        // const submissionResponse = await axios.get(`http://localhost:5000/${userId}/submissions`);
+        // console.log(submissionResponse)
+        // if (submissionResponse.data && submissionResponse.data.length > 0) {
+        //   setT2(1);
+        // }
 
-        // Step 3: Halfway through dissertation time
-        const startDate = new Date(dissertationData.startDate);
-        const endDate = new Date(dissertationData.endDate); // Assuming you have an end date
-        const currentDate = new Date();
+        // // Step 3: Halfway through dissertation time
+        // const startDate = new Date(dissertationData.startDate);
+        // const endDate = new Date(dissertationData.endDate); // Assuming you have an end date
+        // const currentDate = new Date();
 
-        const totalDuration = endDate - startDate;
-        const elapsedDuration = currentDate - startDate;
+        // const totalDuration = endDate - startDate;
+        // const elapsedDuration = currentDate - startDate;
 
-        if (elapsedDuration >= totalDuration / 2) {
-          setT3(1);
-        }
+        // if (elapsedDuration >= totalDuration / 2) {
+        //   setT3(1);
+        // }
 
-        // Step 4: Dissertation completed
-        if (dissertationData.status === "Complete") {
-          setT4(1);
-        }
+        // // Step 4: Dissertation completed
+        // if (dissertationData.status === "Complete") {
+        //   setT4(1);
+        // }
 
       } catch (error) {
         console.error(error);
@@ -186,246 +191,7 @@ fetchNotification();
   };
 
 
-  /* const fetchstudentDetails = async () => {
-     try {
-       console.log("Hello before api");
-       const response = await axios.get(
-         `http://localhost:8080/api/auth/dissertations/getmydissertation/${studentId}`
-       );
-       if (response.status === 200) {
-         console.log("RESPONSE : ", response.data);
- 
-         const stdemail = await axios.get(
-           `http://localhost:8080/api/auth/student/getuseremail/${studentId}`
-         );
-         console.log("EMAIL KE LIYE DATA : ", stdemail.data);
-         const smail = stdemail.data;
- 
-         const std = await axios.get(
-           `http://localhost:8080/api/auth/student/getstd/${smail}`
-         );
-         console.log("EMAIL SE FETCHED DATA : ", std.data);
- 
-         const name = std.data.name;
- 
- 
-         const currentTime = new Date().getHours();
- 
-         if (currentTime >= 6 && currentTime < 12) {
-           setGreeting('Good Morning!');
-         } else if (currentTime >= 12 && currentTime < 18) {
-           setGreeting('Good Afternoon!');
-         } else {
-           setGreeting('Good Evening!');
-         }
- 
- 
-         const dissresp = await axios.get(`http://localhost:8080/api/auth/dissertations/getmydissertation/${studentId}`)
-         console.log(dissresp.data);
- 
-         setstudentDetails({
-           ...response.data,
-           stdname: name,
-           dname: dissresp.data.dissertationName,
-           dguide: dissresp.data.guideId,
-           dstart: dissresp.data.drtstartDate,
-           dstatus: dissresp.data.dissertationStatus,
-           image: std.data.image_url
-         });
- 
-         const email = await axios.get(`http://localhost:8080/api/auth/student/getstudentemail/for/${studentId}`);
-         console.log("EMAIL : ", email.data);
- 
-         const notiresp = await axios.get(`http://localhost:8080/api/auth/notification/receiverId/${email.data}`);
-         console.log("NOTIFICATION : ", notiresp.data);
-         const val = notiresp.data.length;
- 
-         // Assuming `notificationTime` is the time when the notification was received
-         const notificationTime = new Date(notiresp.data.createdAt); // Example notification time
- 
-         // Get the current time
-         const currenttime = new Date();
- 
-         // Calculate the difference in milliseconds
-         const timeDifference = currenttime - notificationTime;
- 
-         // Convert the time difference to minutes
-         const minutesPassed = Math.floor(timeDifference / (1000 * 60)); // 1000 milliseconds = 1 second, 60 seconds = 1 minute
- 
-         console.log(`Time passed since notification: ${minutesPassed} minutes`);
- 
- 
-         if (val != 0) {
-           setNotification({
-             sender: notiresp.data.senderId,
-             type: notiresp.data.type,
-             time: minutesPassed
-           });
-         }
-         else {
-           setNotification({
-             ...notification,
-             msg: "NO Notifications"
-           })
-         }
- 
-         console.log("in timeline");
-         const diss = await axios.get(`http://localhost:8080/api/auth/dissertations/getmydissertation/${studentId}`);
-         console.log("Timeline 1 : ", diss.data);
- 
-         const dissdata = diss.data;
- 
-         if (dissdata === "NO DISSERTATION") {
-           setT1(0);
-           setT2(1);
-           setT3(1);
-           setT4(1);
- 
-           // console.log("IN TIMELINE 1");
-           // console.log("t1 : ",t1);
-           // console.log("t2 : ",t2);
-           // console.log("t3 : ",t3);
-           // console.log("t4 : ",t4);
-         }
-         else {
-           setT1(1);
-           setT2(0);
-           setT3(0);
-           setT4(0);
-         }
- 
- 
-         const start = await axios.get(`http://localhost:8080/submissions/${studentId}`);
-         console.log("Timeline 2 : ", start.data);
- 
-         const startdata = start.data;
- 
-         if (startdata === "Submission Exist") {
-           setT1(1);
-           setT2(1);
-           setT3(0);
-           setT4(0);
-         }
-         else {
-           if (t1 === 1) {
-             setT1(1);
-             setT2(0);
-             setT3(0);
-             setT4(0);
-           }
-           else {
-             setT1(0);
-             setT2(1);
-             setT3(1);
-             setT4(1);
- 
-             // console.log("IN TIMELINE 2");
-             // console.log("t1 : ",t1);
-             // console.log("t2 : ",t2);
-             // console.log("t3 : ",t3);
-             // console.log("t4 : ",t4);
-           }
-         }
- 
- 
-         const dateval = diss.data.drtstartDate;
-         const sdate = new Date(dateval);
-         const today = new Date();
-         const checkdate = sdate - today;
-         const monthsPassed = Math.floor(checkdate / (1000 * 60 * 60 * 24 * 30.436875));
-         console.log("Timeline 3 : ", monthsPassed);
- 
-         if (monthsPassed >= 6) {
-           setT1(1);
-           setT2(1);
-           setT3(1);
-           setT4(0);
-         }
-         else {
-           if (t1 === 1 && t2 === 1) {
-             setT1(1);
-             setT2(1);
-             setT3(0);
-             setT4(0);
-           }
-           else {
-             setT1(0);
-             setT2(1);
-             setT3(1);
-             setT4(1);
- 
-             // console.log("IN TIMELINE 3");
-             // console.log("t1 : ",t1);
-             // console.log("t2 : ",t2);
-             // console.log("t3 : ",t3);
-             // console.log("t4 : ",t4);
-           }
-         }
- 
-         const approval = await axios.get(`http://localhost:8080/${studentId}/progress`);
-         console.log("Timeline 4 : ", approval.data);
- 
-         const size = approval.data.length;
-         let count = 0;
- 
-         const approvaldata = approval.data;
- 
-         approvaldata.forEach(t => {
- 
-           if (t.approvalStage === "Approved") {
-             count++;
-           }
-         });
- 
-         if (count > 0 && count == size) {
-           setT1(1);
-           setT2(1);
-           setT3(1);
-           setT4(1);
- 
-           const ans = await axios.put(`http://localhost:8080/api/auth/dissertations/`)
- 
-           //       console.log("IN TIMELINE 4");
-           // console.log("t1 : ",t1);
-           // console.log("t2 : ",t2);
-           // console.log("t3 : ",t3);
-           // console.log("t4 : ",t4);
-         }
-         else {
-           if (t1 === 1 && t2 === 1 && t3 === 1) {
-             setT1(1);
-             setT2(1);
-             setT3(1);
-             setT4(0);
-           }
-           else {
-             setT1(0);
-             setT2(1);
-             setT3(1);
-             setT4(1);
- 
-             // console.log("IN TIMELINE 4");
-             // console.log("t1 : ",t1);
-             // console.log("t2 : ",t2);
-             // console.log("t3 : ",t3);
-             // console.log("t4 : ",t4);
-           }
-         }
- 
-         // setT1(0);
-         // setT2(1);
-         // setT3(1);
-         // setT4(1);
- 
-       } else if (response.status === 404) {
-         console.log(response.data);
-         setstudentDetails(null); // or set empty object based on your requirements
-       }
-     } catch (error) {
-       console.log("Error while fetching studentDetails in student dashboard:", error);
-     }
-   };
- */
+
   const cld = new Cloudinary({ cloud: { cloudName: 'dc9vb6msz' } });
 
   const img = cld
@@ -515,7 +281,7 @@ fetchNotification();
             <br />
             <div className="sd-notibody">PRN : &nbsp;<span>{studentDetails?.prn || "prn"}</span></div>
             <br />
-            <div className="sd-notibody">Department :  &nbsp;<span>{department.departmentName || "depart"}</span></div>
+            <div className="sd-notibody">Department :  &nbsp;<span>{department?.departmentName || "depart"}</span></div>
             <br />
             <div className="sd-notibody">College :  &nbsp;<span>{college.collegeName || "clg"}</span></div>
             <br />

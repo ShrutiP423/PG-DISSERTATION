@@ -72,7 +72,7 @@ export default function ShowMeetings() {
                             </div>
                             <hr />
                             {meeting ? (
-                                <table className='common-pg-submissions-table'>
+                                <table className='tool-table'>
                                     <thead>
                                         <tr>
                                             <th>Topic</th>

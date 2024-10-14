@@ -1,12 +1,13 @@
 .reserve-items-container {
-    background-color: var(--background-color);
-    color: var(--text-color-white);
-    padding: 2rem;
-    border-radius: 10px;
-    width: 80%;
-    margin:4.2rem auto;
-  }
-  
+  background-color: var(--background-color);
+  color: var(--text-color-white);
+  padding: 2rem;
+  border-radius: 10px;
+  width: 80%;
+  margin: 4.2rem auto;
+}
+
+/*   
   .reserve-items-title {
     text-align: center;
     font-size: 1.8rem;
@@ -23,7 +24,7 @@
   }
   
   .tool-item {
-    /* background-color: var(--secondary-color-2); */
+    background-color: var(--secondary-color-2);
     padding: 1.2rem;
     border-radius: 8px;
     box-shadow: 0px 1px 1px var(--surface-color);
@@ -53,3 +54,31 @@
     color: var(--background-color);
     transform: scale(1.05);
   }
+*/
+  .tool-calendar{
+    width: 95%;
+    background: url('../../assests/calendar.jpg');
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    padding: 1rem;
+    margin: 1rem;
+    min-height: 600px !important;
+    box-shadow: 0px -1px 2px var(--primary-color);
+  } 
+
+.tool-table{
+  width: 100%;
+}
+.tool-table th {
+  border-bottom: 1px solid var(--surface-color);
+}
+.tool-table th,.tool-table td{
+  text-align: center;
+}
+.payment-invoice{
+  cursor: pointer;
+}
+.payment-invoice:hover{
+  color: var(--link-color);
+}

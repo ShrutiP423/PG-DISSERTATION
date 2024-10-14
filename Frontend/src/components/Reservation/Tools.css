@@ -21,12 +21,12 @@
   }
   
   .tool-item {
-    /* background-color: var(--secondary-color-2); */
+    background-color: var(--surface-color-1);
     color: var(--text-color-white);
     font-weight: 500;
     padding: 1rem;
     margin: 0.5rem;
-    width: 40%;
+    width: fit-content;
     border-radius: 8px; 
     display: flex;
     flex-direction: column;

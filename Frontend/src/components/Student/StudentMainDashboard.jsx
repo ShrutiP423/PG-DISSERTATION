@@ -20,7 +20,12 @@ import LatestDetailedSubmission from '../CommonPage/pages/Submissions/LatestDeta
 import PastDetailedSubmission from '../CommonPage/pages/Submissions/PastDetailedSubmission';
 import Dashboard from '../CommonPage/pages/Dashboard/Dashboard'
 import ReqForm from '../RequestConnection/RequestForm';
-
+import ReservationForm from '../Reservation/ReservationForm'
+import ReserveTools from '../Reservation/ReserveTools'
+import SuccessfulPayment from '../Reservation/SuccessfulPayment'
+import UnsuccessfulPayment from '../Reservation/UnsuccessfulPayment'
+import Tools from '../Reservation/Tools'
+import ToolAvailabilityCalendar from '../Reservation/ToolAvailabilityCalendar';
 
 
 const StudentMainDashboard = () => {
@@ -66,6 +71,17 @@ const StudentMainDashboard = () => {
                             <Route path={`schedule-meeting`} element={<Meeting />} />
                             <Route path={'zoom'} element={<Zoom />} />
                         </Route>
+
+                        <Route path="/reserve/*" >
+                            <Route path='' element={<ReserveTools />} />
+                            <Route path={`showTools/:toolId/reserve-tool`} element={<ReservationForm />} />
+                            <Route path={'showTools/toolCalendar'} element={<ToolAvailabilityCalendar />} />
+                            <Route path={'showTools'} element={<Tools/>}/>
+                            <Route path={'payment/success'} element={<SuccessfulPayment/>}></Route>
+                            <Route path={'payment/unsuccess'} element={<UnsuccessfulPayment/>}></Route>
+                        </Route>
+
+
                     </Routes>
                 </div>
             </div>

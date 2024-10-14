@@ -45,7 +45,7 @@ const AdminDashboard = () => {
   }, [collegeId]);
 
   return (
-    <div className='admin_main'>
+    <div className='admin_main common-pg-contents'>
       <div className="admin_clg_count">
         <div className="admin_guide">
           <p>Guides</p> <p>{guides.length}</p>
@@ -54,7 +54,7 @@ const AdminDashboard = () => {
           <p>Students</p> <p>{students.length}</p>
         </div>
       </div>
-      <Link to='/admin/allTools'><button>Tools</button></Link>
+      {/* <Link to='/admin/allTools'><button>Tools</button></Link>
       <Link to='/admin/addedTemplates'><button>Templates</button></Link>
       <Link to='/admin/addedDepartments'><button>Departments</button></Link>
     </div>

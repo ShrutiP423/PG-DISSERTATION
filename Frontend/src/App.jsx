@@ -46,6 +46,11 @@ import PastDissertation from "./components/PastWork/PastDissertation";
 import AdminDashboard from "./components/admin/AdminDashboard";
 import ToolsTable from "./components/admin/ToolsTable";
 import AddedTemplates from "./components/admin/AddedTemplates";
+import ToolAvailabilityCalendar from './components/Reservation/ToolAvailabilityCalendar'
+import SuccessfulPayment from "./components/Reservation/SuccessfulPayment";
+import UnsuccessfulPayment from "./components/Reservation/UnsuccessfulPayment";
+import PaymentHistory from "./components/Reservation/PaymentHistory";
+import AdminMainDashboard from './components/admin/AdminMainDashboard'
 import AddedDepartments from "./components/admin/AddedDepartments";
 import AddDepartments from "./components/admin/AddDepartments";
 
@@ -62,15 +67,14 @@ const App = () => {
     <Router>
       <Navbar />
       <ToastContainer />
-    
+
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/admin" element={<AdminDashboard/>}/>
-        <Route path="/admin/allTools" element={<ToolsTable/>}/>
+        <Route path="/admin" element={<AdminDashboard />} />
+        <Route path="/admin/allTools" element={<ToolsTable />} />
         <Route exact path="/addTools" element={<AddTools />} />
         <Route exact path="/templates" element={<Template />} ></Route>
-        <Route exact path="/templates/add" element={<TemplateForm />} ></Route>
-        <Route path="/admin/addedTemplates" element={<AddedTemplates/>}/>
+        <Route path="/admin/addedTemplates" element={<AddedTemplates />} />
         <Route path='/:adminId/templates/add' element={<TemplateForm />}> </Route>
         <Route path='/department_form' element={<DepartmentForm />}></Route>
         <Route exact path={`/reservedTools/:userId`} element={<ReserveTools />} />
@@ -91,6 +95,13 @@ const App = () => {
         {/* ) : (
           <Route path="/signup/student/:userId" element={<Navigate to="/login" />} />
         )} */}
+         <Route exact path={`/:userId/admin/*`} element={<AdminMainDashboard />} />
+
+{/* { admin === 'Admin' ? (
+          <Route exact path={`/:userId/admin/*`} element={<AdminMainDashboard />} />
+        ) : (
+          <Route path="/:userId/admin/*" element={<Navigate to="/login" />} />
+        )} */}
 
         {authenticated && userRole === 'Guide' ? (
           <Route exact path={`/:userId/mentorprofile/*`} element={<MainGuideDashboard />} />
@@ -110,8 +121,15 @@ const App = () => {
           <>
             <Route exact path={`/:userId`} element={<Home />} />
             <Route path="/:userId/studentdashboard/studentguide/*" element={<StuGuideDashboard />} />
-
-
+            {/* <Route exact path={`/reservedTools/:userId`} element={<ReserveTools />} />
+            <Route exact path="/showTools" element={<Tools />} />
+            <Route exact path={`/:toolId/reserve`} element={<ReservationForm />} /> */}
+            <Route exact path="/document/:templateId" element={<Document />} ></Route>
+            <Route path='/toolCalendar' element={<ToolAvailabilityCalendar />}></Route>
+            <Route path='/payment/success' element={<SuccessfulPayment />}></Route>
+            <Route path='/payment/unsuccess' element={<UnsuccessfulPayment />}></Route>
+            <Route path="/signup/guide/:userId" element={<GuideSignUp />} />
+            <Route path='/payment-history/:pi' element={<PaymentHistory />}></Route>
             <Route path="/faqs" element={<Faqs />} />
             <Route exact path="/webteam" element={<WebTeamMain />} ></Route>
             <Route exact path="/:userId/requestguidepage" element={<RequestGuide />} ></Route>
@@ -120,7 +138,7 @@ const App = () => {
             <Route exact path="/edit" element={<EditGuide />} />
             {/* <Route exact path="/experts" element={<Experts />} ></Route> */}
             <Route path="/refBooks" element={<ReferenceBookPage />} />
-            
+
 
             <Route exact path='/marksheet' element={<Marksheet />} />
             <Route path='/:userId/guideprofile' element={<GuideProfile />}></Route>
