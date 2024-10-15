@@ -1,0 +1,245 @@
+.more-AddedTemplatess {
+    width: 100%;
+    padding-top: 1rem;
+    margin-top: 5%;
+}
+
+.AddedTemplatess {
+    background: var(--background-color);
+    padding: 1rem;
+    font-size: 1.2em;
+    color: var(--text-color-white);
+    width: 100%;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    margin-bottom: 3rem;
+    margin-top: 1rem;
+}
+
+.AddedTemplatess h2 {
+    color: var(--primary-color);
+    font-size: 30px;
+}
+
+.AddedTemplates-contents {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: left;
+    /* margin: 1em auto; */
+    /* padding: 1rem; */
+    margin-left: 3%;
+}
+
+.AddedTemplates-content {
+    width: calc(24% - 1rem);
+    /* Adjust width for responsiveness */
+    /* background: #d9bff7; */
+    position: relative;
+    text-align: center;
+    padding: 1rem;
+    border-radius: 10px;
+    margin-right: 2%;
+}
+
+.AddedTemplates-content p:hover {
+    color: var(--secondary-color-1);
+}
+
+
+.AddedTemplates-content:hover {
+    /* transform: scale(1.05); */
+    color: var(--secondary-color-1);
+}
+
+.AddedTemplates-image {
+    position: relative;
+    width: 100%;
+    height: auto;
+    border-radius: inherit;
+    margin-bottom: 1rem;
+    box-shadow: 1px 1px 2px 2px rgba(255, 255, 255, 0.74);
+}
+
+.AddedTemplatess-above {
+    margin: 0 0 0 5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.AddedTemplatess-search {
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-left: 8rem;
+    align-self: center;
+}
+
+.AddedTemplates-search-input {
+    background: var(--background-color);
+    width: 70%;
+    padding: 0.3rem;
+    border-radius: 10px;
+    margin: 0.5rem 0.5rem 0.5rem 0;
+    border: 1px solid gray;
+    color: var(--text-color-white);
+    font-size: medium;
+}
+
+.AddedTemplates-search-btn {
+    background: var(--secondary-color-2);
+    color: var(--text-color-black);
+    font-size: medium;
+    padding: 0.4rem;
+}
+
+.AddedTemplates-search-btn:hover {
+    background: var(--secondary-color-1);
+    color: var(--text-color-white);
+}
+
+
+.AddedTemplates-head {
+    position: relative;
+    display: flex;
+    justify-content: left;
+    padding-left: 7.5rem;
+    margin-bottom: 1rem;
+}
+
+.AddedTemplatess-head h2 {
+    color: var(--primary-color);
+}
+
+.AddedTemplates-document {
+    width: 100%;
+    margin-top: 5%;
+    /* justify-content: center; */
+    align-items: center;
+    padding: 1rem;
+    display: flex;
+    grid-AddedTemplates-columns: 50% 50%;
+}
+
+.AddedTemplates-document-right,
+.AddedTemplates-document-left {
+    position: relative;
+    width: 100%;
+    padding: 1rem;
+}
+
+.AddedTemplates-document-image {
+    width: 50%;
+}
+
+.AddedTemplates-document-left {
+    color: var(--secondary-color-2);
+}
+
+.AddedTemplates-document-btn {
+    background: var(--background-color);
+    border: 1px solid var(--surface-color);
+    border-radius: 20px;
+    color: var(--secondary-color-2);
+    font-size: medium;
+    padding: 0.5rem;
+    margin: 0.5rem;
+}
+
+.AddedTemplates-document-btn:hover {
+    border: 1px solid var(--primary-color);
+}
+
+.AddedTemplates-document-details {
+    margin: 1rem 0 0 5rem;
+    justify-content: left;
+    text-align: left;
+}
+
+.AddedTemplates-document-detail-hd {
+    font-weight: bold;
+    color: var(--text-color-white);
+}
+
+.AddedTemplates-document-detail-long {
+    color: var(--text-color-white);
+}
+
+
+.backshadow {
+    width: 100%;
+    height: 90vh;
+    position: fixed;
+    top: 3rem;
+    left: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.backshadow .custom-modal {
+    width: 900px;
+    height: 600px;
+    background-color: #fff;
+    position: relative;
+}
+
+.delete-icon {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background-color: red;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    position: absolute;
+    top: -15px;
+    right: -15px;
+    font-family: 'Raleway', sans-serif;
+    z-index: 2;
+}
+
+.back-button,
+.add-template-button {
+    background-color: var(--secondary-color-2);
+    color: var(--text-color-black);
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.templates_button {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.back-button {
+    margin-left: 145px;
+}
+
+.add-template-button {
+    margin-right: 145px;
+}
+
+.back-button:hover,
+.add-template-button:hover {
+    transform: scale(1.1);
+}
+
+.del-templates-btn {
+    width: fit-content;
+    font-size: small;
+}
+
+.add-template-image {
+    width: 50%;
+    height: 50%;
+}

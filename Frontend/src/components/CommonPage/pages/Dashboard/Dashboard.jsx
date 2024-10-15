@@ -127,7 +127,7 @@ const Profile = () => {
                     .roundCorners(byRadius(2000))} className='common-pg-profile' /></div>
                 <div className="common-pg-profile-detail">
                   <h4>{studentDetails.name}</h4>
-                  <p id="common-pg-field">{department.departmentName}</p>
+                  <p id="common-pg-field">{department?.departmentName  || "depart"}</p>
                   <p id="common-pg-college">{college.collegeName}</p>
                 </div>
 

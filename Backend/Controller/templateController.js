@@ -1,13 +1,29 @@
+require('dotenv').config();
 const pool = require('../config/dbconnection')
 const uniqid = require('uniqid');
+const cloudinary = require('../uploads/upload');
 
 exports.addTemplates = async (req, res) => {
-    const { title, adminId, filename, filetype, domain, author } = req.body;
+    const { title, filename, filetype, fileUrl, image, domain, author } = req.body;
+    const {adminId} = req.params
     const templateId = 'temp' + uniqid();
   
     try {
-      const sql = 'INSERT INTO Templates (templateId ,adminId,  title, author,	filename,	filetype, domain) VALUES (?,?,?,?,?,?,?)';
-      pool.query(sql, [templateId, adminId, title, author, filename, filetype, domain], (err, result) => {
+console.log(fileUrl)
+      await cloudinary.uploader.upload(
+        image, {
+        upload_preset: 'pic_upload',
+        public_id: `${templateId}_profile`,
+        allowed_formats: ['jpg', 'png', 'webp', 'jpeg', 'svg', 'ico']
+      }
+      )
+        .catch((error) => {
+          console.log('image err',error);
+        });
+      const image_id = `${templateId}_profile`
+
+      const sql = 'INSERT INTO Templates (templateId ,adminId,  title, author, image,	filename, fileUrl,filetype, domain) VALUES (?,?,?,?,?,?,?,?,?)';
+      pool.query(sql, [templateId, adminId, title, author, image_id, filename, fileUrl, filetype, domain], (err, result) => {
   
         if (err) {
           console.error('Error inserting Task data: ', err);

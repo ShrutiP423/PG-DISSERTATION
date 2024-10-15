@@ -1,0 +1,45 @@
+import React, { useEffect, useState } from 'react'
+import { Routes, Route, useParams } from 'react-router-dom';
+import AdminDashboard from './AdminDashboard'
+import ToolsTable from './ToolsTable';
+import AddTools from './AddTools'
+import AddedTemplates from './AddedTemplates'
+import TemplateForm from '../Template/TemplateForm'
+import DepartmentForm from '../Forms/DepartmentForm';
+import Sidebar from '../CommonPage/UI/Sidebar/Sidebar';
+import { adminsidebardata } from '../CommonPage/UI/Sidebar/sidebardata';
+
+const MainGuideDashboard = () => {
+
+    const [guides, setGuides] = useState(null);
+    const [image, setImage] = useState()
+    const { guideId, userId } = useParams();
+    //const {authenticated, useremail}=useAuth();
+
+
+
+    return (
+        <div>
+            <div className='d-flex'>
+                {/* <SidebarOm sidebarData={GuideSidebar} /> */}
+                {/* <SidebarG/> */}
+                <Sidebar sidebarData={adminsidebardata} />
+
+                <div>
+                    <Routes>
+                        <Route path="/" element={<AdminDashboard />} />
+                        <Route path={`/alltools`} element={<ToolsTable />} />
+                        <Route path={`/addtools`} element={<AddTools />} />
+                        <Route path={`/addedTemplates`} element={<AddedTemplates />} />
+                        <Route path={`/templates/add`} element={<TemplateForm />} />
+                        <Route path={`/departments`}  />
+                        <Route path={`/departments/add`} element={<DepartmentForm />} />
+
+                    </Routes>
+                </div>
+            </div>
+        </div>
+    )
+}
+
+export default MainGuideDashboard;

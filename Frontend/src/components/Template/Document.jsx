@@ -3,17 +3,24 @@ import { Link, useParams } from 'react-router-dom';
 import { message } from 'antd';
 import axios from 'axios';
 import './template.css';
-import { Modal } from "./Modal";
-import CoverPg from './CoverPg';
+import { Cloudinary } from '@cloudinary/url-gen';
+import { auto } from '@cloudinary/url-gen/actions/resize';
+import { autoGravity } from '@cloudinary/url-gen/qualifiers/gravity';
+import { AdvancedImage } from '@cloudinary/react';
+import { ref, uploadBytes, getDownloadURL, updateMetadata } from "firebase/storage"; // Assuming you're using Firebase storage
+import { storage } from "../../firebase"; // Import your Firebase config
+
 
 const Document = () => {
     const [template, setTemplate] = useState([]);
     const { templateId } = useParams();
-    const [modal, setModal] = useState(false);
 
     useEffect(() => {
         fetchTemplate()
     }, [templateId])
+
+
+    const cld = new Cloudinary({ cloud: { cloudName: 'dc9vb6msz' } });
 
     const fetchTemplate = async (req, res) => {
         try {
@@ -25,40 +32,67 @@ const Document = () => {
         }
     }
 
+    // const fileRef = ref(storage, `${template.fileUrl}`);
+
+    // // Metadata to update
+    // const newMetadata = {
+    //     contentDisposition: 'inline'
+    // };
+
+    // // Update the file metadata
+    // updateMetadata(fileRef, newMetadata).then((updatedMetadata) => {
+    //     console.log('Metadata updated successfully for inline viewing:', updatedMetadata);
+    // }).catch((error) => {
+    //     console.error('Error updating metadata:', error);
+    // });
+
+    const googleDocsUrl = `https://docs.google.com/viewer?url=${encodeURIComponent(template.fileUrl)}&embedded=true`;
+
     return (
-        <div className='template-document'>
-            <div className='template-document-left'>
-                <h2>{template.title}</h2>
+        <div className="body-container">
+            <div className='template-document'>
+                <div className='template-document-left'>
+                    <h2>{template.title}</h2>
+                    <div>
+
+                        <button onClick={() => window.open(googleDocsUrl, '_blank')} className="template-document-btn">
+                            Preview
+                        </button>
+
+                        <button className="template-document-btn">
+                            <a href={template.filename}>Download</a>
+                        </button>
+
+                    </div>
+                    <div className='template-document-details'>
+                        <p>
+                            <span className='template-document-detail-hd'>Author: </span>
+                            <span className='template-document-detail-long'>{template.author}</span>
+                        </p>
+                        <p>
+                            <span className='template-document-detail-hd'>Domain: </span>
+                            <span className='template-document-detail-long'>{template.domain}</span>
+                        </p>
+                        <p>
+                            <span className='template-document-detail-hd'>Filetype: </span>
+                            <span className='template-document-detail-long'>{template.filetype}</span>
+                        </p>
+
+                        {/* <span className='template-document-detail-hd'>Abstract: </span><span className='template-document-detail-long'>{template.abr}</span> */}
+                    </div>
+                </div>
+                <div className='template-document-right'>
+                    {/* <img src="https://cdn-images.zety.com/pages/4_pdf_word_resume_modern_1.jpg?1648454089" alt="" className='template-document-image' /> */}
+                    <AdvancedImage cldImg={cld
+                        .image(`${template.image}`)
+                        .format('auto')
+                        .quality('auto')
+                        .resize(auto().gravity(autoGravity()).width(300).height(300))}
+                        className='doc-cover-image' />
+                </div>
+
                 <div>
-                    <button className="template-document-btn" onClick={() => setModal(true)}>
-                        {/* <a href={template.filename}>Preview</a> */}Preview
-                    </button>
-
-                    {modal === true && (
-                        <Modal setModal={setModal} template={template.filename} />
-                    )}
-                    <button className="template-document-btn">
-                        <a href={template.filename}>Download</a>
-                    </button>
-
                 </div>
-                <div className='template-document-details'>
-                    <span className='template-document-detail-hd'>Author: </span><span className='template-document-detail-long'>{template.author}</span>
-                    <br />
-                    <span className='template-document-detail-hd'>Domain: </span><span className='template-document-detail-long'>{template.domain}</span>
-                    <br />
-                    <span className='template-document-detail-hd'>Filetype: </span><span className='template-document-detail-long'>{template.filetype}</span>
-                    <br />
-
-                    {/* <span className='template-document-detail-hd'>Abstract: </span><span className='template-document-detail-long'>{template.abr}</span> */}
-                </div>
-            </div>
-            <div className='template-document-right'>
-                {/* <img src="https://cdn-images.zety.com/pages/4_pdf_word_resume_modern_1.jpg?1648454089" alt="" className='template-document-image' /> */}
-            <CoverPg pdfUrl = {template.filename}/>
-            </div>
-
-            <div>
             </div>
         </div>
     )

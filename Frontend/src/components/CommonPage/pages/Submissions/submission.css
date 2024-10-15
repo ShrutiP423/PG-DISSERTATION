@@ -31,6 +31,7 @@
   background: var(--secondary-color-3);
   height: 2rem;
   padding: .3rem;
+  text-align: center;
 }
 
 .common-pg-submissions-table tr td {
@@ -41,6 +42,7 @@
 .common-pg-submissions-table td {
   border-bottom: 1px solid gray !important;
   height: 3rem !important;
+  text-align: center;
 }
 
 @media (max-width: 768px) {
