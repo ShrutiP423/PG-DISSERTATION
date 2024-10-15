@@ -76,3 +76,7 @@
     background-color: var(--secondary-color-2);
     transform: scale(1.1);
 }
+.add_tools .radio-label{
+    color: var(--text-color-white);
+    padding: 10px;
+}

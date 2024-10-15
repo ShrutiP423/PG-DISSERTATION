@@ -6,20 +6,15 @@ import { Link } from 'react-router-dom';
 
 
 const ToolsTable = () => {
-    // State for storing tools fetched from the API
     const [tools, setTools] = useState([]);
-    const {userId} = useAuth(); // Replace with actual admin ID logic
-
-    // Fetch tools from the backend API
+    const { userId } = useAuth();
     useEffect(() => {
         const fetchTools = async () => {
             try {
-                const response = await axios.get('http://localhost:5000/show/tools'); // Replace with your API endpoint
-                
-                // Filter tools by adminId
+                const response = await axios.get('http://localhost:5000/show/tools');
                 const filteredTools = response.data.filter(tool => tool.adminId === userId);
                 setTools(filteredTools);
-                console.log(tools)
+                console.log(filteredTools)
             } catch (error) {
                 console.error('Error fetching tools:', error);
             }
@@ -29,13 +24,13 @@ const ToolsTable = () => {
     }, [userId]);
 
     const handleBack = () => {
-        window.history.back(); 
+        window.history.back();
     };
 
 
     return (
         <div className="admin-dashboard common-pg-contents">
-            {/* Header with Back and Add Tool buttons */}
+
             <div className="dashboard-header">
                 <h2>Admin Dashboard</h2>
             </div>
@@ -45,7 +40,7 @@ const ToolsTable = () => {
                 <Link to='/addTools'><button className="add-tool-button" >Add Tool</button></Link>
             </div>
 
-            {/* Table displaying the tools */}
+
             <div className="tools_tab">
                 <table className="tools-table">
                     <thead>
@@ -55,6 +50,9 @@ const ToolsTable = () => {
                             <th>Description</th>
                             <th>Quantity</th>
                             <th>Location</th>
+                            <th>Price per hour</th>
+                            <th>Price per quantity</th>
+                            <th>Reusability</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -66,6 +64,9 @@ const ToolsTable = () => {
                                     <td>{tool.description}</td>
                                     <td>{tool.quantity}</td>
                                     <td>{tool.location}</td>
+                                    <td>{tool.price_per_hour}</td>
+                                    <td>{tool.price_per_quantity}</td>
+                                    <td>{tool.reusability}</td>
                                 </tr>
                             ))
                         ) : (

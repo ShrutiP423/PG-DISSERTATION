@@ -2,9 +2,8 @@ const pool = require('../config/dbconnection');
 const uniqid = require('uniqid');
 
 exports.addDepartment = (req, res) => {
-    const { departmentName } = req.body;
+    const { departmentId, departmentName } = req.body;
     const { collegeId } = req.params;
-    const departmentId = 'n' + uniqid()
     const sql = 'INSERT INTO Departments (departmentId, departmentName, collegeId) VALUES (?,?,?)';
     pool.query(sql, [departmentId, departmentName, collegeId], (err, result) => {
       if (err) {

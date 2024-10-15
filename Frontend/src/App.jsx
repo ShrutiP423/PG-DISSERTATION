@@ -51,6 +51,9 @@ import SuccessfulPayment from "./components/Reservation/SuccessfulPayment";
 import UnsuccessfulPayment from "./components/Reservation/UnsuccessfulPayment";
 import PaymentHistory from "./components/Reservation/PaymentHistory";
 import AdminMainDashboard from './components/admin/AdminMainDashboard'
+import AddedDepartments from "./components/admin/AddedDepartments";
+import AddDepartments from "./components/admin/AddDepartments";
+
 
 const App = () => {
   const [user, setUser] = useState();

@@ -90,7 +90,7 @@ const GuideDashboard = () => {
       date = new Date(date)
     }
     const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, '0'); // Months are zero-indexed
+    const month = String(date.getMonth() + 1).padStart(2, '0'); 
     const day = String(date.getDate()).padStart(2, '0');
     return `${year}-${month}-${day}`;
   };
@@ -130,7 +130,7 @@ const GuideDashboard = () => {
 
         </div>
         {loading ? (
-          <p>Loading...</p> // Show loading message
+          <p>Loading...</p> 
         ) : (
           <>
             <div className="profile_guide">
@@ -163,7 +163,6 @@ const GuideDashboard = () => {
                 <h6>Todays Schedule</h6>
                 {tasks.events?.length > 0 || tasks.notes?.length > 0 ? (
                   <ul className='common-pg-today-task-ul'>
-                    {/* Render events if they exist */}
                     {tasks.events && tasks.events.map((event) => (
                       <li key={event.eventId}>
                         <FaCaretRight />
@@ -174,7 +173,6 @@ const GuideDashboard = () => {
                       </li>
                     ))}
 
-                    {/* Render notes if they exist */}
                     {tasks.notes && tasks.notes.map((note) => (
                       <li key={note.noteId}>
                         <FaCaretRight />

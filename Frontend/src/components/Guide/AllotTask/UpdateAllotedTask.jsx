@@ -21,15 +21,12 @@ function UpdateAllotedTask() {
   const { userId } = useAuth()
 
   useEffect(() => {
-    // Fetch data from backend
     const fetchTaskData = async () => {
       try {
         const response = await axios.get(`http://localhost:5000/task/taskId/${taskId}`);
-        // Check if the response contains data
         if (response.data) {
           const fetchedData = response.data;
           console.log(fetchedData[0])
-          // Format the dates
           const formattedStartDate = formatDate(fetchedData[0].startDate);
           const formattedEndDate = formatDate(fetchedData[0].endDate);
 

@@ -1,50 +1,50 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import Fuse from 'fuse.js';
+import { Link, useNavigate } from 'react-router-dom';
 import './AddedTemplates.css';
 import { message } from 'antd';
 import axios from 'axios';
-import { useAuth } from '../../AuthContext'; // Assuming you're using AuthContext to get userId
+import { useAuth } from '../../AuthContext'; // Assuming AuthContext gives access to the logged-in user's ID
 import { Cloudinary } from '@cloudinary/url-gen';
 import { auto } from '@cloudinary/url-gen/actions/resize';
 import { autoGravity } from '@cloudinary/url-gen/qualifiers/gravity';
-import { AdvancedImage } from '@cloudinary/react'
+import { AdvancedImage } from '@cloudinary/react';
 
 const AddedTemplates = () => {
-  const { userId } = useAuth(); // Get the admin's userId
-  const [searchTerm, setSearchTerm] = useState('');
-  const [searchResults, setSearchResults] = useState([]); // To store the results after clicking search
-  const [researchData, setResearchData] = useState([]); // Corrected 'setResearchDate' to 'setResearchData'
+  const { userId } = useAuth(); 
+  const [researchData, setResearchData] = useState([]);
+  const navigate = useNavigate(); 
 
-  // Fetch templates when the component mounts
   useEffect(() => {
-    fetchAddedTemplates();
-  }, [userId]); // Fetch templates whenever userId changes
+    fetchTemplate();
+  }, [userId]); 
 
-  const fetchAddedTemplates = async () => {
+  const fetchTemplate = async () => {
     try {
       const response = await axios.get('http://localhost:5000/show/templates');
-      // Filter templates based on adminId
-      const filteredTemplates = response.data.filter(template => template.adminId === userId);
-      setResearchData(filteredTemplates);
+      const allTemplates = response.data;
+
+      const filteredTemplates = allTemplates.filter(template => template.adminId === userId);
+
+      setResearchData(filteredTemplates); 
     } catch (error) {
       message.error('Error fetching templates: ' + error);
     }
   };
+
   const handleBack = () => {
-    window.history.back(); 
-};
-const handleDelete = ()=>{
+    navigate(-1); 
+  };
 
-}
+  const handleAddTemplate = () => {
+    navigate('/admin/templates/add'); 
+  };
 
-const cld = new Cloudinary({ cloud: { cloudName: 'dc9vb6msz' } });
-
+  const cld = new Cloudinary({ cloud: { cloudName: 'dc9vb6msz' } });
 
   return (
-    <div className="common-pg-contents">
-      <div className="AddedTemplatess-above">
-        <div className="AddedTemplatess-head">
+    <div className="AddedTemplates">
+      <div className='AddedTemplates-above'>
+        <div className='AddedTemplates-head'>
           <h2>Added Templates</h2>
         </div>
 
@@ -54,23 +54,22 @@ const cld = new Cloudinary({ cloud: { cloudName: 'dc9vb6msz' } });
         </div>
       </div>
 
-      <div className="AddedTemplatess-below">
-        <div className="AddedTemplatess">
+      <div className='AddedTemplates-below'>
+        <div className="AddedTemplates-list">
           <div className="AddedTemplates-contents">
-            {(searchResults.length > 0 ? searchResults : researchData).map((research) => (
-              <div className="AddedTemplates-content" key={research.AddedTemplatesId}>
+            {researchData.map((research) => (
+              <div className="AddedTemplates-content" key={research.templateId}>
                 <Link to={`/Document/${research.templateId}`}>
-                  {/* <CoverPg pdfUrl={research.filename} /> */}
-                  <AdvancedImage cldImg={cld
-                    .image(`${research.image}`)
-                    .format('auto')
-                    .quality('auto')
-                    .resize(auto().gravity(autoGravity()).width(300).height(300))}
-                   className='add-template-image' />
+                  <AdvancedImage
+                    cldImg={cld
+                      .image(`${research.image}`)
+                      .format('auto')
+                      .quality('auto')
+                      .resize(auto().gravity(autoGravity()).width(300).height(300))}
+                    className='AddedTemplates-image'
+                  />
                   <p>{research.title}</p>
-                  <p>{research.domain}</p>
                 </Link>
-                <button className='del-templates-btn' onClick={()=>handleDelete}>Delete</button>
               </div>
             ))}
           </div>

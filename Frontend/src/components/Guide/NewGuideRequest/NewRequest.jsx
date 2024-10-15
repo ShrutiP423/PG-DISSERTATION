@@ -3,14 +3,14 @@ import './NewGuideRequest.css';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
 import { useAuth } from '../../../AuthContext';
-import DissertationModal from './DissertationModel'; // Import the modal component
+import DissertationModal from './DissertationModel'; 
 
 const NewRequest = () => {
     const [request, setRequests] = useState([]);
     const [dissertations, setDissertations] = useState({});
     const [loading, setLoading] = useState(true);
-    const [selectedDissertation, setSelectedDissertation] = useState(null); // New state for selected dissertation
-    const [isModalOpen, setModalOpen] = useState(false); // New state for modal visibility
+    const [selectedDissertation, setSelectedDissertation] = useState(null); 
+    const [isModalOpen, setModalOpen] = useState(false); 
     const { userId } = useAuth();
 
     useEffect(() => {
@@ -113,7 +113,7 @@ const NewRequest = () => {
                 isOpen={isModalOpen} 
                 onClose={closeModal} 
                 dissertation={selectedDissertation} 
-            /> {/* Add the modal component here */}
+            /> 
         </div>
     );
 };

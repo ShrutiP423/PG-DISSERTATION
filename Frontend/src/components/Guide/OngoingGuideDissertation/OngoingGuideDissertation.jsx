@@ -74,60 +74,12 @@ const OngoingGuideDissertation = () => {
       .quality('auto')
       .resize(auto().gravity(autoGravity()).width(500).height(500));
 
-   // const {mailid} = useParams();
-   // console.log("MAIL RECEIVED HERE : ",mailid);
-
-   /* useEffect(()=>{
-        const fetchData=async()=>{
-            setLoading(true)
-            try {
-                // const response=await axios.get(`http://localhost:8080/api/auth/guide/guideEmail/${useremail}`)
-                // setGuides(response.data);
-
-                const mail = await axios.get(`http://localhost:8080/api/auth/guide/getidbymail/${useremail}`);
-                console.log("MAIL TO ID : ",mail.data);
-
-                const response = await axios.get(`http://localhost:8080/api/auth/dissertations/getmyguidedissertation/${mail.data}`)
-                console.log("RESPONSE : ",response.data);
-
-                const fresp = response.data;
-                
-
-                if(response.data !== "No Record Available Currently")
-                {
-                    const dissertationsData = fresp.map(async dissertation => {
-                        const stdid = dissertation.studentId;
-                        console.log("Dissertation se id  : ",stdid);
-                        const studentResponse = await axios.get(`http://localhost:8080/api/auth/student/givenamebranch/${stdid}`);
-                        const studentData = studentResponse.data;
-                        return {
-                            dissertationName: dissertation.dissertationName,
-                            studentName: studentData.name,
-                            studentBranch: studentData.branch,
-                            studentId : stdid,
-                            email : useremail
-                        };
-                    });
-
-                    const resolvedDissertationsData = await Promise.all(dissertationsData);
-                    setDissertations(resolvedDissertationsData);
-                }
-
-            } catch (error) {
-                console.log(error)
-            }
-            setLoading(false);
-        };
-        fetchData();
-    },[useremail]);
-
-*/
    return (
       <div className='common-pg-contents'>
          <div className="guide_ongoing">
             <h2>Ongoing Dissertations</h2>
             {loading ? (
-               <p>Loading...</p> // Display loading message while fetching data
+               <p>Loading...</p> 
             ) : (
                dissertation.length === 0 ? (
                   <p>No ongoing student found</p>
