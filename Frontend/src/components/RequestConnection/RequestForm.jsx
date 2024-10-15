@@ -35,7 +35,7 @@ const RequestForm = () => {
       console.log(formData);
       const response = await axios.post(`http://localhost:5000/${userId}/addDissertation`, formData);
       if (response.status == 200) {
-        message.success('Task added successfully');
+        message.success('Dissertation added successfully');
         navigate(`/${userId}/studentdashboard/requestguidepage`)
       }
     } catch (err) {

@@ -2,12 +2,12 @@ const pool = require('../config/dbconnection');
 const uniqid = require('uniqid');
 
 exports.addTools = async (req, res) => {
-  const { adminId, toolName, description, quantity, location } = req.body;
+  const { adminId, toolName, description, quantity, location,pricePerHour ,pricePerQuantity,reusability} = req.body;
   const toolId = 'tool' + uniqid();
 
   try {
-    const sql = 'INSERT INTO Tools (toolId ,adminId, toolName,	description,	quantity,	available_quantity,	location) VALUES (?,?,?,?,?,?,?)';
-    pool.query(sql, [toolId, adminId, toolName, description, quantity, quantity, location,], (err, result) => {
+    const sql = 'INSERT INTO Tools (toolId ,adminId, toolName,	description,	quantity,	available_quantity,	location,price_per_hour,price_per_quantity,reusability) VALUES (?,?,?,?,?,?,?,?,?,?)';
+    pool.query(sql, [toolId, adminId, toolName, description, quantity, quantity, location,pricePerHour,pricePerQuantity,reusability], (err, result) => {
 
       if (err) {
         console.error('Error inserting Task data: ', err);

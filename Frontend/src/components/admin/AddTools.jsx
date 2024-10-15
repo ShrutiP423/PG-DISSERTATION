@@ -1,19 +1,22 @@
 import React, { useState } from 'react';
 import axios from 'axios';
-import { useNavigate } from 'react-router-dom'; // Import the hook
+import { useNavigate } from 'react-router-dom';
 import './AddTools.css';
 import { useAuth } from '../../AuthContext';
 
 function AddTools() {
-  const { userId } = useAuth(); // Note the parentheses to call useAuth
-  const navigate = useNavigate(); // Initialize navigate hook
+  const { userId } = useAuth();
+  const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
-    adminId: userId, // Set adminId initially from userId
+    adminId: userId,
     toolName: '',
-    description: '', // Fixed typo here from 'toolDescription'
+    description: '',
     quantity: '',
-    location: '', // Fixed typo here from 'availability'
+    location: '',
+    pricePerHour: '',
+    pricePerQuantity: '',
+    reusability: 1, 
   });
 
   const handleChange = (e) => {
@@ -24,13 +27,20 @@ function AddTools() {
     });
   };
 
+  const handleRadioChange = (e) => {
+    setFormData({
+      ...formData,
+      reusability: parseInt(e.target.value), 
+    });
+  };
+
   const onSubmitForm = async (e) => {
     e.preventDefault();
     try {
       const response = await axios.post('http://localhost:5000/tools/addTools', formData);
       if (response.status === 200) {
         console.log('Tool added successfully');
-        navigate(-1); // Go to the previous page after successful submission
+        navigate(-1);
       }
     } catch (err) {
       console.error('Error: ', err);
@@ -94,6 +104,67 @@ function AddTools() {
                 required
               />
             </div>
+
+            <div className="col-12">
+              <label>
+                Price Per Hour<sup className="common-pg-necessary-sup">*</sup>
+              </label>
+              <input
+                type="number"
+                name="pricePerHour"
+                className="form-control"
+                value={formData.pricePerHour}
+                onChange={handleChange}
+                step="0.001" 
+                min="0"
+                required
+              />
+            </div>
+
+            <div className="col-12">
+              <label>
+                Price Per Quantity<sup className="common-pg-necessary-sup">*</sup>
+              </label>
+              <input
+                type="number"
+                name="pricePerQuantity"
+                className="form-control"
+                value={formData.pricePerQuantity}
+                onChange={handleChange}
+                step="0.001" 
+                min="0" 
+                required
+              />
+            </div>
+
+            <div className="col-12">
+              <label>
+                Reusability<sup className="common-pg-necessary-sup">*</sup>
+              </label>
+              <div>
+                <label className="radio-label">
+                  <input
+                    type="radio"
+                    name="reusability"
+                    value="1"
+                    checked={formData.reusability === 1}
+                    onChange={handleRadioChange}
+                  />
+                  Yes
+                </label>
+                <label className="radio-label">
+                  <input
+                    type="radio"
+                    name="reusability"
+                    value="0"
+                    checked={formData.reusability === 0}
+                    onChange={handleRadioChange}
+                  />
+                  No
+                </label>
+              </div>
+            </div>
+
             <div className="add_tools_button">
               <button type="submit" className="submit">Submit</button>
             </div>

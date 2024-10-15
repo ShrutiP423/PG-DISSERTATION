@@ -66,16 +66,6 @@ const StudentMentored = () => {
      .format('auto') 
      .quality('auto')
      .resize(auto().gravity(autoGravity()).width(500).height(500)); 
-
-   /*const students = [
-   { name: 'Student 1', thesis: 'Thesis Topic 1', branch:"CSE", email:'stu1@gmail.com',img:'https://thumbs.dreamstime.com/b/portrait-female-student-standing-college-building-portrait-female-student-standing-college-building-104866088.jpg' },
-   { name: 'Student 2', thesis: 'Thesis Topic 2', branch:"Data Science", email:'stu2@gmail.com',img:'https://offertabs.s3.amazonaws.com/offer/qy9s4z/large/810_1920_6095afa41d80b-SeniorPic.JPG' },
-   { name: 'Student 3', thesis: 'Thesis Topic 3', branch:"AL", email:'stu3@gmail.com',img:'https://purepng.com/public/uploads/large/purepng.com-female-studentstudenteducationalinstitutionstudentsuniversity-studentschoolfemale-student-142152692239821ad6.png' },
-   { name: 'Student 1', thesis: 'Thesis Topic 1', branch:"AL", email:'stu1@gmail.com',img:'https://thumbs.dreamstime.com/b/portrait-female-student-standing-college-building-portrait-female-student-standing-college-building-104866088.jpg' },
-   { name: 'Student 2', thesis: 'Thesis Topic 2', branch:"ML", email:'stu2@gmail.com',img:'https://offertabs.s3.amazonaws.com/offer/qy9s4z/large/810_1920_6095afa41d80b-SeniorPic.JPG' },
-   { name: 'Student 3', thesis: 'Thesis Topic 3', branch:"CSE", email:'stu3@gmail.com',img:'https://purepng.com/public/uploads/large/purepng.com-female-studentstudenteducationalinstitutionstudentsuniversity-studentschoolfemale-student-142152692239821ad6.png' },
-  
-];*/
    return (
       <div className='common-pg-contents'>
       <div className="student_mentored">
