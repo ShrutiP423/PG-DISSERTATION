@@ -1,51 +1,58 @@
-import React from 'react';
+import React , {useEffect, useState}from 'react';
 import { Link } from 'react-router-dom';
 import '../../Template/template.css';
+import { useAuth } from '../../../AuthContext';
+import { Cloudinary } from '@cloudinary/url-gen';
+import { auto } from '@cloudinary/url-gen/actions/resize';
+import { autoGravity } from '@cloudinary/url-gen/qualifiers/gravity';
+import { AdvancedImage } from '@cloudinary/react'
+import { message } from 'antd';
 
 const Template = () => {
+    const {userRole, userId} = useAuth()
+    const [researchData, setResearchDate] = useState([]);
     // Sample data for demonstration
-    const researchData = [
-        {
-            id: 1,
-            image: "https://cdn-images.zety.com/pages/4_pdf_word_resume_modern_1.jpg?1648454089",
-            author: "Soumya Sharma",
-            guide: "Abhishek Patel"
-        },
-        {
-            id: 2,
-            image: "https://cdn-images.zety.com/pages/4_pdf_word_resume_modern_1.jpg?1648454089",
-            author: "Soumya Sharma",
-            guide: "Abhishek Patel"
-        },
-        {
-            id: 3,
-            image: "https://cdn-images.zety.com/pages/4_pdf_word_resume_modern_1.jpg?1648454089",
-            author: "Soumya Sharma",
-            guide: "Abhishek Patel"
-        },
-        {
-            id: 4,
-            image: "https://cdn-images.zety.com/pages/4_pdf_word_resume_modern_1.jpg?1648454089",
-            author: "Soumya Sharma",
-            guide: "Abhishek Patel"
-        }
-    ];
+    const cld = new Cloudinary({ cloud: { cloudName: 'dc9vb6msz' } });
+
+    useEffect(() => {
+      fetchTemplate()
+    })
+  
+    const fetchTemplate = async (req, res) => {
+      try {
+        const template = await axios.get('http://localhost:5000/show/templates')
+        setResearchDate(template.data)
+        console.log('temp',researchData)
+      } catch (error) {
+        message.error(error)
+      }
+    }
 
     return (
         <div className="templates">
             <h2>Templates</h2>
             <div className="template-contents">
-                {researchData.map((research) => (
-                    <div className="template-content" key={research.id}>
-                        <Link to={'/Document'}>
-                            <img src={research.image} alt={`Research ${research.id}`} className="template-image" />
-                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
-                        </Link>                    </div>
-                ))}
+            {researchData.map((research) => (
+              <div className="template-content" key={research.templateId}>
+                <Link to={`/document/${research.templateId}`}>
+                  <AdvancedImage cldImg={cld
+                    .image(`${research.image}`)
+                    .format('auto')
+                    .quality('auto')
+                    .resize(auto().gravity(autoGravity()).width(300).height(300))}
+                   className='template-image' />
+                  <p>{research.title}</p>
+                </Link>
+              </div>
+            ))}
             </div>
             <div>
+                {userRole === 'Guide' ? (
+                    <Link to={`${userId}/mentorprofile/templates`} className='faqs-more-faqs'>View More</Link>
+                ) : (
+                    <Link to={`${userId}/mentorprofile/templates`} className='faqs-more-faqs'>View More</Link>
+                )}
 
-                <Link to="/templates" className='faqs-more-faqs'>View More</Link>
 
             </div>
         </div>

@@ -99,12 +99,14 @@ router.get('/:userId/final-submission', submissionController.finalSubmission)
 /* Get Guide */
 router.get('/show/guides', dissertationController.getGuides);
 router.get('/:userId/guide', dissertationController.getGuideById);
+router.get('/:userId/get-guide', dissertationController.getGuideByIdFromGuide);
 router.get('/guides/:branch',dissertationController.getGuideByBranch);
 // router.get('/guides/:college', dissertationController.getGuideByCollege);
 
 /* Get Student */
 router.get('/show/students', dissertationController.getStudents);
 router.get('/:userId/student', dissertationController.getStudentById);
+router.get('/:userId/get-student', dissertationController.getStudentByIdFromStudent);
 
 /* Dissertation Routes */
 router.get('/dissertation/:studentId', dissertationController.getDissertationByStudentId);
@@ -162,6 +164,7 @@ router.post('/:userId/api/savePreferences', booksController.savePrefer)
 
 /* Marksheet*/
 router.get('/:studentId/get/marks', marksheetController.getMarksheet)
+router.get('/:studentId/publish', marksheetController.publish)
 
 router.post('/:userId/:toolId/create-checkout-session', paymentContoller.pay)
 router.get('/:userId/:toolId/payment/success/:sessionId', paymentContoller.paymentSuccess)

@@ -2,13 +2,14 @@
 import * as FaIcons from 'react-icons/fa'
 import { SiGoogleforms } from "react-icons/si";
 import { FaLaptopFile } from "react-icons/fa6";
-import { IoMdMenu, IoMdClose, IoMdCalendar, IoMdBook, IoIosArrowDropright, IoIosArrowDropleftCircle, IoIosChatbubbles, IoIosPodium, IoIosStats, IoIosAdd, IoIosAddCircle, IoIosAddCircleOutline, IoMdAddCircleOutline, IoMdAddCircle, IoMdPeople, IoMdVideocam, IoIosDocument, IoIosFlask, IoIosGitBranch, IoMdFlask } from "react-icons/io";
+import { IoMdMenu, IoMdClose, IoMdCalendar, IoMdBook, IoIosArrowDropright, IoIosArrowDropleftCircle, IoIosChatbubbles, IoIosPodium, IoIosStats, IoIosAdd, IoIosAddCircle, IoIosAddCircleOutline, IoMdAddCircleOutline, IoMdAddCircle, IoMdPeople, IoMdVideocam, IoIosDocument, IoIosFlask, IoIosGitBranch, IoMdFlask, IoIosSchool } from "react-icons/io";
 import { MdDashboard } from 'react-icons/md'
 const userId = localStorage.getItem('userId')
 export const sidebardata = [
   { path: "", text: "Dashboard", icon: <MdDashboard /> },
   { path: "submissions", text: "Submissions", icon: <IoMdBook /> },
-  { path: "progress", text: "Progress", icon: <IoIosStats /> }
+  { path: "progress", text: "Progress", icon: <IoIosStats /> },
+  {path: 'marksheet', text: 'Marksheet', icon: <IoIosSchool/>}
 ];
 
 
@@ -36,7 +37,7 @@ export const studentbardata = [
   { path: "schedule", text: "Schedule", icon: <IoMdCalendar /> },
   // { path: "/editprofilepage", text: "Edit Student Profile", icon: <FaIcons.FaUserEdit /> },
   { path: "meetings", text: "Meetings", icon: <IoMdVideocam /> },
-  { path: 'reserve', text: "Reserve Tools", icon: <IoIosFlask /> }
+  { path: 'reserve', text: "Reserve Tools", icon: <IoIosFlask /> },
 ];
 
 export const adminsidebardata = [

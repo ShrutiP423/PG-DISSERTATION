@@ -20,6 +20,7 @@ import MyGuideContacts from '../ChatBot/MyGuideContacts';
 import Meeting from '../Meetings/Meeting';
 import ShowMeetings from '../Meetings/ShowMeetings';
 import Zoom from '../Meetings/Zoom';
+import Template from '../Template/Template';
 
 const MainGuideDashboard = () => {
 
@@ -73,6 +74,8 @@ const MainGuideDashboard = () => {
               <Route path={`schedule-meeting`} element={<Meeting />} />
               <Route path={'zoom'} element={<Zoom />} />
             </Route>
+
+            <Route path='templates' element={<Template/>}></Route>
           </Routes>
         </div>
       </div>

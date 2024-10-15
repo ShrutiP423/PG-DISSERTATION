@@ -7,6 +7,7 @@ import { autoGravity } from '@cloudinary/url-gen/qualifiers/gravity';
 import { AdvancedImage } from '@cloudinary/react';
 import { useAuth } from '../../../AuthContext';
 import { FaChevronRight, FaCaretRight } from "react-icons/fa";
+import { Link } from 'react-router-dom';
 import axios from 'axios';
 
 const GuideDashboard = () => {
@@ -16,7 +17,7 @@ const GuideDashboard = () => {
   const [guideDetails, setGuideDetails] = useState([]);
   const [college, setCollege] = useState({})
   const [department, setDepartment] = useState({})
-  const { userId } = useAuth();
+  const { userId, admin } = useAuth();
   const [loading, setLoading] = useState(true);
   const [tasks, setTasks] = useState([]);
 
@@ -29,36 +30,36 @@ const GuideDashboard = () => {
   const fetchData = async () => {
     setLoading(true);
     try {
-    
+
       const response = await axios.get(`http://localhost:5000/${userId}/guide`);
-    
-    
+
+
       // Check for image
-        setImage(response.data[0].image); // Only set image if it exists
+      setImage(response.data[0].image); // Only set image if it exists
       // Set guide details (name, college, etc.)
       setGuideDetails(response.data[0]);
-  
-      const  collegeId=response.data[0].collegeId;
-      const departmentId=response.data[0].departmentId
-  
+
+      const collegeId = response.data[0].collegeId;
+      const departmentId = response.data[0].departmentId
+
       const collegeResponse = await axios.get(`http://localhost:5000/show/colleges/${collegeId}`);
       setCollege(collegeResponse.data[0]);
-  
+
       const departmentResponse = await axios.get(`http://localhost:5000/${collegeId}/departments/${departmentId}`);
       setDepartment(departmentResponse.data[0]);
-  
+
       const studentResponse = await axios.get(`http://localhost:5000/guideId/${userId}/dissertations`);
       setTotalStudents(studentResponse.data.length);
-       
+
       const fetchedStudents = studentResponse.data.filter(student => (student.status).toUpperCase() !== 'COMPLETED') || [];
       const studentPromises = fetchedStudents.map(async (student) => {
         try {
-          
+
           const studentDetailsResponse = await axios.get(`http://localhost:5000/${student.studentId}/student`);
           const studentName = studentDetailsResponse.data[0].name;
-           
+
           const progressResponse = await axios.get(`http://localhost:5000/progress/${student.studentId}`);
-          
+
           const { overallProgressPercentage } = progressResponse.data[0];
           const progress = overallProgressPercentage | 0;
           return {
@@ -71,18 +72,18 @@ const GuideDashboard = () => {
           return null;
         }
       });
-  
+
       const studentResults = await Promise.all(studentPromises);
       const validStudents = studentResults.filter(student => student !== null);
       setStudents(validStudents);
-  
+
     } catch (error) {
       console.error("Error fetching guide data", error);
     }
     setLoading(false);
   };
-  
-  
+
+
 
   const formatDate = (date) => {
     if (!(date instanceof Date)) {
@@ -118,7 +119,16 @@ const GuideDashboard = () => {
   return (
     <div className='common-pg-contents'>
       <div className="Guide_Dashboard">
-        <h2>Guide Dashboard</h2>
+        <div className='gd-admin-btn-head'>
+          <h2>Guide Dashboard</h2>
+          {admin ? (
+            <Link to={`/${userId}/admin`}>Admin</Link>
+          ) : (
+            <span></span>
+          )}
+
+
+        </div>
         {loading ? (
           <p>Loading...</p> // Show loading message
         ) : (

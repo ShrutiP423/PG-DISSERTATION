@@ -121,3 +121,9 @@
     align-items: center;
     color: var(--text-color-white);
 }
+
+.gd-admin-btn-head{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+}

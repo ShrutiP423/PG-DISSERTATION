@@ -146,10 +146,20 @@ const Navbar = () => {
 
                         </li>
                         <li className="dropdown__item">
-                            <Link to="/templates">    <span className="nav__link dropdown__button">
+                            <Link to="/templates">     </Link>
+
+                            {userRole === 'Guide' ? (
+                                <Link to={`${userId}/mentorprofile/templates`} ><span className="nav__link dropdown__button">
                                 Templates
                                 {/* <span className="material-symbols-rounded dropdown__arrow"> expand_more </span> */}
-                            </span> </Link>
+                            </span></Link>
+                            ) : (
+                                <Link to={`${userId}/mentorprofile/templates`}><span className="nav__link dropdown__button">
+                                Templates
+                                {/* <span className="material-symbols-rounded dropdown__arrow"> expand_more </span> */}
+                            </span></Link>
+                            )}
+
 
                             {/* <div className="dropdown__container">
                                 <div className="dropdown__content">

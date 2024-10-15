@@ -50,7 +50,7 @@ const cld = new Cloudinary({ cloud: { cloudName: 'dc9vb6msz' } });
 
         <div className="templates_button">
           <button className="back-button" onClick={handleBack}>Back</button>
-          <Link to='/templates/add'><button className="add-tool-button">Add Templates</button></Link>
+          <Link to='templates/add'><button className="add-tool-button">Add Templates</button></Link>
         </div>
       </div>
 

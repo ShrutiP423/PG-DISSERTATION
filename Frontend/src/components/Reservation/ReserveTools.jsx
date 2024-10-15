@@ -205,7 +205,7 @@ const ReserveTools = () => {
                                                 </td>
                                                 <td><span onClick={() => handleInvoice(reservation.transactionId)} className='payment-invoice'>  {reservation.transactionId ? reservation.transactionId.slice(0, 20) : 'N/A'}...</span></td>
                                                 <td>
-                                                    <button className="reserve-button" onClick={() => handleReturn(reservation.reservationId, reservation.reservedQuantity, tool.reusability, tool.toolId)}>Return</button>
+                                                    <button className="reserve-button" onClick={() => handleReturn(reservation.reservationId, reservation.reservedQuantity, tool.reusability, reservation.toolId)}>{tool.toolId}Return</button>
                                                     {/* <button className="reserve-button" onClick={handleCancel}>Cancel</button> */}
                                                 </td>  </>))}
                                         </>

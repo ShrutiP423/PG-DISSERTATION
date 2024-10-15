@@ -200,8 +200,8 @@ const GuideCard = () => {
           // Fetching all guides if userId is not present
           guidesResponse = await axios.get(`http://localhost:5000/show/guides`);
         }
-
-        setGuides(guidesResponse.data);
+        const guide = guidesResponse.data
+        setGuides(guide);
         setLoading(false);
       } catch (err) {
         console.log(err);
@@ -215,23 +215,23 @@ const GuideCard = () => {
     e.preventDefault();
 
     if (!userId) {
-        navigate('/login'); // Show a message if the user is not logged in
-        
+      navigate('/login'); // Show a message if the user is not logged in
+
     }
 
     try {
-        // Sending the request to the backend if the user is logged in
-        await axios.post(`http://localhost:5000/${userId}/addRequest/${gid}`);
-        // Update request status to 'requested' for this guide
-        setRequestStatus((prevStatus) => ({
-            ...prevStatus,
-            [gid]: 'requested',
-        }));
-        console.log("Request Sent");
+      // Sending the request to the backend if the user is logged in
+      await axios.post(`http://localhost:5000/${userId}/addRequest/${gid}`);
+      // Update request status to 'requested' for this guide
+      setRequestStatus((prevStatus) => ({
+        ...prevStatus,
+        [gid]: 'requested',
+      }));
+      console.log("Request Sent");
     } catch (error) {
-        console.error("Error while sending request:", error);
+      console.error("Error while sending request:", error);
     }
-};
+  };
 
   return (
     <div className="top-guides">

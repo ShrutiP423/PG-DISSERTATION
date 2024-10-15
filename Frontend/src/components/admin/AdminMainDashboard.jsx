@@ -30,9 +30,12 @@ const MainGuideDashboard = () => {
                         <Route path="/" element={<AdminDashboard />} />
                         <Route path={`/alltools`} element={<ToolsTable />} />
                         <Route path={`/addtools`} element={<AddTools />} />
-                        <Route path={`/addedTemplates`} element={<AddedTemplates />} />
-                        <Route path={`/templates/add`} element={<TemplateForm />} />
-                        <Route path={`/departments`}  />
+                        <Route path={`/addedTemplates/*`}  >
+                            <Route path='' element={<AddedTemplates />} />
+                            <Route path={`templates/add`} element={<TemplateForm />} />
+                        </Route>
+
+                        <Route path={`/departments`} />
                         <Route path={`/departments/add`} element={<DepartmentForm />} />
 
                     </Routes>

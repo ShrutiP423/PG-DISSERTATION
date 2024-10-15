@@ -48,7 +48,7 @@ exports.signup = async (req, res) => {
         return res.status(500).json({ message: 'Server error while hashing password.' });
       }
 
-      let userId = roles === 'guide' ? 'g' + uniqid() : 's' + uniqid();
+      let userId = roles === 'Guide' ? 'g' + uniqid() : 's' + uniqid();
 
       // Check if username or email already exists
       const checkUserExistence = 'SELECT * FROM User WHERE username = ? OR email = ?';
@@ -122,6 +122,8 @@ exports.verify = async (req, res) => {
 
 exports.login = async (req, res) => {
   try {
+    let admin = false;
+
     // Validate user input
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
@@ -146,18 +148,45 @@ exports.login = async (req, res) => {
         return res.status(400).send('User not found.');
       }
 
-      const user = results[0];  // Access the first row of the result
-      try {
-        const isMatch = await bcrypt.compare(password, user.password);
-        if (!isMatch) {
-          return res.status(400).send('Invalid password.');
-        }
+      const user = results[0]; // Access the first row of the result
 
-        console.log("Login success!");
-        const token = generateAccessToken(user.userId);
-        console.log('Generated Token:', token);  // Log the token to see if it's being created
-        res.cookie('jwt', token);
-        return res.status(200).json({ success: true, user: user, token: token });
+      try {
+        // Check if the user is an admin
+        pool.query('SELECT * FROM Admin', async (err, list) => {
+          if (err) {
+            return res.status(404).send('Error occurred while checking admin.');
+          }
+
+          // Check if userId is in the list of admins
+          const isAdmin = list.some(admin => admin.adminId === user.userId);
+
+          if (isAdmin) {
+            admin = true; // Set the admin flag to true if the user is an admin
+          }
+
+          // Compare password
+          const isMatch = await bcrypt.compare(password, user.password);
+          if (!isMatch) {
+            return res.status(400).send('Invalid password.');
+          }
+
+          console.log("Login success!");
+
+          // Generate JWT token
+          const token = generateAccessToken(user.userId);
+          console.log('Generated Token:', token); // Log the token to see if it's being created
+
+          // Set the token in a cookie
+          res.cookie('jwt', token);
+
+          // Return the response, including the admin flag
+          return res.status(200).json({
+            success: true,
+            user: user,
+            token: token,
+            admin: admin // Return the admin flag here
+          });
+        });
       } catch (bcryptErr) {
         console.error('Bcrypt error:', bcryptErr);
         return res.status(500).send('Server error.');
@@ -168,6 +197,7 @@ exports.login = async (req, res) => {
     return res.status(500).send('Server error.');
   }
 };
+
 
 exports.logout = (req, res) => {
   return res.status(200).send('Logout successful.');
@@ -226,8 +256,8 @@ exports.studentRegistration = async (req, res) => {
 
   try {
     console.log('Cloud Name:', process.env.CLOUDINARY_CLOUD_NAME);
-console.log('API Key:', process.env.CLOUDINARY_API_KEY);
-console.log('API Secret:', process.env.CLOUDINARY_API_SECRET);
+    console.log('API Key:', process.env.CLOUDINARY_API_KEY);
+    console.log('API Secret:', process.env.CLOUDINARY_API_SECRET);
 
 
 
@@ -240,7 +270,7 @@ console.log('API Secret:', process.env.CLOUDINARY_API_SECRET);
     )
       .catch((error) => {
         console.log(error);
-      }); 
+      });
     const image_id = `${userId}_avatar`
 
     const sql = 'INSERT INTO Student (userId,prn,degree,passingYear) VALUES (?,?,?,?)';
@@ -414,6 +444,34 @@ exports.getStudentById = async (req, res) => {
   }
 };
 
+exports.getStudentByIdFromStudent = async(req, res)=>{
+  try {
+    const {userId} = req.params
+    pool.query('SELECT * FROM Student WHERE userId=?', [userId],(err, result)=>{
+      if(err){
+        res.status(404).send('error')
+      }
+      res.status(200).json(result)
+    })
+  } catch (error) {
+    
+  }
+}
+
+exports.getGuideByIdFromGuide = async(req, res)=>{
+  try {
+    const {userId} = req.params
+    pool.query('SELECT * FROM Guide WHERE userId=?', [userId],(err, result)=>{
+      if(err){
+        res.status(404).send('error')
+      }
+      res.status(200).json(result)
+    })
+  } catch (error) {
+    
+  }
+}
+
 exports.getGuideByCollege = async (req, res) => {
   try {
     const { college } = req.params;
@@ -554,7 +612,7 @@ exports.updatePublish = async (req, res) => {
       if (err) {
         res.status(500).send('Server error.')
       }
-
+      res.status(200).json({ message: 'Success!' })
     })
 
   } catch (error) {
