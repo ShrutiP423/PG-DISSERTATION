@@ -1,6 +1,6 @@
 // DissertationModal.jsx
 import React from 'react';
-import './DissertationModel.css'
+import './DissertationModel.css';
 
 const DissertationModal = ({ isOpen, onClose, dissertation }) => {
     if (!isOpen) return null;
