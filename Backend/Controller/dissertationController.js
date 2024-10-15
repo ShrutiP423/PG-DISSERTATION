@@ -179,7 +179,7 @@ exports.guideRegistration = async (req, res) => {
 
   try {
     // Generate the new userId based on the specified format
-    const newUserId = `g${String(college).slice(-2)}${String(department).slice(-2)}${String(uid).slice(-2)}`;
+    const newUserId = `g${String(college).slice(-2)}${String(department).slice(-2)}${String(uid).slice(-4)}`;
 
     // Upload the image to Cloudinary
     await cloudinary.uploader.upload(
@@ -270,7 +270,7 @@ exports.studentRegistration = async (req, res) => {
 
   try {
     // Generate the new userId based on the specified format
-    const newUserId = `s${String(college).slice(-2)}${String(branch).slice(-2)}${String(prn).slice(-2)}`;
+    const newUserId = `s${String(college).slice(-2)}${String(branch).slice(-2)}${String(prn).slice(-4)}`;
 
     // Upload the image to Cloudinary
     const result = await cloudinary.uploader.upload(
