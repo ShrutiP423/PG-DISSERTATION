@@ -13,8 +13,7 @@ import { AdvancedImage } from '@cloudinary/react'
 import { byRadius } from "@cloudinary/url-gen/actions/roundCorners";
 
 const RequestGuide = () => {
-    const { userId } = useAuth();
-    const [department, setDepartment] = useState(null);
+    const { userId, userRole } = useAuth();
     const [guides, setGuides] = useState([]);
     const [loading, setLoading] = useState(true);
     const [requestStatus, setRequestStatus] = useState({});
@@ -40,29 +39,16 @@ const RequestGuide = () => {
             try {
                 let guidesResponse;
                 if (userId) {
-                    const Sdepartment = await axios.get(`http://localhost:5000/${userId}/student`);
-                    const departmentId = Sdepartment.data[0]?.departmentId;
-                    setDepartment(departmentId);
-
-                    if (departmentId) {
-                        guidesResponse = await axios.get(`http://localhost:5000/guides/${departmentId}`);
-                    }
-
-                    const requests = await axios.get(`http://localhost:5000/requests/studentId/${userId}`);
-                    const requestMap = {};
-                    requests.data.forEach((request) => {
-                        requestMap[request.guideId] = request.accepted; // Store acceptance status
-                        if (request.acceptance === 1) {
-                            setHasAcceptedGuide(true); // Set accepted guide status
-                        }
-                    });
-                    setRequestStatus(requestMap);
+                    const guides = await axios.get(`http://localhost:5000/${userId}/get/department-guides`);
+                    guidesResponse = guides.data
                 } else {
                     // Fetching all guides if userId is not present
-                    guidesResponse = await axios.get(`http://localhost:5000/show/guides`);
+                    const guides = await axios.get(`http://localhost:5000/show/guides`);
+                    guidesResponse = guides.data
                 }
 
-                setGuides(guidesResponse.data);
+                setGuides(guidesResponse);
+                console.log(guides)
                 setLoading(false);
             } catch (err) {
                 console.log(err);
@@ -140,21 +126,21 @@ const RequestGuide = () => {
                 <div className="req-guides-below">
                     <div className="top-guides" >
                         <div>
-                            <p style={{color:"white"}}>Work under the guidance of the expert guides of your university.</p>
+                            <p style={{ color: "white" }}>Work under the guidance of the expert guides of your university.</p>
                         </div>
                         <div className="top-guides-contents">
                             {hasAcceptedGuide ? ( // Check if a guide request has been accepted
-                                <p style={{color:'white'}}>Guide has accepted your request.</p>
+                                <p style={{ color: 'white' }}>Guide has accepted your request.</p>
                             ) : (
                                 displayGuides.map((guide) => (
                                     <div className="top-guides-content expert-main" key={guide.userId}>
                                         <div className="req-guides-img">
-                                        <AdvancedImage cldImg={cld
-                                            .image(`${guide.image}`)
-                                            .format('auto')
-                                            .quality('auto')
-                                            .resize(auto().gravity(autoGravity()).width(300).height(300))
-                                            .roundCorners(byRadius(2000))} className='navbar-profile' />
+                                            <AdvancedImage cldImg={cld
+                                                .image(`${guide.image}`)
+                                                .format('auto')
+                                                .quality('auto')
+                                                .resize(auto().gravity(autoGravity()).width(300).height(300))
+                                                .roundCorners(byRadius(2000))} className='navbar-profile' />
                                         </div>
                                         <div className="req-guides-details">
                                             <h6>{guide.name}</h6>
@@ -169,22 +155,27 @@ const RequestGuide = () => {
                                                 <div>
                                                     <button className="req-guides-requested" disabled>Requested</button>
                                                 </div>
-                                            ) : guide.availability > 0 ? (
-                                                <div>
-                                                    <button
-                                                        className="req-guides-connect"
-                                                        onClick={(e) => handleRequest(e, guide.userId)}
-                                                    >
-                                                        Connect
-                                                    </button>
+                                            ) : guide.availability < 0 ? (
+                                                userRole === 'Student' ? (
+                                                    <div>
+                                                        <button className="req-guides-connect" onClick={(e) => handleRequest(e, guide.userId)}>Connect</button>
+                                                    </div>
+                                                ) : (
+                                                    <button className="req-guides-disconnect">Connect</button>
+                                                )
+
+                                            ) : (<>
+                                                <div style={{ textAlign: 'center' }}>
+                                                    <button className="req-guides-disconnect">Connect</button>
+
                                                 </div>
+                                            </>)}
+                                        </div>
+                                        <div className='req-guides-availability'>
+                                            {guide.availability === 0 ? (
+                                                <span style={{ color: 'red', fontSize: 'small', margin: '0' }}>Not available</span>
                                             ) : (
-                                                <div style={{ textAlign: "center" }}>
-                                                    <button className="req-guides-disconnect" disabled>
-                                                        Connect
-                                                    </button>
-                                                    <span style={{ color: "red", fontSize: "small", margin: "0" }}>Not available</span>
-                                                </div>
+                                                <span style={{ color: 'red', fontSize: 'small', margin: '0' }}></span>
                                             )}
                                         </div>
                                     </div>

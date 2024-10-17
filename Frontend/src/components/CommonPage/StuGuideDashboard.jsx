@@ -1,19 +1,17 @@
 import React from 'react';
 import './common.css';
-import Sidebar from './UI/Sidebar/Sidebar';
+import Sidebar from '../Layout/Sidebar/Sidebar';
 import Dashboard from './pages/Dashboard/Dashboard';
 import Progress from './pages/Progress/Progress';
 import Schedule from '../Schedule/Schedule';
 import { Routes, Route } from 'react-router-dom';
 import ResearchWorkForm from './pages/ResearchWorkForm/ResearchWorkForm';
-import Header from './UI/Header/Header'
-
 import SubmitFor from './pages/ResearchWorkForm/Submitfor';
 import UpdateForm from './pages/ResearchWorkForm/UpdateForm'
 import Submissions from './pages/Submissions/Submissions';
 import LatestDetailedSubmission from './pages/Submissions/LatestDetailedSubmission';
 import PastDetailedSubmission from './pages/Submissions/PastDetailedSubmission';
-import { sidebardata } from './UI/Sidebar/sidebardata';
+import { sidebardata } from '../Layout/Sidebar/sidebardata';
 import ChatBox from '../ChatBot/ChatBox';
 import MyContacts from '../ChatBot/MyContacts';
 import MyGuideContacts from '../ChatBot/MyGuideContacts';

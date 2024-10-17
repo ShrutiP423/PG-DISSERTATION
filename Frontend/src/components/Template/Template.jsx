@@ -117,7 +117,7 @@ const Template = () => {
           <div className="template-contents">
             {(searchResults.length > 0 ? searchResults : researchData).map((research) => (
               <div className="template-content" key={research.templateId}>
-                <Link to={`/document/${research.templateId}`}>
+                <Link to={`document/${research.templateId}`}>
                   <AdvancedImage cldImg={cld
                     .image(`${research.image}`)
                     .format('auto')

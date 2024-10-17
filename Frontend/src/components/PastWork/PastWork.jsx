@@ -3,44 +3,11 @@ import { Link } from 'react-router-dom';
 import StudentCard from '../../CommonCard/StudentCard'; // Assuming StudentCard is in the same directory
 import './PastWork.css';
 import axios from 'axios'
-const DummyData = [
-  {
-    profile: "https://cdn-images.zety.com/pages/4_pdf_word_resume_modern_1.jpg?1648454089",
-    name: 'Title',
-    desc: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-    link1: '/',
-    link2: '/',
-    img: "https://cdn-images.zety.com/pages/4_pdf_word_resume_modern_1.jpg?1648454089",
-  },
-  {
-    profile: "https://cdn-images.zety.com/pages/4_pdf_word_resume_modern_1.jpg?1648454089",
-    name: 'Title',
-    desc: 'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-    link1: '/',
-    link2: '/',
-    img: "https://cdn-images.zety.com/pages/4_pdf_word_resume_modern_1.jpg?1648454089",
-  },
-  {
-    profile: "https://cdn-images.zety.com/pages/4_pdf_word_resume_modern_1.jpg?1648454089",
-    name: 'Title',
-    desc: 'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-    link1: '/',
-    link2: '/',
-    img: "https://cdn-images.zety.com/pages/4_pdf_word_resume_modern_1.jpg?1648454089",
-  },
-  {
-    profile: "https://cdn-images.zety.com/pages/4_pdf_word_resume_modern_1.jpg?1648454089",
-    name: 'Title',
-    desc: 'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-    link1: '/',
-    link2: '/',
-    img: "https://cdn-images.zety.com/pages/4_pdf_word_resume_modern_1.jpg?1648454089",
-  },
-  // Add more dummy data as needed
-];
+import { useAuth } from '../../AuthContext';
 
 const StudentCardList = () => {
   const [dissertations, setDissertations] = useState([])
+  const {userId, userRole} = useAuth()
 
   useEffect(() => {
     fetchDissertation()
@@ -48,7 +15,7 @@ const StudentCardList = () => {
 
   const fetchDissertation = async () => {
     try {
-      const dissertationsRes = await axios.get(`http://localhost:5000/show/all/dissertations`)
+      const dissertationsRes = await axios.get(`http://localhost:5000/max/dissertations`)
       const dissertation = dissertationsRes.data
       setDissertations(dissertation)
     } catch (error) {
@@ -76,8 +43,11 @@ const StudentCardList = () => {
         ))}
       </div>
       <div style={{ alignSelf: 'flex-end', width: '100%' }}>
-
-        <Link to="/" className='faqs-more-faqs'>View More</Link>
+        {userRole === 'Guide' ? (
+          <Link to={`${userId}/mentorprofile/past-dissertations`} className='faqs-more-faqs'>View More</Link>
+        ) : (
+          <Link to={`${userId}/studentdashboard/past-dissertations`} className='faqs-more-faqs'>View More</Link>
+        )}
       </div>
     </div>
 

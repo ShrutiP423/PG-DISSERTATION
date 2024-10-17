@@ -149,7 +149,7 @@ import { byRadius } from "@cloudinary/url-gen/actions/roundCorners";
 import GuideProfile from '../components/Guide/GuideProfile';
 
 const GuideCard = () => {
-  const { userId } = useAuth();
+  const { userId, userRole } = useAuth();
   const [department, setDepartment] = useState(null);
   const [guides, setGuides] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -179,26 +179,12 @@ const GuideCard = () => {
       try {
         let guidesResponse;
         if (userId) {
-          const Sdepartment = await axios.get(`http://localhost:5000/${userId}/student`);
-          const departmentId = Sdepartment.data[0]?.departmentId;
-          setDepartment(departmentId);
-
-          if (departmentId) {
-            guidesResponse = await axios.get(`http://localhost:5000/guides/${departmentId}`);
-          }
-
-          const requests = await axios.get(`http://localhost:5000/requests/studentId/${userId}`);
-          const requestMap = {};
-          requests.data.forEach((request) => {
-            requestMap[request.guideId] = request.accepted; // Store acceptance status
-            if (request.acceptance === 1) {
-              setHasAcceptedGuide(true); // Set accepted guide status
-            }
-          });
-          setRequestStatus(requestMap);
+          const guides = await axios.get(`http://localhost:5000/${userId}/max/department-guides`);
+          setGuides(guides.data);
+          setLoading(false)
         } else {
           // Fetching all guides if userId is not present
-          guidesResponse = await axios.get(`http://localhost:5000/show/guides`);
+          guidesResponse = await axios.get(`http://localhost:5000/max/guides`);
         }
         const guide = guidesResponse.data
         setGuides(guide);
@@ -258,23 +244,43 @@ const GuideCard = () => {
             </div>
             <div className="guide-req-btns">
               <button onClick={() => openModal(guide)} className="req-guides-connect">Profile</button>
-              {guide.availability > 0 ? (
-                <div>
-                  <button className="req-guides-connect" onClick={(e) => handleRequest(e, guide.userId)}>Connect</button>
-                </div>
-              ) : (
+              {guide.availability < 0 ? (
+                userRole === 'Student' ? (
+                  <div>
+                    <button className="req-guides-connect" onClick={(e) => handleRequest(e, guide.userId)}>Connect</button>
+                  </div>
+                ) : (
+                  <button className="req-guides-disconnect">Connect</button>
+                )
+
+              ) : (<>
                 <div style={{ textAlign: 'center' }}>
                   <button className="req-guides-disconnect">Connect</button>
-                  <span style={{ color: 'red', fontSize: 'small', margin: '0' }}>Not available</span>
+
                 </div>
+              </>)}
+            </div>
+            <div className='req-guides-availability'>
+              {guide.availability === 0 ? (
+                <span style={{ color: 'red', fontSize: 'small', margin: '0' }}>Not available</span>
+              ) : (
+                <span style={{ color: 'red', fontSize: 'small', margin: '0' }}></span>
               )}
+            </div>
+            <div>
+
             </div>
           </div>
         ))}
 
       </div>
       <div>
-        <Link to="/requestguidepage" className='faqs-more-faqs'>View More</Link>
+        {userRole === 'Student' ? (
+          <Link to={`${userId}/studentdashboard/requestguidepage`} className='faqs-more-faqs'>View More</Link>
+        ) : (
+          <Link to={`${userId}/mentorprofile/requestguidepage`} className='faqs-more-faqs'>View More</Link>
+        )}
+
       </div>
       {isModalOpen && selectedGuide && (
         <GuideProfile

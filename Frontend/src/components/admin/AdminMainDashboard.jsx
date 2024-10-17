@@ -6,8 +6,9 @@ import AddTools from './AddTools'
 import AddedTemplates from './AddedTemplates'
 import TemplateForm from '../Template/TemplateForm'
 import DepartmentForm from '../Forms/DepartmentForm';
-import Sidebar from '../CommonPage/UI/Sidebar/Sidebar';
-import { adminsidebardata } from '../CommonPage/UI/Sidebar/sidebardata';
+import Sidebar from '../Layout/Sidebar/Sidebar';
+import { adminsidebardata } from '../Layout/Sidebar/sidebardata';
+import Document from '../Template/Document';
 
 const MainGuideDashboard = () => {
 
@@ -28,15 +29,19 @@ const MainGuideDashboard = () => {
                 <div>
                     <Routes>
                         <Route path="/" element={<AdminDashboard />} />
-                        <Route path={`/alltools`} element={<ToolsTable />} />
-                        <Route path={`/addtools`} element={<AddTools />} />
-                        <Route path={`/addedTemplates/*`}  >
-                            <Route path='' element={<AddedTemplates />} />
-                            <Route path={`templates/add`} element={<TemplateForm />} />
+                        <Route path={`alltools/*`} >
+                            <Route path='' element={<ToolsTable />} />
+                            <Route path={`addtools`} element={<AddTools />} />
                         </Route>
 
-                        <Route path={`/departments`} />
-                        <Route path={`/departments/add`} element={<DepartmentForm />} />
+                        <Route path={`addedTemplates/*`}  >
+                            <Route path='' element={<AddedTemplates />} />
+                            <Route path={`templates/add`} element={<TemplateForm />} />
+                            <Route path="document/:templateId" element={<Document />} ></Route>
+                        </Route>
+
+                        <Route path={`departments`} />
+                        <Route path={`departments/add`} element={<DepartmentForm />} />
 
                     </Routes>
                 </div>

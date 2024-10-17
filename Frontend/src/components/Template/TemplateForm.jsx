@@ -8,6 +8,7 @@ import { v4 } from "uuid";
 import { message } from 'antd';
 import { ref, uploadBytes, getDownloadURL } from "firebase/storage"; // Assuming you're using Firebase storage
 import { storage } from "../../firebase"; // Import your Firebase config
+import { IoIosArrowBack } from 'react-icons/io';
 
 const TemplateForm = () => {
   const { sid } = useParams();
@@ -115,8 +116,14 @@ const TemplateForm = () => {
     }
   };
 
+  const handleBack = () => {
+    navigate(-1);
+  };
+
   return (
-    <div className='common-pg-contents'>
+    <div className='common-pg-contents'>        <div className="back-arrow-div" >
+      <span onClick={handleBack} className='back-arrow-span'><IoIosArrowBack className="back-arrow" />Back</span></div>
+
       <div className='req-main-bg'>
         <div className='req-card'>
           <h1>Template Details</h1>

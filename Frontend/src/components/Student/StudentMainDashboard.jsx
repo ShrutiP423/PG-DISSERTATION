@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react'
 import StudentDashboard from './StudentDashBoard';
 import { Routes, Route, useParams } from 'react-router-dom';
 // import Sidebar from '../CommonPage/UI/Sidebar/Sidebar';
-import Sidebar from '../CommonPage/UI/Sidebar/Sidebar';
-import { studentbardata } from '../CommonPage/UI/Sidebar/sidebardata';
+import Sidebar from '../Layout/Sidebar/Sidebar';
+import { studentbardata } from '../Layout/Sidebar/sidebardata';
 import '../Layout/Navbar/navbar.css'
 import Schedule from '../Schedule/Schedule';
 import ChatBox from '../ChatBot/ChatBox';
@@ -26,6 +26,9 @@ import SuccessfulPayment from '../Reservation/SuccessfulPayment'
 import UnsuccessfulPayment from '../Reservation/UnsuccessfulPayment'
 import Tools from '../Reservation/Tools'
 import ToolAvailabilityCalendar from '../Reservation/ToolAvailabilityCalendar';
+import Template from '../Template/Template';
+import PastWork from '../PastWork/PastWork'
+import Document from '../Template/Document';
 
 
 const StudentMainDashboard = () => {
@@ -76,12 +79,19 @@ const StudentMainDashboard = () => {
                             <Route path='' element={<ReserveTools />} />
                             <Route path={`showTools/:toolId/reserve-tool`} element={<ReservationForm />} />
                             <Route path={'showTools/toolCalendar'} element={<ToolAvailabilityCalendar />} />
-                            <Route path={'showTools'} element={<Tools/>}/>
-                            <Route path={'payment/success'} element={<SuccessfulPayment/>}></Route>
-                            <Route path={'payment/unsuccess'} element={<UnsuccessfulPayment/>}></Route>
+                            <Route path={'showTools'} element={<Tools />} />
+                            <Route path={'payment/success'} element={<SuccessfulPayment />}></Route>
+                            <Route path={'payment/unsuccess'} element={<UnsuccessfulPayment />}></Route>
                         </Route>
 
-
+                        <Route path='templates/*' >
+                            <Route path='' element={<Template />} />
+                            <Route path="document/:templateId" element={<Document />} />
+                        </Route>
+                        <Route path='past-dissertations/*' >
+                            <Route path='' element={<PastWork />}></Route>
+                            <Route path=':studentId/pastwork' element={<PastDissertation />}></Route>
+                        </Route>
                     </Routes>
                 </div>
             </div>

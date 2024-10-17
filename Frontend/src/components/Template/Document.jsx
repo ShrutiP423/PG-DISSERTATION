@@ -49,7 +49,7 @@ const Document = () => {
     const googleDocsUrl = `https://docs.google.com/viewer?url=${encodeURIComponent(template.fileUrl)}&embedded=true`;
 
     return (
-        <div className="body-container">
+        <div className="common-pg-contents">
             <div className='template-document'>
                 <div className='template-document-left'>
                     <h2>{template.title}</h2>

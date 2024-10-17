@@ -19,6 +19,9 @@ const toolsController=require('../Controller/toolsController.js')
 const taskController=require('../Controller/taskController.js')
 const requestController=require('../Controller/requestController.js')
 const paymentContoller = require('../Controller/paymentController.js')
+const guideController = require('../Controller/guideController.js')
+const studentController = require('../Controller/studentController.js')
+const userController = require('../Controller/userController.js')
 const {requireAuth} = require('../middleware/authMiddleware.js')
 
 const upload = multer({ dest: 'uploads/' });
@@ -30,22 +33,22 @@ router.get('/protected-route', requireAuth, dissertationController.auth);
 
 router.get('/progress/:userId',progressController.getProgress);
 router.get("/", dissertationController.homepage)
-router.get('/:userId', dissertationController.getUser)
-router.put('/:userId/updateProfile',dissertationController.updateUsers)
+router.get('/:userId', userController.getUser)
+router.put('/:userId/updateProfile',userController.updateUsers)
 
 /* Signup Form and Function*/
-router.post('/signup', dissertationController.signup);
-router.get('/verify', dissertationController.verify);
+router.post('/signup', userController.signup);
+router.get('/verify', userController.verify);
 
 /* Login Form and Function*/
-router.post('/login', dissertationController.login);
-router.post('/logout', dissertationController.logout);
+router.post('/login', userController.login);
+router.post('/logout', userController.logout);
 
 /* Guide Registration Form */
-router.post('/signup/guide', dissertationController.guideRegistration);
+router.post('/signup/guide', guideController.guideRegistration);
 
 /* Student Registration Form */
-router.post('/signup/student', dissertationController.studentRegistration);
+router.post('/signup/student', studentController.studentRegistration);
 
 /** College */
 router.post('/colleges/addCollege', collegeController.addCollege);
@@ -97,16 +100,19 @@ router.put('/:submissionId/credits', submissionController.addCredits);
 router.get('/:userId/final-submission', submissionController.finalSubmission)
 
 /* Get Guide */
-router.get('/show/guides', dissertationController.getGuides);
-router.get('/:userId/guide', dissertationController.getGuideById);
-router.get('/:userId/get-guide', dissertationController.getGuideByIdFromGuide);
-router.get('/guides/:branch',dissertationController.getGuideByBranch);
+router.get('/show/guides', guideController.getGuides);
+router.get('/:userId/get/department-guides', guideController.getDepartmentGuides)
+router.get('/:userId/guide', guideController.getGuideById);
+router.get('/:userId/get-guide', guideController.getGuideByIdFromGuide);
+router.get('/guides/:branch',guideController.getGuideByBranch);
+router.get('/max/guides', guideController.getMaxGuides);
+router.get('/:userId/max/department-guides', guideController.getMaxGuidesForDepartment);
 // router.get('/guides/:college', dissertationController.getGuideByCollege);
 
 /* Get Student */
-router.get('/show/students', dissertationController.getStudents);
-router.get('/:userId/student', dissertationController.getStudentById);
-router.get('/:userId/get-student', dissertationController.getStudentByIdFromStudent);
+router.get('/show/students', studentController.getStudents);
+router.get('/:userId/student', studentController.getStudentById);
+router.get('/:userId/get-student', studentController.getStudentByIdFromStudent);
 
 /* Dissertation Routes */
 router.get('/dissertation/:studentId', dissertationController.getDissertationByStudentId);
@@ -137,7 +143,7 @@ router.get('/:userId/dissertation', dissertationController.getDissertationByStud
 router.get('/show/all/dissertations',dissertationController.getDissertationsWithUser)
 router.put('/dissertation/:studentId/views', dissertationController.updateViews)
 router.put('/dissertation/:studentId/publish', dissertationController.updatePublish)
-
+router.get('/max/dissertations', dissertationController.getMaxDissertations);
 
 /** Reserve Tools */
 router.post('/tools/addTools', toolsController.addTools);

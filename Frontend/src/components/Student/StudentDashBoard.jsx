@@ -1,26 +1,14 @@
 
 import React, { useEffect, useState } from "react";
 import "./StudentDashboard.css";
-import img1 from "../../assests/techo-home.png";
-import { FaChalkboardTeacher, FaUserEdit } from "react-icons/fa";
-import { PiStudentFill } from "react-icons/pi";
-import { HiTrendingUp } from "react-icons/hi";
-import { GrTemplate } from "react-icons/gr";
-import { SiGoogleforms } from "react-icons/si";
 import axios from "axios";
 import { Link } from 'react-router-dom';
-import { useParams } from "react-router-dom";
 import { Cloudinary } from '@cloudinary/url-gen';
 import { auto } from '@cloudinary/url-gen/actions/resize';
 import { autoGravity } from '@cloudinary/url-gen/qualifiers/gravity';
 import { AdvancedImage } from '@cloudinary/react';
 import PublishModal from "./PublishModal";
-
-
-import Sidebar from "../CommonPage/UI/Sidebar/Sidebar";
-import { studentbardata } from "../CommonPage/UI/Sidebar/sidebardata";
 import { useAuth } from "../../AuthContext";
-import { duration } from "@mui/material";
 
 const StudentDashboard = () => {
   const [showCalendar, setShowCalendar] = useState(true);

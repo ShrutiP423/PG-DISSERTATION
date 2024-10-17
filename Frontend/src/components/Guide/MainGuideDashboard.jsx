@@ -10,8 +10,8 @@ import AllotedTasks from './AllotTask/AllotedTasks';
 import UpdateAllotedTask from './AllotTask/UpdateAllotedTask';
 // import Sidebar from '../CommonPage/UI/Sidebar/Sidebar';
 import "./GuideDashboard.css"
-import Sidebar from '../CommonPage/UI/Sidebar/Sidebar';
-import { guidebardata } from '../CommonPage/UI/Sidebar/sidebardata';
+import Sidebar from '../Layout/Sidebar/Sidebar';
+import { guidebardata } from '../Layout/Sidebar/sidebardata';
 import '../Layout/Navbar/navbar.css'
 import Schedule from '../Schedule/Schedule';
 import ChatBox from '../ChatBot/ChatBox';
@@ -21,6 +21,9 @@ import Meeting from '../Meetings/Meeting';
 import ShowMeetings from '../Meetings/ShowMeetings';
 import Zoom from '../Meetings/Zoom';
 import Template from '../Template/Template';
+import PastWork from '../PastWork/PastWorkMainPage'
+import RequestGuide from '../RequestConnection/RequestGuide';
+import PastDissertation from '../PastWork/PastDissertation';
 
 const MainGuideDashboard = () => {
 
@@ -65,7 +68,7 @@ const MainGuideDashboard = () => {
 
               <Route path={`student/students/*`} >
                 <Route index element={<MyGuideContacts type='Student' />}></Route>
-                <Route path=':receiverId' element={<ChatBox type='Student'/>} />
+                <Route path=':receiverId' element={<ChatBox type='Student' />} />
               </Route>
             </Route>
 
@@ -75,7 +78,16 @@ const MainGuideDashboard = () => {
               <Route path={'zoom'} element={<Zoom />} />
             </Route>
 
-            <Route path='templates' element={<Template/>}></Route>
+            <Route path='templates/*' >
+              <Route path='' element={<Template />} />
+              <Route path="document/:templateId" element={<Document />} />
+            </Route>
+            <Route path='past-dissertations/*' >
+              <Route path='' element={<PastWork />}></Route>
+              <Route path=':studentId/pastwork' element={<PastDissertation />}></Route>
+            </Route>
+            <Route path={`requestguidepage`} element={<RequestGuide />} />
+
           </Routes>
         </div>
       </div>
