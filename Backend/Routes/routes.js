@@ -162,6 +162,8 @@ router.put('/:userId/reservations/:reservationId/editStatus', toolsController.ed
 router.post('/:adminId/templates/add', templateController.addTemplates);
 router.get('/show/templates', templateController.getTemplates);
 router.get('/show/templates/:templateId', templateController.getTemplateById);
+router.put('/:templateId/views', templateController.updateTemplateViews)
+router.get('/max/templates', templateController.maxTemplates)
 
 /** Books */
 router.post('/api/getRecommendations', booksController.getRecommendations);

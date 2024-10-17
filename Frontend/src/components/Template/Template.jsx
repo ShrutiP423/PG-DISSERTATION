@@ -76,7 +76,7 @@ const Template = () => {
       const template = await axios.get('http://localhost:5000/show/templates')
       setResearchDate(template.data)
     } catch (error) {
-      message.error(error)
+      console.log(error)
     }
   }
 
@@ -91,6 +91,18 @@ const Template = () => {
     const results = fuse.search(searchTerm).map(result => result.item);
     setSearchResults(results); // Update the state with search results
   };
+
+  const handleViews = async (templateId) => {
+    try {
+      const templates = await axios.put(`http://localhost:5000/${templateId}/views`)
+      if (templates.status === 200) {
+        console.log('Updated views')
+      }
+    } catch (error) {
+
+      console.log(error)
+    }
+  }
 
   return (
     <div className="common-pg-contents more-templates">
@@ -117,13 +129,13 @@ const Template = () => {
           <div className="template-contents">
             {(searchResults.length > 0 ? searchResults : researchData).map((research) => (
               <div className="template-content" key={research.templateId}>
-                <Link to={`document/${research.templateId}`}>
+                <Link to={`document/${research.templateId}`} onClick={() => handleViews(research.templateId)}>
                   <AdvancedImage cldImg={cld
                     .image(`${research.image}`)
                     .format('auto')
                     .quality('auto')
                     .resize(auto().gravity(autoGravity()).width(300).height(300))}
-                   className='template-image' />
+                    className='template-image' />
                   <p>{research.title}</p>
                 </Link>
               </div>

@@ -22,7 +22,7 @@ const Document = () => {
 
     const cld = new Cloudinary({ cloud: { cloudName: 'dc9vb6msz' } });
 
-    const fetchTemplate = async (req, res) => {
+    const fetchTemplate = async () => {
         try {
             const templateRes = await axios.get(`http://localhost:5000/show/templates/${templateId}`)
             setTemplate(templateRes.data[0])
@@ -31,20 +31,6 @@ const Document = () => {
             console.error(error)
         }
     }
-
-    // const fileRef = ref(storage, `${template.fileUrl}`);
-
-    // // Metadata to update
-    // const newMetadata = {
-    //     contentDisposition: 'inline'
-    // };
-
-    // // Update the file metadata
-    // updateMetadata(fileRef, newMetadata).then((updatedMetadata) => {
-    //     console.log('Metadata updated successfully for inline viewing:', updatedMetadata);
-    // }).catch((error) => {
-    //     console.error('Error updating metadata:', error);
-    // });
 
     const googleDocsUrl = `https://docs.google.com/viewer?url=${encodeURIComponent(template.fileUrl)}&embedded=true`;
 
@@ -98,4 +84,4 @@ const Document = () => {
     )
 }
 
-export default Document
+export default Document;

@@ -102,8 +102,6 @@ exports.getGuides = (req, res) => {
         res.status(500).send('Server Error');
         return;
       }
-      console.log('what')
-      console.log('Query result:', result);
       res.json(result);
     });
   } catch (error) {

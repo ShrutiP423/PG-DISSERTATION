@@ -9,15 +9,14 @@ import DepartmentForm from '../Forms/DepartmentForm';
 import Sidebar from '../Layout/Sidebar/Sidebar';
 import { adminsidebardata } from '../Layout/Sidebar/sidebardata';
 import Document from '../Template/Document';
+import { useAuth } from '../../AuthContext';
 
 const MainGuideDashboard = () => {
 
     const [guides, setGuides] = useState(null);
     const [image, setImage] = useState()
     const { guideId, userId } = useParams();
-    //const {authenticated, useremail}=useAuth();
-
-
+    const {authenticated, useremail}=useAuth();
 
     return (
         <div>

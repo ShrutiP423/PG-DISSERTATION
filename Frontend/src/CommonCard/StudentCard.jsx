@@ -41,7 +41,7 @@ const StudentCard = ({ profile, name, desc, img, title, id, views }) => {
           .resize(auto().gravity(autoGravity()).width(500).height(500))} id='dcover-profile' />
       </div>
       <div className="text-container">
-        <h1><a href="#">{title}</a></h1>
+        <h1><Link to={`${id}/pastwork`}>{title}</Link></h1>
         {/* <span>
           {isExpanded ? desc : `${desc.slice(0, MAX_LENGTH)}...`}
         </span>

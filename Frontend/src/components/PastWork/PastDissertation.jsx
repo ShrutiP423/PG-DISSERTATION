@@ -35,7 +35,6 @@ const PastDissertation = () => {
             const student = studentResponse.data[0];
             setStudentDetails(student);
 
-            console.log(studentDetails)
             const { collegeId, departmentId } = student;
 
             const collegeResponse = await axios.get(`http://localhost:5000/show/colleges/${collegeId}`);
@@ -51,9 +50,6 @@ const PastDissertation = () => {
             const guideResponse = await axios.get(`http://localhost:5000/${guideId}/guide`);
             const guide = guideResponse.data[0];
             setGuideDetails(guide);
-            console.log(guideId)
-            console.log(guide)
-
 
         } catch (error) {
             message.error('Error fetching data:', error);

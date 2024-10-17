@@ -24,6 +24,7 @@ import Template from '../Template/Template';
 import PastWork from '../PastWork/PastWorkMainPage'
 import RequestGuide from '../RequestConnection/RequestGuide';
 import PastDissertation from '../PastWork/PastDissertation';
+import Document from '../Template/Document';
 
 const MainGuideDashboard = () => {
 

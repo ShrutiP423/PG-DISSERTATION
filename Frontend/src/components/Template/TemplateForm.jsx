@@ -9,11 +9,11 @@ import { message } from 'antd';
 import { ref, uploadBytes, getDownloadURL } from "firebase/storage"; // Assuming you're using Firebase storage
 import { storage } from "../../firebase"; // Import your Firebase config
 import { IoIosArrowBack } from 'react-icons/io';
+import { getAuth, onAuthStateChanged } from "firebase/auth";
 
 const TemplateForm = () => {
   const { sid } = useParams();
   const navigate = useNavigate();
-  console.log("id from params 1st console log  : ", sid);
 
   const [formData, setFormData] = useState({ adminId: '', title: '', filename: '', filetype: '', author: '', domain: '' });
   const [submitMessage, setSubmitMessage] = useState('');
@@ -26,8 +26,14 @@ const TemplateForm = () => {
   const [imageFile, setImageFile] = useState(null);
   const [image, setImage] = useState("");
   const MAX_FILE_SIZE = 1 * 1024 * 1024;
+  const auth = getAuth();
+  const user = auth.currentUser;
 
-  console.log(userId);
+  if (!user) {
+    alert('You must be logged in to upload files.');
+    return;
+  }
+
 
   // Monitor fileUrl and image updates
   useEffect(() => {
@@ -109,7 +115,7 @@ const TemplateForm = () => {
       const response = await axios.post(`http://localhost:5000/${userId}/templates/add`, formData);
       if (response.status === 200) {
         message.success('Template added successfully');
-        navigate(`/templates`);
+        navigate(-1);
       }
     } catch (err) {
       console.error('Error submitting form:', err);
