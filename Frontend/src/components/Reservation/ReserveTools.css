@@ -7,6 +7,15 @@
   margin: 4.2rem auto;
 }
 
+.reserve-view-tools{
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+.reserve-view-tools button{
+    right: 0;
+}
+
 /*   
   .reserve-items-title {
     text-align: center;

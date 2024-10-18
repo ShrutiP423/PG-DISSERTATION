@@ -24,6 +24,7 @@
     width: 100%;
     padding: 10px;
     display: flex;
+    gap: 2%;
     background: var(--surface-color-1);
 }
 

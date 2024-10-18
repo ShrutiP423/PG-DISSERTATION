@@ -39,6 +39,7 @@ const PastWork = () => {
                         link2={data.link2}
                         img={data.image}
                         views={data.views}
+                        pg={'main'}
                     />
                 ))}
             </div>

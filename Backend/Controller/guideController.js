@@ -162,11 +162,34 @@ exports.getGuideByIdFromGuide = async (req, res) => {
 
 exports.getGuideByCollege = async (req, res) => {
   try {
-    const { college } = req.params;
-    const sql = 'SELECT * FROM Guide where college=?';
-    pool.query(sql, [college], (err, result) => {
+    const { adminId } = req.params;
+    const sql = `SELECT 
+    u.userId, 
+    u.image, 
+    u.name, 
+    u.gender, 
+    u.number, 
+    d.departmentName, 
+    g.uid, 
+    g.experience, 
+    g.qualification, 
+    g.specialization, 
+    g.guided 
+FROM 
+    User u
+JOIN 
+    Guide g ON u.userId = g.userId
+JOIN 
+    Departments d ON u.departmentId = d.departmentId AND u.collegeId = d.collegeId
+WHERE 
+    u.collegeId = (SELECT collegeId FROM User WHERE userId = ?)
+AND 
+    g.userId LIKE 'g%';`
+
+
+    pool.query(sql, [adminId], (err, result) => {
       if (err) {
-        console.log('Error getting Guide by id', err);
+        console.log('Error getting Guide by college', err);
         res.status(500).send('Server error');
         return;
       }

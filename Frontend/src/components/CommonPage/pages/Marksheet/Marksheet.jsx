@@ -6,6 +6,8 @@ import './marksheet.css';
 import { Cloudinary } from '@cloudinary/url-gen';
 import { auto } from '@cloudinary/url-gen/actions/resize';
 import { AdvancedImage } from '@cloudinary/react';
+import { ClipLoader } from 'react-spinners';
+import { IoIosArrowBack } from 'react-icons/io';
 
 const Marksheet = () => {
     const { userId } = useAuth();
@@ -15,7 +17,7 @@ const Marksheet = () => {
     const [totalCredits, setTotalCredits] = useState(0);
     const [publish, setPublish] = useState({});
     const [grandTotal, setGrandTotal] = useState(0);
-
+const [loading, setLoading] = useState(true)
     const marksheetRef = useRef(null); // Ref to marksheet container
 
     const cld = new Cloudinary({ cloud: { cloudName: 'dc9vb6msz' } });
@@ -64,6 +66,7 @@ const Marksheet = () => {
         } catch (error) {
             console.error("Error occurred:", error);
         }
+        setLoading(false)
     };
 
     const fetchPublish = async () => {
@@ -89,12 +92,25 @@ const Marksheet = () => {
         },
     });
 
+    const handleBack = ()=>{
+        window.history.back()
+    }
+
     return (
         <div className="common-pg-contents">
-<div ref={marksheetRef}> hello </div>
+             <div className="back-arrow-div">
+        <span onClick={handleBack} className='back-arrow-span'><IoIosArrowBack className="back-arrow" />Back</span>
+      </div>
+
+      {loading ? (
+        <div className="loader-container">
+          <ClipLoader color='var(--secondary-color-1)' loading={loading} size={50} className='loader' />
+          <p>Loading...</p>
+        </div>
+      ) : (<>
             {publish.publish === 1 ? (
                 <>
-                    <div className="marksheet" >
+                    <div className="marksheet" ref={marksheetRef} >
                         <div>{student.collegeId}</div>
                         <div className="marksheet-student-info">
                             <div className="marksheet-details">
@@ -149,6 +165,8 @@ const Marksheet = () => {
             ) : (
                 <div>Marksheet not available! Get all tasks approved for the marksheet.</div>
             )}
+
+      </>)}
 
         </div>
     );

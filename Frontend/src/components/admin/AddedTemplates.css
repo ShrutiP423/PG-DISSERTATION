@@ -213,12 +213,11 @@
 }
 
 .templates_button {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    /* width: 100%; */
+    /* display: flex; */
+    /* justify-content: center;
+    align-items: center; */
     text-align: center;
-    border: 1px solid white;
 }
 
 .back-btn {

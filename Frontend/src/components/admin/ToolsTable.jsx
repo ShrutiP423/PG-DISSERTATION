@@ -35,12 +35,13 @@ const ToolsTable = () => {
         <span onClick={handleBack}  className='back-arrow-span'><IoIosArrowBack className="back-arrow" />Back</span></div>
             <div className="dashboard-header">
                 <h2>Admin Dashboard</h2>
-            </div>
-
-            <div className="tools_button">
+                <div className="tools_button">
                 <Link to='addTools'><button className="add-tool-button" >Add Tool</button></Link>
             </div>
 
+            </div>
+
+          
 
             <div className="tools_tab">
                 <table className="tools-table">

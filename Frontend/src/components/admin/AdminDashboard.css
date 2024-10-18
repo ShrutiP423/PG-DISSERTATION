@@ -1,10 +1,10 @@
 .admin_main{
-    display: flex;
+    /* display: flex;
     flex-direction: column;
     margin: 4.2rem auto;
     justify-content: center;
     align-items: center;
-    padding: 10px;
+    padding: 10px; */
 }
 .admin_main .admin_clg_count{
     display: flex;
@@ -25,11 +25,49 @@
 }
 .admin_main button{
     margin: 10px;
-    width: 200px;
+    width: fit-content;
+    font-size: medium;
     background: transparent;
     border: 1px solid var(--primary-color);
 
 }
 .admin_main button:hover{
     transform: scale(1.1)
+}
+
+.admin_tabs{
+    width: 100%;
+    text-align: left;
+    display: flex;
+    border-bottom: 1px solid var(--surface-color-1);
+}
+
+.admin_tab{
+    padding: .5rem;
+    cursor: pointer;
+    box-shadow: 0px 1px 3px var(--surface-color-1);
+}
+
+.admin_tab.active{
+    box-shadow: 0px -1px 2px var(--secondary-color-1);
+}
+
+.admin_table th{
+    border-bottom: 1px solid var(--surface-color-1);
+}
+.admin_table td{
+    border-bottom: 1px solid var(--surface-color-1);
+}
+
+.admin_total{
+   text-align: left;
+}
+
+.admin-image{
+    width: 40%;
+    height: 70%;
+}
+
+.admin-img-td{
+    width: 15%;
 }

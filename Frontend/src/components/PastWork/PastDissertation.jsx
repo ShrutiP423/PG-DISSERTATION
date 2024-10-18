@@ -46,13 +46,14 @@ const PastDissertation = () => {
             const dissertationResponse = await axios.get(`http://localhost:5000/${studentId}/dissertation`);
             setDissertation(dissertationResponse.data[0]);
 
-            const { guideId } = dissertation
+            const { guideId } = dissertationResponse.data[0]
             const guideResponse = await axios.get(`http://localhost:5000/${guideId}/guide`);
             const guide = guideResponse.data[0];
             setGuideDetails(guide);
 
         } catch (error) {
-            message.error('Error fetching data:', error);
+            message.error({content:'Error fetching data', duration:3});
+            console.log(error)
         }
         setLoading(false)
     };
@@ -74,7 +75,7 @@ const PastDissertation = () => {
     return (
         <div className="common-pg-contents">
             <div className="back-arrow-div" >
-                <span onClick={handleBack}  className='back-arrow-span'><IoIosArrowBack className="back-arrow" />Back</span></div>
+                <span onClick={handleBack} className='back-arrow-span'><IoIosArrowBack className="back-arrow" />Back</span></div>
             <div className="pw-content">
                 {loading ? (
                     <p>Loading...</p> // Show loading message
@@ -90,12 +91,17 @@ const PastDissertation = () => {
                             <div className="pw-details">
                                 <div className="pw-student-name">
                                     <div className="common-pg-profile-img">
-                                        <AdvancedImage cldImg={cld
-                                            .image(`${studentDetails.image}`)
-                                            .format('auto')
-                                            .quality('auto')
-                                            .resize(auto().gravity(autoGravity()).width(300).height(300))
-                                            .roundCorners(byRadius(2000))} className='common-pg-profile' /></div>
+                                        {studentDetails.image ? (
+                                            <AdvancedImage cldImg={cld
+                                                .image(`${studentDetails.image}`)
+                                                .format('auto')
+                                                .quality('auto')
+                                                .resize(auto().gravity(autoGravity()).width(300).height(300))
+                                                .roundCorners(byRadius(2000))} className='common-pg-profile' />
+                                        ) : (
+                                            <img src="" alt="student image" />
+                                        )}
+                                    </div>
                                     <div className="common-pg-profile-detail">
                                         <h4>{studentDetails.name}</h4>
                                         <p>{studentDetails.passingYear}</p>
@@ -106,12 +112,17 @@ const PastDissertation = () => {
 
                                     {guideDetails ? (
                                         <>  <div className="common-pg-profile-img">
-                                            <AdvancedImage cldImg={cld
-                                                .image(`${guideDetails.image}`)
-                                                .format('auto')
-                                                .quality('auto')
-                                                .resize(auto().gravity(autoGravity()).width(300).height(300))
-                                                .roundCorners(byRadius(2000))} className='common-pg-profile' /></div>
+                                            {guideDetails.image ? (
+                                                <AdvancedImage cldImg={cld
+                                                    .image(`${guideDetails.image}`)
+                                                    .format('auto')
+                                                    .quality('auto')
+                                                    .resize(auto().gravity(autoGravity()).width(300).height(300))
+                                                    .roundCorners(byRadius(2000))} className='common-pg-profile' />
+                                            ) : (
+                                                <img src="" alt="guide image" />
+                                            )}
+                                        </div>
                                             <div className="common-pg-profile-detail">
                                                 <h4>{guideDetails.name}</h4>
                                                 <p>{guideDetails.specialization}</p>

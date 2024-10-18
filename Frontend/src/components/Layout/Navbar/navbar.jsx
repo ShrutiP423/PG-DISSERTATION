@@ -162,7 +162,7 @@ const Navbar = () => {
                                     {/* <span className="material-symbols-rounded dropdown__arrow"> expand_more </span> */}
                                 </span></Link>
                             ) : (
-                                <Link to={`${userId}/mentorprofile/templates`}><span className="nav__link dropdown__button">
+                                <Link to={`${userId}/studentdashboard/templates`}><span className="nav__link dropdown__button">
                                     Templates
                                     {/* <span className="material-symbols-rounded dropdown__arrow"> expand_more </span> */}
                                 </span></Link>

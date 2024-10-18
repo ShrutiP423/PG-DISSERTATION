@@ -107,10 +107,11 @@ router.get('/:userId/get-guide', guideController.getGuideByIdFromGuide);
 router.get('/guides/:branch',guideController.getGuideByBranch);
 router.get('/max/guides', guideController.getMaxGuides);
 router.get('/:userId/max/department-guides', guideController.getMaxGuidesForDepartment);
-// router.get('/guides/:college', dissertationController.getGuideByCollege);
+router.get('/:adminId/college/guides', guideController.getGuideByCollege);
 
 /* Get Student */
 router.get('/show/students', studentController.getStudents);
+router.get('/:adminId/college/students', studentController.getStudentByCollege);
 router.get('/:userId/student', studentController.getStudentById);
 router.get('/:userId/get-student', studentController.getStudentByIdFromStudent);
 
@@ -151,7 +152,7 @@ router.get('/show/tools', toolsController.getTools);
 router.get('/get/:toolId', toolsController.getToolById);
 router.put('/:toolId/edit/tool-status', toolsController.editToolStatus);
 router.get('/show/:toolId/reservations', toolsController.checkReservations);
-// router.post('/:userId/tools/reserve/:toolId', toolsController.reserveTool);
+router.post('/:userId/tools/reserve/:toolId', toolsController.reserveTool);
 router.get('/:userId/reservation/:toolId', toolsController.getReserveToolsByToolId);
 router.get('/:userId/reservations', toolsController.getReservation);
 router.get('/:reservationId/reservationTimes', toolsController.getTimeslotsByReservationId)
@@ -174,11 +175,15 @@ router.post('/:userId/api/savePreferences', booksController.savePrefer)
 router.get('/:studentId/get/marks', marksheetController.getMarksheet)
 router.get('/:studentId/publish', marksheetController.publish)
 
+/**Reservation payment */
 router.post('/:userId/:toolId/create-checkout-session', paymentContoller.pay)
 router.get('/:userId/:toolId/payment/success/:sessionId', paymentContoller.paymentSuccess)
 router.get('/payment-history/:pi',paymentContoller.getPaymentHistory)
 
+/** Match college */
+router.get('/:userId/:adminId/match', userController.matchCollege)
 
+/** Zoom */
 router.get('/auth/zoom', zoomController.getAuthUrl);
 router.get('/auth/zoom/callback', zoomController.getCallback);
 router.get('/auth/zoom/refresh-token', zoomController.refreshToken);

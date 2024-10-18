@@ -119,25 +119,25 @@ const App = () => {
             {/* <Route exact path={`/reservedTools/:userId`} element={<ReserveTools />} />
             <Route exact path="/showTools" element={<Tools />} />
             <Route exact path={`/:toolId/reserve`} element={<ReservationForm />} /> */}
-            <Route exact path="/document/:templateId" element={<Document />} ></Route>
+            {/* <Route exact path="/document/:templateId" element={<Document />} ></Route>
             <Route path='/toolCalendar' element={<ToolAvailabilityCalendar />}></Route>
             <Route path='/payment/success' element={<SuccessfulPayment />}></Route>
             <Route path='/payment/unsuccess' element={<UnsuccessfulPayment />}></Route>
             <Route path="/signup/guide/:userId" element={<GuideSignUp />} />
-            <Route path='/payment-history/:pi' element={<PaymentHistory />}></Route>
+            <Route path='/payment-history/:pi' element={<PaymentHistory />}></Route> */}
             <Route path="/faqs" element={<Faqs />} />
             <Route exact path="/webteam" element={<WebTeamMain />} ></Route>
-            <Route exact path="/:userId/requestguidepage" element={<RequestGuide />} ></Route>
+            {/* <Route exact path="/:userId/requestguidepage" element={<RequestGuide />} ></Route>
             <Route exact path="/document" element={<Document />} ></Route>
             <Route exact path='/profile' element={<UserProfile />} />
-            <Route exact path="/edit" element={<EditGuide />} />
+            <Route exact path="/edit" element={<EditGuide />} /> */}
             {/* <Route exact path="/experts" element={<Experts />} ></Route> */}
             <Route path="/refBooks" element={<ReferenceBookPage />} />
 
 
-            <Route exact path='/marksheet' element={<Marksheet />} />
+            {/* <Route exact path='/marksheet' element={<Marksheet />} />
             <Route path='/:userId/guideprofile' element={<GuideProfile />}></Route>
-            <Route path='/:userId/pastwork' element={<PastDissertation />}></Route>
+            <Route path='/:userId/pastwork' element={<PastDissertation />}></Route> */}
             <Route path="/plagiarism" element={<Plagiarism />} />
           </>
         ) : (

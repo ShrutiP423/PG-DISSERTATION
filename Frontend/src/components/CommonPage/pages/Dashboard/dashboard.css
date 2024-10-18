@@ -236,6 +236,7 @@
     align-items: center;
     text-align: center;
     padding: 2rem;
+    gap: .5rem;
     color: var(--text-color-black);
 }
 
@@ -316,3 +317,21 @@
     height: 100%;
 }
 
+.common-pg-d-head{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.common-pg-cr-progress-container {
+    width: 100%;          /* Full width */
+    background-color: #e0e0e0;  /* Background color of the progress bar */
+    border-radius: 5px;  /* Rounded corners */
+    overflow: hidden;     /* Ensure the inner bar doesn't overflow */
+}
+
+.common-pg-cr-progress-bar {
+    height: 20px;         /* Height of the progress bar */
+    background-color: #30aa00; /* Color of the progress */
+    transition: width 0.5s; /* Smooth transition for width change */
+}

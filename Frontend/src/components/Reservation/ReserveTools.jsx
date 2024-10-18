@@ -4,6 +4,8 @@ import axios from 'axios';
 import './ReserveTools.css';
 import { useAuth } from '../../AuthContext';
 import { message } from 'antd'
+import { IoIosArrowBack } from 'react-icons/io';
+import { ClipLoader } from 'react-spinners';
 
 const ReserveTools = () => {
     const [reservation, setReservation] = useState([]);
@@ -128,10 +130,6 @@ const ReserveTools = () => {
         }
     }
 
-    if (loading) {
-        return <div>Loading...</div>;
-    }
-
     const formatDate = (dateString) => {
         const date = new Date(dateString);
 
@@ -145,83 +143,104 @@ const ReserveTools = () => {
         return `${day}/${month}/${year} ${hours}:${minutes}`;
     };
 
+    const handleBack = () => {
+        window.history.back();
+    };
+
+
     return (
         <div className="common-pg-contents">
-            <h2 className="reserve-items-title">Reserved Tools</h2>
-            <Link to='showTools'><button className="add-tool-button">View Tools</button></Link>
-            <div className="tools-list">
-                {reservation.length > 0 ? (
-                    <table className="tool-table">
-                        <thead>
-                            <tr>
-                                <th>Tool Name</th>
-                                <th>Location</th>
-                                <th>Quantity Reserved</th>
-                                <th>Status</th>
-                                <th>Reserved Time Slots</th>
-                                <th>Payment history</th>
-                                <th>Action</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {reservation.map((reservation) => (
-                                <tr key={reservation.toolId}>
-                                    {/* Tools Information */}
-                                    {Array.isArray(tools[reservation.toolId]) && tools[reservation.toolId].length > 0 ? (
-                                        <>
-                                            <td>
-                                                {tools[reservation.toolId].map((tool, index) => (
-                                                    <div key={index}>
-                                                        <h6>{tool.toolName}</h6>
-                                                    </div>
-                                                ))}
-                                            </td>
-                                            {tools[reservation.toolId].map((tool, index) => (<> <td>
+            {loading ? (<>
+                <ClipLoader color='var(--secondary-color-1)' loading={loading} size={50}  className='loader'/>
+               <p>Loading...</p>
+            </>) : (
+                <>
+                    <div className='reserve-view-tools'>
+                        <span onClick={handleBack} className='back-arrow-span'><IoIosArrowBack className="back-arrow" />Back</span>
+                        <h2 className="reserve-items-title">Reserved Tools</h2>
+                        <Link to='showTools'><button className="add-tool-button">View Tools</button></Link>
+                    </div>
 
-                                                <div key={index}>
-                                                    <p>{tool.location}</p>
-                                                </div>
+                    <div className="tools-list">
+                        {reservation.length > 0 ? (
+                            <table className="tool-table">
+                                <thead>
+                                    <tr>
+                                        <th>Tool Name</th>
+                                        <th>Location</th>
+                                        <th>Quantity Reserved</th>
+                                        <th>Status</th>
+                                        <th>Reserved Time Slots</th>
+                                        <th>Payment history</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {reservation.map((reservation) => (
+                                        <tr key={reservation.toolId}>
+                                            {/* Tools Information */}
+                                            {Array.isArray(tools[reservation.toolId]) && tools[reservation.toolId].length > 0 ? (
+                                                <>
+                                                    <td>
+                                                        {tools[reservation.toolId].map((tool, index) => (
+                                                            <div key={index}>
+                                                                <h6>{tool.toolName}</h6>
+                                                            </div>
+                                                        ))}
+                                                    </td>
+                                                    {tools[reservation.toolId].map((tool, index) => (<> <td>
 
-                                            </td>
-                                                <td>{reservation.reservedQuantity}</td>
-                                                <td>
-                                                    {/* Add return date if available */}
-                                                    {/* Placeholder for now */}
-                                                    <p>{/* Return Date */}</p>
-                                                    {reservation.status}
+                                                        <div key={index}>
+                                                            {tool.location}
+                                                        </div>
+
+                                                    </td>
+                                                        <td>{reservation.reservedQuantity}</td>
+                                                        <td>
+                                                            {/* Add return date if available */}
+                                                            {/* Placeholder for now */}
+                                                            {reservation.status}
+                                                        </td>
+
+                                                        {/* Timeslot Information */}
+                                                        <td>
+                                                            {Array.isArray(timeSlot[reservation.reservationId]) && timeSlot[reservation.reservationId].length > 0 ? (
+                                                                <ul>
+                                                                    {timeSlot[reservation.reservationId].map((slot, index) => (
+                                                                        <li key={index}>{formatDate(slot.reservationDate)} to {formatDate(slot.returnDate)}</li>
+                                                                    ))}
+                                                                </ul>
+                                                            ) : (
+                                                                <p>No Timeslots available!</p>
+                                                            )}
+                                                        </td>
+                                                        <td><span onClick={() => handleInvoice(reservation.transactionId)} className='payment-invoice'>  {reservation.transactionId ? reservation.transactionId.slice(0, 20) : 'N/A'}...</span></td>
+                                                        <td>
+                                                            {reservation.status === 'Returned' ? (
+                                                                'Returned'
+                                                            ) : (
+                                                                <button className="reserve-button" onClick={() => handleReturn(reservation.reservationId, reservation.reservedQuantity, tool.reusability, reservation.toolId)}>{tool.toolId}Return</button>
+                                                            )}
+
+                                                            {/* <button className="reserve-button" onClick={handleCancel}>Cancel</button> */}
+                                                        </td>  </>))}
+                                                </>
+                                            ) : (
+                                                <td colSpan="6">
+                                                    <p>No Tools reserved!</p>
                                                 </td>
+                                            )}
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        ) : (
+                            <p>No reservations found!</p>
+                        )}
+                    </div>
+                </>
+            )}
 
-                                                {/* Timeslot Information */}
-                                                <td>
-                                                    {Array.isArray(timeSlot[reservation.reservationId]) && timeSlot[reservation.reservationId].length > 0 ? (
-                                                        <ul>
-                                                            {timeSlot[reservation.reservationId].map((slot, index) => (
-                                                                <li key={index}>{formatDate(slot.reservationDate)} to {formatDate(slot.returnDate)}</li>
-                                                            ))}
-                                                        </ul>
-                                                    ) : (
-                                                        <p>No Timeslots available!</p>
-                                                    )}
-                                                </td>
-                                                <td><span onClick={() => handleInvoice(reservation.transactionId)} className='payment-invoice'>  {reservation.transactionId ? reservation.transactionId.slice(0, 20) : 'N/A'}...</span></td>
-                                                <td>
-                                                    <button className="reserve-button" onClick={() => handleReturn(reservation.reservationId, reservation.reservedQuantity, tool.reusability, reservation.toolId)}>{tool.toolId}Return</button>
-                                                    {/* <button className="reserve-button" onClick={handleCancel}>Cancel</button> */}
-                                                </td>  </>))}
-                                        </>
-                                    ) : (
-                                        <td colSpan="6">
-                                            <p>No Tools reserved!</p>
-                                        </td>
-                                    )}
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                ) : (
-                    <p>No reservations found!</p>
-                )}
-            </div>
 
         </div>
     );

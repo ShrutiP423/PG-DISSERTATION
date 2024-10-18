@@ -10,13 +10,15 @@ import Sidebar from '../Layout/Sidebar/Sidebar';
 import { adminsidebardata } from '../Layout/Sidebar/sidebardata';
 import Document from '../Template/Document';
 import { useAuth } from '../../AuthContext';
+import AddedDepartments from './AddedDepartments';
+import AddDepartments from './AddDepartments';
 
 const MainGuideDashboard = () => {
 
     const [guides, setGuides] = useState(null);
     const [image, setImage] = useState()
     const { guideId, userId } = useParams();
-    const {authenticated, useremail}=useAuth();
+    const { authenticated, useremail } = useAuth();
 
     return (
         <div>
@@ -39,8 +41,11 @@ const MainGuideDashboard = () => {
                             <Route path="document/:templateId" element={<Document />} ></Route>
                         </Route>
 
-                        <Route path={`departments`} />
-                        <Route path={`departments/add`} element={<DepartmentForm />} />
+                        <Route path={`departments/*`} >
+                            <Route path='' element={<AddedDepartments />}></Route>
+                            <Route path={`add`} element={<AddDepartments />} />
+                        </Route>
+
 
                     </Routes>
                 </div>

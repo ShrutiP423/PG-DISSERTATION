@@ -2,7 +2,8 @@ const express = require("express");
 const cors = require("cors");
 const bodyParser = require("body-parser");
 const cookieParser = require('cookie-parser')
-
+const { Server } = require('socket.io');
+const http = require('http')
 
 const app = express();
 /*const server = http.createServer(app);
@@ -13,6 +14,8 @@ const io = socketIo(server, {
   }
 });
 */
+const server = http.createServer(app);
+const io = new Server(server);
 app.use(express.json({ limit: '10mb' }));
 app.use(cors({origin: 'http://localhost:5173', // Your frontend URL
     credentials: true,}));
@@ -32,6 +35,7 @@ app.use("/", useRoutes);
 //       console.log("Client disconnected");
 //     });
 //   });
+require('./server/server.js')(io);
 
 const port = process.env.PORT || 5000;
 
