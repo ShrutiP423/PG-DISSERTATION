@@ -2,7 +2,7 @@ import { Link, useParams } from "react-router-dom";
 // import 'bootstrap/dist/css/bootstrap.min.css'
 import '../CommonPage/pages/Dashboard/dashboard.css'
 import './pastdissert.css'
-import { IoMdDownload } from "react-icons/io";
+import { IoIosArrowBack, IoMdDownload } from "react-icons/io";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { useAuth } from '../../AuthContext'
@@ -21,17 +21,17 @@ const PastDissertation = () => {
     const [department, setDepartment] = useState({})
     const [guideDetails, setGuideDetails] = useState({})
     const { userRole } = useAuth();
-    const { userId } = useParams();
+    const { studentId } = useParams();
 
     const cld = new Cloudinary({ cloud: { cloudName: 'dc9vb6msz' } });
 
     useEffect(() => {
         fetchStudent();
-    }, [userId]);
+    }, [studentId]);
 
     const fetchStudent = async () => {
         try {
-            const studentResponse = await axios.get(`http://localhost:5000/${userId}/student`);
+            const studentResponse = await axios.get(`http://localhost:5000/${studentId}/student`);
             const student = studentResponse.data[0];
             setStudentDetails(student);
 
@@ -44,7 +44,7 @@ const PastDissertation = () => {
             const departmentResponse = await axios.get(`http://localhost:5000/${collegeId}/departments/${departmentId}`);
             setDepartment(departmentResponse.data[0]);
 
-            const dissertationResponse = await axios.get(`http://localhost:5000/${userId}/dissertation`);
+            const dissertationResponse = await axios.get(`http://localhost:5000/${studentId}/dissertation`);
             setDissertation(dissertationResponse.data[0]);
 
             const { guideId } = dissertation
@@ -71,26 +71,14 @@ const PastDissertation = () => {
         return `${year}-${month}-${day}`;
     };
 
-
+    const handleBack = () => {
+        window.history.back()
+    }
 
     return (
-        <div>
-            <div className="common-pg-dashboard-nav">
-                <nav aria-label="breadcrumb">
-                    <ol className="breadcrumb">
-                        <li className="breadcrumb-item">
-                            {/* <Link to={`/studentdashboard/${studentid}`}>Student</Link> */}
-                            {userRole === 'Guide' ? (
-                                <Link to="#">Student</Link>
-
-                            ) : (
-                                <Link to={`/${userId}/studentdashboard`}>Student</Link>
-
-                            )}
-                        </li>
-                        <li className="breadcrumb-item active" aria-current="page">Dissertation</li>
-                    </ol>
-                </nav></div>
+        <div className="common-pg-contents">
+            <div className="back-arrow-div" >
+                <span onClick={handleBack}  className='back-arrow-span'><IoIosArrowBack className="back-arrow" />Back</span></div>
             <div className="pw-content">
                 {loading ? (
                     <p>Loading...</p> // Show loading message
@@ -138,7 +126,7 @@ const PastDissertation = () => {
                                 </div>
                                 <div className=" pw-student-name">
                                     <h6>Final submission download</h6>
-                                    <p><IoMdDownload  id="pw-download"/></p>
+                                    <p><IoMdDownload id="pw-download" /></p>
                                 </div>
 
                             </div>

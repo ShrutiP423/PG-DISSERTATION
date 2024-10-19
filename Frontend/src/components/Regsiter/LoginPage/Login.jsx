@@ -41,20 +41,19 @@ const Login = () => {
       //  login({ username, role, email, token });
       const userData = response.data.user;
       const token = response.data.token
+      const admin = response.data.admin
       // console.log(userData)
 
-      login(userData, token);
+      login(userData, token, admin);
       // console.log('Login successful with id:', userId);
 
 
       if (roles === "Guide") {
         try {
 
-          const checkResponse = await axios.get(`http://localhost:5000/${userId}/guide`);
-          console.log(checkResponse.data)
-          const number = checkResponse.data[0].number
+          const checkResponse = await axios.get(`http://localhost:5000/${userId}/get-guide`);
           if (checkResponse.status === 200) {
-            if (number != null) {
+            if (checkResponse.data.length > 0) {
               navigate(`/${userId}/mentorprofile`);
             }
             else {
@@ -71,12 +70,10 @@ const Login = () => {
       } else if (roles === "Student") {
         try {
 
-          const checkResponse = await axios.get(`http://localhost:5000/${userId}/student`);
-          console.log(checkResponse.data[0])
-const number = checkResponse.data[0].number
+          const checkResponse = await axios.get(`http://localhost:5000/${userId}/get-student`);
           if (checkResponse.status === 200) {
-            
-            if (number != null) {
+
+            if (checkResponse.data.length > 0) {
               navigate(`/${userId}/studentdashboard`);
             }
             else {

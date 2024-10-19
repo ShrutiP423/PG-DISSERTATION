@@ -66,3 +66,25 @@ exports.getMarksheet = (req, res) => {
         res.status(500).send('Server error.');
     }
 };
+
+
+exports.publish = async (req, res) => {
+    const { studentId } = req.params
+    try {
+        const task = 'SELECT * FROM Tasks WHERE userId = ? AND taskName = "Final Submission" AND (status = "Approved" OR status = "Delayed Approval")'
+        pool.query(task, [studentId], (err, result) => {
+            if (err) {
+                res.status(404).json({ message: 'Error occurred.', error: err })
+            }
+            if (result.length > 0) {
+                res.status(200).json({ publish: 1 })
+            }
+            else {
+                res.status(200).json({ publish: 0 })
+            }
+        })
+    } catch (error) {
+        console.log(error);
+        res.status(500).send('Server error.');
+    }
+}

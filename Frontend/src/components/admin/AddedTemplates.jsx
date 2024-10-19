@@ -8,15 +8,16 @@ import { Cloudinary } from '@cloudinary/url-gen';
 import { auto } from '@cloudinary/url-gen/actions/resize';
 import { autoGravity } from '@cloudinary/url-gen/qualifiers/gravity';
 import { AdvancedImage } from '@cloudinary/react';
+import { IoIosArrowBack } from 'react-icons/io';
 
 const AddedTemplates = () => {
-  const { userId } = useAuth(); 
+  const { userId } = useAuth();
   const [researchData, setResearchData] = useState([]);
-  const navigate = useNavigate(); 
+  const navigate = useNavigate();
 
   useEffect(() => {
     fetchTemplate();
-  }, [userId]); 
+  }, [userId]);
 
   const fetchTemplate = async () => {
     try {
@@ -25,35 +26,34 @@ const AddedTemplates = () => {
 
       const filteredTemplates = allTemplates.filter(template => template.adminId === userId);
 
-      setResearchData(filteredTemplates); 
+      setResearchData(filteredTemplates);
     } catch (error) {
       message.error('Error fetching templates: ' + error);
     }
   };
 
   const handleBack = () => {
-    navigate(-1); 
+    navigate(-1);
   };
 
   const handleAddTemplate = () => {
-    navigate('/admin/templates/add'); 
+    navigate('/admin/templates/add');
   };
 
   const cld = new Cloudinary({ cloud: { cloudName: 'dc9vb6msz' } });
 
   return (
-    <div className="AddedTemplates">
+    <div className="AddedTemplates common-pg-contents">
       <div className='AddedTemplates-above'>
+        <div className="back-arrow-div" >
+          <span onClick={handleBack} className='back-arrow-span'><IoIosArrowBack className="back-arrow" />Back</span></div>
         <div className='AddedTemplates-head'>
           <h2>Added Templates</h2>
         </div>
-        <div className="templates_buttons">
-          <button className="back-btn" onClick={handleBack}>
-            Back
-          </button>
-          <button className="add-template-btn" onClick={handleAddTemplate}>
-            Add Template
-          </button>
+
+        <div className="templates_button">
+          {/* <button className="back-button" onClick={handleBack}>Back</button> */}
+          <Link to='templates/add'><button className="add-tool-button">Add Templates</button></Link>
         </div>
       </div>
 
@@ -62,7 +62,7 @@ const AddedTemplates = () => {
           <div className="AddedTemplates-contents">
             {researchData.map((research) => (
               <div className="AddedTemplates-content" key={research.templateId}>
-                <Link to={`/Document/${research.templateId}`}>
+                <Link to={`document/${research.templateId}`}>
                   <AdvancedImage
                     cldImg={cld
                       .image(`${research.image}`)

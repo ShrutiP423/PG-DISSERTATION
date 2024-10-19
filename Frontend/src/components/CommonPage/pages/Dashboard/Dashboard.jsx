@@ -13,7 +13,7 @@ import { autoGravity } from '@cloudinary/url-gen/qualifiers/gravity';
 import { AdvancedImage } from '@cloudinary/react'
 import { byRadius } from "@cloudinary/url-gen/actions/roundCorners";
 import { message } from "antd";
-import PublishModal from './PublishModal'
+// import PublishModal from './PublishModal'
 
 const Profile = () => {
   const [tasks, setTasks] = useState([]);
@@ -161,8 +161,8 @@ const Profile = () => {
               <div className="common-pg-progress-block" id='common-pg-progress-block-1'><CircularProgressBar percentage={progress.crProgressPercentage} />CR Progress</div>
             </div>
 
-            <button onClick={openModal}>Open Modal</button>
-            <PublishModal isOpen={isModalOpen} closeModal={closeModal} id={userId} name={studentDetails.name} />
+            {/* <button onClick={openModal}>Open Modal</button>
+            <PublishModal isOpen={isModalOpen} closeModal={closeModal} id={userId} name={studentDetails.name} /> */}
 
           </>
         )}  </div>

@@ -48,9 +48,11 @@ const MainSignUp = () => {
         console.log('User signed up successfully');
         // console.log(response.data)
         if (role.match('Guide')) {
-          navigate(`/signup/guide/${response.data.userId}`);
+          // navigate(`/signup/guide/${response.data.userId}`);
+          navigate('/login')
         } else {
-          navigate(`/signup/student/${response.data.userId}`);
+          // navigate(`/signup/student/${response.data.userId}`);
+          navigate('/login')
         }
       } else {
         console.log('Unexpected error status:', response.status);

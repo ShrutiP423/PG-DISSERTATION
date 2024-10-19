@@ -93,7 +93,7 @@ const Template = () => {
   };
 
   return (
-    <div className="more-templates">
+    <div className="common-pg-contents more-templates">
       <div className='templates-above'>
         <div className='templates-head'>
           <h2>Templates</h2>
@@ -117,7 +117,7 @@ const Template = () => {
           <div className="template-contents">
             {(searchResults.length > 0 ? searchResults : researchData).map((research) => (
               <div className="template-content" key={research.templateId}>
-                <Link to={`/Document/${research.templateId}`}>
+                <Link to={`document/${research.templateId}`}>
                   <AdvancedImage cldImg={cld
                     .image(`${research.image}`)
                     .format('auto')

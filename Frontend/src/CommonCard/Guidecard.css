@@ -198,3 +198,8 @@
   display: flex;
 gap: 5%;
 }
+
+.req-guides-availability{
+  width: 100%;
+  text-align: center;
+}

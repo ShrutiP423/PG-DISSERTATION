@@ -133,23 +133,41 @@ const Navbar = () => {
 
                         </li>
                         <li className="dropdown__item">
-                            <Link to="/pastpage">  <span className="nav__link dropdown__button">
-                                Pastworks
+                            {userRole === 'Guide' ? (
+                                <Link to={`${userId}/mentorprofile/past-dissertations`}>
+                                    <span className="nav__link dropdown__button"> Pastworks </span></Link>
+                            ) : (
+                                <Link to={`${userId}/studentdashboard/past-dissertations`}>
+                                    <span className="nav__link dropdown__button">Pastworks   </span></Link>
+                            )}
 
-                            </span></Link>
-
-                        </li>
-                        <li className="dropdown__item">
-                            <Link to="/requestguidepage">   <span className="nav__link dropdown__button">
-                                Experts
-                            </span></Link>
 
                         </li>
                         <li className="dropdown__item">
-                            <Link to="/templates">    <span className="nav__link dropdown__button">
-                                Templates
-                                {/* <span className="material-symbols-rounded dropdown__arrow"> expand_more </span> */}
-                            </span> </Link>
+                            {userRole === 'Student' ? (
+                                <Link to={`${userId}/studentdashboard/requestguidepage`}><span className="nav__link dropdown__button">
+                                    Experts
+                                </span></Link>
+                            ) : (
+                                <Link to={`${userId}/mentorprofile/requestguidepage`}><span className="nav__link dropdown__button">
+                                    Experts
+                                </span></Link>
+                            )}
+
+                        </li>
+                        <li className="dropdown__item">
+                            {userRole === 'Guide' ? (
+                                <Link to={`${userId}/mentorprofile/templates`} ><span className="nav__link dropdown__button">
+                                    Templates
+                                    {/* <span className="material-symbols-rounded dropdown__arrow"> expand_more </span> */}
+                                </span></Link>
+                            ) : (
+                                <Link to={`${userId}/mentorprofile/templates`}><span className="nav__link dropdown__button">
+                                    Templates
+                                    {/* <span className="material-symbols-rounded dropdown__arrow"> expand_more </span> */}
+                                </span></Link>
+                            )}
+
 
                             {/* <div className="dropdown__container">
                                 <div className="dropdown__content">

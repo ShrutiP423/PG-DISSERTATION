@@ -77,31 +77,26 @@ const App = () => {
         <Route path="/admin/addedTemplates" element={<AddedTemplates />} />
         <Route path='/:adminId/templates/add' element={<TemplateForm />}> </Route>
         <Route path='/department_form' element={<DepartmentForm />}></Route>
-        <Route exact path={`/reservedTools/:userId`} element={<ReserveTools />} />
-        <Route exact path="/showTools" element={<Tools />} />
-        <Route exact path={`/:toolId/reserve`} element={<ReservationForm />} />
-        <Route exact path="/document/:templateId" element={<Document />} ></Route>
-        <Route exact path="/admin/addedDepartments" element={<AddedDepartments/>}/>
-        <Route exact path="/addDepartments" element={<AddDepartments/>}/>
 
-        <Route path="/signup/guide/:userId" element={<GuideSignUp />} />
+        {authenticated && userRole === 'Guide' ? (
+          <Route path="/signup/guide/:userId" element={<GuideSignUp />} />
+        ) : (
+          <Route path="/signup/guide/:userId" element={<Navigate to="/login" />} />
+        )}
 
-        {/* //: (
-        //   <Route path="/signup/guide/:userId" element={<Navigate to="/login" />} />
-        // )} */}
-
-        {/* {userRole === 'Student' ? ( */}
-        <Route path="/signup/student/:userId" element={<StudentSignUp />} />
-        {/* ) : (
+        {authenticated && userRole === 'Student' ? (
+          <Route path="/signup/student/:userId" element={<StudentSignUp />} />
+        ) : (
           <Route path="/signup/student/:userId" element={<Navigate to="/login" />} />
-        )} */}
-         <Route exact path={`/:userId/admin/*`} element={<AdminMainDashboard />} />
+        )}
 
-{/* { admin === 'Admin' ? (
+        <Route exact path={`/:userId/admin/*`} element={<AdminMainDashboard />} />
+
+        {authenticated && admin ? (
           <Route exact path={`/:userId/admin/*`} element={<AdminMainDashboard />} />
         ) : (
           <Route path="/:userId/admin/*" element={<Navigate to="/login" />} />
-        )} */}
+        )}
 
         {authenticated && userRole === 'Guide' ? (
           <Route exact path={`/:userId/mentorprofile/*`} element={<MainGuideDashboard />} />
@@ -160,7 +155,7 @@ const App = () => {
             <Route exact path="/edit" element={<Navigate to="/login" />} />
             {/* <Route exact path="/experts" element={<Navigate to="/login" />} ></Route> */}
             <Route path="/refBooks" element={<Navigate to="/login" />} />
-            <Route exact path="/templates" element={<Navigate to="/login" />} ></Route>
+            {/* <Route exact path="/templates" element={<Navigate to="/login" />} ></Route> */}
             <Route exact path="/document/:templateId" element={<Navigate to="/login" />} ></Route>
             <Route exact path='/marksheet' element={<Navigate to="/login" />} />
             <Route path='/:userId/guideprofile' element={<Navigate to="/login" />}></Route>

@@ -1,23 +1,13 @@
 
 import React, { useEffect, useState } from "react";
 import "./StudentDashboard.css";
-import img1 from "../../assests/techo-home.png";
-import { FaChalkboardTeacher, FaUserEdit } from "react-icons/fa";
-import { PiStudentFill } from "react-icons/pi";
-import { HiTrendingUp } from "react-icons/hi";
-import { GrTemplate } from "react-icons/gr";
-import { SiGoogleforms } from "react-icons/si";
 import axios from "axios";
 import { Link } from 'react-router-dom';
-import { useParams } from "react-router-dom";
 import { Cloudinary } from '@cloudinary/url-gen';
 import { auto } from '@cloudinary/url-gen/actions/resize';
 import { autoGravity } from '@cloudinary/url-gen/qualifiers/gravity';
 import { AdvancedImage } from '@cloudinary/react';
-
-
-import Sidebar from "../CommonPage/UI/Sidebar/Sidebar";
-import { studentbardata } from "../CommonPage/UI/Sidebar/sidebardata";
+import PublishModal from "./PublishModal";
 import { useAuth } from "../../AuthContext";
 
 const StudentDashboard = () => {
@@ -36,10 +26,14 @@ const StudentDashboard = () => {
   const [college, setCollege] = useState({})
   const [department, setDepartment] = useState({})
   const [tasks, setTasks] = useState([]);
+  const [publish, setPublish] = useState({})
+  const [isModalOpen, setModalOpen] = useState(false);
 
+  const openModal = () => setModalOpen(true);
+  const closeModal = () => setModalOpen(false);
 
-  const { studentId } = useParams();
-  console.log(studentId);
+  // const { studentId } = useParams();
+  // console.log(studentId);
   const { userId } = useAuth()
   const hideCalendar = () => {
     setShowCalendar(false);
@@ -165,6 +159,8 @@ fetchNotification();
       }
     };
 
+    fetchPublish()
+
     fetchStudentDetails();
     fetchEvents(formatDate(new Date()));
   }, [userId]);
@@ -190,6 +186,14 @@ fetchNotification();
     }
   };
 
+  const fetchPublish = async () => {
+    try {
+      const response = await axios.get(`http://localhost:5000/${userId}/publish`)
+      setPublish(response.data)
+    } catch (error) {
+      message.error({ content: 'Error fetching day data:', duration: 3 });
+    }
+  }
 
 
   const cld = new Cloudinary({ cloud: { cloudName: 'dc9vb6msz' } });
@@ -273,24 +277,33 @@ fetchNotification();
           <hr></hr>
           <h4 className="sd-dhead"></h4>
 
+          <div className="sd-current-publish">
+            {publish.publish === 1 ? (<>
+              {/* <button>Publish</button> */}
+              <button onClick={openModal}>Publish</button>
+              <PublishModal isOpen={isModalOpen} closeModal={closeModal} id={userId} name={studentDetails?.name || null} />
+            </>
+            ) : (
+              <div></div>
+            )}
 
-          <section className="sd-currently-working">
-            <div className="sd-notititle">{dissertation?.topic || "About"}</div>
-            <br />
-            <div className="sd-notibody">Name :  &nbsp;<span>{studentDetails?.name || "Student Name"}</span></div>
-            <br />
-            <div className="sd-notibody">PRN : &nbsp;<span>{studentDetails?.prn || "prn"}</span></div>
-            <br />
-            <div className="sd-notibody">Department :  &nbsp;<span>{department?.departmentName || "depart"}</span></div>
-            <br />
-            <div className="sd-notibody">College :  &nbsp;<span>{college.collegeName || "clg"}</span></div>
-            <br />
-            <div className="sd-notibody">Status :  &nbsp;<span>{dissertation?.status || "status of dissertation"}</span></div>
+            <section className="sd-currently-working">
+              <div className="sd-notititle">{dissertation?.topic || "About"}</div>
+              <br />
+              <div className="sd-notibody">Name :  &nbsp;<span>{studentDetails?.name || "Student Name"}</span></div>
+              <br />
+              <div className="sd-notibody">PRN : &nbsp;<span>{studentDetails?.prn || "prn"}</span></div>
+              <br />
+              <div className="sd-notibody">Department :  &nbsp;<span>{department?.departmentName || "depart"}</span></div>
+              <br />
+              <div className="sd-notibody">College :  &nbsp;<span>{college.collegeName || "clg"}</span></div>
+              <br />
+              <div className="sd-notibody">Status :  &nbsp;<span>{dissertation?.status || "status of dissertation"}</span></div>
 
-            <br />
+              <br />
 
-          </section>
-
+            </section>
+          </div>
           {/* {!showCalendar && (
           <button className="sd-bring-back-btn" onClick={showCalendarAgain}>
             Notifications

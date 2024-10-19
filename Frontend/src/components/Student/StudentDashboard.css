@@ -218,9 +218,9 @@
     color: black;
     padding: 10px;
     text-align: left;
-    margin: 10px;
+    /* margin: 10px; */
     border-radius: 10px;
-    width: 50%;
+    width: 100%;
     background: rgba(86, 83, 83, 0.786);
     --gradient: linear-gradient(to bottom, #8fbbd8, #6899ee, #3a11f2);
     --color: #1CA7EC;
@@ -425,3 +425,11 @@
     transition:all .5s ease;
   }
   
+
+  .sd-current-publish{
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    gap: 1rem;
+  }

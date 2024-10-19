@@ -3,6 +3,7 @@ import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import './AddTools.css';
 import { useAuth } from '../../AuthContext';
+import { IoIosArrowBack } from 'react-icons/io';
 
 function AddTools() {
   const { userId } = useAuth();
@@ -45,10 +46,15 @@ function AddTools() {
     } catch (err) {
       console.error('Error: ', err);
     }
+  };  
+  const handleBack = () => {
+    navigate(-1);
   };
 
   return (
     <div className="common-pg-contents">
+      <div className="back-arrow-div" >
+      <span onClick={handleBack}  className='back-arrow-span'><IoIosArrowBack className="back-arrow" />Back</span></div>
       <div className="add_tools">
         <h2>Add Tool</h2>
         <div className="add_tools_main">
