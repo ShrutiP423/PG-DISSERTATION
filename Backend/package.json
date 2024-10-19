@@ -40,6 +40,7 @@
     "path": "^0.12.7",
     "pdf-parse": "^1.1.1",
     "querystring": "^0.2.1",
+    "react-icon": "^1.0.0",
     "similarity": "^1.2.1",
     "socket.io": "^4.8.0",
     "socketio": "^1.0.0",

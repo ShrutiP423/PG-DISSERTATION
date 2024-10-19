@@ -157,6 +157,8 @@ router.get('/:userId/reservations', toolsController.getReservation);
 router.get('/:reservationId/reservationTimes', toolsController.getTimeslotsByReservationId)
 router.get('/:userId/reservations/:reservationId', toolsController.getReservationById);
 router.put('/:userId/reservations/:reservationId/editStatus', toolsController.editReserveStatus);
+router.delete('/:toolid/deleteTools',toolsController.deleteTool);
+router.put('/:toolid/editTools',toolsController.editTools);
 
 /*Templates */
 router.post('/:adminId/templates/add', templateController.addTemplates);

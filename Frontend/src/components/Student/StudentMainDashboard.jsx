@@ -90,7 +90,7 @@ const StudentMainDashboard = () => {
                         </Route>
                         <Route path='past-dissertations/*' >
                             <Route path='' element={<PastWork />}></Route>
-                            <Route path=':studentId/pastwork' element={<PastDissertation />}></Route>
+                            {/* <Route path=':studentId/pastwork' element={<PastDissertation />}></Route> */}
                         </Route>
                     </Routes>
                 </div>

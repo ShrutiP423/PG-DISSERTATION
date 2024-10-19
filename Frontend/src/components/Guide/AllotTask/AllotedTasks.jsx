@@ -94,7 +94,7 @@ const AllotedTasks = () => {
                                     <th>Period</th>
                                     <th>Priority</th>
                                     <th>Max Credits</th>
-                                    <th>Edit</th>
+                                    <th>Edit </th>
                                     <th>Delete</th>
                                 </tr>
                             </thead>

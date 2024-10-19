@@ -53,6 +53,7 @@ import PaymentHistory from "./components/Reservation/PaymentHistory";
 import AdminMainDashboard from './components/admin/AdminMainDashboard'
 import AddedDepartments from "./components/admin/AddedDepartments";
 import AddDepartments from "./components/admin/AddDepartments";
+import UpdateTools from "./components/admin/UpdateTools";
 
 
 const App = () => {
@@ -69,6 +70,7 @@ const App = () => {
       <ToastContainer />
 
       <Routes>
+        <Route path="/:toolid/editTools" element={<UpdateTools/>}/>
         <Route path="/" element={<Home />} />
         <Route path="/admin" element={<AdminDashboard />} />
         <Route path="/admin/allTools" element={<ToolsTable />} />
@@ -161,6 +163,7 @@ const App = () => {
             <Route path='/:userId/guideprofile' element={<Navigate to="/login" />}></Route>
             <Route path='/:userId/pastwork' element={<Navigate to={'/login'} />}></Route>
             <Route path="/plagiarism" element={<Plagiarism />} />
+
           </>
         )}
 
