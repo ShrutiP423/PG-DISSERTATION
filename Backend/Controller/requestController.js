@@ -75,7 +75,7 @@ exports.updateRequestDecision = async (req, res) => {
       const description = 'Submit a final dissertation paper including all the approved tasks submission.';
       const priority = 'High';
 
-      const finalSub = pool.query('INSERT INTO Tasks (taskId, userId, taskName, description, endDate, priority) VALUES (?, ?, ?, ?, ?, ?)', [taskId, studentId, taskName, description, endDate, priority]);
+      const finalSub = pool.query('INSERT INTO Tasks (taskId, userId, guideId taskName, description, endDate, priority) VALUES (?,?, ?, ?, ?, ?, ?)', [taskId, studentId, guideId, taskName, description, endDate, priority]);
       if (finalSub.affectedRows === 0) {
         // Rollback transaction if task creation failed
         pool.query('ROLLBACK');

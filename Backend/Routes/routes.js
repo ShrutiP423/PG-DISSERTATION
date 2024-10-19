@@ -174,6 +174,7 @@ router.post('/:userId/api/savePreferences', booksController.savePrefer)
 /* Marksheet*/
 router.get('/:studentId/get/marks', marksheetController.getMarksheet)
 router.get('/:studentId/publish', marksheetController.publish)
+router.get('/:studentId/get-file', marksheetController.getFinalFile)
 
 /**Reservation payment */
 router.post('/:userId/:toolId/create-checkout-session', paymentContoller.pay)

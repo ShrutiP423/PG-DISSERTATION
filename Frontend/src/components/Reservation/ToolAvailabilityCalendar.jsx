@@ -4,6 +4,8 @@ import { useLocation } from 'react-router-dom';
 import moment from 'moment';
 import './ReserveTools.css'
 import 'react-big-calendar/lib/css/react-big-calendar.css';
+import { IoIosArrowBack } from 'react-icons/io';
+import { ClipLoader } from 'react-spinners'
 
 const localizer = momentLocalizer(moment);
 
@@ -75,8 +77,10 @@ const ToolAvailabilityCalendar = () => {
         <p>Loading...</p>
       </>) : (
         <>
+          <div className="back-arrow-div" >
+            <span onClick={handleBack} className='back-arrow-span'><IoIosArrowBack className="back-arrow" />Back</span></div>
+
           <h2>Tool Availability Calendar</h2>
-          <button type="reset" className='back' onClick={handleBack}>Back</button>
           <Calendar
             localizer={localizer}
             events={events}

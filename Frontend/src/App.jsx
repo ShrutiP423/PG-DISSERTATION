@@ -132,7 +132,7 @@ const App = () => {
             <Route exact path='/profile' element={<UserProfile />} />
             <Route exact path="/edit" element={<EditGuide />} /> */}
             {/* <Route exact path="/experts" element={<Experts />} ></Route> */}
-            <Route path="/refBooks" element={<ReferenceBookPage />} />
+            {/* <Route path="/refBooks" element={<ReferenceBookPage />} /> */}
 
 
             {/* <Route exact path='/marksheet' element={<Marksheet />} />
@@ -154,7 +154,7 @@ const App = () => {
             <Route exact path='/profile' element={<Navigate to="/login" />} />
             <Route exact path="/edit" element={<Navigate to="/login" />} />
             {/* <Route exact path="/experts" element={<Navigate to="/login" />} ></Route> */}
-            <Route path="/refBooks" element={<Navigate to="/login" />} />
+            {/* <Route path="/refBooks" element={<Navigate to="/login" />} /> */}
             {/* <Route exact path="/templates" element={<Navigate to="/login" />} ></Route> */}
             <Route exact path="/document/:templateId" element={<Navigate to="/login" />} ></Route>
             <Route exact path='/marksheet' element={<Navigate to="/login" />} />

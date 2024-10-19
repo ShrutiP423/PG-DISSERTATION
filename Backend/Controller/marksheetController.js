@@ -88,3 +88,19 @@ exports.publish = async (req, res) => {
         res.status(500).send('Server error.');
     }
 }
+
+exports.getFinalFile = async(req, res)=>{
+    const {studentId} = req.params
+    try {
+        sql = 'SELECT * FROM Submissions s INNER JOIN Tasks t ON s.submissionId = t.submissionId WHERE t.userId=? AND t.taskName = "Final Submission"'
+        pool.query(sql, [studentId], (err, result)=>{
+            if(err){
+                res.status(404).json({message: 'Error occured'})
+            }
+            res.status(200).json(result)
+        })
+    } catch (error) {
+        console.log(error);
+        res.status(500).send('Server error.');
+    }
+}
