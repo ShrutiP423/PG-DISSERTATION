@@ -245,7 +245,7 @@ function ReservationForm() {
                                 </button>
                             </div>
                             <hr className='reserve-form-hr' />
-                            {tools.adminId && match && match.college_match === 1 ? (
+                            { match && match.college_match === 1 ? (
                                 <>
                                     <div className='row'>
                                         <div className='col-12'>Total Price: &#8377; 0.00</div> {/* Display total price */}

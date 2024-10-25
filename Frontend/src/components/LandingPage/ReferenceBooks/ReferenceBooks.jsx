@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import './ReferenceBooks.css';
 import { Form, Input, Button, Upload, message, Row, Col, Select, Checkbox } from 'antd';
 import { useAuth } from '../../../AuthContext';
+import axios from 'axios';
 
 // const books = [
 //   {
@@ -58,8 +59,7 @@ const ReferenceBooks = () => {
     try {
       const user = await axios.get(`http://localhost:5000/${userId}`)
       console.log(user.data)
-      const departmentId = user.data[0].departmentId
-      const collegeId = user.data[0].collegeId
+      const {departmentId, collegeId} = user.data[0]
       const departmentRes = await axios.get(`http://localhost:5000/${collegeId}/departments/${departmentId}`)
       const departmentName = departmentRes.data[0].departmentName
       const responseData = await axios.post('http://localhost:5000/api/getRecommendations', {
@@ -72,7 +72,7 @@ const ReferenceBooks = () => {
       setReferences(bookData);
     } catch (error) {
       console.log(error);
-      message.error('Error fetching recommendations');
+      console.error('Error fetching recommendations');
     }
   };
 

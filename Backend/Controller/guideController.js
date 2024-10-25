@@ -219,10 +219,10 @@ exports.getDepartmentGuides = async (req, res) => {
 
 exports.getMaxGuides = async (req, res) => {
   try {
-    const maxGuides = 'SELECT * FROM Guide g INNER JOIN User u WHERE g.guideId = u.userId ORDER BY guided DESC LIMIT 4 '
+    const maxGuides = 'SELECT * FROM Guide g INNER JOIN User u WHERE g.userId = u.userId ORDER BY guided DESC LIMIT 4 '
     pool.query(maxGuides, (err, result) => {
       if (err) {
-        res.status(404).json({ message: 'Error occurred.' })
+        res.status(404).json({ message: 'Error occurred.', err: err })
       }
       res.status(200).json(result)
     })

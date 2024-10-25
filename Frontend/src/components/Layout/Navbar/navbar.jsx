@@ -124,14 +124,17 @@ const Navbar = () => {
 
                 <div className={`navbar_menu ${menuVisible ? 'show-menu' : ''}`}>
                     <ul className="navbar_list">
-                        {/* <li className="dropdown__item">
-                            <Link
-                                to="/trending"> <span className="nav__link dropdown__button">
-                                    Trending Topics
-                                </span></Link>
+                        <li className="dropdown__item">
 
+                            {userRole === 'Guide' ? (
+                                <Link to={`${userId}/mentorprofile/topics`}>
+                                    <span className="nav__link dropdown__button">   Trending Topics </span></Link>
+                            ) : (
+                                <Link to={`${userId}/studentdashboard/topics`}>
+                                    <span className="nav__link dropdown__button">  Trending Topics   </span></Link>
+                            )}
 
-                        </li> */}
+                        </li>
                         <li className="dropdown__item">
                             {userRole === 'Guide' ? (
                                 <Link to={`${userId}/mentorprofile/past-dissertations`}>
