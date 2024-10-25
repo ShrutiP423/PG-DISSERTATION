@@ -1,6 +1,10 @@
 import json
 from huggingface_hub import InferenceClient
 import re
+import os
+
+# Retrieve environment variable
+hugging_face_api_key = os.getenv('HUGGING_FACE_API_KEY')
 
 # Load the dataset from a JSON file
 with open('dissertation_topics_dataset.json', 'r') as f:
@@ -56,7 +60,7 @@ def parse_model_response_to_dict(response_text):
     return parsed_topics
 # Function to get topics from the LLaMA model
 def get_topics_from_model(query):
-    client = InferenceClient(api_key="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")
+    client = InferenceClient(api_key=hugging_face_api_key)
     response_text = ""
     for message in client.chat_completion(
         model="meta-llama/Llama-3.2-3B-Instruct",

@@ -179,7 +179,7 @@ const ReserveTools = () => {
                                     {reservation.map((reservation) => (
                                         <tr key={reservation.toolId}>
                                             {/* Tools Information */}
-                                            {Array.isArray(tools[reservation.toolId]) && tools[reservation.toolId].length > 0 ? (
+                                            {Array.isArray(tools[reservation.toolId]) ? (
                                                 <>
                                                     <td>
                                                         {tools[reservation.toolId].map((tool, index) => (

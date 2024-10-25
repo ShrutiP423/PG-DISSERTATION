@@ -3,9 +3,12 @@ import axios from 'axios';
 import { Link, useParams } from 'react-router-dom';
 import { IoIosRemoveCircle } from 'react-icons/io';
 import './ReservationForm.css';
-import { message } from 'antd';
+// import { message } from 'antd';
+import { Form, Input, Button, DatePicker, message } from 'antd';
 import { loadStripe } from '@stripe/stripe-js';
 import { ClipLoader } from 'react-spinners';
+
+const stripe = await loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY);
 
 function ReservationForm() {
     const userId = localStorage.getItem('userId'); // Fetch userId from local storage
@@ -34,13 +37,14 @@ function ReservationForm() {
             const resData = res.data[0];
             setTools(resData);  // Set tools data
 
-            const adminId = resData.adminId;  // Ensure `adminId` is coming from the fetched tools data
-
-            if (adminId) {  // Check if adminId exists
-                const college = await axios.get(`http://localhost:5000/${userId}/${adminId}/match`);
-                const collegeData = college.data[0];
-                setMatch(collegeData);  // Set match data
-            }
+            const { adminId } = res.data[0];  // Ensure `adminId` is coming from the fetched tools data
+            console.log(adminId)
+            // if (adminId) {  // Check if adminId exists
+            const college = await axios.get(`http://localhost:5000/${userId}/${adminId}/match`);
+            const collegeData = college.data[0];
+            setMatch(collegeData);  // Set match data
+            // }
+            console.log(match)
         } catch (error) {
             console.error('There was an error fetching the tools!', error);
         }
@@ -69,13 +73,13 @@ function ReservationForm() {
     const onSubmitForm = async (e) => {
         e.preventDefault();
         try {
-            const stripe = await loadStripe('pk_test_51Q9BKVGj1T0lkc2SgCG8V9CFlcK5BeyUKDrjNX3r4CV1EQL6sORQLIxWggKtbyl76HQAwygAhXQK9smPaelZxmXk00bQL1dhI9')
+
             console.log('stripe:', stripe)
             const formData = {
                 reservedQuantity,
                 timeSlots, // Send all time slots
                 totalPrice: parseFloat(totalPrice).toFixed(2),
-                toolName: tools.length > 0 ? tools[0].toolName : ''
+                toolName: tools.toolName ? tools.toolName : ''
             };
 
             const response1 = await axios.post(`http://localhost:5000/${userId}/${toolId}/create-checkout-session`, formData);
@@ -131,13 +135,13 @@ function ReservationForm() {
 
         } catch (error) {
             console.log(error)
-            message.error({content:'An unexpected error occurred', duration: 3}); // General error message
+            message.error({ content: 'An unexpected error occurred', duration: 3 }); // General error message
         }
     }
 
     const calculateTotalPrice = () => {
-        const pricePerHour = tools.length > 0 ? tools[0].price_per_hour : 0;
-        const pricePerQuantity = tools.length > 0 ? tools[0].price_per_quantity : 0;
+        const pricePerHour = tools.price_per_hour ? tools.price_per_hour : 0;
+        const pricePerQuantity = tools.price_per_quantity ? tools.price_per_quantity : 0;
         let totalDurationPrice = 0;
         let totalQuantityPrice = 0;
 
@@ -158,6 +162,7 @@ function ReservationForm() {
 
         // Set total price
         setTotalPrice(totalDurationPrice + totalQuantityPrice);
+        console.log('prive', totalPrice)
     };
 
     useEffect(() => {
@@ -170,10 +175,10 @@ function ReservationForm() {
 
     return (
         <div className="common-pg-contents">
-              {loading ? (<>
-                <ClipLoader color='var(--secondary-color-1)' loading={loading} size={50}  className='loader'/>
-               <p>Loading...</p>
-            </>): (
+            {loading ? (<>
+                <ClipLoader color='var(--secondary-color-1)' loading={loading} size={50} className='loader' />
+                <p>Loading...</p>
+            </>) : (
                 <div className="reservation_form">
                     <div className='reserve-form-details'>
 
@@ -197,7 +202,19 @@ function ReservationForm() {
                                     className='reserve-form-control'
                                     id='reserved-qty'
                                     value={reservedQuantity}
-                                    onChange={(e) => setReservedQuantity(Number(e.target.value) || 0)} // Convert to number
+                                    onChange={(e) => {
+                                        const inputValue = Number(e.target.value) || 0;
+                                        const max = tools.available_quantity > 0 ? tools.available_quantity : 0;
+
+                                        // Ensure the value stays within min and max range
+                                        if (inputValue > max) {
+                                            setReservedQuantity(max);
+                                        } else if (inputValue < 0) {
+                                            setReservedQuantity(0);
+                                        } else {
+                                            setReservedQuantity(inputValue);
+                                        }
+                                    }}
                                     min={0}
                                     max={tools.available_quantity > 0 ? tools.available_quantity : 0}
                                     required
@@ -245,7 +262,7 @@ function ReservationForm() {
                                 </button>
                             </div>
                             <hr className='reserve-form-hr' />
-                            { match && match.college_match === 1 ? (
+                            {match && match.college_match === 1 ? (
                                 <>
                                     <div className='row'>
                                         <div className='col-12'>Total Price: &#8377; 0.00</div> {/* Display total price */}

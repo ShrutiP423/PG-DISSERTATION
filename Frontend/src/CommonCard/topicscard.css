@@ -132,3 +132,8 @@
     color: var(--link-color);
     box-shadow: 0px 1px 2px var(--link-color);
 }
+
+.topic-card-show-more{
+    cursor: pointer;
+    color: var(--link-color);
+}
