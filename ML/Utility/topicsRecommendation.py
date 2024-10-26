@@ -1,13 +1,15 @@
 import json
 from huggingface_hub import InferenceClient
 import re
+from dotenv import load_dotenv
 import os
 
 # Retrieve environment variable
+load_dotenv()  # Load variables from .env file
 hugging_face_api_key = os.getenv('HUGGING_FACE_API_KEY')
 
 # Load the dataset from a JSON file
-with open('dissertation_topics_dataset.json', 'r') as f:
+with open('dissertation_topics_dataset.json', 'r') as f: 
     dataset = json.load(f)
 
 # Helper function to clean the input text
@@ -71,27 +73,3 @@ def get_topics_from_model(query):
         response_text += message.choices[0].delta.content
     return parse_model_response_to_dict(response_text)
 
-
-# def get_more_topics_from_model(query, seen_titles):
-#     client = InferenceClient(api_key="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")
-#     response_text = ""
-
-#     # Send the query to the model
-#     for message in client.chat_completion(
-#         model="meta-llama/Llama-3.2-3B-Instruct",
-#         messages=[{"role": "user", "content": query}],
-#         max_tokens=500,
-#         stream=True,
-#     ):
-#         response_text += message.choices[0].delta.content
-
-#     # Parse the model response
-#     model_topics = parse_model_response_to_dict(response_text)
-
-#     # Filter out already seen titles
-#     filtered_topics = [
-#         topic for topic in model_topics
-#         if topic['title'] not in seen_titles
-#     ]
-
-#     return filtered_topics
