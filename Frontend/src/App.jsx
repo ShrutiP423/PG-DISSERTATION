@@ -78,7 +78,6 @@ const App = () => {
         <Route path="/admin/addedTemplates" element={<AddedTemplates />} />
         <Route path='/:adminId/templates/add' element={<TemplateForm />}> </Route>
         <Route path='/department_form' element={<DepartmentForm />}></Route>
-        {/* <Route path='/topics' element={<TopicsDisplay/>}></Route> */}
 
         {authenticated && userRole === 'Guide' ? (
           <Route path="/signup/guide/:userId" element={<GuideSignUp />} />
