@@ -1,5 +1,6 @@
 const pool = require('../config/dbconnection');
 const uniqid = require('uniqid');
+const io = require("../index");
 
 exports.sendMessage = async (req, res) => {
     try {
@@ -14,6 +15,7 @@ exports.sendMessage = async (req, res) => {
                 res.status(500).send('Server error');
                 return;
             }
+            console.log('sent success')
             res.status(200).send('Message sent successfully!');
         })
     } catch (error) {
@@ -64,7 +66,6 @@ exports.changeSeen = async (req, res) => {
     }
 };
 
-
 exports.getUnseenMessageCount = async (req, res) => {
     try {
         const { receiverId } = req.params;  // current user id
@@ -91,9 +92,6 @@ exports.getUnseenMessageCount = async (req, res) => {
         res.status(500).send('Error');
     }
 };
-
-
-
 
 exports.getUnseenMessage = async (req, res) => {
     try {

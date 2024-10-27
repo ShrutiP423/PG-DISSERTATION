@@ -1,0 +1,139 @@
+.topic-container {
+    display: flex;
+    flex-direction: column;
+    gap: 5rem;
+}
+
+.topic-dataset div,
+.topic-model div {
+    display: flex;
+    flex-wrap: wrap;
+    /* justify-content: space-between; */
+}
+
+.topic-card {
+    flex: 1 1 calc(33.33% - 50px);
+    background: var(--surface-color-1);
+    margin: 1rem;
+    border-radius: 1rem;
+    width: fit-content;
+    align-items: center;
+    /* justify-content: center; */
+}
+
+.topic-card:hover{
+   cursor: default;
+   transform: scale(1.03);
+}
+.topic-dataset-card:hover{
+    box-shadow: 0px 0px 5px var(--surface-color) inset;
+}
+.topic-dataset-card {
+    padding: 1rem;
+    text-align: left;
+}
+.topic-dataset-card p {
+    display: block;     /* Forces each to be on a new line */
+    width: 100%;        /* Prevents wrapping in narrower containers */
+    margin: 5px 0;      /* Adds consistent spacing */
+}
+
+.topic-model-card{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.topic-model-card {
+    background-color: var(--surface-color-1);
+    padding: 1rem;
+    /* Adds spacing inside the card */
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    /* Optional shadow for depth */
+    border-image: linear-gradient(to right, #3acfd5 0%, #3a4ed5 30%, rgb(197, 52, 197) 60%, rgb(245, 89, 128) 70%) 1;
+
+    border-width: 4px;
+    border-style: solid;
+}
+
+.topic-form input {
+    padding: .5rem;
+    width: 50%;
+    height: 3rem;
+    font-size: medium;
+    border-radius: .5rem;
+    outline: none;
+    border: 1px solid var(--surface-color-1);
+}
+
+.topic-form input::placeholder{
+    color: var(--text-color-white);
+}
+
+.topic-form button {
+    background: transparent;
+    width: fit-content;
+    padding: 0.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#topic-search {
+    position: relative;
+    width: 2rem;
+    height: 2rem;
+}
+
+.topic-form button:hover {
+    color: var(--link-color);
+}
+
+.topic-form {
+    display: flex;
+    justify-content: center;
+    margin-top: 50vh; /* Initially center vertically */
+    transition: margin-top 0.5s ease;
+    gap: 1%;
+    align-items: center;
+}
+
+.topic-form.shift-up {
+    margin-top: 20px; /* Shift up when topics are displayed */
+}
+
+.loader {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.topic-container {
+    margin-top: 20px;
+}
+
+.topic-more-btn-div{
+    display: flex;
+    justify-content: flex-end;
+    margin: 1rem;
+}
+
+#topic-more-btn{
+    background: transparent;
+    width: 100%;
+    font-size: large;
+    letter-spacing: 5rem;
+    text-transform: uppercase;
+    border: 1px solid var(--secondary-color-1);
+}
+
+#topic-more-btn:hover{
+    transform: scale(1.005);
+    color: var(--link-color);
+    box-shadow: 0px 1px 2px var(--link-color);
+}
+
+.topic-card-show-more{
+    cursor: pointer;
+    color: var(--link-color);
+}

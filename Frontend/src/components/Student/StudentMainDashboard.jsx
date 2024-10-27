@@ -31,6 +31,7 @@ import PastWorkMainPage from '../PastWork/PastWorkMainPage'
 import Document from '../Template/Document';
 import PastDissertation from '../PastWork/PastDissertation'
 import ReferenceBookPage from '../LandingPage/ReferenceBooks/ReferenceBookPage';
+import TopicsDisplay from '../Topics/TopicsDisplay'
 
 
 const StudentMainDashboard = () => {
@@ -96,6 +97,8 @@ const StudentMainDashboard = () => {
                         </Route>
 
                         <Route path='books' element={<ReferenceBookPage/>}></Route>
+
+                        <Route path={`/topics`} element={<TopicsDisplay/>}></Route>
                     </Routes>
                 </div>
             </div>

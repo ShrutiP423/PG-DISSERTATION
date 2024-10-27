@@ -21,8 +21,11 @@ function ChatBox(props) {
     const [messages, setMessages] = useState([]);
     const { userId, userRole } = useAuth();
     const [receiver, setReceiver] = useState([])
+    const [onlineUsers, setOnlineUsers] = useState([]);
     const { type } = props;
+    const cld = new Cloudinary({ cloud: { cloudName: 'dc9vb6msz' } });
     const ENDPOINT = 'http://localhost:5000'
+    let lastDisplayedDate = null;
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -32,13 +35,33 @@ function ChatBox(props) {
         });
     };
 
+    const formatTimestamp = (timestamp) => {
+        const messageDate = moment(timestamp).startOf('day');
+        const today = moment().startOf('day');
+        const yesterday = moment().subtract(1, 'days').startOf('day');
+
+        if (messageDate.isSame(today, 'day')) {
+            return 'Today'; // Format to display time if sent today
+        } else if (messageDate.isSame(yesterday, 'day')) {
+            return 'Yesterday';
+        } else {
+            return messageDate.format('MMM DD, YYYY'); // Format to display date if older than yesterday
+        }
+    };
+
+    const formatTime = (timestamp) => {
+        const date = new Date(timestamp);
+        return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    };
+
+
     const handleSubmit = async (e) => {
         e.preventDefault()
 
         try {
             const { message } = formData
-             await axios.post(`http://localhost:5000/sendMsg/${userId}/${receiverId}`, { message })
-            // await socket.emit('sendMessage', { senderId: userId, receiverId, message });
+            // await axios.post(`http://localhost:5000/sendMsg/${userId}/${receiverId}`, { message })
+            socket.emit('sendMessage', { senderId: userId, receiverId, message });
             setFormData({ message: '' })
             getMessage()
 
@@ -67,28 +90,42 @@ function ChatBox(props) {
         getMessage();
     }, [userId, receiverId]);
 
-    const cld = new Cloudinary({ cloud: { cloudName: 'dc9vb6msz' } });
+    useEffect(() => {
+        // Initialize Socket.IO connection
+        socket = io(ENDPOINT);
 
-    const formatTimestamp = (timestamp) => {
-        const messageDate = moment(timestamp).startOf('day');
-        const today = moment().startOf('day');
-        const yesterday = moment().subtract(1, 'days').startOf('day');
+        // Emit the user connection to the server
+        socket.emit("userConnected", { userId, receiverId });
 
-        if (messageDate.isSame(today, 'day')) {
-            return 'Today'; // Format to display time if sent today
-        } else if (messageDate.isSame(yesterday, 'day')) {
-            return 'Yesterday';
-        } else {
-            return messageDate.format('MMM DD, YYYY'); // Format to display date if older than yesterday
-        }
-    };
+        // Listen for new messages
+        socket.on("newMessage", (newMessage) => {
+            setMessages((prevMessages) => [...prevMessages, newMessage]);
+        });
 
-    const formatTime = (timestamp) => {
-        const date = new Date(timestamp);
-        return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    };
+        // Listen for seen message updates
+        socket.on("messageSeen", ({ receiverId, seen }) => {
+            setMessages((prevMessages) =>
+                prevMessages.map((msg) =>
+                    msg.receiverId === receiverId ? { ...msg, seen } : msg
+                )
+            );
+        });
 
-    let lastDisplayedDate = null;
+        // Listen for receiver status updates (online/offline)
+        socket.on("receiverStatus", ({ receiverId, status }) => {
+            // Handle online/offline status
+            // You might want to set this in your state if needed
+            setOnlineUsers(status)
+            console.log(`Receiver ${receiverId} is ${status}`);
+        });
+
+        // Cleanup on component unmount
+        return () => {
+            socket.disconnect();
+        };
+    }, [userId, receiverId]);
+
+
     return (
         <div className='common-pg-contents'>
             <div className="common-pg-dashboard-nav">
@@ -132,9 +169,11 @@ function ChatBox(props) {
                                 .roundCorners(byRadius(2000))} id='navbar-profile' />
                             <span className='contact-info'>
                                 <div className='contact-header'>
-                                    <h5>{receiver.name}</h5>
+                                    <h5>{receiver.name}</h5>   
+                                    <sup style={{width: 'fit-content'}}>{onlineUsers === 'online' ? (<span style={{ minWidth: '1rem', minHeight: '1rem', background: 'green', display: 'block', borderRadius: '100%' }}></span>) : (<span style={{ minWidth: '1rem', minHeight: '1rem', background: 'red', display: 'block', borderRadius: '100%' }}></span>)}</sup>
                                 </div>
-                            </span></>
+                            </span>
+                        </>
                         ) : null
                         }
                     </div>
@@ -159,18 +198,18 @@ function ChatBox(props) {
                                         {message.senderId === userId ? (
                                             <div className='message-sent'>
                                                 <p className='message-content sent'>
-                                                <span className='message-text' dangerouslySetInnerHTML={{ __html: message.message }} />
+                                                    <span className='message-text' dangerouslySetInnerHTML={{ __html: message.message }} />
                                                     {/* <span className='message-text'>{message.message}</span> */}
-                                                    <sub className='message-time'>{formatTime(message.timestamp)}</sub>
+                                                    <sub className='message-time'>{message.timestamp ? (formatTime(message.timestamp)) : (formatTime(new Date()))}</sub>
                                                     <IoIosDoneAll className={message.seen === 0 ? 'message-unread' : 'message-read'} />
                                                 </p>
                                             </div>
                                         ) : (
                                             <div className='message-received'>
                                                 <p className='message-content received'>
-                                                <span className='message-text' dangerouslySetInnerHTML={{ __html: message.message }} />
+                                                    <span className='message-text' dangerouslySetInnerHTML={{ __html: message.message }} />
                                                     {/* <span className='message-text'>{message.message}</span> */}
-                                                    <sub className='message-time'>{formatTime(message.timestamp)}</sub>
+                                                    <sub className='message-time'>{message.timestamp ? (formatTime(message.timestamp)) : (formatTime(new Date()))}</sub>
                                                 </p>
                                             </div>
                                         )}

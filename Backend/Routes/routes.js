@@ -22,6 +22,7 @@ const paymentContoller = require('../Controller/paymentController.js')
 const guideController = require('../Controller/guideController.js')
 const studentController = require('../Controller/studentController.js')
 const userController = require('../Controller/userController.js')
+const topicsController = require('../Controller/topicsController.js')
 const {requireAuth} = require('../middleware/authMiddleware.js')
 
 const upload = multer({ dest: 'uploads/' });
@@ -185,6 +186,10 @@ router.get('/payment-history/:pi',paymentContoller.getPaymentHistory)
 
 /** Match college */
 router.get('/:userId/:adminId/match', userController.matchCollege)
+
+/** AI topics */
+router.post('/ai/topics', topicsController.getTopics)
+router.post('/ai/topics/more', topicsController.getMoreTopics)
 
 /** Zoom */
 router.get('/auth/zoom', zoomController.getAuthUrl);

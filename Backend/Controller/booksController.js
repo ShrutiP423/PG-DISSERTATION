@@ -24,7 +24,7 @@ pool.query('SELECT * FROM UserBookInteractions WHERE userId = ?', [userId], (err
             searchPayload.domain = searchtext;  // Send domain if searchby is 'domain'
         }
 
-        axios.post('http://127.0.0.1:5001', searchPayload)
+        axios.post('http://127.0.0.1:5001/books', searchPayload)
             .then(response => {
                 console.log(searchPayload);  // Log search payload for debugging
                 res.status(200).json(response.data);
@@ -37,7 +37,7 @@ pool.query('SELECT * FROM UserBookInteractions WHERE userId = ?', [userId], (err
 
     // Case 2: Handle department-based recommendations
     else if (user && user.length === 0) {
-        axios.post('http://127.0.0.1:5001', { departmentName })
+        axios.post('http://127.0.0.1:5001/books', { departmentName })
             .then(response => {
                 res.status(200).json(response.data);
             })
@@ -61,7 +61,7 @@ pool.query('SELECT * FROM UserBookInteractions WHERE userId = ?', [userId], (err
             console.log(titles, authors, domains);
 
             // Send user preferences to Python for recommendations
-            axios.post('http://127.0.0.1:5001', { titles, authors, domains })
+            axios.post('http://127.0.0.1:5001/books', { titles, authors, domains })
                 .then(response => {
                     res.status(200).json(response.data);
                 })

@@ -53,6 +53,7 @@ import PaymentHistory from "./components/Reservation/PaymentHistory";
 import AdminMainDashboard from './components/admin/AdminMainDashboard'
 import AddedDepartments from "./components/admin/AddedDepartments";
 import AddDepartments from "./components/admin/AddDepartments";
+import TopicsDisplay from './components/Topics/TopicsDisplay'
 import UpdateTools from "./components/admin/UpdateTools";
 
 
@@ -79,6 +80,7 @@ const App = () => {
         <Route path="/admin/addedTemplates" element={<AddedTemplates />} />
         <Route path='/:adminId/templates/add' element={<TemplateForm />}> </Route>
         <Route path='/department_form' element={<DepartmentForm />}></Route>
+        {/* <Route path='/topics' element={<TopicsDisplay/>}></Route> */}
 
         {authenticated && userRole === 'Guide' ? (
           <Route path="/signup/guide/:userId" element={<GuideSignUp />} />

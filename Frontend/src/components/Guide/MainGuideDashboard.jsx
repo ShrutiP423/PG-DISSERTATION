@@ -26,6 +26,7 @@ import RequestGuide from '../RequestConnection/RequestGuide';
 import PastDissertation from '../PastWork/PastDissertation';
 import Document from '../Template/Document';
 import ReferenceBookPage from '../LandingPage/ReferenceBooks/ReferenceBookPage';
+import TopicsDisplay from '../Topics/TopicsDisplay';
 
 const MainGuideDashboard = () => {
 
@@ -90,6 +91,8 @@ const MainGuideDashboard = () => {
             </Route>
             <Route path={`requestguidepage`} element={<RequestGuide />} />
             <Route path='books' element={<ReferenceBookPage/>}></Route>
+
+            <Route path={`/topics`} element={<TopicsDisplay/>}></Route>
 
           </Routes>
         </div>
