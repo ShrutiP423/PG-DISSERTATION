@@ -10,6 +10,10 @@ import { autoGravity } from '@cloudinary/url-gen/qualifiers/gravity';
 import { AdvancedImage } from '@cloudinary/react'
 import { byRadius } from "@cloudinary/url-gen/actions/roundCorners";
 import { IoIosDoneAll } from 'react-icons/io';
+import io from 'socket.io-client';
+
+// Connect to Socket.IO on the backend (port 3000)
+let socket
 
 function ChatBox(props) {
     const { receiverId } = useParams();
@@ -18,6 +22,7 @@ function ChatBox(props) {
     const { userId, userRole } = useAuth();
     const [receiver, setReceiver] = useState([])
     const { type } = props;
+    const ENDPOINT = 'http://localhost:5000'
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -32,10 +37,10 @@ function ChatBox(props) {
 
         try {
             const { message } = formData
-            await axios.post(`http://localhost:5000/sendMsg/${userId}/${receiverId}`, { message })
+             await axios.post(`http://localhost:5000/sendMsg/${userId}/${receiverId}`, { message })
+            // await socket.emit('sendMessage', { senderId: userId, receiverId, message });
             setFormData({ message: '' })
             getMessage()
-            console.log("Success")
 
         } catch (error) {
             console.error(error.message)
@@ -127,7 +132,7 @@ function ChatBox(props) {
                                 .roundCorners(byRadius(2000))} id='navbar-profile' />
                             <span className='contact-info'>
                                 <div className='contact-header'>
-                                    <h4>{receiver.name}</h4>
+                                    <h5>{receiver.name}</h5>
                                 </div>
                             </span></>
                         ) : null

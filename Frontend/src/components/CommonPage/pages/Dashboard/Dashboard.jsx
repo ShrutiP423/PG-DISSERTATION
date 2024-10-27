@@ -13,6 +13,8 @@ import { autoGravity } from '@cloudinary/url-gen/qualifiers/gravity';
 import { AdvancedImage } from '@cloudinary/react'
 import { byRadius } from "@cloudinary/url-gen/actions/roundCorners";
 import { message } from "antd";
+import { IoIosArrowBack } from "react-icons/io";
+import { ClipLoader } from "react-spinners";
 // import PublishModal from './PublishModal'
 
 const Profile = () => {
@@ -93,79 +95,88 @@ const Profile = () => {
     }
   }
 
+  const handleBack = () => {
+    window.history.back()
+  }
+
   return (
     <div className="common-pg-contents">
-      <div className="common-pg-dashboard-nav">
-        <nav aria-label="breadcrumb">
-          <ol className="breadcrumb">
-            <li className="breadcrumb-item">
-              {/* <Link to={`/studentdashboard/${studentid}`}>Student</Link> */}
-              {userRole === 'Guide' ? (
-                <Link to="#">Student</Link>
+      <div className="common-pg-d-head">
+        <div className="back-arrow-div" >
+          <span onClick={handleBack} className='back-arrow-span'><IoIosArrowBack className="back-arrow" />Back</span>
 
-              ) : (
-                <Link to={`/${userId}/studentdashboard`}>Student</Link>
-
-              )}
-            </li>
-            <li className="breadcrumb-item active" aria-current="page">Dissertation</li>
-          </ol>
-        </nav></div>
-      <div className="common-pg-dashboard-content">
-        {loading ? (
-          <p>Loading...</p> // Show loading message
+        </div>
+        {userRole === 'Student' ? (
+          <Link to={`/${userId}/studentdashboard`}>
+            <button className="">Student</button>
+          </Link>
         ) : (
-          <>
-            <div className=' common-pg-project-div'>
-              <div className=" common-pg-student-name">
-                <div className="common-pg-profile-img">
-                  <AdvancedImage cldImg={cld
-                    .image(`${studentDetails.image}`)
-                    .format('auto')
-                    .quality('auto')
-                    .resize(auto().gravity(autoGravity()).width(300).height(300))
-                    .roundCorners(byRadius(2000))} className='common-pg-profile' /></div>
-                <div className="common-pg-profile-detail">
-                  <h4>{studentDetails.name}</h4>
-                  <p id="common-pg-field">{department?.departmentName  || "depart"}</p>
-                  <p id="common-pg-college">{college.collegeName}</p>
-                </div>
+          <span></span>
+        )}
 
-              </div>
+      </div>
+      {loading ? (<>
+        <ClipLoader color='var(--secondary-color-1)' loading={loading} size={50} className='loader' />
+        <p>Loading...</p>
+      </>) : (<>
 
-
-              <div className=" common-pg-project-details">
-                <h4>{dissertation.topic}</h4>
-                <p style={{ fontWeight: "bold" }}>Description </p>
-                <p>{dissertation.description}</p>
-                <p><span style={{ fontWeight: "bold" }}>Start Date:</span> <span>{new Date(dissertation.startDate).toLocaleDateString('en-US', {
-                  day: 'numeric',
-                  month: 'long',
-                  year: 'numeric'
-                })}&nbsp;&nbsp;&nbsp;</span> <span style={{ fontWeight: "bold" }}>End Date: </span>{" "}
-                  <span>
-                    {new Date(
-                      new Date(dissertation.endDate).getTime()
-                    ).toLocaleDateString("en-US", {
-                      day: "numeric",
-                      month: "long",
-                      year: "numeric"
-                    })}
-                  </span></p>
+        <div className="common-pg-dashboard-content">
+          <div className=' common-pg-project-div'>
+            <div className=" common-pg-student-name">
+              <div className="common-pg-profile-img">
+                <AdvancedImage cldImg={cld
+                  .image(`${studentDetails.image}`)
+                  .format('auto')
+                  .quality('auto')
+                  .resize(auto().gravity(autoGravity()).width(300).height(300))
+                  .roundCorners(byRadius(2000))} className='common-pg-profile' /></div>
+              <div className="common-pg-profile-detail">
+                <h4>{studentDetails.name}</h4>
+                <p id="common-pg-field">{department?.departmentName || "depart"}</p>
+                <p id="common-pg-college">{college.collegeName}</p>
               </div>
 
             </div>
-            <div className='common-pg-additional-div '>
-              <div className="common-pg-progress-block" id='common-pg-progress-block-3'><CircularProgressBar percentage={progress.overallProgressPercentage} />Overall</div>
-              <div className="common-pg-progress-block" id='common-pg-progress-block-2'><CircularProgressBar percentage={progress.completionPercent} />Completion</div>
-              <div className="common-pg-progress-block" id='common-pg-progress-block-1'><CircularProgressBar percentage={progress.crProgressPercentage} />CR Progress</div>
+
+
+            <div className=" common-pg-project-details">
+              <h4>{dissertation.topic}</h4>
+              <p style={{ fontWeight: "bold" }}>Description </p>
+              <p>{dissertation.description}</p>
+              <p><span style={{ fontWeight: "bold" }}>Start Date:</span> <span>{new Date(dissertation.startDate).toLocaleDateString('en-US', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+              })}&nbsp;&nbsp;&nbsp;</span> <span style={{ fontWeight: "bold" }}>End Date: </span>{" "}
+                <span>
+                  {new Date(
+                    new Date(dissertation.endDate).getTime()
+                  ).toLocaleDateString("en-US", {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric"
+                  })}
+                </span></p>
             </div>
 
-            {/* <button onClick={openModal}>Open Modal</button>
+          </div>
+          <div className='common-pg-additional-div '>
+            <div className="common-pg-progress-block" id='common-pg-progress-block-1'>
+              <div className="common-pg-cr-progress-container">
+                <div className="common-pg-cr-progress-bar" style={{ width: `${progress.crProgressPercentage}%` }} />
+              </div>
+              <div>CR Progress</div>
+            </div>
+            <div className="common-pg-progress-block" id='common-pg-progress-block-3'><CircularProgressBar percentage={progress.overallProgressPercentage} />Overall</div>
+            <div className="common-pg-progress-block" id='common-pg-progress-block-2'><CircularProgressBar percentage={progress.completionPercent} />Completion</div>
+
+          </div>
+
+          {/* <button onClick={openModal}>Open Modal</button>
             <PublishModal isOpen={isModalOpen} closeModal={closeModal} id={userId} name={studentDetails.name} /> */}
+        </div>
+      </>)}
 
-          </>
-        )}  </div>
     </div>)
 };
 

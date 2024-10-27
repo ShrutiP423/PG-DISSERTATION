@@ -6,13 +6,20 @@
   }
   
   .dashboard-header {
+    position: relative;
     display: flex;
-    justify-content: center;
-    align-items: center;
+    /* justify-content: space-between;
+    align-items: center; */
     margin-bottom: 20px;
     color: var(--secondary-color-2);
   }
-  
+
+  .dashboard-header .tools_button{
+    display: flex;
+    margin-left: 40rem;
+
+  }
+
   .back-button, .add-tool-button {
     background-color: var(--secondary-color-2);
     color:var(--text-color-black);
@@ -28,7 +35,7 @@
     margin-left: 145px;
   }
   .add-tool-button{
-    margin-right: 145px;
+    /* margin-right: 145px; */
   }
   .back-button:hover, .add-tool-button:hover {
     transform: scale(1.1);

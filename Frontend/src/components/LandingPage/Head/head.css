@@ -56,12 +56,12 @@
   }
 
   .box{
-    background: url('../../../assests/ThesisHub_bg3.jpg');
+    background: url('../../../assests/ThesisHub_bg1.jpg');
     background-position: center center;
     background-size: cover;
     --webkit-background-size: cover;
-    height: 80%;
-    width: 80%;
+    height: 70%;
+    width: 70%;
     box-shadow: 0 10px 5px 5px black;
     animation: animate 5s ease-in-out infinite;
     transition: all 1s ease-in-out;
@@ -70,14 +70,15 @@
   @keyframes animate{
     0%{
       border-radius: 60% 40% 30% 70%/60% 30% 70% 40%;
-     
     }
     50%{
       border-radius: 30% 60% 70% 40%/50% 80% 30% 60%;
     }
     100%{
      border-radius: 60% 40% 30% 40%/50% 60% 30% 60%;
-     background: url('../../../assests/ThesisHub_bg3.jpg');
+     background: url('../../../assests/ThesisHub_bg1.jpg');
+     background-position: center center;
+     background-size: cover;
     }
   }
 

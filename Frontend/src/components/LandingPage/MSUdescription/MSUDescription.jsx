@@ -1,5 +1,5 @@
 import React from 'react'
-import techo from '../../../assests/techo-home.jpg';
+import techo from '../../../assests/techo-home1.jpg';
 
 import './MSUdescription.css';
 

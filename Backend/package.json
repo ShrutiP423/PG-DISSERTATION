@@ -27,7 +27,7 @@
     "express": "^4.21.0",
     "express-fileupload": "^1.5.1",
     "express-validator": "^7.1.0",
-    "firebase-admin": "^12.5.0",
+    "firebase-admin": "^12.6.0",
     "formidable": "^3.5.1",
     "http": "^0.0.1-security",
     "jsonwebtoken": "^9.0.2",

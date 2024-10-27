@@ -147,3 +147,40 @@ exports.studentRegistration = async (req, res) => {
     }
   }
   
+
+  exports.getStudentByCollege = async (req, res)=>{
+    try {
+      const { adminId } = req.params;
+      const sql = `SELECT 
+    u.userId, 
+    u.image, 
+    u.name, 
+    u.gender, 
+    u.number, 
+    d.departmentName,   
+    s.passingYear, 
+    s.prn, 
+    s.degree
+FROM 
+    User u
+JOIN 
+    Student s ON u.userId = s.userId
+JOIN 
+    Departments d ON u.departmentId = d.departmentId  and u.collegeId = d.collegeId
+WHERE 
+    u.collegeId = (SELECT collegeId FROM User WHERE userId = ?)
+AND 
+    s.userId LIKE 's%';      `
+      pool.query(sql, [adminId], (err, result) => {
+        if (err) {
+          console.log('Error getting Studnet by college', err);
+          res.status(500).send('Server error');
+          return;
+        }
+        res.json(result);
+      });
+    } catch (error) {
+      console.error('Error ', error);
+      res.status(500).send('Error');
+    }
+  }

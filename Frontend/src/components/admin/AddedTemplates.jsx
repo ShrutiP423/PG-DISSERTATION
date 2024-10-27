@@ -14,6 +14,7 @@ const AddedTemplates = () => {
   const { userId } = useAuth();
   const [researchData, setResearchData] = useState([]);
   const navigate = useNavigate();
+  const cld = new Cloudinary({ cloud: { cloudName: 'dc9vb6msz' } });
 
   useEffect(() => {
     fetchTemplate();
@@ -40,8 +41,6 @@ const AddedTemplates = () => {
     navigate('/admin/templates/add');
   };
 
-  const cld = new Cloudinary({ cloud: { cloudName: 'dc9vb6msz' } });
-
   return (
     <div className="AddedTemplates common-pg-contents">
       <div className='AddedTemplates-above'>
@@ -49,12 +48,13 @@ const AddedTemplates = () => {
           <span onClick={handleBack} className='back-arrow-span'><IoIosArrowBack className="back-arrow" />Back</span></div>
         <div className='AddedTemplates-head'>
           <h2>Added Templates</h2>
+          <div className="templates_button">
+            {/* <button className="back-button" onClick={handleBack}>Back</button> */}
+            <Link to='templates/add'><button className="add-tool-button">Add Templates</button></Link>
+          </div>
         </div>
 
-        <div className="templates_button">
-          {/* <button className="back-button" onClick={handleBack}>Back</button> */}
-          <Link to='templates/add'><button className="add-tool-button">Add Templates</button></Link>
-        </div>
+
       </div>
 
       <div className='AddedTemplates-below'>

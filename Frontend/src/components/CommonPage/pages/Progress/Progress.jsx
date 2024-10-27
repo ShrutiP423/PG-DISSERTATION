@@ -5,6 +5,8 @@ import { FaDownload, FaList } from 'react-icons/fa';
 import { Link, useParams } from 'react-router-dom';
 import CircularProgressBar from './CircularProgressBar';
 import { message } from 'antd';
+import { IoIosArrowBack } from 'react-icons/io';
+import { ClipLoader } from 'react-spinners';
 
 const tasks = [
   { task: 'Task 1', status: 'On Track', progress: '100%', date: '2022-03-10', priority: 'High', approvalStage: 'Approved', mentor: 'John Doe' },
@@ -84,6 +86,7 @@ const Progress = () => {
       } catch (error) {
         message.error('Error fetching tasks', error);
       }
+      setLoading(false)
     };
 
     fetchTasks();
@@ -119,62 +122,71 @@ const Progress = () => {
     { title: 'Step 4', progress: 100 }
   ];
 
+  const handleBack = ()=>{
+    window.history.back()
+  }
 
   return (
     <div className='common-pg-contents'>
-      <nav aria-label="breadcrumb">
-        <ol className="breadcrumb">
-          <li className="breadcrumb-item"><Link to={`/${userId}/studentdashboard/studentguide`}>Dissertation</Link></li>
-          <li className="breadcrumb-item active" aria-current="page">Progress</li>
-        </ol>
-      </nav>
-      <div className="container common-pg-progress-section row">
-
-        <div>
-          <div className="common-pg-progress-table-div col-sm-12">
-            <table className='common-pg-progress-table'>
-              <thead>
-                <tr>
-                  <th>Task</th>
-                  <th>Status</th>
-                  <th>Date</th>
-                  <th>Priority</th>
-                  <th>Max Credits</th>
-                  <th>Received Credits</th>
-                  {/* <th>Approval Stage</th> */}
-                </tr>
-              </thead>
-              <tbody>
-                {tasks && tasks.map((task) => (
-                  <tr key={task.taskId}>
-                    <td>{task.taskName}</td>
-                    <td><span className="common-pg-status-dot" style={{ backgroundColor: getStatusColor(task.status) }}></span>{task.status}</td>
-                    <td>{new Date(task.startDate).toLocaleDateString('en-US', {
-                      day: 'numeric',
-                      month: 'long',
-                      year: 'numeric',
-                      hour: 'numeric',
-                      minute: 'numeric'
-                    })} <br /> to <br /> {new Date(task.endDate).toLocaleDateString('en-US', {
-                      day: 'numeric',
-                      month: 'long',
-                      year: 'numeric',
-                      hour: 'numeric',
-                      minute: 'numeric'
-                    })}</td>
-                    <td><div className='common-pg-priority' style={{ backgroundColor: getPriorityColor(task.priority) }}>{task.priority}</div></td>
-                    <td>{task.maxCredits}</td>
-                    <td>{task.revCredits}</td>
-                    {/* <td><div className='common-pg-approval' style={{ backgroundColor: getApprovalColor(task.approvalStage) }}>{task.approvalStage}</div></td> */}
-                  </tr>
-                ))}
-
-              </tbody>
-            </table>
-          </div>
-        </div>
-
+      <div className="back-arrow-div">
+        <span onClick={handleBack} className='back-arrow-span'><IoIosArrowBack className="back-arrow" />Back</span>
       </div>
+
+      {loading ? (
+        <div className="loader-container">
+          <ClipLoader color='var(--secondary-color-1)' loading={loading} size={50} className='loader' />
+          <p>Loading...</p>
+        </div>
+      ) : (<>
+        <div className="container common-pg-progress-section row">
+
+          <div>
+            <div className="common-pg-progress-table-div col-sm-12">
+              <table className='common-pg-progress-table'>
+                <thead>
+                  <tr>
+                    <th>Task</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Priority</th>
+                    <th>Max Credits</th>
+                    <th>Received Credits</th>
+                    {/* <th>Approval Stage</th> */}
+                  </tr>
+                </thead>
+                <tbody>
+                  {tasks && tasks.map((task) => (
+                    <tr key={task.taskId}>
+                      <td>{task.taskName}</td>
+                      <td><span className="common-pg-status-dot" style={{ backgroundColor: getStatusColor(task.status) }}></span>{task.status}</td>
+                      <td>{new Date(task.startDate).toLocaleDateString('en-US', {
+                        day: 'numeric',
+                        month: 'long',
+                        year: 'numeric',
+                        hour: 'numeric',
+                        minute: 'numeric'
+                      })} <br /> to <br /> {new Date(task.endDate).toLocaleDateString('en-US', {
+                        day: 'numeric',
+                        month: 'long',
+                        year: 'numeric',
+                        hour: 'numeric',
+                        minute: 'numeric'
+                      })}</td>
+                      <td><div className='common-pg-priority' style={{ backgroundColor: getPriorityColor(task.priority) }}>{task.priority}</div></td>
+                      <td>{task.maxCredits}</td>
+                      <td>{task.revCredits}</td>
+                      {/* <td><div className='common-pg-approval' style={{ backgroundColor: getApprovalColor(task.approvalStage) }}>{task.approvalStage}</div></td> */}
+                    </tr>
+                  ))}
+
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </>)}
+
     </div>
   );
 };

@@ -79,7 +79,7 @@ const ReferenceBookPage = () => {
     };
 
     return (
-        <div className='refBook_main'>
+        <div className=' common-pg-contents'>
             <div className='refBook_above'>
                 <div className='refBook_head'>
                     <h2>Reference Books</h2>
@@ -112,7 +112,7 @@ const ReferenceBookPage = () => {
                             : '';
 
                         return (
-                            <div className="refBook_card" key={book.ISBN}>
+                            <div className="refBook_card" key={index}>
                                 <div className="refBook_img">
                                     <img src={book.Image} alt="" id='refBook_img' />
                                     <div style={{ fontSize: 'small' }}>ISBN: {book.ISBN}</div>

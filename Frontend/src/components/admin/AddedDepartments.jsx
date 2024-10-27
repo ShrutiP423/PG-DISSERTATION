@@ -31,14 +31,14 @@ const AddedDepartments = () => {
     };
 
     return (
-        <div className="admin-dashboard">
+        <div className="common-pg-contents">
             <div className="dashboard-header">
                 <h2>Admin Dashboard - Departments</h2>
             </div>
 
             <div className="departments_button">
                 <button className="back-button" onClick={handleBack}>Back</button>
-                <Link to='/addDepartments'><button className="add-department-button" >Add Department</button></Link>
+                <Link to='add'><button className="add-department-button" >Add Department</button></Link>
             </div>
 
             <div className="departments_tab">

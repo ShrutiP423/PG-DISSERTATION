@@ -27,8 +27,10 @@ import UnsuccessfulPayment from '../Reservation/UnsuccessfulPayment'
 import Tools from '../Reservation/Tools'
 import ToolAvailabilityCalendar from '../Reservation/ToolAvailabilityCalendar';
 import Template from '../Template/Template';
-import PastWork from '../PastWork/PastWork'
+import PastWorkMainPage from '../PastWork/PastWorkMainPage'
 import Document from '../Template/Document';
+import PastDissertation from '../PastWork/PastDissertation'
+import ReferenceBookPage from '../LandingPage/ReferenceBooks/ReferenceBookPage';
 
 
 const StudentMainDashboard = () => {
@@ -89,9 +91,11 @@ const StudentMainDashboard = () => {
                             <Route path="document/:templateId" element={<Document />} />
                         </Route>
                         <Route path='past-dissertations/*' >
-                            <Route path='' element={<PastWork />}></Route>
-                            {/* <Route path=':studentId/pastwork' element={<PastDissertation />}></Route> */}
+                            <Route path='' element={<PastWorkMainPage />}></Route>
+                            <Route path=':studentId/pastwork' element={<PastDissertation />}></Route>
                         </Route>
+
+                        <Route path='books' element={<ReferenceBookPage/>}></Route>
                     </Routes>
                 </div>
             </div>

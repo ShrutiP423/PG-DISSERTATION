@@ -7,7 +7,8 @@ import { useAuth } from '../../AuthContext';
 
 const StudentCardList = () => {
   const [dissertations, setDissertations] = useState([])
-  const {userId, userRole} = useAuth()
+  const { userId, userRole } = useAuth()
+  const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     fetchDissertation()
@@ -21,36 +22,43 @@ const StudentCardList = () => {
     } catch (error) {
       console.error('Error in getDissertations:', error);
     }
+    setLoading(false)
   }
 
-  return (
-    <div className='main-bobwork'>
-      <h2>Top Researches</h2>
-      <div className='main_class'>
-        {dissertations.map((data, index) => (
-          <StudentCard
-            key={index}
-            id={data.studentId}
-            profile={data.coverImg}
-            name={data.name}
-            title={data.topic}
-            desc={data.description}
-            link1={data.link1}
-            link2={data.link2}
-            img={data.image}
-            views={data.views}
-          />
-        ))}
+  return (<>
+    {loading ? (
+      <p>Loading...</p>
+    ) : (
+      <div className='main-bobwork'>
+        <h2>Top Researches</h2>
+        <div className='main_class'>
+          {dissertations.map((data, index) => (
+            <StudentCard
+              key={index}
+              id={data.studentId}
+              profile={data.coverImg}
+              name={data.name}
+              title={data.topic}
+              desc={data.description}
+              link1={data.link1}
+              link2={data.link2}
+              img={data.image}
+              views={data.views}
+              pg={'home'}
+            />
+          ))}
+        </div>
+        <div style={{ alignSelf: 'flex-end', width: '100%' }}>
+          {userRole === 'Guide' ? (
+            <Link to={`${userId}/mentorprofile/past-dissertations`} className='faqs-more-faqs'>View More</Link>
+          ) : (
+            <Link to={`${userId}/studentdashboard/past-dissertations`} className='faqs-more-faqs'>View More</Link>
+          )}
+        </div>
       </div>
-      <div style={{ alignSelf: 'flex-end', width: '100%' }}>
-        {userRole === 'Guide' ? (
-          <Link to={`${userId}/mentorprofile/past-dissertations`} className='faqs-more-faqs'>View More</Link>
-        ) : (
-          <Link to={`${userId}/studentdashboard/past-dissertations`} className='faqs-more-faqs'>View More</Link>
-        )}
-      </div>
-    </div>
+    )}
 
+  </>
   );
 };
 

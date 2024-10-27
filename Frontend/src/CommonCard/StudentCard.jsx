@@ -8,11 +8,13 @@ import { auto } from '@cloudinary/url-gen/actions/resize';
 import { autoGravity } from '@cloudinary/url-gen/qualifiers/gravity';
 import { AdvancedImage } from '@cloudinary/react'
 import { byRadius } from "@cloudinary/url-gen/actions/roundCorners";
+import { useAuth } from '../AuthContext';
 
-const StudentCard = ({ profile, name, desc, img, title, id, views }) => {
+const StudentCard = ({ profile, name, desc, img, title, id, views, pg }) => {
 
   const MAX_LENGTH = 150;
   const [isExpanded, setIsExpanded] = useState(false);
+  const {userRole, userId} = useAuth()
   console.log(profile)
   const cld = new Cloudinary({ cloud: { cloudName: 'dc9vb6msz' } });
 
@@ -41,7 +43,7 @@ const StudentCard = ({ profile, name, desc, img, title, id, views }) => {
           .resize(auto().gravity(autoGravity()).width(500).height(500))} id='dcover-profile' />
       </div>
       <div className="text-container">
-        <h1><a href="#">{title}</a></h1>
+        <h1><Link to={`${id}/pastwork`}>{title}</Link></h1>
         {/* <span>
           {isExpanded ? desc : `${desc.slice(0, MAX_LENGTH)}...`}
         </span>
@@ -50,8 +52,17 @@ const StudentCard = ({ profile, name, desc, img, title, id, views }) => {
           {isExpanded ? "Show Less" : "Show More"}
         </span> */}
         <div className="flex">
-          <Link to={`${id}/pastwork`} className='p_button' onClick={handleView}>View
-          </Link>
+          {pg === 'home' ? (
+             userRole === 'Student' ? (
+              <Link to={`${userId}/studentdashboard/past-dissertations/${id}/pastwork`} className='p_button' onClick={handleView}>View </Link>
+            ) : (
+              <Link to={`${userId}/mentorprofile/past-dissertations/${id}/pastwork`} className='p_button' onClick={handleView}>View </Link>
+            )
+
+          ): (
+          <Link to={`${id}/pastwork`} className='p_button' onClick={handleView}>View</Link>
+          )}
+
         </div>
 
         <div className="creator">
@@ -62,7 +73,7 @@ const StudentCard = ({ profile, name, desc, img, title, id, views }) => {
           <p><IoMdPeople /> {views} views</p>
         </div>
       </div>
-    </div>
+    </div >
   )
 }
 

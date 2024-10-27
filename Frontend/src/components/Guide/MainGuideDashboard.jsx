@@ -24,6 +24,8 @@ import Template from '../Template/Template';
 import PastWork from '../PastWork/PastWorkMainPage'
 import RequestGuide from '../RequestConnection/RequestGuide';
 import PastDissertation from '../PastWork/PastDissertation';
+import Document from '../Template/Document';
+import ReferenceBookPage from '../LandingPage/ReferenceBooks/ReferenceBookPage';
 
 const MainGuideDashboard = () => {
 
@@ -87,6 +89,7 @@ const MainGuideDashboard = () => {
               <Route path=':studentId/pastwork' element={<PastDissertation />}></Route>
             </Route>
             <Route path={`requestguidepage`} element={<RequestGuide />} />
+            <Route path='books' element={<ReferenceBookPage/>}></Route>
 
           </Routes>
         </div>

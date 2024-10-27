@@ -4,6 +4,7 @@ import StudentCard from '../../CommonCard/StudentCard'; // Assuming StudentCard 
 import './PastWork.css';
 import axios from 'axios'
 import { useAuth } from '../../AuthContext';
+import { IoIosArrowBack } from 'react-icons/io';
 
 const PastWork = () => {
     const [dissertations, setDissertations] = useState([])
@@ -23,8 +24,15 @@ const PastWork = () => {
         }
     }
 
+    const handleBack = ()=>{
+        window.history.back()
+    }
+
     return (
         <div className='common-pg-contents'>
+            <div className="back-arrow-div" >
+                <span onClick={handleBack} className='back-arrow-span'><IoIosArrowBack className="back-arrow" />Back</span></div>
+
             <h2>Top Researches</h2>
             <div className='main_class'>
                 {dissertations.map((data, index) => (
@@ -39,6 +47,7 @@ const PastWork = () => {
                         link2={data.link2}
                         img={data.image}
                         views={data.views}
+                        pg={'main'}
                     />
                 ))}
             </div>

@@ -162,11 +162,11 @@ def index():
     else:
         # Get search-based recommendations
         print('hello')
-        title = data.get('title', '').strip()  
+      
+        title = data.get('title', '').strip() 
         author = data.get('author', '').strip()
         domain = data.get('domain', '').strip()
         recommendations = get_recommendations(title=title, domain=domain, author=author) or []
-    
     return jsonify(recommendations)
 
 @app.route('/interact', methods=['POST'])

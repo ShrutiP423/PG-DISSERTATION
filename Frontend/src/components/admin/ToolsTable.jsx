@@ -53,6 +53,7 @@ const ToolsTable = () => {
 
 
     return (
+        <>
         <div className="common-pg-contents">
         <div className="back-arrow-div" >
         <span onClick={handleBack}  className='back-arrow-span'><IoIosArrowBack className="back-arrow" />Back</span></div>
@@ -64,6 +65,9 @@ const ToolsTable = () => {
                 <Link to='/addTools'><button className="add-tool-button" >Add Tool</button></Link>
             </div>
 
+            </div>
+
+          
 
             <div className="tools_tab">
                 <table className="tools-table">
@@ -111,7 +115,8 @@ const ToolsTable = () => {
                     </tbody>
                 </table>
             </div>
-        </div>
+
+        </>
     );
 };
 

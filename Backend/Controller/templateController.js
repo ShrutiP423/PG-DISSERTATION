@@ -73,3 +73,32 @@ console.log(fileUrl)
       res.status(500).send('Error');
     }
   };
+
+  exports.maxTemplates = async(req, res)=>{
+    try {
+      const sql = 'SELECT * FROM Templates ORDER BY views DESC LIMIT 4'
+      pool.query(sql, (err, result)=>{
+        if(err){
+          res.status(404).json({message: 'Error occurred.'})
+        }
+        res.status(200).json(result)
+      })
+    } catch (error) {
+      console.error('Error in maxtemplates:', error);
+      res.status(500).send('Error');
+    }
+  }
+
+  exports.updateTemplateViews = async (req, res) => {
+    try {
+      const { templateId } = req.params
+      pool.query('UPDATE Templates SET views = views + 1 WHERE templateId = ?', [templateId], (err, result) => {
+        if (err) {
+          res.status(500).send('Server error.')
+        }
+      })
+    } catch (error) {
+      console.error('Error in updateTemplateViews:', error);
+      res.status(500).send('Error');
+    }
+  }

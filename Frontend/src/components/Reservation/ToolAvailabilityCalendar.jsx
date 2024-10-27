@@ -4,11 +4,14 @@ import { useLocation } from 'react-router-dom';
 import moment from 'moment';
 import './ReserveTools.css'
 import 'react-big-calendar/lib/css/react-big-calendar.css';
+import { IoIosArrowBack } from 'react-icons/io';
+import { ClipLoader } from 'react-spinners'
 
 const localizer = momentLocalizer(moment);
 
 const ToolAvailabilityCalendar = () => {
   const [events, setEvents] = useState([]);
+  const [loading, setLoading] = useState(true)
   // toolId = 'tool1dof951ghsm0fiq2xd'
   const queryParams = new URLSearchParams(location.search);
   const toolId = queryParams.get('toolId'); // Extract toolId from query params
@@ -43,6 +46,7 @@ const ToolAvailabilityCalendar = () => {
     } catch (error) {
       console.error("Error fetching availability:", error);
     }
+    setLoading(false)
   };
 
   // Event styling based on status (reserved or available)
@@ -62,25 +66,35 @@ const ToolAvailabilityCalendar = () => {
     fetchToolAvailability(start, end);
   };
 
-  const handleBack = async()=>{
+  const handleBack = async () => {
     window.history.back()
-}
+  }
 
   return (
     <div className='common-pg-contents'>
-      <h2>Tool Availability Calendar</h2>
-      <button type="reset" className='back' onClick={handleBack}>Back</button>
-      <Calendar
-        localizer={localizer}
-        events={events}
-        startAccessor="start"
-        endAccessor="end"
-        eventPropGetter={eventStyleGetter}
-        onRangeChange={handleRangeChange}  // Trigger fetching when range (month) changes
-        views={['month', 'agenda']}  // Show only month view
+      {loading ? (<>
+        <ClipLoader color='var(--secondary-color-1)' loading={loading} size={50} className='loader' />
+        <p>Loading...</p>
+      </>) : (
+        <>
+          <div className="back-arrow-div" >
+            <span onClick={handleBack} className='back-arrow-span'><IoIosArrowBack className="back-arrow" />Back</span></div>
 
-        className='tool-calendar'
-      />
+          <h2>Tool Availability Calendar</h2>
+          <Calendar
+            localizer={localizer}
+            events={events}
+            startAccessor="start"
+            endAccessor="end"
+            eventPropGetter={eventStyleGetter}
+            onRangeChange={handleRangeChange}  // Trigger fetching when range (month) changes
+            views={['month', 'agenda']}  // Show only month view
+
+            className='tool-calendar'
+          />
+        </>
+      )}
+
     </div>
   );
 };

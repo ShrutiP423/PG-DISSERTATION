@@ -2,7 +2,7 @@ import { Link, useParams } from "react-router-dom";
 // import 'bootstrap/dist/css/bootstrap.min.css'
 import '../CommonPage/pages/Dashboard/dashboard.css'
 import './pastdissert.css'
-import { IoIosArrowBack, IoMdDownload } from "react-icons/io";
+import { IoIosArrowBack, IoIosEye, IoIosJournal, IoMdDownload } from "react-icons/io";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { useAuth } from '../../AuthContext'
@@ -20,6 +20,7 @@ const PastDissertation = () => {
     const [college, setCollege] = useState({})
     const [department, setDepartment] = useState({})
     const [guideDetails, setGuideDetails] = useState({})
+    const [fileData, setFileData] = useState([])
     const { userRole } = useAuth();
     const { studentId } = useParams();
 
@@ -35,7 +36,6 @@ const PastDissertation = () => {
             const student = studentResponse.data[0];
             setStudentDetails(student);
 
-            console.log(studentDetails)
             const { collegeId, departmentId } = student;
 
             const collegeResponse = await axios.get(`http://localhost:5000/show/colleges/${collegeId}`);
@@ -47,16 +47,18 @@ const PastDissertation = () => {
             const dissertationResponse = await axios.get(`http://localhost:5000/${studentId}/dissertation`);
             setDissertation(dissertationResponse.data[0]);
 
-            const { guideId } = dissertation
+            const { guideId } = dissertationResponse.data[0]
             const guideResponse = await axios.get(`http://localhost:5000/${guideId}/guide`);
             const guide = guideResponse.data[0];
             setGuideDetails(guide);
-            console.log(guideId)
-            console.log(guide)
 
+            const res = await axios.get(`http://localhost:5000/${studentId}/get-file`)
+            const fileData = res.data[0]
+            setFileData(fileData)
 
         } catch (error) {
-            message.error('Error fetching data:', error);
+            message.error({ content: 'Error fetching data', duration: 3 });
+            console.log(error)
         }
         setLoading(false)
     };
@@ -78,7 +80,7 @@ const PastDissertation = () => {
     return (
         <div className="common-pg-contents">
             <div className="back-arrow-div" >
-                <span onClick={handleBack}  className='back-arrow-span'><IoIosArrowBack className="back-arrow" />Back</span></div>
+                <span onClick={handleBack} className='back-arrow-span'><IoIosArrowBack className="back-arrow" />Back</span></div>
             <div className="pw-content">
                 {loading ? (
                     <p>Loading...</p> // Show loading message
@@ -94,12 +96,17 @@ const PastDissertation = () => {
                             <div className="pw-details">
                                 <div className="pw-student-name">
                                     <div className="common-pg-profile-img">
-                                        <AdvancedImage cldImg={cld
-                                            .image(`${studentDetails.image}`)
-                                            .format('auto')
-                                            .quality('auto')
-                                            .resize(auto().gravity(autoGravity()).width(300).height(300))
-                                            .roundCorners(byRadius(2000))} className='common-pg-profile' /></div>
+                                        {studentDetails.image ? (
+                                            <AdvancedImage cldImg={cld
+                                                .image(`${studentDetails.image}`)
+                                                .format('auto')
+                                                .quality('auto')
+                                                .resize(auto().gravity(autoGravity()).width(300).height(300))
+                                                .roundCorners(byRadius(2000))} className='common-pg-profile' />
+                                        ) : (
+                                            <img src="" alt="student image" />
+                                        )}
+                                    </div>
                                     <div className="common-pg-profile-detail">
                                         <h4>{studentDetails.name}</h4>
                                         <p>{studentDetails.passingYear}</p>
@@ -110,12 +117,17 @@ const PastDissertation = () => {
 
                                     {guideDetails ? (
                                         <>  <div className="common-pg-profile-img">
-                                            <AdvancedImage cldImg={cld
-                                                .image(`${guideDetails.image}`)
-                                                .format('auto')
-                                                .quality('auto')
-                                                .resize(auto().gravity(autoGravity()).width(300).height(300))
-                                                .roundCorners(byRadius(2000))} className='common-pg-profile' /></div>
+                                            {guideDetails.image ? (
+                                                <AdvancedImage cldImg={cld
+                                                    .image(`${guideDetails.image}`)
+                                                    .format('auto')
+                                                    .quality('auto')
+                                                    .resize(auto().gravity(autoGravity()).width(300).height(300))
+                                                    .roundCorners(byRadius(2000))} className='common-pg-profile' />
+                                            ) : (
+                                                <img src="" alt="guide image" />
+                                            )}
+                                        </div>
                                             <div className="common-pg-profile-detail">
                                                 <h4>{guideDetails.name}</h4>
                                                 <p>{guideDetails.specialization}</p>
@@ -124,9 +136,9 @@ const PastDissertation = () => {
                                         <div></div>
                                     )}
                                 </div>
-                                <div className=" pw-student-name">
-                                    <h6>Final submission download</h6>
-                                    <p><IoMdDownload id="pw-download" /></p>
+                                <div className=" pw-student-name" id='pw-final-sub'>
+                                    <p>Final Submission: {fileData.title}</p>
+                                    <a href={fileData.fileURL} target='_blank'><IoIosJournal id="pw-download" /></a>
                                 </div>
 
                             </div>

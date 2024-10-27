@@ -158,7 +158,7 @@ exports.updatePublish = async (req, res) => {
 
 exports.getMaxDissertations = async (req, res)=>{
   try {
-    const maxD = 'SELECT * FROM dissertations ORDER BY views DESC LIMIT 4;'
+    const maxD = 'SELECT * FROM Dissertations WHERE status="Completed" and publish=1 ORDER BY views DESC LIMIT 4;'
     pool.query(maxD, (err, result)=>{
       if(err){
         res.status(404).json({message: 'Error occured'})

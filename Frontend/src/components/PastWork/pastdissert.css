@@ -59,3 +59,7 @@
 .back-arrow-span:hover{
     color: var(--link-color);
 }
+
+#pw-final-sub{
+        flex-direction: column;
+}

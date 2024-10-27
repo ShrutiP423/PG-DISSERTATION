@@ -4,6 +4,8 @@ import { FaDownload } from 'react-icons/fa';
 import axios from "axios";
 import { useAuth } from "../../../../AuthContext";
 import { message } from "antd";
+import { IoIosArrowBack } from "react-icons/io";
+import { ClipLoader } from "react-spinners";
 
 const DetailedSubmission = () => {
   const { useremail } = useAuth();
@@ -18,7 +20,7 @@ const DetailedSubmission = () => {
   const [feedback, setFeedback] = useState('');
   const [approvalStatus, setApprovalStatus] = useState('');
   const [credits, setCredits] = useState('');
-
+  const [loading, setLoading] = useState(true)
   const [notification, setNotification] = useState(null);
 
   useEffect(() => {
@@ -34,6 +36,7 @@ const DetailedSubmission = () => {
       } catch (error) {
         console.error('Error fetching submission:', error);
       }
+      setLoading(false)
     };
 
     fetchSubmission();
@@ -97,8 +100,9 @@ const DetailedSubmission = () => {
       setShowSuccessAlert(true);
       setShowErrorAlert(false);
       message.success({
-        content:'Feedback submitted successfully',
-      duration: 3});
+        content: 'Feedback submitted successfully',
+        duration: 3
+      });
       const response = axios.post('http://localhost:8080/api/auth/notification', notification);
       // console.log((await response).data);
       if (response.OK) {
@@ -107,7 +111,8 @@ const DetailedSubmission = () => {
     } catch (error) {
       message.error({
         content: 'Error submitting feedback',
-        duration: 3});
+        duration: 3
+      });
     }
   };
 
@@ -141,8 +146,9 @@ const DetailedSubmission = () => {
 
       if (response.ok) {
         message.success({
-          content:'Submitted',
-        duration: 3})
+          content: 'Submitted',
+          duration: 3
+        })
         setCredits('');
         setApprovalStatus('');
         // console.log('Guide updated status!');
@@ -154,18 +160,20 @@ const DetailedSubmission = () => {
         catch (e) {
           console.log(e);
         }
-    
+
       } else {
         message.error({
           content: 'Failed to send approval status',
-          duration: 3});
+          duration: 3
+        });
       }
     }
     catch (error) {
       message.error({
         content: 'Error adding approval',
-        duration: 3});
-    
+        duration: 3
+      });
+
     }
 
   };
@@ -174,116 +182,119 @@ const DetailedSubmission = () => {
   // const handleDownload = () => {
   //   alert('Downloading file...');
   // };
-
-
-  if (!submission) {
-    return <div className="common-pg-contents"><p>Loading...</p></div>;
+  const handleBack = () => {
+    window.history.back()
   }
 
   return (
     <div className="common-pg-contents">
-      <nav aria-label="breadcrumb">
-        <ol className="breadcrumb">
-          <li className="breadcrumb-item"><Link to={`/${userId}/studentdashboard/studentguide`}>Dissertation</Link></li>
-          <li className="breadcrumb-item"><Link to={`/${userId}/studentdashboard/studentguide/submissions`}>Submissions</Link></li>
-          <li className="breadcrumb-item active" aria-current="page">Detailed Submission</li>
-        </ol>
-      </nav>
-      <div className="common-pg-detailed-submission-content">
-
-        <div className="common-pg-detailed-submission-row">
-          <div className="common-pg-submission-details">
-            <h3>{submission[0].title}</h3>
-
-            <p>Submission date: {new Date(submission[0].date).toLocaleDateString('en-US', {
-              day: 'numeric',
-              month: 'long',
-              year: 'numeric',
-              hour: 'numeric',
-              minute: 'numeric'
-            })}</p>
-            <p><h4><strong>Abstract</strong></h4></p>
-            <div className="common-pg-sub-details">{submission[0].summary}</div>
-            <p><h4><strong>File</strong></h4></p>
-            <div className="common-pg-sub-details">
-              <p>
-                <a href={submission.filename} target="_blank" rel="noopener noreferrer">{submission[0].filename}</a>
-                <button onClick={() => window.open(submission[0].fileURL, '_blank')} id="common-pg-sub-open-btn">Open</button>
-              </p>
-            </div>
-
-          </div>
-          <hr />
-          <h6>Feedback and Approval Forms</h6>
-          <hr />
-          <div className="common-pg-latest-sub-form">
-
-            <div className="common-pg-guide-approval-form" id="common-pg-feedback-form">
-              <form onSubmit={handleFeedbackSubmit} className=''>
-                <h5>Feedback</h5>
-                <div className="form-group">
-                  <label htmlFor="feedback"> </label>
-                  <textarea id='common-pg-feedback' name='feedback'
-                    placeholder="Enter here"
-                    value={feedback} onChange={(e) => setFeedback(e.target.value)}></textarea>
-                </div>
-                <button type="submit" className="common-pg-approval-submit">Send</button>
-              </form>
-            </div>
-            <div className="common-pg-guide-approval-form">
-              <form onSubmit={handleApprovalSubmit} className=''>
-
-                <div className="form-group">
-                  <label><h6>Approval Status</h6></label>
-                  <div className="row">
-                    <div className="col-12"><input
-                      type="radio"
-                      name="approvalStage"
-                      value="Approved"
-                      checked={approvalStatus === "Approved"}
-                      onChange={() => setApprovalStatus("Approved")}
-                      required
-                    />
-                      &nbsp; Approved</div>
-                    <div className="col-12"> <input
-                      type="radio"
-                      name="approvalStage"
-                      value="Rejected"
-                      checked={approvalStatus === "Rejected"}
-                      onChange={() => setApprovalStatus("Rejected")}
-                      required
-                    />
-                      &nbsp;  Rejected</div>
-                    <div className="col-12"><input
-                      type="radio"
-                      name="approvalStage"
-                      value="Resubmission Requested"
-                      checked={approvalStatus === "Resubmission Requested"}
-                      onChange={() => setApprovalStatus("Resubmission Requested")}
-                      required
-                    />
-                      &nbsp; Request Revisions
-                    </div>
-
-
-
-
-                  </div>
-                </div> <hr />
-                {approvalStatus === 'Approved' && (
-                  <div>
-
-                    <label htmlFor="credits">Credits (Out of {task[0].maxCredits})</label>
-                    <input type='number' id='credits' name='credits'
-                      value={credits}
-                      onChange={(e) => setCredits(e.target.value)} step="0.1"></input>
-                  </div>
-                )}
-                <button type="submit" className="common-pg-approval-submit">Submit</button>
-              </form>
-            </div>
-          </div></div>
+      <div className="back-arrow-div">
+        <span onClick={handleBack} className='back-arrow-span'><IoIosArrowBack className="back-arrow" />Back</span>
       </div>
+
+      {loading ? (
+        <div className="loader-container">
+          <ClipLoader color='var(--secondary-color-1)' loading={loading} size={50} className='loader' />
+          <p>Loading...</p>
+        </div>
+      ) : (
+        <>
+          <div className="common-pg-detailed-submission-content">
+
+            <div className="common-pg-detailed-submission-row">
+              <div className="common-pg-submission-details">
+                <h3>{submission[0].title}</h3>
+
+                <p>Submission date: {new Date(submission[0].date).toLocaleDateString('en-US', {
+                  day: 'numeric',
+                  month: 'long',
+                  year: 'numeric',
+                  hour: 'numeric',
+                  minute: 'numeric'
+                })}</p>
+                <p><h4><strong>Abstract</strong></h4></p>
+                <div className="common-pg-sub-details">{submission[0].summary}</div>
+                <p><h4><strong>File</strong></h4></p>
+                <div className="common-pg-sub-details">
+                  <p>
+                    <a href={submission.filename} target="_blank" rel="noopener noreferrer">{submission[0].filename}</a>
+                    <button onClick={() => window.open(submission[0].fileURL, '_blank')} id="common-pg-sub-open-btn">Open</button>
+                  </p>
+                </div>
+
+              </div>
+              <hr />
+              <h6>Feedback and Approval Forms</h6>
+              <hr />
+              <div className="common-pg-latest-sub-form">
+
+                <div className="common-pg-guide-approval-form" id="common-pg-feedback-form">
+                  <form onSubmit={handleFeedbackSubmit} className=''>
+                    <h5>Feedback</h5>
+                    <div className="form-group">
+                      <label htmlFor="feedback"> </label>
+                      <textarea id='common-pg-feedback' name='feedback'
+                        placeholder="Enter here"
+                        value={feedback} onChange={(e) => setFeedback(e.target.value)}></textarea>
+                    </div>
+                    <button type="submit" className="common-pg-approval-submit">Send</button>
+                  </form>
+                </div>
+                <div className="common-pg-guide-approval-form">
+                  <form onSubmit={handleApprovalSubmit} className=''>
+
+                    <div className="form-group">
+                      <label><h6>Approval Status</h6></label>
+                      <div className="row">
+                        <div className="col-12"><input
+                          type="radio"
+                          name="approvalStage"
+                          value="Approved"
+                          checked={approvalStatus === "Approved"}
+                          onChange={() => setApprovalStatus("Approved")}
+                          required
+                        />
+                          &nbsp; Approved</div>
+                        <div className="col-12"> <input
+                          type="radio"
+                          name="approvalStage"
+                          value="Rejected"
+                          checked={approvalStatus === "Rejected"}
+                          onChange={() => setApprovalStatus("Rejected")}
+                          required
+                        />
+                          &nbsp;  Rejected</div>
+                        <div className="col-12"><input
+                          type="radio"
+                          name="approvalStage"
+                          value="Resubmission Requested"
+                          checked={approvalStatus === "Resubmission Requested"}
+                          onChange={() => setApprovalStatus("Resubmission Requested")}
+                          required
+                        />
+                          &nbsp; Request Revisions
+                        </div>
+
+
+
+
+                      </div>
+                    </div> <hr />
+                    {approvalStatus === 'Approved' && (
+                      <div>
+
+                        <label htmlFor="credits">Credits (Out of {task[0].maxCredits})</label>
+                        <input type='number' id='credits' name='credits'
+                          value={credits}
+                          onChange={(e) => setCredits(e.target.value)} step="0.1"></input>
+                      </div>
+                    )}
+                    <button type="submit" className="common-pg-approval-submit">Submit</button>
+                  </form>
+                </div>
+              </div></div>
+          </div></>)}
+
     </div>
   );
 };
