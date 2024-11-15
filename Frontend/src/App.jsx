@@ -37,7 +37,7 @@ import Plagiarism from "./components/Plagiarism/Plagiarism";
 import Marksheet from "./components/CommonPage/pages/Marksheet/Marksheet";
 import GuideProfile from './components/Guide/GuideProfile';
 import React, { useEffect } from "react";
-import io from "socket.io-client";
+// import io from "socket.io-client";
 import { ToastContainer, toast } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
 import TemplateForm from "./components/Template/TemplateForm";
@@ -55,15 +55,63 @@ import AddedDepartments from "./components/admin/AddedDepartments";
 import AddDepartments from "./components/admin/AddDepartments";
 import TopicsDisplay from './components/Topics/TopicsDisplay'
 import UpdateTools from "./components/admin/UpdateTools";
+// import { useEffect, useState } from "react";
+// import { ToastContainer, toast } from "react-toastify";
+import io from "socket.io-client";
 
 
 const App = () => {
   const [user, setUser] = useState();
   const { authenticated, userRole, useremail, userId, admin, loading } = useAuth();
+  const [socket, setSocket] = useState(null);
 
   if (loading) {
     return <div>Loading...</div>; // Show loading while fetching user role
   }
+
+  useEffect(() => {
+    // Initialize socket connection
+    const newSocket = io("http://localhost:3000"); // Adjust the URL based on your backend setup
+    setSocket(newSocket);
+  
+    // Listen for "newNotification" event
+    newSocket.on("newNotification", (notification) => {
+      toast.info(`Upcoming Deadline: ${notification.message}`, {
+        position: "top-right",
+        autoClose: 5000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+      });
+    });
+  
+    return () => {
+      // Cleanup on unmount
+      newSocket.disconnect();
+    };
+  }, []);
+  useEffect(() => {
+    // Fetch initial notifications if authenticated
+    if (authenticated && userId) {
+      fetch(`/api/notifications/${userId}`)  // Adjust API endpoint as necessary
+        .then(response => response.json())
+        .then(data => {
+          data.notifications.forEach(notification => {
+            toast.info(`Upcoming Deadline: ${notification.message}`, {
+              position: "top-right",
+              autoClose: 5000,
+              hideProgressBar: false,
+              closeOnClick: true,
+              pauseOnHover: true,
+              draggable: true,
+            });
+          });
+        })
+        .catch(err => console.error("Error fetching notifications", err));
+    }
+  }, [authenticated, userId]);
+
 
   return (
     <Router>
@@ -254,3 +302,5 @@ const App = () => {
 // };
 
 export default App;
+
+
