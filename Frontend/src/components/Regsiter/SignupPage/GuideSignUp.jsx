@@ -61,7 +61,7 @@ const GuideSignUp = () => {
       const response = await axios.post('http://localhost:5000/signup/guide', requestData);
       if (response.status == 200) {
         console.log('Guide Register succesfully!');
-        navigate(`/${userId}/mentorprofile`);
+        navigate(`/login`);
       }
     } catch (err) {
       console.error('Error: ', err);

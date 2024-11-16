@@ -161,3 +161,42 @@ tfoot tr {
 .marksheet-inner{
     padding: 1rem;
 }
+@media print {
+    /* Adjust the position of the entire marksheet content */
+    .marksheet {
+        margin-top: 20px; /* Vertical shift of the entire content */
+        padding-left: 15px; /* Horizontal shift */
+    }
+
+    /* Target student information section */
+    .marksheet-student-info {
+        margin-top: 15px; /* Adjust vertical position for print */
+        padding-left: 10px; /* Adjust horizontal position */
+    }
+
+    /* Student details text alignment */
+    .marksheet-details p {
+        margin-top: 5px; /* Adjust each paragraph’s vertical space */
+        padding-left: 20px; /* Shift text horizontally */
+    }
+
+    /* Table container adjustments */
+    .marksheet-table-container {
+        margin-top: 25px; /* Adjust vertical space above table */
+        padding-left: 10px; /* Shift table horizontally */
+    }
+
+    /* Table cell spacing adjustments */
+    .marksheet-table-container th,
+    .marksheet-table-container td {
+        padding: 10px;
+        font-size: 14px; /* Adjust font size if needed */
+    }
+
+    /* Footer/HOD Signature position */
+    .marksheet-sign {
+        margin-top: 40px; /* Adjust vertical space for signature */
+        padding-right: 20px; /* Shift signature horizontally */
+        text-align: right;
+    }
+}

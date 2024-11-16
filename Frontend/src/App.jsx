@@ -128,6 +128,8 @@ const App = () => {
             <Route path='/payment-history/:pi' element={<PaymentHistory />}></Route> */}
             <Route path="/faqs" element={<Faqs />} />
             <Route exact path="/webteam" element={<WebTeamMain />} ></Route>
+            <Route exact path='/profile' element={<UserProfile />} />
+            <Route exact path="/edit" element={<EditGuide />} />
             {/* <Route exact path="/:userId/requestguidepage" element={<RequestGuide />} ></Route>
             <Route exact path="/document" element={<Document />} ></Route>
             <Route exact path='/profile' element={<UserProfile />} />

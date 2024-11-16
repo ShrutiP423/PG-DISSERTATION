@@ -42,6 +42,7 @@ const RequestGuide = () => {
                 if (userId) {
                     const guides = await axios.get(`http://localhost:5000/${userId}/get/department-guides`);
                     guidesResponse = guides.data
+                    console.log(guides.data)
                 } else {
                     // Fetching all guides if userId is not present
                     const guides = await axios.get(`http://localhost:5000/show/guides`);
@@ -157,21 +158,23 @@ const RequestGuide = () => {
                                                     <div>
                                                         <button className="req-guides-requested" disabled>Requested</button>
                                                     </div>
-                                                ) : guide.availability < 0 ? (
+                                                ) : (guide.availability > 0 ? (
                                                     userRole === 'Student' ? (
                                                         <div>
                                                             <button className="req-guides-connect" onClick={(e) => handleRequest(e, guide.userId)}>Connect</button>
                                                         </div>
-                                                    ) : (
+                                                    ) : (<div>
+                                                        
+
                                                         <button className="req-guides-disconnect">Connect</button>
-                                                    )
+                                                    </div>)
 
                                                 ) : (<>
                                                     <div style={{ textAlign: 'center' }}>
                                                         <button className="req-guides-disconnect">Connect</button>
 
                                                     </div>
-                                                </>)}
+                                                </>))}
                                             </div>
                                             <div className='req-guides-availability'>
                                                 {guide.availability === 0 ? (

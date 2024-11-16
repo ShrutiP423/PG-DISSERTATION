@@ -244,7 +244,7 @@ const GuideCard = () => {
             </div>
             <div className="guide-req-btns">
               <button onClick={() => openModal(guide)} className="req-guides-connect">Profile</button>
-              {guide.availability < 0 ? (
+              {guide.availability > 0 ? (
                 userRole === 'Student' ? (
                   <div>
                     <button className="req-guides-connect" onClick={(e) => handleRequest(e, guide.userId)}>Connect</button>
