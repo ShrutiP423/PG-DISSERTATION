@@ -109,3 +109,8 @@ color: var(--text-color-black);
     height: fit-content;
     font-size: small;
 }
+
+.common-pg-profile-detail{
+    background: var(--surface-color);
+    border-radius: 1rem;
+}

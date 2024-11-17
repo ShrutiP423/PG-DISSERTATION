@@ -7,6 +7,7 @@ import { Cloudinary } from '@cloudinary/url-gen';
 import { auto } from '@cloudinary/url-gen/actions/resize';
 import { autoGravity } from '@cloudinary/url-gen/qualifiers/gravity';
 import { AdvancedImage } from '@cloudinary/react';
+import { message } from 'antd'
 
 const AdminDashboard = () => {
   const { userId } = useAuth();  // Assuming userId corresponds to the adminId
@@ -36,6 +37,21 @@ const AdminDashboard = () => {
     fetchGuidesAndStudents();
   }, [userId]);
 
+  const handlePromotion = async (uid) => {
+    try {
+      const response = await axios.post(`http://localhost:5000/${uid}/promote`)
+      if (response.status === 200) {
+        message.success({
+          content: 'Promoted to admin!',
+          duration: 3
+        });
+
+      }
+    } catch (error) {
+      console.error('Error fetching guides or students: ', error);
+    }
+  }
+
   const handleTabClick = (tab) => {
     setActiveTab(tab);  // Switch between 'guides' and 'students'
   };
@@ -53,6 +69,7 @@ const AdminDashboard = () => {
           <th>Experience</th>
           <th>Specialization</th>
           <th>Guided</th>
+          <th>Admin</th>
         </>
       );
     } else {
@@ -92,6 +109,13 @@ const AdminDashboard = () => {
             <td>{guide.experience}</td>
             <td>{guide.specialization}</td>
             <td>{guide.guided}</td>
+            <td>{guide.isAdmin}
+              {guide.isAdmin === 'Yes' ? (
+                <span></span>
+              ) : (
+                <p style={{color: 'var(--link-color)', cursor: 'pointer'}} onClick={() => handlePromotion(guide.userId)}>Promote</p>
+
+              )}</td>
           </tr>
         ))
       ) : (
@@ -103,7 +127,7 @@ const AdminDashboard = () => {
       return students.length > 0 ? (
         students.map((student) => (
           <tr key={`student-${student.userId}`}>  {/* Adding unique key to avoid React conflicts */}
-            <td  className='admin-img-td'> <AdvancedImage
+            <td className='admin-img-td'> <AdvancedImage
               cldImg={cld
                 .image(`${student.image}`)
                 .format('auto')

@@ -3,7 +3,7 @@ import './ToolsTable.css';
 import { useAuth } from '../../AuthContext';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
-import { IoIosArrowBack } from 'react-icons/io';
+import { IoIosArrowBack, IoIosCreate, IoIosTrash } from 'react-icons/io';
 
 
 const ToolsTable = () => {
@@ -28,20 +28,41 @@ const ToolsTable = () => {
         window.history.back();
     };
 
+    const onDelete = async (toolid) => {
+        try {
+            console.log(toolid)
+            const response = await axios.delete(`http://localhost:5000/${toolid}/deleteTools`);
+            if (response.status === 200) {
+                console.log('Tool deleted successfully!');
+                setTools(tools.filter(tool => tool.toolid !== toolid));
+                // setShowDeleteSuccessAlert(true);
+                // setShowDeleteErrorAlert(false);
+            } else {
+                console.error('Failed to delete tool');
+                // setShowDeleteSuccessAlert(false);
+                // setShowDeleteErrorAlert(true);
+            }
+        } catch (error) {
+            console.error('Error deleting tool:', error);
+            // setShowDeleteSuccessAlert(false);
+            // setShowDeleteErrorAlert(true);
+        }
+    };
+
 
     return (
         <div className="common-pg-contents">
-        <div className="back-arrow-div" >
-        <span onClick={handleBack}  className='back-arrow-span'><IoIosArrowBack className="back-arrow" />Back</span></div>
+            <div className="back-arrow-div" >
+                <span onClick={handleBack} className='back-arrow-span'><IoIosArrowBack className="back-arrow" />Back</span></div>
             <div className="dashboard-header">
                 <h2>Admin Dashboard</h2>
                 <div className="tools_button">
-                <Link to='addTools'><button className="add-tool-button" >Add Tool</button></Link>
-            </div>
+                    <Link to='addTools'><button className="add-tool-button" >Add Tool</button></Link>
+                </div>
 
             </div>
 
-          
+
 
             <div className="tools_tab">
                 <table className="tools-table">
@@ -55,6 +76,8 @@ const ToolsTable = () => {
                             <th>Price per hour</th>
                             <th>Price per quantity</th>
                             <th>Reusability</th>
+                            <th>Edit</th>
+                            <th>Delete</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -69,6 +92,14 @@ const ToolsTable = () => {
                                     <td>{tool.price_per_hour}</td>
                                     <td>{tool.price_per_quantity}</td>
                                     <td>{tool.reusability}</td>
+                                    <td>
+                                        <Link to={`editTool/${tool.toolid}`}>
+                                            <IoIosCreate />
+                                        </Link>
+                                    </td>
+                                    <td>
+                                        <IoIosTrash onClick={() => onDelete(tool.toolid)} className='common-pg-del-task-btn' />
+                                    </td>
                                 </tr>
                             ))
                         ) : (

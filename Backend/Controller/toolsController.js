@@ -315,3 +315,55 @@ exports.checkReservations = (req, res) => {
     res.status(500).send('Error fetching reservations!');
   }
 };
+
+
+
+exports.deleteTool = async (req, res) => {
+  const { toolid } = req.params;
+
+  try {
+    // Check if the tool exists for the given student
+
+    const tool = pool.query('SELECT * FROM Tools WHERE  toolid = ?', [toolid]);
+    // console.log(tool)
+    if (tool.length === 0) {
+      return res.status(404).json({ error: 'tool not found' });
+    }
+
+    // Delete the tool
+    pool.query('DELETE FROM Tools WHERE  toolid = ?', [toolid], (err, result) => {
+      if (err) {
+        console.error('Error updating tool: ', err);
+        res.status(500).send('Server error');
+        return;
+      }
+
+      // Send the response after both operations are successful
+      res.status(200).send('Submission added and tool updated successfully!');
+    });
+
+  } catch (error) {
+    console.error('Error deleting tool:', error);
+    res.status(500).json({ error: 'Server error, unable to delete tool' });
+  }
+};
+
+exports.editTools = async (req, res) => {
+  const { toolName, description, quantity,location, price_per_hour,price_per_quantity, reusability } = req.body;
+
+  try {
+    const sql = 'UPDATE Tools SET toolName=?,	description=?, quantity=?,	location=?,price_per_hour=?,	price_per_quantity=?,	reusability=? WHERE toolid=?';
+    pool.query(sql, [toolName, description, quantity,location, price_per_hour,price_per_quantity, reusability, req.params.toolid], (err, result) => {
+
+      if (err) {
+        console.error('Error updating Tool data: ', err);
+        res.status(500).send('Server error');
+        return;
+      }
+      res.status(200).send('Tools Updated successfully!');
+    });
+  } catch (error) {
+    console.log("Error! ", error)
+    res.status(500).send('Error!')
+  }
+};

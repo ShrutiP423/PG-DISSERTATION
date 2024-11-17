@@ -109,6 +109,7 @@ router.get('/guides/:branch',guideController.getGuideByBranch);
 router.get('/max/guides', guideController.getMaxGuides);
 router.get('/:userId/max/department-guides', guideController.getMaxGuidesForDepartment);
 router.get('/:adminId/college/guides', guideController.getGuideByCollege);
+router.post('/:adminId/promote', guideController.addAdmin)
 
 /* Get Student */
 router.get('/show/students', studentController.getStudents);
@@ -143,6 +144,7 @@ router.get(`/guideId/:userId/dissertations`, dissertationController.getDissertat
 router.get('/show/dissertations', dissertationController.getDissertations);
 router.get('/:userId/dissertation', dissertationController.getDissertationByStudentId);
 router.get('/show/all/dissertations',dissertationController.getDissertationsWithUser)
+router.post('/:userId/updateDissertation', dissertationController.updateDissertation)
 router.put('/dissertation/:studentId/views', dissertationController.updateViews)
 router.put('/dissertation/:studentId/publish', dissertationController.updatePublish)
 router.get('/max/dissertations', dissertationController.getMaxDissertations);
@@ -159,6 +161,8 @@ router.get('/:userId/reservations', toolsController.getReservation);
 router.get('/:reservationId/reservationTimes', toolsController.getTimeslotsByReservationId)
 router.get('/:userId/reservations/:reservationId', toolsController.getReservationById);
 router.put('/:userId/reservations/:reservationId/editStatus', toolsController.editReserveStatus);
+router.delete('/:toolid/deleteTools',toolsController.deleteTool);
+router.put('/:toolid/editTools',toolsController.editTools);
 
 /*Templates */
 router.post('/:adminId/templates/add', templateController.addTemplates);

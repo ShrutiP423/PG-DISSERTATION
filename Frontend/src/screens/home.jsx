@@ -66,9 +66,9 @@ const Home = () => {
       <div ref={(el) => sectionsRef.current[5] = el} className="section">
         <Template />
       </div>
-      <div ref={(el) => sectionsRef.current[6] = el} className="section">
+      {/* <div ref={(el) => sectionsRef.current[6] = el} className="section">
         <ReferenceBooks />
-      </div>
+      </div> */}
       <div ref={(el) => sectionsRef.current[7] = el} className="section">
         <FaqsMain />
       </div>

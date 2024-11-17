@@ -172,6 +172,55 @@ exports.getMaxDissertations = async (req, res)=>{
 }
 
 
+exports.updateDissertation = async (req, res)=>{
+  try {
+    const { userId } = req.params;
+    const { topic,  description } = req.body;
+
+    let sql = 'UPDATE Dissertations SET ';
+    const params = [];
+
+    let updateFields = [];
+
+    if (topic !== undefined) {
+        updateFields.push('topic = ?');
+        params.push(topic);
+    }
+
+    if (description !== undefined) {
+        updateFields.push('description = ?');
+        params.push(description);
+    }
+
+    // Check if there are fields to update
+    if (updateFields.length === 0) {
+        res.status(400).send('No fields to update');
+        return;
+    }
+
+    // Join the fields with commas and complete the SQL query
+    sql += updateFields.join(', ') + ' WHERE studentId = ?';
+    params.push(userId);
+    pool.query(sql, params, (err, result) => {
+        if (err) {
+            console.error('Error updating dissertation:', err);
+            res.status(500).send('Server error');
+            return;
+        }
+
+        if (result.affectedRows === 0) {
+            res.status(404).send('Event not found');
+            return;
+        }
+
+        res.status(200).send('Update successful');
+    });
+
+  } catch (error) {
+    
+  }
+}
+
 
 
 

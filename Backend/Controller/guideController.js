@@ -174,18 +174,23 @@ exports.getGuideByCollege = async (req, res) => {
     g.experience, 
     g.qualification, 
     g.specialization, 
-    g.guided 
+    g.guided, 
+    CASE 
+        WHEN a.adminId IS NOT NULL THEN 'Yes' 
+        ELSE 'No'
+    END AS isAdmin
 FROM 
     User u
 JOIN 
     Guide g ON u.userId = g.userId
 JOIN 
     Departments d ON u.departmentId = d.departmentId AND u.collegeId = d.collegeId
+LEFT JOIN 
+    Admin a ON g.userId = a.adminId
 WHERE 
     u.collegeId = (SELECT collegeId FROM User WHERE userId = ?)
 AND 
     g.userId LIKE 'g%';`
-
 
     pool.query(sql, [adminId], (err, result) => {
       if (err) {
@@ -242,6 +247,22 @@ exports.getMaxGuidesForDepartment = async (req, res) => {
       }
       res.status(200).json(result)
     })
+  } catch (error) {
+    res.status(500).send('Server error')
+    console.log(error)
+  }
+}
+
+exports.addAdmin = async (req, res)=>{
+  try {
+    const {adminId} = req.params;
+    pool.query('INSERT INTO Admin (adminId) VALUES (?)', [adminId], (err, result)=>{
+      if(err){
+        res.status(404).json({ message: 'Error occurred.', err: err })
+      }
+      res.status(200).json(result)
+    })
+
   } catch (error) {
     res.status(500).send('Server error')
     console.log(error)

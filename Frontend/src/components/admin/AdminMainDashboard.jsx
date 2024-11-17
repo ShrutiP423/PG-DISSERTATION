@@ -12,6 +12,7 @@ import Document from '../Template/Document';
 import { useAuth } from '../../AuthContext';
 import AddedDepartments from './AddedDepartments';
 import AddDepartments from './AddDepartments';
+import EditTools from './UpdateTools'
 
 const MainGuideDashboard = () => {
 
@@ -33,6 +34,7 @@ const MainGuideDashboard = () => {
                         <Route path={`alltools/*`} >
                             <Route path='' element={<ToolsTable />} />
                             <Route path={`addtools`} element={<AddTools />} />
+                            <Route path={`edittool/:toolId`} element={<EditTools />} />
                         </Route>
 
                         <Route path={`addedTemplates/*`}  >
@@ -45,6 +47,7 @@ const MainGuideDashboard = () => {
                             <Route path='' element={<AddedDepartments />}></Route>
                             <Route path={`add`} element={<AddDepartments />} />
                         </Route>
+
 
 
                     </Routes>

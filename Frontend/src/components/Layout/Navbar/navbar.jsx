@@ -118,7 +118,7 @@ const Navbar = () => {
                         <i className="material-symbols-rounded navbar_toggle_close"> close </i>
                     </div>
                     <a href="/" className="navbar_logo">
-                        <span className="material-symbols-rounded"> eco </span> <img src={ThesisHub_logo} alt="" width={20} height={20} />
+                     <img src={ThesisHub_logo} alt="" width={100} height={70} />
                     </a>
                 </div>
 
