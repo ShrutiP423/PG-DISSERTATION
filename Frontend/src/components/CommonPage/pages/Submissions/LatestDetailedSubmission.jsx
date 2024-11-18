@@ -92,8 +92,7 @@ const DetailedSubmission = () => {
         body: JSON.stringify({ feedback })
       });
       const disRes = await axios.get(`http://localhost:5000/${userId}/dissertation`)
-      const studRes = await axios.get(`http://localhost:5000/${userId}`)
-      if (disRes.status === 200 && studRes.status === 200) {
+      if (disRes.status === 200) {
         const { guideId } = disRes.data[0]
         const type = 'feedback'
         const msg = `New feedback received for ${submission[0].title}.`
@@ -141,8 +140,7 @@ const DetailedSubmission = () => {
 
       if (response.ok) {
         const disRes = await axios.get(`http://localhost:5000/${userId}/dissertation`)
-        const studRes = await axios.get(`http://localhost:5000/${userId}`)
-        if (disRes.status === 200 && studRes.status === 200) {
+        if (disRes.status === 200) {
           const { guideId } = disRes.data[0]
           const type = 'feedback'
           const msg = `Credits received for ${submission[0].title}.`

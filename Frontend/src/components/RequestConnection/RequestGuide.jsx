@@ -12,6 +12,10 @@ import { autoGravity } from '@cloudinary/url-gen/qualifiers/gravity';
 import { AdvancedImage } from '@cloudinary/react'
 import { byRadius } from "@cloudinary/url-gen/actions/roundCorners";
 import { ClipLoader } from "react-spinners";
+import io from 'socket.io-client';
+
+// Connect to Socket.IO on the backend (port 3000)
+let socket
 
 const RequestGuide = () => {
     const { userId, userRole } = useAuth();
@@ -23,6 +27,7 @@ const RequestGuide = () => {
     const [isModalOpen, setModalOpen] = useState(false);
     const [selectedGuide, setSelectedGuide] = useState(null);
     const [hasAcceptedGuide, setHasAcceptedGuide] = useState(false); // New state
+    const ENDPOINT = 'http://localhost:5000'
 
     const openModal = (guide) => {
         setSelectedGuide(guide);
@@ -72,6 +77,18 @@ const RequestGuide = () => {
         try {
             // Sending the request to the backend if the user is logged in
             await axios.post(`http://localhost:5000/${userId}/addRequest/${gid}`);
+            const studRes = await axios.get(`http://localhost:5000/${userId}`)
+            // if (studRes.status === 200) {
+            const { name } = studRes.data[0]
+            const type = 'request decision'
+            const msg = `New update on request from ${name}.`
+            const link = `/${gid}/mentorprofile/request`
+            const receiver = gid
+            socket.emit("notify", {
+                userId,
+                data: { msg, type, link, receiver },
+            });
+            // }
             // Update request status to 'requested' for this guide
             setRequestStatus((prevStatus) => ({
                 ...prevStatus,
@@ -92,6 +109,12 @@ const RequestGuide = () => {
         setSearchResults(filteredResults);
     };
 
+    useEffect(() => {
+        socket = io(ENDPOINT);
+        return () => {
+            socket.disconnect();
+        };
+    }, [userId]);
 
     const displayGuides = searchResults.length > 0 ? searchResults : guides;
 
@@ -164,7 +187,7 @@ const RequestGuide = () => {
                                                             <button className="req-guides-connect" onClick={(e) => handleRequest(e, guide.userId)}>Connect</button>
                                                         </div>
                                                     ) : (<div>
-                                                        
+
 
                                                         <button className="req-guides-disconnect">Connect</button>
                                                     </div>)

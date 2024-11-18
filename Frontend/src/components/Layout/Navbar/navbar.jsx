@@ -65,7 +65,7 @@ const Navbar = () => {
         fetchDeadlines();
 
         // Poll every hour for updates
-        const interval = setInterval(fetchDeadlines, 60);
+        const interval = setInterval(fetchDeadlines, 60 * 60 * 1000);
 
         // Cleanup on unmount
         return () => clearInterval(interval);

@@ -31,6 +31,19 @@ exports.getMarksheet = (req, res) => {
                 }
             })
 
+            // pool.query('SELECT guideId from Dissertations where studentId=?', [studentId], (err, result) => {
+            //     if (err) {
+            //         res.status(500).send('Could not get guide.')
+            //     }
+            //     const guideId = result
+            //     console.log(guideId)
+            //     pool.query('UPDATE Guide SET availability = availability + 1 WHERE userId = ?', [guideId], (err, result) => {
+            //         if (err) {
+            //             res.status(500).send('Could not update guide.')
+            //         }
+            //     });
+
+            // })
             // Proceed if all tasks are approved/delayed approval
             let completedQueries = 0;
 
@@ -89,13 +102,13 @@ exports.publish = async (req, res) => {
     }
 }
 
-exports.getFinalFile = async(req, res)=>{
-    const {studentId} = req.params
+exports.getFinalFile = async (req, res) => {
+    const { studentId } = req.params
     try {
         sql = 'SELECT * FROM Submissions s INNER JOIN Tasks t ON s.submissionId = t.submissionId WHERE t.userId=? AND t.taskName = "Final Submission"'
-        pool.query(sql, [studentId], (err, result)=>{
-            if(err){
-                res.status(404).json({message: 'Error occured'})
+        pool.query(sql, [studentId], (err, result) => {
+            if (err) {
+                res.status(404).json({ message: 'Error occured' })
             }
             res.status(200).json(result)
         })

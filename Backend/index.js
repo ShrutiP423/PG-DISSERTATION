@@ -83,7 +83,7 @@ io.on("connection", (socket) => {
       await axios.post(`http://localhost:5000/${userId}/notifications`, { msg, receiver, type, link });
 
       // Emit the notification to the user's room
-      io.to(roomName).emit('new-notification', { receiver, msg, type, link });
+      io.to(roomName).emit('new-notification', { userId, receiver, msg, type, link });
       console.log(`Notification sent to room: ${roomName}`);
     } catch (error) {
       console.error("Error in notify event:", error.message);
