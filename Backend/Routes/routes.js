@@ -23,6 +23,7 @@ const guideController = require('../Controller/guideController.js')
 const studentController = require('../Controller/studentController.js')
 const userController = require('../Controller/userController.js')
 const topicsController = require('../Controller/topicsController.js')
+const notificationController = require('../Controller/notificationController.js')
 const {requireAuth} = require('../middleware/authMiddleware.js')
 
 const upload = multer({ dest: 'uploads/' });
@@ -203,5 +204,10 @@ router.get('/getSignature/token', zoomController.getSignature);
 
 router.post('/:userId/meet/schedule-meeting', zoomController.scheduleMeetingsForUsers);
 router.get('/:userId/meet/meetings', zoomController.getUserMeetings);
+
+router.post('/:userId/notifications', notificationController.addNotification)
+router.get('/:userId/get-notifications', notificationController.getNotification)
+router.put('/:userId/notifications/:id', notificationController.updateNotification)
+router.get('/:userId/task-deadline',taskController.deadline);
 
 module.exports = router;

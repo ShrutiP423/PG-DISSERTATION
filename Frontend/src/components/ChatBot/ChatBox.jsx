@@ -63,7 +63,7 @@ function ChatBox(props) {
             // await axios.post(`http://localhost:5000/sendMsg/${userId}/${receiverId}`, { message })
             socket.emit('sendMessage', { senderId: userId, receiverId, message });
             setFormData({ message: '' })
-            getMessage()
+            getMessage() 
 
         } catch (error) {
             console.error(error.message)

@@ -1,14 +1,19 @@
 import axios from 'axios';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../../AuthContext';
 import { message } from 'antd';
 import "./AllotTask.css";
+import io from 'socket.io-client';
+
+// Connect to Socket.IO on the backend (port 3000)
+let socket
 
 function AllotTask() {
   const { studentId } = useParams();
   const { userId } = useAuth();
   const navigate = useNavigate()
+      const ENDPOINT = 'http://localhost:5000'
  
   const [formData, setFormData] = useState({
     taskName: '',
@@ -43,6 +48,14 @@ function AllotTask() {
 
       const response = await axios.post(`http://localhost:5000/allottask/${studentId}`, taskData);
       if (response.status === 200) {
+        const type = 'task'
+        const msg = 'New task added by guide.'
+        const link = `/${studentId}/studentdashboard/submit-for`
+        const receiver= studentId
+        socket.emit("notify", {
+          userId,
+          data: { msg, type, link,receiver },
+        }); 
         message.success('Added Successfully!')
         navigate(`/${userId}/mentorprofile/ongoing/allottask/${studentId}`)
         setFormData({
@@ -59,6 +72,15 @@ function AllotTask() {
       console.error('Error: ', err);
     }
   };
+
+
+  useEffect(() => {
+    socket = io(ENDPOINT);
+
+    return () => {
+      socket.disconnect();
+    };
+  }, [userId]);
 
   return (
     <div className="common-pg-contents">

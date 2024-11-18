@@ -6,6 +6,10 @@ import { useAuth } from "../../../../AuthContext";
 import { message } from "antd";
 import { IoIosArrowBack } from "react-icons/io";
 import { ClipLoader } from "react-spinners";
+import io from 'socket.io-client';
+
+// Connect to Socket.IO on the backend (port 3000)
+let socket
 
 const DetailedSubmission = () => {
   const { useremail } = useAuth();
@@ -22,6 +26,7 @@ const DetailedSubmission = () => {
   const [credits, setCredits] = useState('');
   const [loading, setLoading] = useState(true)
   const [notification, setNotification] = useState(null);
+  const ENDPOINT = 'http://localhost:5000'
 
   useEffect(() => {
     const fetchSubmission = async () => {
@@ -79,16 +84,6 @@ const DetailedSubmission = () => {
 
     const today = new Date();
     try {
-      const notification = {
-        senderId: useremail,
-        // receiverId: studentid,
-        createdAt: today,
-        type: 'Task Feedback',
-        link: `http://localhost:5173/${userId}/studentguide/submissions`
-      }
-      // const formData = new FormData();
-      // formData.append('guideFeedback', feedback);
-
       await fetch(`http://localhost:5000/${submissionId}/feedback`, {
         method: 'PUT',
         headers: {
@@ -96,18 +91,24 @@ const DetailedSubmission = () => {
         },
         body: JSON.stringify({ feedback })
       });
-      setFeedback('');
-      setShowSuccessAlert(true);
-      setShowErrorAlert(false);
+      const disRes = await axios.get(`http://localhost:5000/${userId}/dissertation`)
+      const studRes = await axios.get(`http://localhost:5000/${userId}`)
+      if (disRes.status === 200 && studRes.status === 200) {
+        const { guideId } = disRes.data[0]
+        const type = 'feedback'
+        const msg = `New feedback received for ${submission[0].title}.`
+        const link = `/${userId}/studentdashboard/studentguide/submissions`
+        const receiver = userId
+        socket.emit("notify", {
+          userId: guideId,
+          data: { msg, type, link, receiver },
+        });
+      }
       message.success({
         content: 'Feedback submitted successfully',
         duration: 3
       });
-      const response = axios.post('http://localhost:8080/api/auth/notification', notification);
-      // console.log((await response).data);
-      if (response.OK) {
-        console.log("Notification added!")
-      }
+
     } catch (error) {
       message.error({
         content: 'Error submitting feedback',
@@ -124,13 +125,7 @@ const DetailedSubmission = () => {
     const credits = formData.get('credits');
     const creditsValue = approvalStatus === 'Approved' ? credits : 0;
     console.log(`${approvalStatus} ${credits}`);
-    const notification = {
-      senderId: useremail,
-      // receiverId: studentid,
-      createdAt: today,
-      type: 'Approval status',
-      link: `http://localhost:5173/${submissionId}/credits`
-    }
+
     try {
       // Use submissionDate in the fetch request
       const response = await fetch(`http://localhost:5000/${submissionId}/credits`, {
@@ -145,21 +140,25 @@ const DetailedSubmission = () => {
       });
 
       if (response.ok) {
+        const disRes = await axios.get(`http://localhost:5000/${userId}/dissertation`)
+        const studRes = await axios.get(`http://localhost:5000/${userId}`)
+        if (disRes.status === 200 && studRes.status === 200) {
+          const { guideId } = disRes.data[0]
+          const type = 'feedback'
+          const msg = `Credits received for ${submission[0].title}.`
+          const link = `/${userId}/studentdashboard/studentguide/submissions`
+          const receiver = userId
+          socket.emit("notify", {
+            userId: guideId,
+            data: { msg, type, link, receiver },
+          });
+        }
         message.success({
           content: 'Submitted',
           duration: 3
         })
         setCredits('');
         setApprovalStatus('');
-        // console.log('Guide updated status!');
-        // console.log('Work added successfully!');
-        try {
-          const sendNotification = axios.post('http://localhost:8080/api/auth/notification', notification);
-          console.log('Notification send');
-        }
-        catch (e) {
-          console.log(e);
-        }
 
       } else {
         message.error({
@@ -178,6 +177,12 @@ const DetailedSubmission = () => {
 
   };
 
+  useEffect(() => {
+    socket = io(ENDPOINT);
+    return () => {
+      socket.disconnect();
+    };
+  }, [userId]);
 
   // const handleDownload = () => {
   //   alert('Downloading file...');

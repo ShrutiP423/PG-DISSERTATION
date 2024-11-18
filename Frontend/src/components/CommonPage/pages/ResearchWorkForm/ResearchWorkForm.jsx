@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useParams, useNavigate } from 'react-router-dom';
 import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import { storage } from "../../../../firebase";
@@ -6,6 +6,10 @@ import { v4 } from "uuid";
 import './researchWorkForm.css';
 import axios from 'axios';
 import { message } from 'antd';
+import io from 'socket.io-client';
+
+// Connect to Socket.IO on the backend (port 3000)
+let socket
 
 function ResearchWorkForm() {
   const { userId, taskId } = useParams();
@@ -20,6 +24,16 @@ function ResearchWorkForm() {
   const [loading, setLoading] = useState(false);
   const [plagiarismChecked, setPlagiarismChecked] = useState(false);
   const navigate = useNavigate();
+  const ENDPOINT = 'http://localhost:5000'
+
+
+  useEffect(() => {
+    socket = io(ENDPOINT);
+
+    return () => {
+      socket.disconnect();
+    };
+  }, [userId]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -107,6 +121,20 @@ function ResearchWorkForm() {
 
       if (response.ok) {
         // message.success('Work submitted!');
+        const disRes = await axios.get(`http://localhost:5000/${userId}/dissertation`)
+        const studRes = await axios.get(`http://localhost:5000/${userId}`)
+        if (disRes.status === 200 && studRes.status === 200) {
+          const { guideId } = disRes.data[0]
+          const {name} = studRes.data[0]
+          const type = 'submission'
+          const msg = `New submission added by ${name}.`
+          const link = `/${userId}/studentdashboard/studentguide/submissions`
+          const receiver = guideId
+          socket.emit("notify", {
+            userId,
+            data: { msg, type, link, receiver },
+          });
+        }
         navigate(`/${userId}/studentdashboard/submit-for`);
         setFormData({
           title: '',
@@ -115,12 +143,14 @@ function ResearchWorkForm() {
       } else {
         message.error({
           content: 'Failed to add work',
-          duration: 3});
+          duration: 3
+        });
       }
     } catch (error) {
       message.error({
         content: 'Error adding work',
-        duration: 3});
+        duration: 3
+      });
     }
   };
 
@@ -185,7 +215,7 @@ function ResearchWorkForm() {
               required
             />
           </div>
-          
+
           {/* Plagiarism Checker Button */}
           <button type="button" onClick={checkPlagiarism} className='common-pg-submit'>
             {loading ? 'Checking Plagiarism...' : 'Check Plagiarism'}
@@ -200,11 +230,11 @@ function ResearchWorkForm() {
 
           {/* Conditionally render submit button */}
           <div onClick={highestPercentage > 50 ? handleDisabledSubmitClick : null}>
-            <button 
-              type="submit" 
+            <button
+              type="submit"
               className='common-pg-submit'
               disabled={highestPercentage > 50}
-              style={{background:'black', cursor: (highestPercentage > 50) ? 'not-allowed' : 'pointer'}}
+              style={{ background: 'black', cursor: (highestPercentage > 50) ? 'not-allowed' : 'pointer' }}
             >
               Submit
             </button>

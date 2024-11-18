@@ -9,6 +9,11 @@ import { auto } from '@cloudinary/url-gen/actions/resize';
 import { autoGravity } from '@cloudinary/url-gen/qualifiers/gravity';
 import { AdvancedImage } from '@cloudinary/react'
 import { byRadius } from "@cloudinary/url-gen/actions/roundCorners";
+import { IoIosNotifications } from 'react-icons/io';
+import io from 'socket.io-client';
+
+// Connect to Socket.IO on the backend (port 3000)
+let socket
 
 const Navbar = () => {
     const { authenticated, userRole, login, logout, useremail, token, userId } = useAuth();
@@ -18,9 +23,11 @@ const Navbar = () => {
     const [accountDropdownVisible, setAccountDropdownVisible] = useState(false);
     const [notificationDropdown, setNotificationDropdown] = useState(false);
     const [unreadCount, setUnreadCount] = useState(0);
-    const [notification, setNotification] = useState(null);
+    const [notifications, setNotifications] = useState([]);
+    const [dropdownOpen, setDropdownOpen] = useState(false);
     const [read, setRead] = useState();
     const navigate = useNavigate();
+    const ENDPOINT = 'http://localhost:5000'
 
     useEffect(() => {
         if (!userId) {
@@ -28,8 +35,6 @@ const Navbar = () => {
             return;
         }
         const fetchData = async () => {
-
-
             try {
                 let response;
                 response = await axios.get(`http://localhost:5000/${userId}`);
@@ -46,6 +51,24 @@ const Navbar = () => {
         };
 
         fetchData();
+
+        const fetchDeadlines = async () => {
+            try {
+                const response = await axios.get(`http://localhost:5000/${userId}/task-deadline`);
+                setNotifications(response.data);
+            } catch (error) {
+                console.error('Error fetching deadlines:', error.message);
+            }
+        };
+
+        // Fetch notifications on load
+        fetchDeadlines();
+
+        // Poll every hour for updates
+        const interval = setInterval(fetchDeadlines, 60);
+
+        // Cleanup on unmount
+        return () => clearInterval(interval);
     }, [userId]);
 
 
@@ -82,8 +105,47 @@ const Navbar = () => {
         }, 5000); // Adjust the delay time as needed
     };
 
+    useEffect(() => {
+        socket = io(ENDPOINT);
 
+        // Join the user's notification room
+        socket.emit('join', userId);
 
+        // Fetch notifications from the server
+        const fetchNoti = async () => {
+            try {
+                const response = await axios.get(
+                    `http://localhost:5000/${userId}/get-notifications`
+                );
+                if (response.status === 200) {
+                    setNotifications(response.data);
+                }
+            } catch (error) {
+                console.error(error);
+            }
+        };
+        fetchNoti();
+
+        // Listen for new notifications
+        socket.on('new-notification', (notification) => {
+            setNotifications((prev) => [notification, ...prev]);
+        });
+
+        return () => {
+            socket.disconnect();
+        };
+    }, [userId]);
+
+    const markAsRead = (id) => {
+        axios
+            .put(`http://localhost:5000/${userId}/notifications/${id}`)
+            .then(() => {
+                setNotifications((prev) =>
+                    prev.map((n) => (n.id === id ? { ...n, is_read: true } : n))
+                );
+            })
+            .catch((error) => console.error(error));
+    };
 
     const handleLogout = async () => {
         try {
@@ -118,7 +180,7 @@ const Navbar = () => {
                         <i className="material-symbols-rounded navbar_toggle_close"> close </i>
                     </div>
                     <a href="/" className="navbar_logo">
-                     <img src={ThesisHub_logo} alt="" width={100} height={70} />
+                        <img src={ThesisHub_logo} alt="" width={100} height={70} />
                     </a>
                 </div>
 
@@ -221,17 +283,18 @@ const Navbar = () => {
                 </div>
 
                 <section id="navbar_profile">
-                    {useremail && notification && <div id='navbar_notification' >
+
+                    {notifications && <div id='navbar_notification' >
                         <div id='navbar_notification_icon' className='navbar_profile_child_title' onClick={() => toggleDropdown(notificationDropdown, setNotificationDropdown)}>
                             <span className='fas fa-bell fa-xl'></span>
-                            <span className="badge rounded-pill badge-notification bg-danger">{unreadCount}</span>
+                            <span className="badge rounded-pill badge-notification bg-danger">{notifications.length}</span>
                         </div>
                         <div id='navbar_notification_dropdown' className={`${notificationDropdown ? 'visible_dropdown' : 'hide_dropdown'}`}>
-                            {notification.map(notification => (
-                                <> {!(notification.read) && <Link to={`${notification.link}`} id="navbar_account_dropdown_login" className="dropList"><div>
-                                    <p>From: {notification.senderId}</p>
-                                    <p>Type: {notification.type}</p>
-                                    <button onClick={() => markAsRead(notification.id, notification)}>Mark Read</button>
+                            {notifications.map(notification => (
+                                <> {<Link to={`${notification.link}`} id="navbar_account_dropdown_login" className="dropList" onClick={() => markAsRead(notification.id, notification)}><div>
+                                    <span>{notification.userId}: </span>
+                                    <span>{notification.type}</span>
+                                    <p>{notification.msg}</p>
                                 </div></Link>}</>
 
                             ))}

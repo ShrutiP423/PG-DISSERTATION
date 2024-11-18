@@ -23,46 +23,83 @@ const onlineUsers = new Map()
 
 io.on("connection", (socket) => {
   console.log("New client connected");
+
+  // Track online users
   socket.on('userConnected', ({ userId, receiverId }) => {
     onlineUsers.set(userId, socket.id);
-    console.log(userId, socket.id)
+    console.log(`User connected: ${userId}, Socket ID: ${socket.id}`);
+
     // Check if the receiver is online and notify the sender
     const receiverSocketId = onlineUsers.get(receiverId);
     if (receiverSocketId) {
       io.to(socket.id).emit("receiverStatus", { receiverId, status: "online" });
     }
-  })
+  });
 
+  // Handle messages
   socket.on("sendMessage", async (data) => {
     const { senderId, receiverId, message } = data;
 
-    // Save the message to the database
-    await axios.post(`http://localhost:5000/sendMsg/${senderId}/${receiverId}`, { message });
+    try {
+      // Save the message to the database
+      await axios.post(`http://localhost:5000/sendMsg/${senderId}/${receiverId}`, { message });
 
-    const receiverSocketId = onlineUsers.get(receiverId);
-    if (receiverSocketId) {
-      // Mark the message as seen if the receiver is online
-      await axios.put(`http://localhost:5000/${receiverId}/${senderId}/seen`);
-      console.log('seen')
-      // Emit the message to the receiver with seen status
-      io.to(receiverSocketId).emit("newMessage", { senderId, receiverId, message, seen: 1 });
+      const receiverSocketId = onlineUsers.get(receiverId);
+      if (receiverSocketId) {
+        // Mark the message as seen if the receiver is online
+        await axios.put(`http://localhost:5000/${receiverId}/${senderId}/seen`);
+        console.log("Message seen");
 
-      // Notify the sender that their message was seen
-      io.to(socket.id).emit("messageSeen", { receiverId, seen: 1 });
-    } else {
-      // Notify the sender that the message was sent but unseen
-      io.to(socket.id).emit("newMessage", { senderId, receiverId, message, seen: 0 });
+        // Emit the message to the receiver with seen status
+        io.to(receiverSocketId).emit("newMessage", { senderId, receiverId, message, seen: 1 });
+
+        // Notify the sender that their message was seen
+        io.to(socket.id).emit("messageSeen", { receiverId, seen: 1 });
+      } else {
+        // Notify the sender that the message was sent but unseen
+        io.to(socket.id).emit("newMessage", { senderId, receiverId, message, seen: 0 });
+      }
+    } catch (error) {
+      console.error("Error in sendMessage:", error.message);
     }
   });
 
+  socket.on('join', ( userId ) => {
+    try {
+      const roomName = `user-${userId}`; // Create a room for the user
+      socket.join(roomName); // Join the user to their room
+      console.log(`User with ID ${userId} joined room: ${roomName}`);
+    } catch (error) {
+      console.error("Error in join event:", error.message);
+    }
+  });
+  
+  // Handle notifications
+  socket.on('notify', async ({ userId, data }) => {
+    try {
+      const { msg, type, link, receiver } = data; // Extract message and type
+      const roomName = `user-${receiver}`; 
+      // Save the notification to the database
+      await axios.post(`http://localhost:5000/${userId}/notifications`, { msg, receiver, type, link });
+
+      // Emit the notification to the user's room
+      io.to(roomName).emit('new-notification', { receiver, msg, type, link });
+      console.log(`Notification sent to room: ${roomName}`);
+    } catch (error) {
+      console.error("Error in notify event:", error.message);
+    }
+  });
+
+  // Handle user disconnection
   socket.on("disconnect", () => {
     const userId = [...onlineUsers.entries()].find(([_, id]) => id === socket.id)?.[0];
-        if (userId) {
-          onlineUsers.delete(userId);
-        }
-    console.log("Client disconnected");
+    if (userId) {
+      onlineUsers.delete(userId);
+      console.log(`User disconnected: ${userId}`);
+    }
   });
 });
+
 
 const port = process.env.PORT || 5000;
 server.listen(port, () => {

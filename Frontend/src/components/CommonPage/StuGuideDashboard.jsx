@@ -34,9 +34,9 @@ const StuGuideDashboard = () => {
             <Route path="/progress" element={<Progress />} />
             <Route path="/schedule" element={<Schedule />} />
 
-            <Route path='/submit-for/:taskId/add-work' element={<ResearchWorkForm />} />
+            {/* <Route path='/submit-for/:taskId/add-work' element={<ResearchWorkForm />} />
 
-            <Route path='/submit-for' element={<SubmitFor />} />
+            <Route path='/submit-for' element={<SubmitFor />} /> */}
             <Route path='/submissions' element={<Submissions />} />
             <Route path='/submissions/:taskId/:submissionId/update' element={<UpdateForm />} />
             <Route path='/submissions/:taskId/:submissionId/latest' element={<LatestDetailedSubmission />} />

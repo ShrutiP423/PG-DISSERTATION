@@ -59,10 +59,10 @@ const StudentMainDashboard = () => {
                         <Route path='requestform' element={<ReqForm />}></Route>
 
                         <Route path='/submit-for' element={<SubmitFor />} />
-                        <Route path='/submissions' element={<Submissions />} />
+                        {/* <Route path='/submissions' element={<Submissions />} />
                         <Route path='/submissions/:taskId/:submissionId/update' element={<UpdateForm />} />
                         <Route path='/submissions/:taskId/:submissionId/latest' element={<LatestDetailedSubmission />} />
-                        <Route path='/submissions/:taskId/:submissionId/past' element={<PastDetailedSubmission />} />
+                        <Route path='/submissions/:taskId/:submissionId/past' element={<PastDetailedSubmission />} /> */}
 
                         <Route path='studentguide' element={<Dashboard />}></Route>
                         <Route path={'schedule'} element={<Schedule />}></Route>
