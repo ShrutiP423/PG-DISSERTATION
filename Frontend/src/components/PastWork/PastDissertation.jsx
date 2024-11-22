@@ -107,7 +107,7 @@ const PastDissertation = () => {
                                             <img src="" alt="student image" />
                                         )}
                                     </div>
-                                    <div className="common-pg-profile-detail">
+                                    <div className="pw-profile-detail">
                                         <h4>{studentDetails.name}</h4>
                                         <p>{studentDetails.passingYear}</p>
                                     </div>
@@ -128,7 +128,7 @@ const PastDissertation = () => {
                                                 <img src="" alt="guide image" />
                                             )}
                                         </div>
-                                            <div className="common-pg-profile-detail">
+                                            <div className="pw-profile-detail">
                                                 <h4>{guideDetails.name}</h4>
                                                 <p>{guideDetails.specialization}</p>
                                             </div></>

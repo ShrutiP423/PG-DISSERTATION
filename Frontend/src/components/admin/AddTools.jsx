@@ -18,6 +18,7 @@ function AddTools() {
     pricePerHour: '',
     pricePerQuantity: '',
     reusability: 1, 
+    replenishment_interval: '' // Initially empty
   });
 
   const handleChange = (e) => {
@@ -31,7 +32,8 @@ function AddTools() {
   const handleRadioChange = (e) => {
     setFormData({
       ...formData,
-      reusability: parseInt(e.target.value), 
+      reusability: parseInt(e.target.value),
+      replenishment_interval: e.target.value === '0' ? formData.replenishment_interval : '', // Clear replenishment interval for reusable tools
     });
   };
 
@@ -47,6 +49,7 @@ function AddTools() {
       console.error('Error: ', err);
     }
   };  
+
   const handleBack = () => {
     navigate(-1);
   };
@@ -54,7 +57,7 @@ function AddTools() {
   return (
     <div className="common-pg-contents">
       <div className="back-arrow-div" >
-      <span onClick={handleBack}  className='back-arrow-span'><IoIosArrowBack className="back-arrow" />Back</span></div>
+      <span onClick={handleBack} className='back-arrow-span'><IoIosArrowBack className="back-arrow" />Back</span></div>
       <div className="add_tools">
         <h2>Add Tool</h2>
         <div className="add_tools_main">
@@ -170,6 +173,24 @@ function AddTools() {
                 </label>
               </div>
             </div>
+
+            {/* Conditional Replenishment Interval Field */}
+            {formData.reusability === 0 && (
+              <div className="col-12">
+                <label>
+                  Replenishment Interval (in days)<sup className="common-pg-necessary-sup">*</sup>
+                </label>
+                <input
+                  type="number"
+                  name="replenishment_interval"
+                  className="form-control"
+                  value={formData.replenishment_interval}
+                  onChange={handleChange}
+                  min="1"
+                  required
+                />
+              </div>
+            )}
 
             <div className="add_tools_button">
               <button type="submit" className="submit">Submit</button>

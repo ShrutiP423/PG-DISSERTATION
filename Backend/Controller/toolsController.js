@@ -1,13 +1,15 @@
 const pool = require('../config/dbconnection');
 const uniqid = require('uniqid');
+const cron = require('node-cron');
 
 exports.addTools = async (req, res) => {
-  const { adminId, toolName, description, quantity, location,pricePerHour ,pricePerQuantity,reusability} = req.body;
+  const { adminId, toolName, description, quantity, location, pricePerHour, pricePerQuantity, reusability, replenishment_interval } = req.body;
   const toolId = 'tool' + uniqid();
+  const lastReplenishDate = reusability === 0 ? new Date() : null;
 
   try {
-    const sql = 'INSERT INTO Tools (toolId ,adminId, toolName,	description,	quantity,	available_quantity,	location,price_per_hour,price_per_quantity,reusability) VALUES (?,?,?,?,?,?,?,?,?,?)';
-    pool.query(sql, [toolId, adminId, toolName, description, quantity, quantity, location,pricePerHour,pricePerQuantity,reusability], (err, result) => {
+    const sql = 'INSERT INTO Tools (toolId ,adminId, toolName,	description,	quantity,	available_quantity,	location,price_per_hour,price_per_quantity,reusability, replenishment_interval, last_replenishment_date) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)';
+    pool.query(sql, [toolId, adminId, toolName, description, quantity, quantity, location, pricePerHour, pricePerQuantity, reusability, reusability === 0 ? replenishment_interval : null, lastReplenishDate], (err, result) => {
 
       if (err) {
         console.error('Error inserting Task data: ', err);
@@ -74,94 +76,36 @@ exports.editToolStatus = async (req, res) => {
 
 exports.reserveTool = async (req, res) => {
   const { userId, toolId } = req.params;
-  const { reservedQuantity, timeSlots, totalPrice } = req.body;
+  const { timeSlots, totalPrice, totalQuantity } = req.body;
   const reservationId = 'reserve_' + uniqid();
 
   try {
-    // Step 1: Check for time slot clashes
-    const conflictingSlots = [];
-
-    // Use Promise.all to wait for all conflict checks to finish
-    const conflictChecks = timeSlots.map(async (slot) => {
-      const { reservationDate, returnDate } = slot;
-
-      // Query to check for existing reservations that overlap with the new time slots
-      const checkConflictQuery = `
-          SELECT * FROM ReservationTimeSlots
-          WHERE reservationId IN (
-              SELECT reservationId FROM Reservations
-              WHERE toolId = ? AND status = "Reserved"
-          ) 
-          AND ((reservationDate < ? AND returnDate > ?) 
-          OR (reservationDate < ? AND returnDate > ?))
-      `;
-
-      return new Promise((resolve, reject) => {
-        pool.query(checkConflictQuery, [toolId, returnDate, reservationDate, reservationDate, returnDate], (err, conflicts) => {
-          if (err) {
-            return reject(err); // Handle query error
-          }
-          if (conflicts.length > 0) {
-            conflictingSlots.push(slot); // Push conflicting slot
-          }
-          resolve(); // Resolve the promise once the query finishes
-        });
-      });
-    });
-
-    // Wait for all conflict checks to complete
-    await Promise.all(conflictChecks);
-
-    // Step 2: If conflicts exist, return an error
-    if (conflictingSlots.length > 0) {
-      return res.status(400).json({ message: 'Some time slots conflict with existing reservations', conflictingSlots });
-    }
-
-    // Step 3: If no conflicts, proceed with reservation
-        // Insert reservation details into Reservations table
-        const insertReservationQuery = `
+    const insertReservationQuery = `
         INSERT INTO Reservations (reservationId, userId, toolId, reservedQuantity, createdAt, totalPrice)
         VALUES (?, ?, ?, ?, NOW(), ?)
       `;
-      pool.query(insertReservationQuery, [reservationId, userId, toolId, reservedQuantity, totalPrice], (err, reservationResult) => {
-        if (err) {
-          console.error('Error inserting reservation:', err);
-          return res.status(500).json({ message: 'An error occurred while reserving the tool.' });
-        }
+    pool.query(insertReservationQuery, [reservationId, userId, toolId, totalQuantity, totalPrice], (err, reservationResult) => {
+      if (err) {
+        console.error('Error inserting reservation:', err);
+        return res.status(500).json({ message: 'An error occurred while reserving the tool.' });
+      }
 
-        // Insert each time slot into ReservationTimeSlots table
-        const insertTimeSlotQuery = `
-          INSERT INTO ReservationTimeSlots (reservationId, reservationDate, returnDate)
-          VALUES (?, ?, ?)
+      // Insert each time slot into ReservationTimeSlots table
+      const insertTimeSlotQuery = `
+          INSERT INTO ReservationTimeSlots (reservationId, reservationDate, returnDate, quantity)
+          VALUES (?, ?, ?, ?)
         `;
-        const timeSlotPromises = timeSlots.map(slot => {
-          return new Promise((resolve, reject) => {
-            pool.query(insertTimeSlotQuery, [reservationId, slot.reservationDate, slot.returnDate], (err) => {
-              if (err) return reject(err);
-              resolve(); // Resolve the promise on success
-            });
+      const timeSlotPromises = timeSlots.map(slot => {
+        return new Promise((resolve, reject) => {
+          pool.query(insertTimeSlotQuery, [reservationId, slot.reservationDate, slot.returnDate, slot.reservedQuantity], (err) => {
+            if (err) return reject(err);
+            resolve(); // Resolve the promise on success
           });
         });
-
-        // Wait for all time slots to be inserted
-        Promise.all(timeSlotPromises)
-          .then(() => {
-            // Update the available quantity for the tool after all time slots are inserted
-            const updateQuantity = 'UPDATE Tools SET available_quantity = available_quantity - ? WHERE Toolid = ?';
-            pool.query(updateQuantity, [reservedQuantity, toolId], (err) => {
-              if (err) {
-                console.error('Error updating tool quantity:', err);
-                return res.status(500).json({ message: 'Error updating tool quantity.' });
-              }
-              res.status(200).json({ message: 'Tool reserved successfully' });
-              // res.redirect(`http://localhost:5173/${userId}/studentdashboard/reserve/payment/success`);
-            });
-          })
-          .catch((insertErr) => {
-            console.error('Error inserting time slots:', insertErr);
-            res.status(500).json({ message: 'An error occurred while inserting time slots.' });
-          });
       });
+
+      res.status(200).send({ message: 'Reserved Successfully' })
+    });
 
   } catch (err) {
     console.error(err);
@@ -349,11 +293,11 @@ exports.deleteTool = async (req, res) => {
 };
 
 exports.editTools = async (req, res) => {
-  const { toolName, description, quantity,location, price_per_hour,price_per_quantity, reusability } = req.body;
+  const { toolName, description, quantity, location, price_per_hour, price_per_quantity, reusability, replenishment_interval } = req.body;
 
   try {
-    const sql = 'UPDATE Tools SET toolName=?,	description=?, quantity=?,	location=?,price_per_hour=?,	price_per_quantity=?,	reusability=? WHERE toolid=?';
-    pool.query(sql, [toolName, description, quantity,location, price_per_hour,price_per_quantity, reusability, req.params.toolid], (err, result) => {
+    const sql = 'UPDATE Tools SET toolName=?,	description=?, quantity=?,	location=?,price_per_hour=?,	price_per_quantity=?,	reusability=?, replenishment_interval=? WHERE toolid=?';
+    pool.query(sql, [toolName, description, quantity, location, price_per_hour, price_per_quantity, reusability, reusability === 0 ? replenishment_interval : null, req.params.toolid], (err, result) => {
 
       if (err) {
         console.error('Error updating Tool data: ', err);
@@ -367,3 +311,287 @@ exports.editTools = async (req, res) => {
     res.status(500).send('Error!')
   }
 };
+
+exports.checkAvailableQuantityForReusable = async (req, res) => {
+  const { timeSlots } = req.body; // Extract time slots from request body
+  const { toolId } = req.params; // Extract tool ID from request parameters
+
+  try {
+    // Validate input
+    if (!timeSlots || !timeSlots.length) {
+      return res.status(400).json({ message: 'Time slots are required.' });
+    }
+
+    const slot = timeSlots[0]; // Since there's only one time slot
+    const { reservationDate, returnDate } = slot;
+
+    if (!reservationDate || !returnDate) {
+      return res.status(400).json({ message: 'Both reservation and return dates are required.' });
+    }
+
+    const toolQuery = `
+    SELECT quantity
+    FROM Tools
+    WHERE toolid = ?
+  `;
+
+    pool.query(toolQuery, [toolId], (err, result) => {
+      if (err) {
+        console.error(err);
+        return res.status(500).json({ message: 'Server error.' });
+      }
+
+      if (result.length === 0) {
+        return res.status(404).json({ message: 'Tool not found.' });
+      }
+
+      const { quantity } = result[0]
+      // SQL query to calculate overlapping reservations
+      const reservationsQuery = `
+    SELECT 
+      COALESCE(SUM(t.quantity), 0) AS total_reserved,
+      tl.quantity AS total_quantity
+    FROM Reservations r
+    JOIN ReservationTimeSlots t ON r.reservationId = t.reservationId
+    JOIN Tools tl ON tl.toolId = r.toolId
+    WHERE r.toolId = ?
+      AND (
+        (t.reservationDate BETWEEN ? AND ?)  -- Reservation start overlaps
+        OR (t.returnDate BETWEEN ? AND ?)    -- Return date overlaps
+        OR (? BETWEEN t.reservationDate AND t.returnDate)  -- Slot fully within range
+      )
+      AND r.status = 'Reserved'
+  `;
+
+      // Execute the query
+      pool.query(
+        reservationsQuery,
+        [toolId, reservationDate, returnDate, reservationDate, returnDate, reservationDate],
+        (err, result) => {
+          if (err) {
+            console.error(err);
+            return res.status(500).json({ message: 'Server error.' });
+          }
+
+          if (result.length > 0) {
+            const { total_reserved } = result[0];
+            const availableQuantity = Math.max(quantity - total_reserved, 0);
+
+            // Respond with the calculated availability
+            return res.status(200).json({
+              timeSlots: [
+                {
+                  reservationDate,
+                  returnDate,
+                  availableQuantity,
+                },
+              ],
+            });
+          } else {
+            // If no matching records, default to all available
+            return res.status(200).json({
+              timeSlots: [
+                {
+                  reservationDate,
+                  returnDate,
+                  availableQuantity: quantity, // Or total_quantity if default is full availability
+                },
+              ],
+            });
+          }
+        }
+
+      );
+    })
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Unexpected error occurred.' });
+  }
+}
+
+exports.checkAvailableQuantityForNonReusable = async (req, res) => {
+  const { timeSlots } = req.body; // Extract time slots from request body
+  const { toolId } = req.params; // Extract tool ID from request parameters
+
+  try {
+    // Validate input
+    if (!timeSlots || !timeSlots.length) {
+      return res.status(400).json({ message: 'Time slots are required.' });
+    }
+
+    const slot = timeSlots[0]; // Since there's only one time slot
+    const { reservationDate, returnDate } = slot;
+
+    if (!reservationDate || !returnDate) {
+      return res.status(400).json({ message: 'Reservation date and requested quantity are required.' });
+    }
+
+    // Fetch tool details (quantity, replenishment interval, and last replenish date)
+    const toolQuery = `
+      SELECT quantity, replenishment_interval, last_replenishment_date
+      FROM Tools
+      WHERE toolid = ?
+    `;
+
+    pool.query(toolQuery, [toolId], (err, result) => {
+      if (err) {
+        console.error(err);
+        return res.status(500).json({ message: 'Server error.' });
+      }
+
+      if (result.length === 0) {
+        return res.status(404).json({ message: 'Tool not found.' });
+      }
+
+      const { quantity, replenishment_interval, last_replenishment_date } = result[0];
+
+      const requestedDate = new Date(reservationDate);
+
+      // Log the last replenishment date to understand its format
+      console.log('Last Replenishment Date:', last_replenishment_date);
+
+      // Create a new date object to avoid mutating the original `last_replenishment_date`
+      let replenishmentStartDate = new Date(last_replenishment_date);  // Make sure to copy the date
+      console.log('Initial Replenishment Start Date:', replenishmentStartDate);
+
+      // Adjust the replenishment start date by the replenishment interval (in days)
+      let finalReplenishmentStartDate = replenishmentStartDate.setDate(replenishmentStartDate.getDate() + replenishment_interval);
+
+      console.log('Adjusted Replenishment Start Date:', new Date(finalReplenishmentStartDate));
+
+      // Now, find the correct replenishment period by checking if the requested date falls after the current replenishment period
+      while (requestedDate >= replenishmentStartDate) {
+        // Move to the next replenishment period
+        replenishmentStartDate.setDate(replenishmentStartDate.getDate() + replenishment_interval);
+      }
+
+      // After finding the start date, calculate the end date for this replenishment period
+      let replenishmentEndDate = new Date(finalReplenishmentStartDate);
+      replenishmentEndDate.setDate(replenishmentEndDate.getDate() + replenishment_interval - 1); // Subtract 1 day to get the end of the current period
+
+      console.log('Replenishment Period Start Date:', new Date(finalReplenishmentStartDate));
+      console.log('Replenishment Period End Date:', replenishmentEndDate);
+
+      // Fetch reservations made within the replenishment period up to the requested date
+      const reservationsQuery = `
+        SELECT 
+    COALESCE(SUM(t.quantity), 0) AS total_reserved,
+    tl.quantity AS total_quantity
+FROM Reservations r
+JOIN ReservationTimeSlots t ON r.reservationId = t.reservationId
+JOIN Tools tl ON tl.toolId = r.toolId
+WHERE r.toolId = ? 
+  AND r.status = 'Reserved'
+  AND t.reservationDate <= ?  -- Ensure the reservation is before or on the requested reservation date
+  OR (
+      -- Check if the requested time slot overlaps with existing reservations
+      (t.reservationDate BETWEEN ? AND ?)  -- Reservation start overlaps
+      OR (t.returnDate BETWEEN ? AND ?)    -- Return date overlaps
+      OR (? BETWEEN t.reservationDate AND t.returnDate)  -- Slot fully within range
+  )
+  AND (
+      -- Check if the reservations are within the replenishment period
+      t.reservationDate BETWEEN ? AND ? -- Reservation should be in the replenishment period
+      OR t.returnDate BETWEEN ? AND ?   -- Or the return date should be in the replenishment period
+  )
+
+      `;
+
+      pool.query(reservationsQuery, [toolId, reservationDate, reservationDate, returnDate, reservationDate, returnDate, reservationDate, new Date(finalReplenishmentStartDate), replenishmentEndDate, new Date(finalReplenishmentStartDate), replenishmentEndDate], (err, result) => {
+        if (err) {
+          console.error(err);
+          return res.status(500).json({ message: 'Server error while checking availability.' });
+        }
+
+        if (result.length > 0) {
+          const { total_reserved } = result[0];
+          const availableQuantity = Math.max(quantity - total_reserved, 0);
+          // Respond with the calculated availability
+          return res.status(200).json({
+            timeSlots: [
+              {
+                reservationDate,
+                returnDate,
+                availableQuantity,
+              },
+            ],
+          });
+        } else {
+          // If no matching records, default to all available
+          console.log('gi')
+          return res.status(200).json({
+            timeSlots: [
+              {
+                reservationDate,
+                returnDate,
+                availableQuantity: quantity, // Or total_quantity if default is full availability
+              },
+            ],
+          });
+        }
+      });
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Unexpected error occurred.' });
+  }
+};
+
+
+async function checkAndUpdateReservations() {
+  try {
+    // Get current time
+    const now = new Date();
+
+    // Query for reservations where end time has passed but status is still active
+    pool.query(`
+      SELECT r.reservationId, r.toolId, r.reservedQuantity, t.returnDate, tl.available_quantity 
+      FROM Reservations r
+      INNER JOIN Tools tl ON r.toolId = tl.toolid
+      JOIN ReservationTimeSlots t on t.reservationId = r.reservationId
+      WHERE t.returnDate < ? AND r.status = 'Reserved'
+    `, [now], (err, reservations) => {
+      // if (reservations.length === 0) {
+      //   console.log("No expired reservations to process.");
+      //   return;
+      // }
+
+      if (!reservations || reservations.length === 0) {
+        console.log("No expired reservations to process.");
+        return;
+      }
+
+      // Process each expired reservation
+      for (const reservation of reservations) {
+        const { reservationId, toolId, reservedQuantity, available_quantity } = reservation;
+
+        // Update the tool's available quantity
+        const newAvailableQty = available_quantity - reservedQuantity;
+
+        pool.query(`
+          UPDATE Tools
+          SET available_quantity = ?
+          WHERE toolid = ?
+        `, [newAvailableQty, toolId]);
+
+        // Mark the reservation as completed
+        pool.query(`
+          UPDATE Reservations
+          SET status = 'Completed'
+          WHERE reservationId = ?
+        `, [reservationId]);
+
+        console.log(`Processed reservation ID: ${reservationId}, updated tool ID: ${toolId}`);
+      }
+    });
+
+  } catch (err) {
+    console.error("Error checking reservations:", err.message);
+  }
+}
+
+// Schedule the cron job to run every 5 minutes
+cron.schedule('0 0 * * *', () => {
+  console.log("Running reservation check...");
+  checkAndUpdateReservations();
+});

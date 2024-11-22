@@ -1,9 +1,9 @@
 /* ReservationForm.css */
 .reservation_form {
-    width: 70%;
+    width: 90%;
     color: var(--primary-color);
     font-family: 'Open Sans', sans-serif;
-    margin: 4.2em auto;
+    margin: 2em auto;
     display: flex;
     flex-direction: column;
 }
@@ -20,14 +20,18 @@
     align-items: center;
 }
 
+.reserve-form-details{
+    display: flex;
+    flex-direction: column;
+}
 .reservation_form_form {
-    width: 70%;
+    width: 100%;
     display: flex;
     flex-direction: column;
     /* box-shadow: 1px 1px 3px rgb(107, 107, 107); */
-    padding: 1rem 1rem 1rem 5rem;
-    border-left: 1px solid var(--surface-color-1);
-    margin: 1rem 3rem 1rem 5rem;
+    padding: 1rem;
+    /* border-left: 1px solid var(--surface-color-1); */
+    /* margin: 1rem 3rem 1rem 5rem; */
     align-items: center;
 }
 
@@ -108,4 +112,19 @@
 
 .reserve-form-details{
     display: flex;
+}
+
+.check-qty{
+    font-size: small;
+    width: fit-content;
+    font-weight: lighter;
+}
+
+
+.reservation-table th{
+    background: var(--secondary-color-3);
+}
+
+.reservation-table tr{
+    border-bottom: .125rem solid var(--surface-color-1);
 }

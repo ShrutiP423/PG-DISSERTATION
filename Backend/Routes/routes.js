@@ -164,6 +164,8 @@ router.get('/:userId/reservations/:reservationId', toolsController.getReservatio
 router.put('/:userId/reservations/:reservationId/editStatus', toolsController.editReserveStatus);
 router.delete('/:toolid/deleteTools',toolsController.deleteTool);
 router.put('/:toolid/editTools',toolsController.editTools);
+router.post('/:toolId/check-available-quantity-reusable', toolsController.checkAvailableQuantityForReusable)
+router.post('/:toolId/check-available-quantity-non-reusable', toolsController.checkAvailableQuantityForNonReusable)
 
 /*Templates */
 router.post('/:adminId/templates/add', templateController.addTemplates);

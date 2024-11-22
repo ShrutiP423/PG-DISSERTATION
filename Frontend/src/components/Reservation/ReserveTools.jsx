@@ -82,10 +82,10 @@ const ReserveTools = () => {
         fetchData();
     }, [userId]);
 
-    const handleReturn = async (id, qty, reusability, toolId) => {
+    const handleReturn = async (id, qty, reusability, toolId, status) => {
         // Handle the return of tools (implementation pending)
         const formData = {
-            status: 'Returned',
+            status: status,
             quantity: qty,
             reusability: reusability,
             toolId: toolId
@@ -151,8 +151,8 @@ const ReserveTools = () => {
     return (
         <div className="common-pg-contents">
             {loading ? (<>
-                <ClipLoader color='var(--secondary-color-1)' loading={loading} size={50}  className='loader'/>
-               <p>Loading...</p>
+                <ClipLoader color='var(--secondary-color-1)' loading={loading} size={50} className='loader' />
+                <p>Loading...</p>
             </>) : (
                 <>
                     <div className='reserve-view-tools'>
@@ -216,14 +216,35 @@ const ReserveTools = () => {
                                                         </td>
                                                         <td><span onClick={() => handleInvoice(reservation.transactionId)} className='payment-invoice'>  {reservation.transactionId ? reservation.transactionId.slice(0, 20) : 'N/A'}...</span></td>
                                                         <td>
-                                                            {reservation.status === 'Returned' ? (
-                                                                'Returned'
+                                                            {reservation.status === 'Returned' || reservation.status === 'Cancelled' ? (
+                                                                reservation.status
                                                             ) : (
-                                                                <button className="reserve-button" onClick={() => handleReturn(reservation.reservationId, reservation.reservedQuantity, tool.reusability, reservation.toolId)}>{tool.toolId}Return</button>
+                                                                <>
+                                                                    {tool.reusability === 1 ? (
+                                                                        <>
+                                                                            <button
+                                                                                className="reserve-button"
+                                                                                onClick={() => handleReturn(reservation.reservationId, reservation.reservedQuantity, tool.reusability, reservation.toolId, 'Returned')}>
+                                                                                Return
+                                                                            </button>
+                                                                            <button
+                                                                                className="reserve-button"
+                                                                                onClick={() => handleReturn(reservation.reservationId, reservation.reservedQuantity, tool.reusability, reservation.toolId, 'Cancelled')}>
+                                                                                Cancel
+                                                                            </button>
+                                                                        </>
+                                                                    ) : (
+                                                                        <button
+                                                                            className="reserve-button"
+                                                                            onClick={() => handleReturn(reservation.reservationId, reservation.reservedQuantity, tool.reusability, reservation.toolId, 'Cancelled')}>
+                                                                            Cancel
+                                                                        </button>
+                                                                    )}
+                                                                </>
                                                             )}
+                                                        </td>
 
-                                                            {/* <button className="reserve-button" onClick={handleCancel}>Cancel</button> */}
-                                                        </td>  </>))}
+                                                    </>))}
                                                 </>
                                             ) : (
                                                 <td colSpan="6">

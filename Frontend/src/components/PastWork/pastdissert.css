@@ -38,6 +38,10 @@
     padding: 1rem;
 }
 
+.pw-profile-detail{
+    margin-left: 1rem;
+}
+
 #pw-download{
     width: 2rem;
     height: 2rem;

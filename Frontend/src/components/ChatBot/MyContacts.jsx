@@ -132,7 +132,7 @@ const MyContacts = () => {
             <div className="common-pg-dashboard-nav">
                 <nav aria-label="breadcrumb">
                     <ol className="breadcrumb">
-                        <li className="breadcrumb-item active" aria-current="page"><Link to={`/${userId}/chats`}>Chats</Link></li>
+                        <li className="breadcrumb-item active" aria-current="page">Chats</li>
                     </ol>
                 </nav>
             </div>

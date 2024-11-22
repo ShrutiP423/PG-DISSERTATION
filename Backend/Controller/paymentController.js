@@ -5,59 +5,10 @@ const uniqid = require('uniqid');
 const stripe = Stripe(process.env.STRIPE_SECRET_KEY);
 
 exports.pay = async (req, res) => {
-  const { reservedQuantity, timeSlots, totalPrice, toolName } = req.body;
+  const { timeSlots, totalPrice, toolName, totalDuration, totalQuantity, durationPrice, quantityPrice } = req.body;
   const { userId, toolId } = req.params;
 
   try {
-    const conflictingSlots = [];
-
-    // Log the incoming parameters
-    // console.log('Received parameters:', { reservedQuantity, timeSlots, totalPrice, toolName, userId, toolId });
-
-    // Use Promise.all to wait for all conflict checks to finish
-    const conflictChecks = timeSlots.map(async (slot) => {
-      const { reservationDate, returnDate } = slot;
-      // console.log('Checking time slot:', reservationDate, returnDate); // Log each time slot check
-
-      const checkConflictQuery = `
-          SELECT * FROM ReservationTimeSlots
-          WHERE reservationId IN (
-              SELECT reservationId FROM Reservations
-              WHERE toolId = ? AND status = "Reserved"
-          ) 
-          AND (
-              (reservationDate < ? AND returnDate > ?) 
-              OR (reservationDate < ? AND returnDate > ?)
-          )
-      `;
-
-      return new Promise((resolve, reject) => {
-        pool.query(checkConflictQuery, [toolId, returnDate, reservationDate, reservationDate, returnDate], (err, conflicts) => {
-          if (err) {
-            console.error('Error querying for conflicts:', err); // Log any query errors
-            return reject(err); // Handle query error
-          }
-          // console.log('Conflicts found for this slot:', conflicts); // Log conflicts for the slot
-          if (conflicts.length > 0) {
-            conflictingSlots.push(slot); // Push conflicting slot if any conflicts found
-          }
-          resolve(); // Resolve the promise once the query finishes
-        });
-      });
-    });
-
-    // Wait for all conflict checks to complete
-    await Promise.all(conflictChecks);
-    console.log('Completed conflict checks'); // Log after all checks are done
-
-    // Step 2: If conflicts exist, return an error
-    if (conflictingSlots.length > 0) {
-      console.log('Conflicting slots:', conflictingSlots); // Log the conflicting slots
-      return res.status(400).json({ message: 'Some time slots conflict with existing reservations', conflictingSlots });
-    }
-
-    // console.log('No conflicts found, proceeding to payment'); // Log that there are no conflicts
-
     // Creating a payment session with additional details in metadata
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ['card', 'link'], // Include multiple payment methods
@@ -68,9 +19,19 @@ exports.pay = async (req, res) => {
             product_data: {
               name: toolName, // Tool name to be shown in checkout
             },
-            unit_amount: Math.round(totalPrice * 100), // Amount in the smallest currency unit (in INR cents)
+            unit_amount: Math.round(quantityPrice * 100) || 0, // Amount in the smallest currency unit (in INR cents)
           },
-          quantity: reservedQuantity, // Quantity of reserved tools
+          quantity: totalQuantity, // Quantity of reserved tools
+        },
+        {
+          price_data: {
+            currency: 'inr', // Set currency
+            product_data: {
+              name: toolName, // Tool name to be shown in checkout
+            },
+            unit_amount: Math.round(durationPrice * 100) || 0, // Amount in the smallest currency unit (in INR cents)
+          },
+          quantity: totalDuration, // Quantity of reserved tools
         },
       ],
       invoice_creation: {
@@ -81,7 +42,7 @@ exports.pay = async (req, res) => {
       cancel_url: `http://localhost:5173/${userId}/studentdashboard/reserve/payment/unsuccess`,
       metadata: {
         toolName, // Include tool name
-        reservedQuantity, // Include reserved quantity
+        totalQuantity,
         timeSlots: JSON.stringify(timeSlots),
         totalPrice // Include timeslots as a string (since metadata expects a string)
       }
@@ -107,14 +68,14 @@ exports.paymentSuccess = async (req, res) => {
 
     // Check if the payment was successful
     if (session.payment_status === 'paid') {
-      const { reservedQuantity, totalPrice, timeSlots } = session.metadata;
+      const { totalQuantity, totalPrice, timeSlots } = session.metadata;
 
       // Insert reservation details into Reservations table
       const insertReservationQuery = `
         INSERT INTO Reservations (reservationId, userId, toolId, reservedQuantity, createdAt, totalPrice, transactionId)
         VALUES (?, ?, ?, ?, NOW(), ?, ?)
       `;
-      pool.query(insertReservationQuery, [reservationId, userId, toolId, reservedQuantity, totalPrice, session.payment_intent], (err, reservationResult) => {
+      pool.query(insertReservationQuery, [reservationId, userId, toolId, totalQuantity, totalPrice, session.payment_intent], (err, reservationResult) => {
         if (err) {
           console.error('Error inserting reservation:', err);
           return res.status(500).json({ message: 'An error occurred while reserving the tool.' });
@@ -125,36 +86,19 @@ exports.paymentSuccess = async (req, res) => {
 
         // Insert each time slot into ReservationTimeSlots table
         const insertTimeSlotQuery = `
-          INSERT INTO ReservationTimeSlots (reservationId, reservationDate, returnDate)
-          VALUES (?, ?, ?)
+          INSERT INTO ReservationTimeSlots (reservationId, reservationDate, returnDate, quantity)
+          VALUES (?, ?, ?, ?)
         `;
         const timeSlotPromises = timeSlotsJson.map(slot => {
           return new Promise((resolve, reject) => {
-            pool.query(insertTimeSlotQuery, [reservationId, slot.reservationDate, slot.returnDate], (err) => {
+            pool.query(insertTimeSlotQuery, [reservationId, slot.reservationDate, slot.returnDate, slot.reservedQuantity], (err) => {
               if (err) return reject(err);
               resolve(); // Resolve the promise on success
             });
           });
         });
 
-        // Wait for all time slots to be inserted
-        Promise.all(timeSlotPromises)
-          .then(() => {
-            // Update the available quantity for the tool after all time slots are inserted
-            const updateQuantity = 'UPDATE Tools SET available_quantity = available_quantity - ? WHERE Toolid = ?';
-            pool.query(updateQuantity, [reservedQuantity, toolId], (err) => {
-              if (err) {
-                console.error('Error updating tool quantity:', err);
-                return res.status(500).json({ message: 'Error updating tool quantity.' });
-              }
-              // res.status(200).json({ message: 'Tool reserved successfully' });
-              res.redirect(`http://localhost:5173/${userId}/studentdashboard/reserve/payment/success`);
-            });
-          })
-          .catch((insertErr) => {
-            console.error('Error inserting time slots:', insertErr);
-            res.status(500).json({ message: 'An error occurred while inserting time slots.' });
-          });
+        res.status(200).send({ message: 'Success' })
       });
 
     } else {
@@ -164,12 +108,6 @@ exports.paymentSuccess = async (req, res) => {
     console.error('Error during saving process:', error); // Log errors
     res.status(500).json({ error: error.message });
   }
-};
-
-// Function to save reservation to your database (example using Sequelize or any DB)
-const saveReservation = async (userId, toolName, reservedQuantity, timeSlots) => {
-  // Create reservation record
-
 };
 
 
@@ -197,7 +135,7 @@ exports.getPaymentHistory = async (req, res) => {
 
       // Populate chargeDetails with invoice information
 
-      res.json({ invoice: invoice.hosted_invoice_url  });
+      res.json({ invoice: invoice.hosted_invoice_url });
     }
 
     // Send chargeDetails back as a response

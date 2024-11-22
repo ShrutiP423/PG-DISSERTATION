@@ -137,7 +137,7 @@ const GuideDashboard = () => {
               <div className="guide_details">
                 <div className="common-pg-profile-img">
                   <AdvancedImage cldImg={img} id='navbar-profile' /></div>
-                <div className="common-pg-profile-detail">
+                <div className="pw-profile-detail">
                   <h4>{guideDetails.name}</h4>
                   <p id="common-pg-field">{department.departmentName}: &nbsp; {college.collegeName}</p>
                   <p id="common-pg-college">{guideDetails.about}</p>

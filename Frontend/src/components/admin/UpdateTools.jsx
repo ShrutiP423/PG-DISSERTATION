@@ -9,7 +9,7 @@ function UpdateTools() {
   const { userId } = useAuth();
   const navigate = useNavigate();
   const { toolId } = useParams(); // Ensure toolid is captured correctly
-
+ 
   const [formData, setFormData] = useState({
     adminId: userId,
     toolName: '',
@@ -19,6 +19,7 @@ function UpdateTools() {
     price_per_hour: '', // Ensure consistent naming
     price_per_quantity: '', // Ensure consistent naming
     reusability: 1, 
+    replenishment_interval: '' // Initially empty
   });
 
   const handleChange = (e) => {
@@ -33,6 +34,7 @@ function UpdateTools() {
     setFormData({
       ...formData,
       reusability: parseInt(e.target.value), 
+      replenishment_interval: e.target.value === '0' ? formData.replenishment_interval : '',
     });
   };
 
@@ -202,6 +204,23 @@ function UpdateTools() {
                 </label>
               </div>
             </div>
+
+            {formData.reusability === 0 && (
+              <div className="col-12">
+                <label>
+                  Replenishment Interval (in days)<sup className="common-pg-necessary-sup">*</sup>
+                </label>
+                <input
+                  type="number"
+                  name="replenishment_interval"
+                  className="form-control"
+                  value={formData.replenishment_interval}
+                  onChange={handleChange}
+                  min="1"
+                  required
+                />
+              </div>
+            )}
 
             <div className="add_tools_button">
               <button type="submit" className="submit">Submit</button>

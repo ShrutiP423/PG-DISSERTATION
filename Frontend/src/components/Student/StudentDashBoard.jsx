@@ -9,6 +9,8 @@ import { autoGravity } from '@cloudinary/url-gen/qualifiers/gravity';
 import { AdvancedImage } from '@cloudinary/react';
 import PublishModal from "./PublishModal";
 import { useAuth } from "../../AuthContext";
+import {IoIosAddCircle, IoIosInformationCircle, IoIosMore, IoIosPin, IoIosReturnRight} from 'react-icons/io'
+import { FaCaretRight } from "react-icons/fa";
 
 const StudentDashboard = () => {
   const [showCalendar, setShowCalendar] = useState(true);
@@ -43,62 +45,7 @@ const StudentDashboard = () => {
     setShowCalendar(true);
   };
   let count = 0;
-  /** useEffect(() => {
-     const fetchNotification = async () => {
-       try {
-         const res = await axios.get('http://localhost:5000/xyz/studentguide/schedule/events');
-         setEvents(res.data);
-         console.log(events.length)
-         events.forEach(async date => {
-           const to = new Date(date.to);
-           //const formattedDate = `${today.getFullYear()}-${(today.getMonth()+1) < 10 ? '0' : ''}${(today.getMonth()+1)}-${today.getDate() < 10 ? '0' : ''}${today.getDate()}`;
-           if (today > to && !date.completionStatus && date.notify) {
-             console.log(date.completionStatus)
-             console.log(date.notify);
-             console.log(date.event);
-             count++;
-             const notification = {
-               senderId: 'xyz',
-               receiverId: 'xyz',
-               createdAt: today,
-               type: `${date.event} date passed!!`,
-               link: `Event added`
-             }
  
-     /**        try {
-               const getNotification = async () => {
-                 const res = await axios.get('http://localhost:8080/api/auth/notification/receiverId/abc@gmail.com');
-                 setNotify(res.data);
-                 console.log(notify);
-                 notify.forEach(async send => {
-                   console.log(send.type);
-                 });
-               }
-               getNotification();
-             } catch (error) {
-               console.log(error)
-             } */
-
-
-  /**notify.forEach(async data=>{
-     if(data.type==(`${date.event} date passes!!`)){
-      const response=axios.post('http://localhost:8080/api/auth/notification',notification);
-      console.log((await response).data);       
-        console.log('notify!!');
-     }
-  }); 
-
-}
-console.log(count);
-})
-} catch (error) {
-console.log(error);
-}
-
-};
-fetchNotification();
-
-}, []) */
 
   useEffect(() => {
     const fetchStudentDetails = async () => {
@@ -270,7 +217,7 @@ fetchNotification();
               )}
 
               {tasks.events?.length > 0 || tasks.notes?.length > 0 && (
-                <Link to={`schedule`}><button className="common-pg-view-all">View all <FaChevronRight /></button></Link>
+                <Link to={`schedule`}><button className="common-pg-view-all">View all <IoIosReturnRight /></button></Link>
               )}
             </div>
           </div>

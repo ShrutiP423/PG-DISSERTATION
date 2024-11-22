@@ -9,7 +9,7 @@ const UnsuccessfulPayment = () => {
   const navigate = useNavigate()
   const {userId} = useAuth()
   const handleBack = () => {
-    navigate(`${userId}/studentdashboard/reserve`)
+    navigate(`/${userId}/studentdashboard/reserve`)
   }
   return (
     <div className='common-pg-contents' style={styles.container}>
