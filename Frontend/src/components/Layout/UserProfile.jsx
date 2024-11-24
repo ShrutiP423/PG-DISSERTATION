@@ -11,37 +11,51 @@ const UserProfile = () => {
   const [department, setDepartment] = useState('');
   const { userId } = useAuth();
 
-  const [isEditable, setIsEditable] = useState(false); 
+  const [isEditable, setIsEditable] = useState(false);
   const [updatedData, setUpdatedData] = useState({
     name: '',
     email: '',
     number: '',
   });
 
-  const [message, setMessage] = useState(null); 
-  const [messageType, setMessageType] = useState(''); 
+  const [message, setMessage] = useState(null);
+  const [messageType, setMessageType] = useState('');
+  const [roleDetails, setRoleDetails] = useState(null); // New state for role-specific details
 
-  // Fetch user data
+  // Fetch basic user data and role-specific details
   useEffect(() => {
     const fetchUserData = async () => {
       try {
         const response = await axios.get(`http://localhost:5000/${userId}`);
-        setUserData(response.data[0]);
+        const user = response.data[0];
+        setUserData(user);
 
         setUpdatedData({
-          name: response.data[0].name,
-          email: response.data[0].email,
-          number: response.data[0].number || '',
+          name: user.name,
+          email: user.email,
+          number: user.number || '',
         });
 
-        setDepartment(response.data[0].departmentId);
-        const clgId = response.data[0].collegeId;
-        const clg = await axios.get(`http://localhost:5000/show/colleges/${clgId}`);
-        setCollege(clg.data[0].collegeName);
-        const depId = response.data[0].departmentId;
-        const dep = await axios.get(`http://localhost:5000/${clgId}/departments/${depId}`);
-        setDepartment(dep.data[0].departmentName);
-        setRole(response.data[0].role);
+        setDepartment(user.departmentId);
+        const clgResponse = await axios.get(`http://localhost:5000/show/colleges/${user.collegeId}`);
+        setCollege(clgResponse.data[0].collegeName);
+
+        const depResponse = await axios.get(
+          `http://localhost:5000/${user.collegeId}/departments/${user.departmentId}`
+        );
+        setDepartment(depResponse.data[0].departmentName);
+
+        setRole(user.role);
+
+        // Fetch role-specific details
+        if (user.role === 'Student') {
+          const studentDetails = await axios.get(`http://localhost:5000/${userId}/student`);
+          setRoleDetails(studentDetails.data[0]);
+        } else if (user.role === 'Guide') {
+          const guideDetails = await axios.get(`http://localhost:5000/${userId}/guide`);
+          setRoleDetails(guideDetails.data[0]);
+        }
+
         setLoading(false);
       } catch (error) {
         console.error('Error fetching user data:', error);
@@ -52,12 +66,10 @@ const UserProfile = () => {
     fetchUserData();
   }, [userId]);
 
-  // Handle "Change details" click
   const handleEditClick = () => {
     setIsEditable(true);
   };
 
-  // Handle input change
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setUpdatedData((prevData) => ({
@@ -66,11 +78,9 @@ const UserProfile = () => {
     }));
   };
 
-  // Handle form submission
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      
       await axios.put(`http://localhost:5000/${userId}/updateProfile`, updatedData);
 
       setUserData((prevData) => ({
@@ -80,13 +90,13 @@ const UserProfile = () => {
         number: updatedData.number,
       }));
 
-      setIsEditable(false); 
+      setIsEditable(false);
       setMessage('Profile updated successfully!');
-      setMessageType('success'); 
+      setMessageType('success');
     } catch (error) {
-      console.error("Error updating profile:", error);
+      console.error('Error updating profile:', error);
       setMessage('Failed to update profile.');
-      setMessageType('error'); 
+      setMessageType('error');
     }
   };
 
@@ -95,18 +105,17 @@ const UserProfile = () => {
   }
 
   return (
-    <div className='userProfile'>
+    <div className="userProfile">
       <h2>Profile</h2>
-      {message && (
-  <div className={`message ${messageType}`}>
-    {message}
-  </div>
-)}
+      {message && <div className={`message ${messageType}`}>{message}</div>}
 
       <div className="userprofile_container">
         <div className="userprofile_main">
           <div className="userprofile_img">
-            <img src="https://tse3.mm.bing.net/th?id=OIP.JZ3eTMeBLN8Kns45eIA_nAHaHw&pid=Api&P=0&h=180" alt="User" />
+            <img
+              src="https://tse3.mm.bing.net/th?id=OIP.JZ3eTMeBLN8Kns45eIA_nAHaHw&pid=Api&P=0&h=180"
+              alt="User"
+            />
           </div>
           <div className="userprofile_info">
             <h3>{userData.name}</h3>
@@ -116,8 +125,7 @@ const UserProfile = () => {
         </div>
 
         <div className="userprofile_form">
-          <form onSubmit={handleSubmit} className='userprofile_form'>
-            {/* Editable fields */}
+          <form onSubmit={handleSubmit} className="userprofile_form">
             <div className="userprofile_formitem">
               <label>Name: </label>
               <input
@@ -138,7 +146,7 @@ const UserProfile = () => {
                 value={updatedData.email}
                 onChange={handleInputChange}
                 readOnly={!isEditable}
-                className={isEditable ? 'editable' : ''} 
+                className={isEditable ? 'editable' : ''}
               />
             </div>
 
@@ -154,7 +162,6 @@ const UserProfile = () => {
               />
             </div>
 
-            {/* Non-editable fields */}
             <div className="userprofile_formitem">
               <label>College: </label>
               <input type="text" value={college || ''} readOnly />
@@ -165,54 +172,49 @@ const UserProfile = () => {
               <input type="text" value={department || ''} readOnly />
             </div>
 
-            {/* Fields only visible to students */}
-            {role === 'Student' && (
+            {/* Dynamic role-based fields */}
+            {role === 'Student' && roleDetails && (
               <>
                 <div className="userprofile_formitem">
                   <label>PRN: </label>
-                  <input type="text" value={userData.prn || ''} readOnly />
+                  <input type="text" value={roleDetails.prn || ''} readOnly />
                 </div>
                 <div className="userprofile_formitem">
                   <label>Passing Year: </label>
-                  <input type="text" value={userData.passingYear || ''} readOnly />
+                  <input type="text" value={roleDetails.passingYear || ''} readOnly />
                 </div>
                 <div className="userprofile_formitem">
                   <label>Degree: </label>
-                  <input type="text" value={userData.degree || ''} readOnly />
+                  <input type="text" value={roleDetails.degree || ''} readOnly />
                 </div>
               </>
             )}
 
-            {/* Fields only visible to guides */}
-            {role === 'Guide' && (
+            {role === 'Guide' && roleDetails && (
               <>
                 <div className="userprofile_formitem">
                   <label>UID: </label>
-                  <input type="text" value={userData.uid || ''} readOnly />
+                  <input type="text" value={roleDetails.uid || ''} readOnly />
                 </div>
                 <div className="userprofile_formitem">
                   <label>Qualification: </label>
-                  <input type="text" value={userData.qualification || ''} readOnly />
+                  <input type="text" value={roleDetails.qualification || ''} readOnly />
                 </div>
                 <div className="userprofile_formitem">
                   <label>Specialization: </label>
-                  <input type="text" value={userData.specialization || ''} readOnly />
+                  <input type="text" value={roleDetails.specialization || ''} readOnly />
                 </div>
                 <div className="userprofile_formitem">
                   <label>Experience (Years): </label>
-                  <input type="text" value={userData.experience || ''} readOnly />
+                  <input type="text" value={roleDetails.experience || ''} readOnly />
                 </div>
               </>
             )}
-
           </form>
         </div>
       </div>
 
-      {/* Save button only appears in edit mode */}
       {isEditable && <button onClick={handleSubmit}>Save</button>}
-
-      {/* "Change details" button */}
       {!isEditable && <button onClick={handleEditClick}>Change details</button>}
     </div>
   );

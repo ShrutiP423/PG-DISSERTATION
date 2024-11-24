@@ -238,3 +238,65 @@ exports.addCredits = async (req, res) => {
         res.status(500).send('Error');
     }
 }
+
+exports.updateOnFinalSubmission = async (req, res) => {
+  const { submissionId } = req.params;
+
+  try {
+    // Start a transaction
+    pool.query('START TRANSACTION');
+
+    // Retrieve the userId from Submissions table using submissionId
+    const submissionResult = pool.query('SELECT userId FROM Submissions WHERE submissionId = ?', [submissionId]);
+    if (submissionResult.length === 0) {
+      // Rollback transaction if submission not found
+      pool.query('ROLLBACK');
+      return res.status(404).json({ error: 'Submission not found' });
+    }
+    const userId = submissionResult[0].userId;
+
+    // Update the Dissertation table with endDate and status
+    const currentDate = new Date();
+    const dissertationResult = pool.query(
+        'UPDATE Dissertation SET endDate = ?, status = ? WHERE studentId = ?',
+        [currentDate, 'Completed', userId]
+    );
+
+    if (dissertationResult.affectedRows === 0) {
+      // Rollback transaction if dissertation update fails
+      pool.query('ROLLBACK');
+      return res.status(500).json({ error: 'Failed to update dissertation' });
+    }
+
+    // Retrieve the guideId from Dissertation table
+    const guideResult = pool.query('SELECT guideId FROM Dissertation WHERE studentId = ?', [userId]);
+    if (guideResult.length === 0) {
+      // Rollback transaction if guideId not found
+      pool.query('ROLLBACK');
+      return res.status(404).json({ error: 'Guide not found in dissertation' });
+    }
+    const guideId = guideResult[0].guideId;
+
+    // Update the Guide table's guided and availability fields
+    const guideUpdateResult = pool.query(
+        'UPDATE Guide SET guided = guided + 1, availability = availability + 1 WHERE guideId = ?',
+        [guideId]
+    );
+
+    if (guideUpdateResult.affectedRows === 0) {
+      // Rollback transaction if guide update fails
+      pool.query('ROLLBACK');
+      return res.status(500).json({ error: 'Failed to update guide' });
+    }
+
+    // Commit the transaction
+    pool.query('COMMIT');
+    return res.status(200).json({ message: 'Submission and related records updated successfully' });
+
+  } catch (error) {
+    // Rollback transaction in case of an error
+    pool.query('ROLLBACK');
+    console.error('Error updating final submission:', error);
+    return res.status(500).json({ error: 'An error occurred while updating final submission' });
+  }
+};

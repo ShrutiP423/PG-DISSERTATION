@@ -119,14 +119,13 @@ const DetailedSubmission = () => {
   const today = new Date();
   const handleApprovalSubmit = async (e) => {
     e.preventDefault();
-
+  
     const formData = new FormData(e.target);
     const credits = formData.get('credits');
     const creditsValue = approvalStatus === 'Approved' ? credits : 0;
-    console.log(`${approvalStatus} ${credits}`);
-
+  
     try {
-      // Use submissionDate in the fetch request
+      // Update approval status and credits
       const response = await fetch(`http://localhost:5000/${submissionId}/credits`, {
         method: 'PUT',
         headers: {
@@ -137,43 +136,62 @@ const DetailedSubmission = () => {
           credits: creditsValue
         })
       });
-
+  
       if (response.ok) {
-        const disRes = await axios.get(`http://localhost:5000/${userId}/dissertation`)
+        // Additional update for "Final Submission" when approvalStatus is "Approved"
+        if (submission[0]?.title === "Final Submission" && approvalStatus === "Approved") {
+          const finalResponse = await fetch(`http://localhost:5000/submissions/${submissionId}/finalize`, {
+            method: 'PUT',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              status: "Final Approved" // Adjust as per your backend logic
+            })
+          });
+  
+          if (!finalResponse.ok) {
+            throw new Error('Failed to update final submission status');
+          }
+        }
+  
+        // Notify the guide
+        const disRes = await axios.get(`http://localhost:5000/${userId}/dissertation`);
         if (disRes.status === 200) {
-          const { guideId } = disRes.data[0]
-          const type = 'feedback'
-          const msg = `Credits received for ${submission[0].title}.`
-          const link = `/${userId}/studentdashboard/studentguide/submissions`
-          const receiver = userId
+          const { guideId } = disRes.data[0];
+          const type = 'feedback';
+          const msg = `Credits received for ${submission[0].title}.`;
+          const link = `/${userId}/studentdashboard/studentguide/submissions`;
+          const receiver = userId;
+  
           socket.emit("notify", {
             userId: guideId,
             data: { msg, type, link, receiver },
           });
         }
+  
+        // Success message
         message.success({
-          content: 'Submitted',
+          content: 'Submitted successfully',
           duration: 3
-        })
+        });
         setCredits('');
         setApprovalStatus('');
-
       } else {
         message.error({
           content: 'Failed to send approval status',
           duration: 3
         });
       }
-    }
-    catch (error) {
+    } catch (error) {
+      console.error('Error during approval submission:', error);
       message.error({
         content: 'Error adding approval',
         duration: 3
       });
-
     }
-
   };
+  
 
   useEffect(() => {
     socket = io(ENDPOINT);

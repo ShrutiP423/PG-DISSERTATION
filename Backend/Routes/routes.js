@@ -212,4 +212,7 @@ router.get('/:userId/get-notifications', notificationController.getNotification)
 router.put('/:userId/notifications/:id', notificationController.updateNotification)
 router.get('/:userId/task-deadline',taskController.deadline);
 
+router.put('/submissions/:submissionId/finalize', submissionController.updateOnFinalSubmission);
+
+
 module.exports = router;
