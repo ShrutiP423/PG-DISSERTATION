@@ -310,6 +310,75 @@ exports.editTools = async (req, res) => {
     console.log("Error! ", error)
     res.status(500).send('Error!')
   }
+
+
+
+  const { toolid } = req.params;
+  let sql = 'UPDATE Events SET ';
+  const params = [];
+
+  let updateFields = [];
+
+  if (toolName !== undefined) {
+    updateFields.push('toolName = ?');
+    params.push(toolName);
+  }
+
+  if (description !== undefined) {
+    updateFields.push('description = ?');
+    params.push(description);
+  }
+
+  if (quantity !== undefined) {
+    updateFields.push('quantity = ?');
+    params.push(quantity);
+  }
+  if (location !== undefined) {
+    updateFields.push('location = ?');
+    params.push(location);
+  }
+  if (price_per_hour !== undefined) {
+    updateFields.push('price_per_hour = ?');
+    params.push(price_per_hour);
+  }
+  if (price_per_quantity !== undefined) {
+    updateFields.push('price_per_quantity = ?');
+    params.push(price_per_quantity);
+  }
+
+  if (replenishment_interval !== undefined) {
+    updateFields.push('replenishment_interval = ?');
+    params.push(replenishment_interval);
+  }
+  const last_replenishment_date = new Date()
+  if (quantity !== undefined) {
+    updateFields.push('last_replenishment_date = ?')
+    params.push(last_replenishment_date)
+  }
+
+  // Check if there are fields to update
+  if (updateFields.length === 0) {
+    res.status(400).send('No fields to update');
+    return;
+  }
+
+  // Join the fields with commas and complete the SQL query
+  sql += updateFields.join(', ') + ' WHERE toolid = ?';
+  params.push(toolid);
+  pool.query(sql, params, (err, result) => {
+    if (err) {
+      console.error('Error updating tool:', err);
+      res.status(500).send('Server error');
+      return;
+    }
+
+    if (result.affectedRows === 0) {
+      res.status(404).send('Tool not found');
+      return;
+    }
+
+    res.status(200).send('Update successful');
+  });
 };
 
 exports.checkAvailableQuantityForReusable = async (req, res) => {
@@ -481,7 +550,7 @@ FROM Reservations r
 JOIN ReservationTimeSlots t ON r.reservationId = t.reservationId
 JOIN Tools tl ON tl.toolId = r.toolId
 WHERE r.toolId = ? 
-  AND r.status = 'Reserved'
+  AND (r.status = 'Reserved' OR r.status = 'Completed)
   AND t.reservationDate <= ?  -- Ensure the reservation is before or on the requested reservation date
   OR (
       -- Check if the requested time slot overlaps with existing reservations
