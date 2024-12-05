@@ -45,7 +45,7 @@ const createTables = async () => {
 
     // await connection.query(addForeignKeyConstraints);
 
-    connection.release();
+    // connection.release();
   } catch (error) {
     console.error('Error creating tables:', error);
   }
