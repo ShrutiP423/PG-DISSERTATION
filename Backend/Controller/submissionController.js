@@ -238,3 +238,108 @@ exports.addCredits = async (req, res) => {
         res.status(500).send('Error');
     }
 }
+
+
+exports.updateOnFinalSubmission = (req, res) => {
+    const { submissionId } = req.params;
+  
+    // Start the transaction
+    pool.query('START TRANSACTION', (err) => {
+      if (err) {
+        console.error('Error starting transaction:', err);
+        return res.status(500).json({ error: 'Database transaction error' });
+      }
+  
+      console.log(submissionId);
+  
+      // Step 1: Retrieve the userId from Submissions table
+      pool.query(
+        'SELECT userId FROM Submissions WHERE submissionId = ?',
+        [submissionId],
+        (err, submissionResult) => {
+          if (err) {
+            console.error('Error fetching submission:', err);
+            pool.query('ROLLBACK');
+            return res.status(500).json({ error: 'Failed to retrieve submission' });
+          }
+  
+          if (submissionResult.length === 0) {
+            pool.query('ROLLBACK');
+            return res.status(404).json({ error: 'Submission not found' });
+          }
+  
+          const userId = submissionResult[0].userId;
+  
+          // Step 2: Update the Dissertation table
+          const currentDate = new Date();
+          pool.query(
+            'UPDATE Dissertations SET endDate = ?, status = ? WHERE studentId = ?',
+            [currentDate, 'Completed', userId],
+            (err, dissertationResult) => {
+              if (err) {
+                console.error('Error updating dissertation:', err);
+                pool.query('ROLLBACK');
+                return res.status(500).json({ error: 'Failed to update dissertation' });
+              }
+  
+              if (dissertationResult.affectedRows === 0) {
+                pool.query('ROLLBACK');
+                return res.status(500).json({ error: 'Dissertation not updated' });
+              }
+  
+              // Step 3: Retrieve the guideId
+              pool.query(
+                'SELECT guideId FROM Dissertations WHERE studentId = ?',
+                [userId],
+                (err, guideResult) => {
+                  if (err) {
+                    console.error('Error fetching guide:', err);
+                    pool.query('ROLLBACK');
+                    return res.status(500).json({ error: 'Failed to retrieve guide' });
+                  }
+  
+                  if (guideResult.length === 0) {
+                    pool.query('ROLLBACK');
+                    return res.status(404).json({ error: 'Guide not found' });
+                  }
+  
+                  const guideId = guideResult[0].guideId;
+  
+                  // Step 4: Update the Guide table
+                  pool.query(
+                    'UPDATE Guide SET guided = guided + 1, availability = availability + 1 WHERE userId = ?',
+                    [guideId],
+                    (err, guideUpdateResult) => {
+                      if (err) {
+                        console.error('Error updating guide:', err);
+                        pool.query('ROLLBACK');
+                        return res.status(500).json({ error: 'Failed to update guide' });
+                      }
+  
+                      if (guideUpdateResult.affectedRows === 0) {
+                        pool.query('ROLLBACK');
+                        return res.status(500).json({ error: 'Guide not updated' });
+                      }
+  
+                      // Commit the transaction
+                      pool.query('COMMIT', (err) => {
+                        if (err) {
+                          console.error('Error committing transaction:', err);
+                          return res.status(500).json({ error: 'Failed to commit transaction' });
+                        }
+  
+                        return res
+                          .status(200)
+                          .json({ message: 'Submission and related records updated successfully' });
+                      });
+                    }
+                  );
+                }
+              );
+            }
+          );
+        }
+      );
+    });
+  };
+  

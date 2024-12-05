@@ -138,7 +138,15 @@ const DetailedSubmission = () => {
         })
       });
 
-      if (response.ok) {
+      if (response.status === 200) {
+        console.log(task[0])
+        if (task[0].taskName === "Final Submission" && task[0].status === "Approved") {
+          const finalResponse = await axios.put(`http://localhost:5000/submissions/${submissionId}/finalize`)
+          if (!finalResponse.status === 200) {
+            throw new Error('Failed to update final submission status');
+          }
+        }
+
         const disRes = await axios.get(`http://localhost:5000/${userId}/dissertation`)
         if (disRes.status === 200) {
           const { guideId } = disRes.data[0]

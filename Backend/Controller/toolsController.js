@@ -292,33 +292,15 @@ exports.deleteTool = async (req, res) => {
   }
 };
 
-exports.editTools = async (req, res) => {
-  const { toolName, description, quantity, location, price_per_hour, price_per_quantity, reusability, replenishment_interval } = req.body;
-
-  try {
-    const sql = 'UPDATE Tools SET toolName=?,	description=?, quantity=?,	location=?,price_per_hour=?,	price_per_quantity=?,	reusability=?, replenishment_interval=? WHERE toolid=?';
-    pool.query(sql, [toolName, description, quantity, location, price_per_hour, price_per_quantity, reusability, reusability === 0 ? replenishment_interval : null, req.params.toolid], (err, result) => {
-
-      if (err) {
-        console.error('Error updating Tool data: ', err);
-        res.status(500).send('Server error');
-        return;
-      }
-      res.status(200).send('Tools Updated successfully!');
-    });
-  } catch (error) {
-    console.log("Error! ", error)
-    res.status(500).send('Error!')
-  }
-
-
-
+exports.editTools = (req, res) => {
+  const { toolName, description, quantity, location, old_qty, available_quantity, price_per_hour, price_per_quantity, reusability, replenishment_interval } = req.body;
   const { toolid } = req.params;
-  let sql = 'UPDATE Events SET ';
+  console.log(req.body)
+  let sql = 'UPDATE Tools SET ';
   const params = [];
-
   let updateFields = [];
 
+  // Add fields to update only if they are provided
   if (toolName !== undefined) {
     updateFields.push('toolName = ?');
     params.push(toolName);
@@ -329,18 +311,37 @@ exports.editTools = async (req, res) => {
     params.push(description);
   }
 
-  if (quantity !== undefined) {
+  if (quantity !== undefined && quantity != old_qty) {
     updateFields.push('quantity = ?');
     params.push(quantity);
+
+    updateFields.push('available_quantity=?')
+    params.push(quantity)
+
+    // If quantity is changed, update last_replenishment_date
+    updateFields.push('last_replenishment_date = ?');
+    params.push(new Date()); // Set current date
   }
+
+  if (available_quantity !== undefined && available_quantity === quantity) {
+    updateFields.push('available_quantity=?')
+    params.push(available_quantity)
+
+    // If quantity is changed, update last_replenishment_date
+    updateFields.push('last_replenishment_date = ?');
+    params.push(new Date()); // Set current date
+  }
+
   if (location !== undefined) {
     updateFields.push('location = ?');
     params.push(location);
   }
+
   if (price_per_hour !== undefined) {
     updateFields.push('price_per_hour = ?');
     params.push(price_per_hour);
   }
+
   if (price_per_quantity !== undefined) {
     updateFields.push('price_per_quantity = ?');
     params.push(price_per_quantity);
@@ -350,36 +351,31 @@ exports.editTools = async (req, res) => {
     updateFields.push('replenishment_interval = ?');
     params.push(replenishment_interval);
   }
-  const last_replenishment_date = new Date()
-  if (quantity !== undefined) {
-    updateFields.push('last_replenishment_date = ?')
-    params.push(last_replenishment_date)
-  }
 
   // Check if there are fields to update
   if (updateFields.length === 0) {
-    res.status(400).send('No fields to update');
-    return;
+    return res.status(400).send('No fields to update');
   }
 
-  // Join the fields with commas and complete the SQL query
+  // Complete the SQL query
   sql += updateFields.join(', ') + ' WHERE toolid = ?';
   params.push(toolid);
+
+  // Execute the query
   pool.query(sql, params, (err, result) => {
     if (err) {
       console.error('Error updating tool:', err);
-      res.status(500).send('Server error');
-      return;
+      return res.status(500).send('Server error');
     }
 
     if (result.affectedRows === 0) {
-      res.status(404).send('Tool not found');
-      return;
+      return res.status(404).send('Tool not found');
     }
 
-    res.status(200).send('Update successful');
+    return res.status(200).send('Update successful');
   });
 };
+
 
 exports.checkAvailableQuantityForReusable = async (req, res) => {
   const { timeSlots } = req.body; // Extract time slots from request body
