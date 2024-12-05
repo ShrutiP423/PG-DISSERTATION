@@ -100,6 +100,7 @@ router.get('/:taskId/taskSubmissions', submissionController.getSubmissionByTask)
 router.put('/:submissionId/feedback', submissionController.addFeedback);
 router.put('/:submissionId/credits', submissionController.addCredits);
 router.get('/:userId/final-submission', submissionController.finalSubmission)
+router.put('/submissions/:submissionId/finalize', submissionController.updateOnFinalSubmission);
 
 /* Get Guide */
 router.get('/show/guides', guideController.getGuides);

@@ -136,27 +136,17 @@ const DetailedSubmission = () => {
           credits: creditsValue
         })
       });
-  
-      if (response.ok) {
-        // Additional update for "Final Submission" when approvalStatus is "Approved"
-        if (submission[0]?.title === "Final Submission" && approvalStatus === "Approved") {
-          const finalResponse = await fetch(`http://localhost:5000/submissions/${submissionId}/finalize`, {
-            method: 'PUT',
-            headers: {
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-              status: "Final Approved" // Adjust as per your backend logic
-            })
-          });
-  
-          if (!finalResponse.ok) {
+
+      if (response.status === 200) {
+        console.log(task[0])
+        if (task[0].taskName === "Final Submission" && task[0].status === "Approved") {
+          const finalResponse = await axios.put(`http://localhost:5000/submissions/${submissionId}/finalize`)
+          if (!finalResponse.status === 200) {
             throw new Error('Failed to update final submission status');
           }
         }
-  
-        // Notify the guide
-        const disRes = await axios.get(`http://localhost:5000/${userId}/dissertation`);
+
+        const disRes = await axios.get(`http://localhost:5000/${userId}/dissertation`)
         if (disRes.status === 200) {
           const { guideId } = disRes.data[0];
           const type = 'feedback';

@@ -72,10 +72,12 @@ const ToolsTable = () => {
                             <th>Name</th>
                             <th>Description</th>
                             <th>Quantity</th>
+                            <th>Available Quantity</th>
                             <th>Location</th>
                             <th>Price per hour</th>
                             <th>Price per quantity</th>
                             <th>Reusability</th>
+                            <th>Last Replenishment Date</th>
                             <th>Edit</th>
                             <th>Delete</th>
                         </tr>
@@ -88,10 +90,18 @@ const ToolsTable = () => {
                                     <td>{tool.toolName}</td>
                                     <td>{tool.description}</td>
                                     <td>{tool.quantity}</td>
+                                    <td>{tool.available_quantity}</td>
                                     <td>{tool.location}</td>
                                     <td>{tool.price_per_hour}</td>
                                     <td>{tool.price_per_quantity}</td>
                                     <td>{tool.reusability}</td>
+                                    <td>{new Date(tool.last_replenishment_date).toLocaleDateString('en-US', {
+                                        day: 'numeric',
+                                        month: 'long',
+                                        year: 'numeric',
+                                        hour: 'numeric',
+                                        minute: 'numeric'
+                                    })}</td>
                                     <td>
                                         <Link to={`editTool/${tool.toolid}`}>
                                             <IoIosCreate />

@@ -66,10 +66,13 @@ function UpdateTools() {
             toolName: fetchedData.toolName,
             description: fetchedData.description,
             quantity: fetchedData.quantity,
+            available_quantity: fetchedData.available_quantity,
             location: fetchedData.location,
             price_per_hour: fetchedData.price_per_hour, // Ensure consistency
             price_per_quantity: fetchedData.price_per_quantity, // Ensure consistency
             reusability: fetchedData.reusability,
+            replenishment_interval: fetchedData.replenishment_interval,
+            old_qty: fetchedData.quantity
           });
         } else {
           console.error('No data found for the tool.');
@@ -127,6 +130,19 @@ function UpdateTools() {
                 name="quantity"
                 className="form-control"
                 value={formData.quantity}
+                onChange={handleChange}
+                required
+              />
+            </div>
+            <div className="col-12">
+              <label>
+                Available Quantity<sup className="common-pg-necessary-sup">*</sup>
+              </label>
+              <input
+                type="text"
+                name="available_quantity"
+                className="form-control"
+                value={formData.available_quantity}
                 onChange={handleChange}
                 required
               />
