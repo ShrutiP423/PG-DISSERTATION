@@ -5,6 +5,7 @@ const cookieParser = require('cookie-parser');
 const http = require('http');
 const { Server } = require("socket.io");
 const axios = require('axios')
+const createTables = require('./Models/createTables.js');
 
 const app = express();
 const server = http.createServer(app); // Create HTTP server
@@ -108,10 +109,15 @@ io.on("connection", (socket) => {
   });
 });
 
-
 const port = process.env.PORT || 5000;
 server.listen(port, () => {
   console.log(`Server running on port: ${port}`);
 });
+
+
+(async () => {
+  await createTables();
+  process.exit(); // Exit after tables are created
+})();
 
 module.exports = io; // You can remove this if it causes issues with your setup.
