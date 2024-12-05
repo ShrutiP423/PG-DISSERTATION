@@ -115,9 +115,9 @@ server.listen(port, () => {
 });
 
 
-(async () => {
-  await createTables();
-  process.exit(); // Exit after tables are created
-})();
+// (async () => {
+//   await createTables();
+//  /*  process.exit(); */ // Exit after tables are created
+// })();
 
 module.exports = io; // You can remove this if it causes issues with your setup.
