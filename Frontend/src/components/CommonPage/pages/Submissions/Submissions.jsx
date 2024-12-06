@@ -139,7 +139,7 @@ export default function Submissions() {
                             hour: 'numeric',
                             minute: 'numeric'
                           })}</td>
-                          <td>{canEdit(selectedTask.submissions[0].date) ? <Link to={`${selectedTask.submissions[0].taskId}/${selectedTask.submissions[0].id}/update`}><FaEdit /></Link> : <FaBan />}</td>
+                          <td>{canEdit(selectedTask.submissions[0].date) ? <Link to={`${selectedTask.submissions[0].taskId}/${selectedTask.submissions[0].submissionId}/update`}><FaEdit /></Link> : <FaBan />}</td>
                           <td>
                             {selectedTask.submissions[0].status === 'Approved' && <span><IoMdCheckmarkCircle style={{ color: 'green' }} /> Completed</span>}
                             {selectedTask.submissions[0].status === 'Pending' && <span><IoMdHourglass style={{ color: 'orange' }} /> Pending</span>}

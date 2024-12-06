@@ -344,3 +344,31 @@ exports.updateOnFinalSubmission = (req, res) => {
         );
     });
 };
+
+
+exports.updateSubmission = async (req, res) => {
+    try {
+        const { submissionId } = req.params;
+        const { title, summary, fileUrl, filename, dateofsubmission } = req.body;
+
+        const sql = 'UPDATE Submissions SET title = ?, summary=?, fileUrl=?, filename=? WHERE submissionId = ?';
+
+        pool.query(sql, [title, summary, fileUrl, filename, submissionId], (err, result) => {
+            if (err) {
+                console.error('Error updating note:', err);
+                res.status(500).send('Server error');
+                return;
+            }
+
+            if (result.affectedRows === 0) {
+                res.status(404).send('submission not found');
+                return;
+            }
+
+            res.status(200).send('Submission updated successfully');
+        });
+
+    } catch (error) {
+
+    }
+}

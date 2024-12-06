@@ -29,7 +29,7 @@ const {requireAuth} = require('../middleware/authMiddleware.js')
 const upload = multer({ dest: 'uploads/' });
 
 // Define the route for plagiarism check
-router.post('/checkPlagiarism', upload.single('file'), plagiarismController.checkPlagiarismController);
+router.post('/checkPlagiarism/check', upload.single('file'), plagiarismController.checkPlagiarismController);
 
 router.get('/protected-route', requireAuth, dissertationController.auth);
 
@@ -102,6 +102,7 @@ router.put('/:submissionId/credits', submissionController.addCredits);
 router.get('/:userId/final-submission', submissionController.finalSubmission)
 router.put('/submissions/:submissionId/finalize', submissionController.updateOnFinalSubmission);
 router.post('/:userId/progressReport', progressController.getProgressReport)
+router.post('/:submissionId/update', submissionController.updateSubmission)
 
 /* Get Guide */
 router.get('/show/guides', guideController.getGuides);

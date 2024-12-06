@@ -60,7 +60,7 @@ const Profile = () => {
       setDissertation(dissertationResponse.data[0]);
 
     } catch (error) {
-      message.error('Error fetching data:', error);
+      message.error({content:'Error fetching data:', duration: 3});
     }
     setLoading(false)
   };
