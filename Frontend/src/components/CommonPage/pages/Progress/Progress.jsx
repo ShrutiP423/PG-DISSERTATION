@@ -7,12 +7,13 @@ import CircularProgressBar from './CircularProgressBar';
 import { message } from 'antd';
 import { IoIosArrowBack } from 'react-icons/io';
 import { ClipLoader } from 'react-spinners';
+import axios from 'axios';
 
-const tasks = [
-  { task: 'Task 1', status: 'On Track', progress: '100%', date: '2022-03-10', priority: 'High', approvalStage: 'Approved', mentor: 'John Doe' },
-  { task: 'Task 2', status: 'Delayed', progress: '50%', date: '2022-03-15', priority: 'Medium', approvalStage: 'Pending Approval', mentor: 'Jane Smith' },
-  // Add more tasks as needed
-];
+// const tasks = [
+//   { task: 'Task 1', status: 'On Track', progress: '100%', date: '2022-03-10', priority: 'High', approvalStage: 'Approved', mentor: 'John Doe' },
+//   { task: 'Task 2', status: 'Delayed', progress: '50%', date: '2022-03-15', priority: 'Medium', approvalStage: 'Pending Approval', mentor: 'Jane Smith' },
+//   // Add more tasks as needed
+// ];
 
 
 const getStatusColor = (status) => {
@@ -77,14 +78,18 @@ const Progress = () => {
   useEffect(() => {
     const fetchTasks = async () => {
       try {
-        const response = await fetch(`http://localhost:5000/${userId}/tasks`);
-        if (!response.ok) {
-          message.error('Failed to fetch tasks');
+        const response = await axios.post(`http://localhost:5000/${userId}/progressReport`);
+
+        if (response.status === 200) {
+          const data = response.data
+          console.log(data)
+          setTasks(data.tasks); // Assuming the response contains tasks in a "tasks" array
         }
-        const data = await response.json();
-        setTasks(data);
+
+
       } catch (error) {
-        message.error('Error fetching tasks', error);
+        console.error('Error fetching progress report:', error);
+        message.error('Error fetching progress report');
       }
       setLoading(false)
     };
@@ -122,7 +127,7 @@ const Progress = () => {
     { title: 'Step 4', progress: 100 }
   ];
 
-  const handleBack = ()=>{
+  const handleBack = () => {
     window.history.back()
   }
 

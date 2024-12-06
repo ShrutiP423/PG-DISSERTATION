@@ -7,7 +7,7 @@ const stripe = Stripe(process.env.STRIPE_SECRET_KEY);
 exports.pay = async (req, res) => {
   const { timeSlots, totalPrice, toolName, totalDuration, totalQuantity, durationPrice, quantityPrice } = req.body;
   const { userId, toolId } = req.params;
-
+console.log(req.body)
   try {
     // Creating a payment session with additional details in metadata
     const session = await stripe.checkout.sessions.create({
@@ -17,7 +17,7 @@ exports.pay = async (req, res) => {
           price_data: {
             currency: 'inr', // Set currency
             product_data: {
-              name: toolName, // Tool name to be shown in checkout
+              name: `Total Quantity Price of ${toolName}`, // Tool name to be shown in checkout
             },
             unit_amount: Math.round(quantityPrice * 100) || 0, // Amount in the smallest currency unit (in INR cents)
           },
@@ -27,7 +27,7 @@ exports.pay = async (req, res) => {
           price_data: {
             currency: 'inr', // Set currency
             product_data: {
-              name: toolName, // Tool name to be shown in checkout
+              name: `Total Duration Price of ${toolName}`, // Tool name to be shown in checkout
             },
             unit_amount: Math.round(durationPrice * 100) || 0, // Amount in the smallest currency unit (in INR cents)
           },
@@ -98,7 +98,15 @@ exports.paymentSuccess = async (req, res) => {
           });
         });
 
-        res.status(200).send({ message: 'Success' })
+        Promise.all(timeSlotPromises)
+          .then(() => {
+            // Redirect to success page
+            res.redirect(302, `http://localhost:5173/${userId}/studentdashboard/reserve/payment/success`);
+          })
+          .catch(err => {
+            console.error('Error inserting time slots:', err);
+            return res.status(500).json({ message: 'An error occurred while reserving the tool.' });
+          });
       });
 
     } else {

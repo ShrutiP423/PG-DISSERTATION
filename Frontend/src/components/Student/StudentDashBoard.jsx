@@ -11,6 +11,7 @@ import PublishModal from "./PublishModal";
 import { useAuth } from "../../AuthContext";
 import {IoIosAddCircle, IoIosInformationCircle, IoIosMore, IoIosPin, IoIosReturnRight} from 'react-icons/io'
 import { FaCaretRight } from "react-icons/fa";
+import { ClipLoader } from "react-spinners";
 
 const StudentDashboard = () => {
   const [showCalendar, setShowCalendar] = useState(true);
@@ -30,6 +31,7 @@ const StudentDashboard = () => {
   const [tasks, setTasks] = useState([]);
   const [publish, setPublish] = useState({})
   const [isModalOpen, setModalOpen] = useState(false);
+  const [loadingTool, setLoadingTool] = useState(true);
 
   const openModal = () => setModalOpen(true);
   const closeModal = () => setModalOpen(false);
@@ -47,70 +49,143 @@ const StudentDashboard = () => {
   let count = 0;
  
 
-  useEffect(() => {
-    const fetchStudentDetails = async () => {
-      try {
-        const response = await axios.get(`http://localhost:5000/${userId}/student`);
-        setstudentDetails(response.data[0]);
-        setImage(response.data[0].image);
+//   useEffect(() => {
+//     const fetchStudentDetails = async () => {
+//       try {
+//         const response = await axios.get(`http://localhost:5000/${userId}/student`);
+//         setstudentDetails(response.data[0]);
+//         setImage(response.data[0].image);
 
-        console.log(studentDetails)
+//         console.log(studentDetails)
 
-        const collegeId = response.data[0].collegeId;
-        const departmentId = response.data[0].departmentId
+//         const collegeId = response.data[0].collegeId;
+//         const departmentId = response.data[0].departmentId
 
-        const collegeResponse = await axios.get(`http://localhost:5000/show/colleges/${collegeId}`);
-        setCollege(collegeResponse.data[0]);
+//         const collegeResponse = await axios.get(`http://localhost:5000/show/colleges/${collegeId}`);
+//         setCollege(collegeResponse.data[0]);
 
-        console.log(college)
+//         console.log(college)
 
-        const departmentResponse = await axios.get(`http://localhost:5000/${collegeId}/departments/${departmentId}`);
-        setDepartment(departmentResponse.data[0]);
-        console.log(department)
-        // Fetching dissertation details
-        const dissertationResponse = await axios.get(`http://localhost:5000/${userId}/dissertation`);
-        const dissertationData = dissertationResponse.data[0];
-        setDissertation(dissertationData);
+//         const departmentResponse = await axios.get(`http://localhost:5000/${collegeId}/departments/${departmentId}`);
+//         setDepartment(departmentResponse.data[0]);
+//         console.log(department)
+//         // Fetching dissertation details
+//         const dissertationResponse = await axios.get(`http://localhost:5000/${userId}/dissertation`);
+//         const dissertationData = dissertationResponse.data[0];
+//         setDissertation(dissertationData);
+// setLoadingTool(false)
+//         // Step 1: Guide assigned
+//         if (dissertationData?.guideId) {
+//           setT1(1);
+//         }
 
-        // Step 1: Guide assigned
-        if (dissertationData?.guideId) {
-          setT1(1);
-        }
+//         // Step 2: Submission done
+//         // const submissionResponse = await axios.get(`http://localhost:5000/${userId}/submissions`);
+//         // console.log(submissionResponse)
+//         // if (submissionResponse.data && submissionResponse.data.length > 0) {
+//         //   setT2(1);
+//         // }
 
-        // Step 2: Submission done
-        // const submissionResponse = await axios.get(`http://localhost:5000/${userId}/submissions`);
-        // console.log(submissionResponse)
-        // if (submissionResponse.data && submissionResponse.data.length > 0) {
-        //   setT2(1);
-        // }
+//         // // Step 3: Halfway through dissertation time
+//         // const startDate = new Date(dissertationData.startDate);
+//         // const endDate = new Date(dissertationData.endDate); // Assuming you have an end date
+//         // const currentDate = new Date();
 
-        // // Step 3: Halfway through dissertation time
-        // const startDate = new Date(dissertationData.startDate);
-        // const endDate = new Date(dissertationData.endDate); // Assuming you have an end date
-        // const currentDate = new Date();
+//         // const totalDuration = endDate - startDate;
+//         // const elapsedDuration = currentDate - startDate;
 
-        // const totalDuration = endDate - startDate;
-        // const elapsedDuration = currentDate - startDate;
+//         // if (elapsedDuration >= totalDuration / 2) {
+//         //   setT3(1);
+//         // }
 
-        // if (elapsedDuration >= totalDuration / 2) {
-        //   setT3(1);
-        // }
+//         // // Step 4: Dissertation completed
+//         // if (dissertationData.status === "Complete") {
+//         //   setT4(1);
+//         // }
 
-        // // Step 4: Dissertation completed
-        // if (dissertationData.status === "Complete") {
-        //   setT4(1);
-        // }
+//       } catch (error) {
+//         console.error(error);
+//       }
+//     };
 
-      } catch (error) {
-        console.error(error);
+//     fetchPublish()
+
+//     fetchStudentDetails();
+//     fetchEvents(formatDate(new Date()));
+//   }, [userId]);
+
+useEffect(() => {
+  const fetchStudentDetails = async () => {
+    try {
+      const response = await axios.get(`http://localhost:5000/${userId}/student`);
+      setstudentDetails(response.data[0]);
+      setImage(response.data[0].image);
+
+      const collegeId = response.data[0].collegeId;
+      const departmentId = response.data[0].departmentId;
+
+      // Fetch college details
+      const collegeResponse = await axios.get(`http://localhost:5000/show/colleges/${collegeId}`);
+      setCollege(collegeResponse.data[0]);
+
+      // Fetch department details
+      const departmentResponse = await axios.get(`http://localhost:5000/${collegeId}/departments/${departmentId}`);
+      setDepartment(departmentResponse.data[0]);
+
+      // Fetch dissertation details
+      const dissertationResponse = await axios.get(`http://localhost:5000/${userId}/dissertation`);
+      const dissertationData = dissertationResponse.data[0];
+      setDissertation(dissertationData);
+
+      // Step 1: Guide assigned
+      if (dissertationData?.guideId) {
+        setT1(1);
       }
-    };
+    } catch (error) {
+      console.error("Error fetching student details:", error);
+    } finally {
+      decrementLoading();
+    }
+  };
 
-    fetchPublish()
+  const fetchPublish = async () => {
+    try {
+      const response = await axios.get(`http://localhost:5000/${userId}/publish`);
+      setPublish(response.data);
+    } catch (error) {
+      console.error("Error fetching publish data:", error);
+    } finally {
+      decrementLoading();
+    }
+  };
 
-    fetchStudentDetails();
-    fetchEvents(formatDate(new Date()));
-  }, [userId]);
+  const fetchEvents = async (day) => {
+    const date = formatDate(day);
+    try {
+      const response = await axios.get(`http://localhost:5000/${userId}/schedule/${date}`);
+      setTasks(response.data);
+    } catch (error) {
+      console.error("Error fetching events:", error);
+    } finally {
+      decrementLoading();
+    }
+  };
+
+  // Helper function to manage loading state
+  const decrementLoading = () => {
+    loadingCount -= 1;
+    if (loadingCount === 0) {
+      setLoadingTool(false);
+    }
+  };
+
+  let loadingCount = 3; // Adjust based on the number of fetch calls
+  fetchStudentDetails();
+  fetchPublish();
+  fetchEvents(formatDate(new Date()));
+}, [userId]);
+
+
 
   const formatDate = (date) => {
     if (!(date instanceof Date)) {
@@ -122,25 +197,25 @@ const StudentDashboard = () => {
     return `${year}-${month}-${day}`;
   };
 
-  const fetchEvents = async (day) => {
-    const date = formatDate(day)
-    try {
-      const response = await axios.get(`http://localhost:5000/${userId}/schedule/${date}`);
-      setTasks(response.data)
-      console.log(response.data)
-    } catch (error) {
-      message.error('Error fetching day data:', error);
-    }
-  };
+  // const fetchEvents = async (day) => {
+  //   const date = formatDate(day)
+  //   try {
+  //     const response = await axios.get(`http://localhost:5000/${userId}/schedule/${date}`);
+  //     setTasks(response.data)
+  //     console.log(response.data)
+  //   } catch (error) {
+  //     message.error('Error fetching day data:', error);
+  //   }
+  // };
 
-  const fetchPublish = async () => {
-    try {
-      const response = await axios.get(`http://localhost:5000/${userId}/publish`)
-      setPublish(response.data)
-    } catch (error) {
-      message.error({ content: 'Error fetching day data:', duration: 3 });
-    }
-  }
+  // const fetchPublish = async () => {
+  //   try {
+  //     const response = await axios.get(`http://localhost:5000/${userId}/publish`)
+  //     setPublish(response.data)
+  //   } catch (error) {
+  //     message.error({ content: 'Error fetching day data:', duration: 3 });
+  //   }
+  // }
 
 
   const cld = new Cloudinary({ cloud: { cloudName: 'dc9vb6msz' } });
@@ -154,9 +229,15 @@ const StudentDashboard = () => {
 
   return (
     <div className="common-pg-contents">
-      <div className="sd-main-bg">
-
-        <section className="sd-addressing">
+     
+      {loadingTool ? (
+                <>
+                    <ClipLoader color="var(--secondary-color-1)" loading={loadingTool} size={50} className="loader" />
+                    <p>Loading...</p>
+                </>
+            ) : (<>
+        <div className="sd-main-bg"> 
+          <section className="sd-addressing">
           <div className="common-pg-profile-img">
             <AdvancedImage cldImg={img} id='navbar-profile' /></div>
           <h2>Hello {studentDetails ? studentDetails.name : "Student"}, {greeting}</h2>
@@ -291,8 +372,8 @@ const StudentDashboard = () => {
 
 
         </div>
-        {/* )} */}
-      </div>
+        {/* )} */}  </div></>)}
+    
     </div>
   );
 };

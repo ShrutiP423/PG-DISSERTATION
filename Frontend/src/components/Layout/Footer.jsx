@@ -127,7 +127,7 @@ function Footer() {
 
 
 
-          <div
+          {/* <div
             className="footer_Item col-sm-6 col-lg-4"
             id="footer_div_newsLetter">
             <div className="header_ft">
@@ -170,7 +170,7 @@ function Footer() {
                 </button>
               </a>
             </div>
-          </div>
+          </div> */}
 
 
 

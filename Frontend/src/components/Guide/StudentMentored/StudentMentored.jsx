@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import './StudentMentored.css';
 import axios from 'axios';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Cloudinary } from '@cloudinary/url-gen';
 import { auto } from '@cloudinary/url-gen/actions/resize';
 import { autoGravity } from '@cloudinary/url-gen/qualifiers/gravity';
@@ -90,7 +90,7 @@ const StudentMentored = () => {
                                     <p>Topic: {dissertation.topic}</p>
                                  </div>
                                  <div className="student_mentored_button">
-                                    <button>View More</button>
+                                    <Link to={`/${userId}/mentorprofile/past-dissertations/${student.userId}/pastwork`}><button>View More</button></Link>
                                  </div>
                               </div>
                            ))}

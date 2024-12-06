@@ -27,23 +27,28 @@ function ReservationForm() {
         const fetchTool = async () => {
             try {
                 const res = await axios.get(`http://localhost:5000/get/${toolId}`);
-                const resData = res.data[0]
-                setTools(resData);
+                if (res.status === 200) {
+                    const resData = res.data[0];
+                    const { adminId, price_per_hour, price_per_quantity, reusability } = resData;
 
-                const { adminId } = res.data[0];
-                const college = await axios.get(`http://localhost:5000/${userId}/${adminId}/match`);
-                setMatch(college.data[0]);
-                setDurationPrice(tools.price_per_hour)
-                setQuantityPrice(tools.price_per_quantity)
-                setReusability(tools.reusability)
+                    // Fetch college match data
+                    const college = await axios.get(`http://localhost:5000/${userId}/${adminId}/match`);
+
+                    setTools(resData);
+                    setDurationPrice(price_per_hour);
+                    setQuantityPrice(price_per_quantity);
+                    setReusability(reusability);
+                    setMatch(college.data[0]);
+                    setLoadingTool(false);
+                }
             } catch (err) {
                 console.error(err);
                 message.error('Failed to fetch tool data.');
             }
-            setLoadingTool(false);
         };
         fetchTool();
-    }, [toolId]);
+    }, [toolId, userId]);
+
 
     const handleTimeSlotChange = (index, field, value) => {
 
@@ -64,68 +69,79 @@ function ReservationForm() {
         if (!slot.reservationDate || !slot.returnDate) {
             return message.warning('Please provide both reservation and return dates.');
         }
-    
+
         try {
-            const updatedSlots = [...timeSlots]; // Clone the array to prevent direct mutation of state
-            // updatedSlots[index].loading = true; // Set loading to true for this slot
-            setTimeSlots(updatedSlots); // Immediately trigger re-render with loading state
-    
-            // Proceed with availability check based on reusability
             let response;
             if (reusability) {
                 response = await axios.post(`http://localhost:5000/${toolId}/check-available-quantity-reusable`, {
-                    timeSlots: [slot]
+                    timeSlots: [slot],
                 });
             } else {
                 response = await axios.post(`http://localhost:5000/${toolId}/check-available-quantity-non-reusable`, {
-                    timeSlots: [slot]
+                    timeSlots: [slot],
                 });
             }
-    
+
             if (response.status === 200) {
-                // Update available quantity and set loading to false after response
-                updatedSlots[index].availableQuantity = response.data.timeSlots[0].availableQuantity;
-                // updatedSlots[index].loading = false; // Set loading state to false
-                setTimeSlots(updatedSlots); // Trigger re-render with the updated state
-    
+                const availableQuantity = response.data.timeSlots[0].availableQuantity;
+
+                // Use functional state update to ensure immediate re-render
+                setTimeSlots((prevSlots) => {
+                    const updatedSlots = [...prevSlots];
+                    updatedSlots[index] = {
+                        ...updatedSlots[index],
+                        availableQuantity,
+                    };
+                    return updatedSlots;
+                });
+
                 message.success('Availability checked successfully.');
             }
         } catch (error) {
             console.error(error);
             message.error('Failed to check availability.');
-            
-            const updatedSlots = [...timeSlots]; // Clone the array to prevent direct mutation of state
-            // updatedSlots[index].loading = false; // Reset loading state even in case of error
-            setTimeSlots(updatedSlots); // Trigger re-render with loading state reset
         }
     };
-    
+
+
 
     const calculateTotals = () => {
         let totalDuration = 0;
         let totalPrice = 0;
-        let totalQty = 0
-
+        let totalQty = 0;
+    
         timeSlots.forEach((slot) => {
             if (slot.reservationDate && slot.returnDate) {
                 const start = new Date(slot.reservationDate);
                 const end = new Date(slot.returnDate);
                 const duration = (end - start) / (1000 * 60 * 60); // Duration in hours
                 totalDuration += duration;
-
+    
                 if (slot.reservedQuantity) {
                     totalQty += slot.reservedQuantity;
-                    totalPrice += duration * tools.price_per_hour * slot.reservedQuantity;
+    
+                    // Calculate the cost for this slot and add to totalPrice
+                    const durationCost = duration * (tools?.price_per_hour || 0);
+                    const quantityCost = slot.reservedQuantity * (tools?.price_per_quantity || 0);
+    
+                    totalPrice += durationCost + quantityCost;
                 }
-
             }
         });
+    
+        // Ensure consistent floating-point arithmetic (rounding if necessary)
+        totalDuration = parseFloat(totalDuration.toFixed(2));
+        totalPrice = parseFloat(totalPrice.toFixed(2));
+    
         // Debugging: Log total price to verify calculation
-        console.log("Total Price:", totalPrice);
+        console.log("Total Duration:", totalDuration, "Total Price:", totalPrice, "Total Quantity:", totalQty);
+    
+        // Update state
         setTotalDuration(totalDuration);
         setTotalPrice(totalPrice);
-        setTotalQuantity(totalQty)
+        setTotalQuantity(totalQty);
     };
+    
 
     const onSubmitForm = async (e) => {
         e.preventDefault();

@@ -546,8 +546,8 @@ FROM Reservations r
 JOIN ReservationTimeSlots t ON r.reservationId = t.reservationId
 JOIN Tools tl ON tl.toolId = r.toolId
 WHERE r.toolId = ? 
-  AND (r.status = 'Reserved' OR r.status = 'Completed)
-  AND t.reservationDate <= ?  -- Ensure the reservation is before or on the requested reservation date
+  AND (r.status = 'Reserved' OR r.status = 'Completed')
+  AND t.reservationDate <= ? -- Ensure the reservation is before or on the requested reservation date
   OR (
       -- Check if the requested time slot overlaps with existing reservations
       (t.reservationDate BETWEEN ? AND ?)  -- Reservation start overlaps

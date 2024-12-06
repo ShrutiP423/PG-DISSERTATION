@@ -32,3 +32,70 @@ exports.getProgress = async (req, res) => {
       res.status(500).send('Error');
     }
   }
+
+
+  exports.getProgressReport = async (req, res) => {
+    try {
+      const { userId } = req.params;
+  
+      // SQL to get all tasks for the given userId
+      const sqlTasks = 'SELECT * FROM Tasks WHERE userId = ?';
+
+      pool.query(sqlTasks, [userId], (err, tasksResult) => {
+        if (err) {
+          console.error('Error fetching tasks:', err);
+          return res.status(500).send({ message: 'Server error' });
+        }
+  
+        if (tasksResult.length === 0) {
+          console.log('No tasks found for user:', userId);
+          return res.status(404).json({ error: 'No tasks found for this user' });
+        }
+        console.log(tasksResult)
+  
+        // To store tasks with credits
+        const tasksWithCredits = [];
+        let processedCount = 0;
+  
+        tasksResult.forEach((task) => {
+          if (!task.submissionId) {
+            // If no submissionId, add task with 0 credits
+            tasksWithCredits.push({ ...task, revCredits: 0 });
+            processedCount++;
+            console.log(`Task without submissionId processed: ${JSON.stringify(task)}`);
+            if (processedCount === tasksResult.length) {
+              console.log('All tasks processed:', tasksWithCredits);
+              res.status(200).json({ tasks: tasksWithCredits });
+            }
+          } else {
+            const sqlCredits = 'SELECT credits FROM Submissions WHERE submissionId = ?';
+            console.log(task.submissionId)
+            pool.query(sqlCredits, [task.submissionId], (err, creditsResult) => {
+              if (err) {
+                console.error('Error fetching credits:', err);
+                tasksWithCredits.push({ ...task, revCredits: 0 });
+              } else if (creditsResult.length === 0) {
+                console.log(`No credits found for submissionId: ${task.submissionId}`);
+                tasksWithCredits.push({ ...task, revCredits: 0 });
+              } else {
+                tasksWithCredits.push({ ...task, revCredits: creditsResult[0].credits });
+                console.log(`Task with submissionId processed: ${JSON.stringify(task)}`);
+              }
+              processedCount++;
+              if (processedCount === tasksResult.length) {
+                console.log('All tasks processed:', tasksWithCredits);
+                res.status(200).json({ tasks: tasksWithCredits });
+              }
+            });
+          }
+        });
+      });
+    } catch (error) {
+      console.error('Error in getting progress report:', error);
+      res.status(500).send({ message: 'Unexpected error' });
+    }
+  };
+  
+  
+  
+  
