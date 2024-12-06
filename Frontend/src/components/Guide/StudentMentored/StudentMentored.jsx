@@ -86,7 +86,7 @@ const StudentMentored = () => {
                                  </div>
                                  <div className="student_mentored_detail">
                                     <h3>{student.name}</h3>
-                                    <p>Branch: {student.branch}</p>
+                                    <p>Branch: IT</p>
                                     <p>Topic: {dissertation.topic}</p>
                                  </div>
                                  <div className="student_mentored_button">

@@ -11,9 +11,10 @@ import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
 import 'jspdf-autotable'; // Import the autotable plugin
 import { useReactToPrint } from 'react-to-print';
+import { useParams } from 'react-router-dom';
 
 const Marksheet = () => {
-    const { userId } = useAuth();
+    const { userId } = useParams();
     const [marks, setMarks] = useState([]);
     const [student, setStudent] = useState([]);
     const [department, setDepartment] = useState([]);

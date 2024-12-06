@@ -91,17 +91,17 @@ function ResearchWorkForm() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!plagiarismChecked) {
-      message.error('Please check for plagiarism before submitting.');
-      return;
-    }
+    // if (!plagiarismChecked) {
+    //   message.error('Please check for plagiarism before submitting.');
+    //   return;
+    // }
 
-    const highestPercentage = Math.max(...plagiarismResult.map(result => result.percentage));
+    // const highestPercentage = Math.max(...plagiarismResult.map(result => result.percentage));
 
-    if (highestPercentage > 50) {
-      message.error('Plagiarism found! Submission blocked.');
-      return;
-    }
+    // if (highestPercentage > 50) {
+    //   message.error('Plagiarism found! Submission blocked.');
+    //   return;
+    // }
 
     const formDataToSend = {
       title: formData.title,
@@ -217,23 +217,24 @@ function ResearchWorkForm() {
           </div>
 
           {/* Plagiarism Checker Button */}
-          <button type="button" onClick={checkPlagiarism} className='common-pg-submit'>
+          {/* <button type="button" onClick={checkPlagiarism} className='common-pg-submit'>
             {loading ? 'Checking Plagiarism...' : 'Check Plagiarism'}
-          </button>
+          </button> */}
 
           {/* Display Plagiarism Results */}
-          {plagiarismChecked && plagiarismResult && (
+          {/* {plagiarismChecked && plagiarismResult && (
             <div className="plagiarism-results">
               <h5>Highest Plagiarism Found: {highestPercentage}%</h5>
             </div>
-          )}
+          )} */}
 
           {/* Conditionally render submit button */}
-          <div onClick={highestPercentage > 50 ? handleDisabledSubmitClick : null}>
+          {/* <div onClick={highestPercentage > 50 ? handleDisabledSubmitClick : null}> */}
+          <div>
             <button
               type="submit"
               className='common-pg-submit'
-              disabled={highestPercentage > 50}
+              // disabled={highestPercentage > 50}
               style={{ background: 'black', cursor: (highestPercentage > 50) ? 'not-allowed' : 'pointer' }}
             >
               Submit
@@ -241,9 +242,9 @@ function ResearchWorkForm() {
           </div>
 
           {/* Show message if submit button is disabled */}
-          {!plagiarismChecked && (
+          {/* {!plagiarismChecked && (
             <p className="submit-warning">Please check for plagiarism before submitting.</p>
-          )}
+          )} */}
         </form>
       </div>
     </div>

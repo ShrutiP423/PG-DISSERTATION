@@ -62,8 +62,13 @@ const RequestGuide = () => {
         const fetchDissertationDetails = async () => {
             try {
                 const dissertationResponse = await axios.get(`http://localhost:5000/${userId}/dissertation`);
-                const isGuideAssigned = dissertationResponse.data.guideId !== null;
-                setHasAssignedGuide(isGuideAssigned);
+                if(dissertationResponse.status === 200){
+                    const {guideId} = dissertationResponse.data
+                    const isGuideAssigned = guideId
+                    setHasAssignedGuide(isGuideAssigned);
+                    console.log('hi', guideId)
+                }
+
             } catch (err) {
                 console.error("Error fetching dissertation details:", err);
             }

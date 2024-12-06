@@ -111,6 +111,6 @@ color: var(--text-color-black);
 }
 
 .common-pg-profile-detail{
-    background: var(--surface-color);
+    /* background: var(--surface-color); */
     border-radius: 1rem;
 }
