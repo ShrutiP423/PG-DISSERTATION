@@ -59,7 +59,7 @@ function Notes({ selectedDay, note, onNoteChange, onSubmitNote, onSubmitEvent, e
                   <input type="text" name="description" placeholder="Description" value={eventDetails.description} onChange={handleInputChange} required/>
                 </div>
               </div>
-              <div className="notify">
+              {/* <div className="notify">
                
                   <label>Notify:</label>
                    <div className="col-sm-6 col-xs-6"><input type="radio" name="notify" value="true" />
@@ -67,7 +67,7 @@ function Notes({ selectedDay, note, onNoteChange, onSubmitNote, onSubmitEvent, e
                   <div className="col-sm-6 col-xs-6"><input type="radio" name="notify" value="false" defaultChecked />
                   <label>No</label></div> 
                 
-              </div>
+              </div> */}
               <div className="row">
                 <div className="col-sm-6">
                   <button type="submit" className='common-pg-note-event-submit-btn'>Add Event</button>

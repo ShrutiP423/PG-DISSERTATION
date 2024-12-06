@@ -6,8 +6,8 @@ exports.addEvent = (req, res) => {
     const { userId } = req.params;
     const eventId = 'e' + uniqid()
 
-    const sql = 'INSERT INTO Events (eventId, userId, event, startDate, endDate, description, notify) VALUES (?,?,?,?,?,?,?)';
-    pool.query(sql, [eventId, userId, event, from, to, description, notify], (err, result) => {
+    const sql = 'INSERT INTO Events (eventId, userId, event, startDate, endDate, description) VALUES (?,?,?,?,?,?)';
+    pool.query(sql, [eventId, userId, event, from, to, description], (err, result) => {
         if (err) {
             console.error('Error inserting data: ', err);
             res.status(500).send('Server error');
@@ -20,7 +20,7 @@ exports.addEvent = (req, res) => {
 
 exports.updateEvent = (req, res) => {
     const { userId, eventId } = req.params;
-    const { event, from, to, description, notify, outcome } = req.body;
+    const { event, from, to, description, outcome } = req.body;
 
     let sql = 'UPDATE Events SET ';
     const params = [];
@@ -45,10 +45,10 @@ exports.updateEvent = (req, res) => {
         updateFields.push('description = ?');
         params.push(description);
     }
-    if (notify !== undefined) {
-        updateFields.push('notify = ?');
-        params.push(notify);
-    }
+    // if (notify !== undefined) {
+    //     updateFields.push('notify = ?');
+    //     params.push(notify);
+    // }
     if (outcome !== undefined) {
         updateFields.push('outcome = ?');
         params.push(outcome);

@@ -69,7 +69,7 @@ export default function Schedule() {
 
   const onSubmitEvent = async (e) => {
     e.preventDefault();
-    const notify = e.target.notify.value === "true";
+    // const notify = e.target.notify.value === "true";
     const fromDate = e.target.From.value
     const toDate = e.target.to.value
     
@@ -86,7 +86,7 @@ export default function Schedule() {
       from: fromDate,
       to: toDate,
       description: e.target.description.value,
-      notify: notify
+      // notify: notify
     };
 
     // console.log('Event Data:', eventData);
