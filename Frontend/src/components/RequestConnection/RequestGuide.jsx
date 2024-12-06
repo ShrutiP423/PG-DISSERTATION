@@ -5,17 +5,15 @@ import axios from "axios";
 import { useAuth } from "../../AuthContext";
 import face from './face.jpg';
 import GuideProfile from "../Guide/GuideProfile";
-import { color } from "@cloudinary/url-gen/qualifiers/background";
 import { Cloudinary } from '@cloudinary/url-gen';
 import { auto } from '@cloudinary/url-gen/actions/resize';
 import { autoGravity } from '@cloudinary/url-gen/qualifiers/gravity';
-import { AdvancedImage } from '@cloudinary/react'
+import { AdvancedImage } from '@cloudinary/react';
 import { byRadius } from "@cloudinary/url-gen/actions/roundCorners";
 import { ClipLoader } from "react-spinners";
 import io from 'socket.io-client';
 
-// Connect to Socket.IO on the backend (port 3000)
-let socket
+let socket;
 
 const RequestGuide = () => {
     const { userId, userRole } = useAuth();
@@ -26,8 +24,8 @@ const RequestGuide = () => {
     const [searchResults, setSearchResults] = useState([]);
     const [isModalOpen, setModalOpen] = useState(false);
     const [selectedGuide, setSelectedGuide] = useState(null);
-    const [hasAcceptedGuide, setHasAcceptedGuide] = useState(false); // New state
-    const ENDPOINT = 'http://localhost:5000'
+    const [hasAssignedGuide, setHasAssignedGuide] = useState(false); // New state for assigned guide
+    const ENDPOINT = 'http://localhost:5000';
 
     const openModal = (guide) => {
         setSelectedGuide(guide);
@@ -40,22 +38,20 @@ const RequestGuide = () => {
     };
 
     const cld = new Cloudinary({ cloud: { cloudName: 'dc9vb6msz' } });
+
     useEffect(() => {
         const fetchGuides = async () => {
             try {
                 let guidesResponse;
                 if (userId) {
                     const guides = await axios.get(`http://localhost:5000/${userId}/get/department-guides`);
-                    guidesResponse = guides.data
-                    console.log(guides.data)
+                    guidesResponse = guides.data;
                 } else {
-                    // Fetching all guides if userId is not present
                     const guides = await axios.get(`http://localhost:5000/show/guides`);
-                    guidesResponse = guides.data
+                    guidesResponse = guides.data;
                 }
 
                 setGuides(guidesResponse);
-                console.log(guides)
                 setLoading(false);
             } catch (err) {
                 console.log(err);
@@ -63,38 +59,46 @@ const RequestGuide = () => {
             }
         };
 
+        const fetchDissertationDetails = async () => {
+            try {
+                const dissertationResponse = await axios.get(`http://localhost:5000/${userId}/dissertation`);
+                const isGuideAssigned = dissertationResponse.data.guideId !== null;
+                setHasAssignedGuide(isGuideAssigned);
+            } catch (err) {
+                console.error("Error fetching dissertation details:", err);
+            }
+        };
+
         fetchGuides();
+        fetchDissertationDetails();
     }, [userId]);
 
     const handleRequest = async (e, gid) => {
         e.preventDefault();
 
         if (!userId) {
-            alert("Please log in to connect with a guide."); // Show a message if the user is not logged in
+            alert("Please log in to connect with a guide.");
             return;
         }
 
         try {
-            // Sending the request to the backend if the user is logged in
             await axios.post(`http://localhost:5000/${userId}/addRequest/${gid}`);
-            const studRes = await axios.get(`http://localhost:5000/${userId}`)
-            // if (studRes.status === 200) {
-            const { name } = studRes.data[0]
-            const type = 'request decision'
-            const msg = `New update on request from ${name}.`
-            const link = `/${gid}/mentorprofile/request`
-            const receiver = gid
+            const studRes = await axios.get(`http://localhost:5000/${userId}`);
+            const { name } = studRes.data[0];
+            const type = 'request decision';
+            const msg = `New update on request from ${name}.`;
+            const link = `/${gid}/mentorprofile/request`;
+            const receiver = gid;
+
             socket.emit("notify", {
                 userId,
                 data: { msg, type, link, receiver },
             });
-            // }
-            // Update request status to 'requested' for this guide
+
             setRequestStatus((prevStatus) => ({
                 ...prevStatus,
                 [gid]: 'requested',
             }));
-            console.log("Request Sent");
         } catch (error) {
             console.error("Error while sending request:", error);
         }
@@ -120,10 +124,12 @@ const RequestGuide = () => {
 
     return (
         <div className="common-pg-contents">
-            {loading ? (<>
-                <ClipLoader color='var(--secondary-color-1)' loading={loading} size={50} className='loader' />
-                <p>Loading...</p>
-            </>) : (<>
+            {loading ? (
+                <>
+                    <ClipLoader color='var(--secondary-color-1)' loading={loading} size={50} className='loader' />
+                    <p>Loading...</p>
+                </>
+            ) : (
                 <div className="req-guides">
                     <div className="req-guides-above">
                         <div className="req-guides-head">
@@ -150,13 +156,15 @@ const RequestGuide = () => {
                         </div>
                     </div>
                     <div className="req-guides-below">
-                        <div className="top-guides" >
+                        <div className="top-guides">
                             <div>
-                                <p style={{ color: "white" }}>Work under the guidance of the expert guides of your university.</p>
+                                <p style={{ color: "white" }}>
+                                    Work under the guidance of the expert guides of your university.
+                                </p>
                             </div>
                             <div className="top-guides-contents">
-                                {hasAcceptedGuide ? ( // Check if a guide request has been accepted
-                                    <p style={{ color: 'white' }}>Guide has accepted your request.</p>
+                                {hasAssignedGuide ? (
+                                    <p style={{ color: 'white' }}>Guide has been allotted to you.</p>
                                 ) : (
                                     displayGuides.map((guide) => (
                                         <div className="top-guides-content expert-main" key={guide.userId}>
@@ -166,7 +174,9 @@ const RequestGuide = () => {
                                                     .format('auto')
                                                     .quality('auto')
                                                     .resize(auto().gravity(autoGravity()).width(300).height(300))
-                                                    .roundCorners(byRadius(2000))} className='navbar-profile' />
+                                                    .roundCorners(byRadius(2000))}
+                                                    className='navbar-profile'
+                                                />
                                             </div>
                                             <div className="req-guides-details">
                                                 <h6>{guide.name}</h6>
@@ -181,29 +191,16 @@ const RequestGuide = () => {
                                                     <div>
                                                         <button className="req-guides-requested" disabled>Requested</button>
                                                     </div>
-                                                ) : (guide.availability > 0 ? (
-                                                    userRole === 'Student' ? (
+                                                ) : (
+                                                    guide.availability > 0 ? (
                                                         <div>
                                                             <button className="req-guides-connect" onClick={(e) => handleRequest(e, guide.userId)}>Connect</button>
                                                         </div>
-                                                    ) : (<div>
-
-
-                                                        <button className="req-guides-disconnect">Connect</button>
-                                                    </div>)
-
-                                                ) : (<>
-                                                    <div style={{ textAlign: 'center' }}>
-                                                        <button className="req-guides-disconnect">Connect</button>
-
-                                                    </div>
-                                                </>))}
-                                            </div>
-                                            <div className='req-guides-availability'>
-                                                {guide.availability === 0 ? (
-                                                    <span style={{ color: 'red', fontSize: 'small', margin: '0' }}>Not available</span>
-                                                ) : (
-                                                    <span style={{ color: 'red', fontSize: 'small', margin: '0' }}></span>
+                                                    ) : (
+                                                        <div style={{ textAlign: 'center' }}>
+                                                            <button className="req-guides-disconnect" disabled>Not Available</button>
+                                                        </div>
+                                                    )
                                                 )}
                                             </div>
                                         </div>
@@ -213,16 +210,15 @@ const RequestGuide = () => {
                         </div>
                     </div>
                 </div>
-                {isModalOpen && selectedGuide && (
-                    <GuideProfile
-                        isOpen={isModalOpen}
-                        closeModal={closeModal}
-                        userId={selectedGuide.userId}
-                        name={selectedGuide.name}
-                    />
-                )}
-            </>)}
-
+            )}
+            {isModalOpen && selectedGuide && (
+                <GuideProfile
+                    isOpen={isModalOpen}
+                    closeModal={closeModal}
+                    userId={selectedGuide.userId}
+                    name={selectedGuide.name}
+                />
+            )}
         </div>
     );
 };

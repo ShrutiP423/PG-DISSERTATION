@@ -2,58 +2,102 @@ import React, { useState, useEffect } from 'react';
 import './AdminDashboard.css';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
-import { useAuth } from '../../AuthContext'; // Assuming AuthContext gives access to the logged-in user's ID
+import { useAuth } from '../../AuthContext';
 import { Cloudinary } from '@cloudinary/url-gen';
 import { auto } from '@cloudinary/url-gen/actions/resize';
 import { autoGravity } from '@cloudinary/url-gen/qualifiers/gravity';
 import { AdvancedImage } from '@cloudinary/react';
-import { message } from 'antd'
+import { message } from 'antd';
 
 const AdminDashboard = () => {
-  const { userId } = useAuth();  // Assuming userId corresponds to the adminId
-  const [activeTab, setActiveTab] = useState('guides');  // To toggle between 'guides' and 'students'
+  const { userId } = useAuth();
+  const [activeTab, setActiveTab] = useState('guides');
   const [guides, setGuides] = useState([]);
   const [students, setStudents] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [dropdownsOpen, setDropdownsOpen] = useState({});
   const cld = new Cloudinary({ cloud: { cloudName: 'dc9vb6msz' } });
 
   useEffect(() => {
-    const fetchGuidesAndStudents = async () => {
+    const fetchData = async () => {
       setLoading(true);
       try {
-        // Fetch guides from the college of the admin
         const guidesResponse = await axios.get(`http://localhost:5000/${userId}/college/guides`);
-        setGuides(guidesResponse.data);
-
-        // Fetch students from the college of the admin
         const studentsResponse = await axios.get(`http://localhost:5000/${userId}/college/students`);
-        setStudents(studentsResponse.data);
+
+        const dissertationResponse = await axios.get(
+          `http://localhost:5000/guideId/${userId}/dissertations`
+        );
+
+        const studentsWithGuide = studentsResponse.data.map((student) => {
+          const dissertation = dissertationResponse.data.find(
+            (d) => d.studentId === student.userId
+          );
+          if (dissertation) {
+            const guide = guidesResponse.data.find((g) => g.userId === dissertation.guideId);
+            return {
+              ...student,
+              guide: guide ? { id: guide.userId, name: guide.name } : null,
+            };
+          }
+          return student;
+        });
+
+        const guidesWithStudents = guidesResponse.data.map((guide) => {
+          const studentsForGuide = dissertationResponse.data
+            .filter((d) => d.guideId === guide.userId)
+            .map((d) => {
+              const student = studentsResponse.data.find((s) => s.userId === d.studentId);
+              return student ? { id: student.userId, name: student.name } : null;
+            })
+            .filter((s) => s !== null);
+
+          return {
+            ...guide,
+            students: studentsForGuide,
+          };
+        });
+
+        setGuides(guidesWithStudents);
+        setStudents(studentsWithGuide);
       } catch (error) {
-        console.error('Error fetching guides or students: ', error);
+        console.error('Error fetching data: ', error);
       }
       setLoading(false);
     };
 
-    fetchGuidesAndStudents();
+    fetchData();
   }, [userId]);
 
   const handlePromotion = async (uid) => {
     try {
-      const response = await axios.post(`http://localhost:5000/${uid}/promote`)
+      const response = await axios.post(`http://localhost:5000/${uid}/promote`);
       if (response.status === 200) {
-        message.success({
-          content: 'Promoted to admin!',
-          duration: 3
-        });
-
+        message.success('Promoted to admin!', 3);
       }
     } catch (error) {
-      console.error('Error fetching guides or students: ', error);
+      console.error('Error promoting guide: ', error);
     }
-  }
+  };
 
   const handleTabClick = (tab) => {
-    setActiveTab(tab);  // Switch between 'guides' and 'students'
+    setActiveTab(tab);
+    setSearchTerm('');
+  };
+
+  const handleSearch = (data) =>
+    data.filter(
+      (item) =>
+        item.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        item.userId.toString().includes(searchTerm)
+    );
+
+  const toggleDropdown = (id) => {
+    setDropdownsOpen((prev) => ({
+      ...prev,
+      [id]: !prev[id],
+    }));
   };
 
   const renderTableHeaders = () => {
@@ -68,7 +112,7 @@ const AdminDashboard = () => {
           <th>Department</th>
           <th>Experience</th>
           <th>Specialization</th>
-          <th>Guided</th>
+          <th>Guided Students</th>
           <th>Admin</th>
         </>
       );
@@ -83,89 +127,106 @@ const AdminDashboard = () => {
           <th>Department</th>
           <th>Degree</th>
           <th>Passing Year</th>
+          <th>Guide</th>
         </>
       );
     }
   };
 
   const renderTableRows = () => {
-    if (activeTab === 'guides') {
-      return guides.length > 0 ? (
-        guides.map((guide) => (
-          <tr key={`guide-${guide.userId}`}>  {/* Adding unique key to avoid React conflicts */}
-            <td className='admin-img-td'> <AdvancedImage
-              cldImg={cld
-                .image(`${guide.image}`)
-                .format('auto')
-                .quality('auto')
-                .resize(auto().gravity(autoGravity()).width(300).height(300))}
-              className='admin-image'
-            /></td>
-            <td>{guide.uid}</td>
-            <td>{guide.name}</td>
-            <td>{guide.gender}</td>
-            <td>{guide.number}</td>
-            <td>{guide.departmentName}</td>
-            <td>{guide.experience}</td>
-            <td>{guide.specialization}</td>
-            <td>{guide.guided}</td>
-            <td>{guide.isAdmin}
-              {guide.isAdmin === 'Yes' ? (
-                <span></span>
-              ) : (
-                <p style={{color: 'var(--link-color)', cursor: 'pointer'}} onClick={() => handlePromotion(guide.userId)}>Promote</p>
+    const filteredData = handleSearch(activeTab === 'guides' ? guides : students);
 
-              )}</td>
-          </tr>
-        ))
-      ) : (
+    if (filteredData.length === 0) {
+      return (
         <tr>
-          <td colSpan="9">No guides found</td>
-        </tr>
-      );
-    } else {
-      return students.length > 0 ? (
-        students.map((student) => (
-          <tr key={`student-${student.userId}`}>  {/* Adding unique key to avoid React conflicts */}
-            <td className='admin-img-td'> <AdvancedImage
-              cldImg={cld
-                .image(`${student.image}`)
-                .format('auto')
-                .quality('auto')
-                .resize(auto().gravity(autoGravity()).width(300).height(300))}
-              className='admin-image'
-            /></td>
-            <td>{student.prn}</td>
-            <td>{student.name}</td>
-            <td>{student.gender}</td>
-            <td>{student.number}</td>
-            <td>{student.departmentName}</td>
-            <td>{student.degree}</td>
-            <td>{student.passingYear}</td>
-          </tr>
-        ))
-      ) : (
-        <tr>
-          <td colSpan="7">No students found</td>
+          <td colSpan={activeTab === 'guides' ? '10' : '9'}>No records found</td>
         </tr>
       );
     }
+
+    return filteredData.map((item) => (
+      <tr key={item.userId}>
+        <td>
+          <AdvancedImage
+            cldImg={cld
+              .image(item.image)
+              .format('auto')
+              .quality('auto')
+              .resize(auto().gravity(autoGravity()).width(100).height(100))}
+            className="admin-image"
+          />
+        </td>
+        <td>{item.userId}</td>
+        <td>{item.name}</td>
+        <td>{item.gender}</td>
+        <td>{item.number}</td>
+        <td>{item.departmentName}</td>
+        {activeTab === 'guides' ? (
+          <>
+            <td>{item.experience}</td>
+            <td>{item.specialization}</td>
+            <td>
+              {item.students && item.students.length > 0 ? (
+                <div>
+                  <span
+                    style={{ cursor: 'pointer' }}
+                    onClick={() => toggleDropdown(item.userId)}
+                  >
+                    {item.students.length} Students
+                  </span>
+                  {dropdownsOpen[item.userId] && (
+                    <ul className="student-dropdown">
+                      {item.students.map((s) => (
+                        <li key={s.id}>
+                          {s.id} - {s.name}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              ) : (
+                'None'
+              )}
+            </td>
+            <td>
+              {item.isAdmin ? (
+                'Yes'
+              ) : (
+                <span
+                  style={{ color: 'var(--link-color)', cursor: 'pointer' }}
+                  onClick={() => handlePromotion(item.userId)}
+                >
+                  Promote
+                </span>
+              )}
+            </td>
+          </>
+        ) : (
+          <>
+            <td>{item.degree}</td>
+            <td>{item.passingYear}</td>
+            <td>
+              {item.guide ? `${item.guide.id}-${item.guide.name}` : 'No Guide Assigned'}
+            </td>
+          </>
+        )}
+      </tr>
+    ));
   };
 
   return (
-    <div className='admin_main common-pg-contents'>
-      <div className='gd-admin-btn-head'>
+    <div className="admin_main common-pg-contents">
+      <div className="gd-admin-btn-head">
         <h2>Admin Dashboard</h2>
         <Link to={`/${userId}/mentorprofile`}>
           <button>Guide Dashboard</button>
         </Link>
       </div>
-      <div className='admin_total'>
+      <div className="admin_total">
         <p>Total Guides: {guides.length}</p>
         <p>Total Students: {students.length}</p>
       </div>
 
-      {/* Tabs to toggle between Guides and Students */}
       <div className="admin_tabs">
         <div
           className={`admin_tab ${activeTab === 'guides' ? 'active' : ''}`}
@@ -181,7 +242,16 @@ const AdminDashboard = () => {
         </div>
       </div>
 
-      {/* Table Content */}
+      <div className="req-guides-search">
+        <input
+          type="search"
+          placeholder={`Search by ${activeTab === 'guides' ? 'UID or Name' : 'PRN or Name'}`}
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          className="template-search-input req-guides-search"
+        />
+      </div>
+
       <div className="admin_table_container">
         {loading ? (
           <p>Loading...</p>
@@ -190,14 +260,12 @@ const AdminDashboard = () => {
             <thead>
               <tr>{renderTableHeaders()}</tr>
             </thead>
-            <tbody>
-              {renderTableRows()}
-            </tbody>
+            <tbody>{renderTableRows()}</tbody>
           </table>
         )}
       </div>
     </div>
   );
-}
+};
 
 export default AdminDashboard;
