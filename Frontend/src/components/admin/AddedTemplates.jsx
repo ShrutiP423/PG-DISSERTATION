@@ -29,7 +29,7 @@ const AddedTemplates = () => {
 
       setResearchData(filteredTemplates);
     } catch (error) {
-      message.error('Error fetching templates: ' + error);
+      console.error('Error fetching templates: ' + error);
     }
   };
 

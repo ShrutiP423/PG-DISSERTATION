@@ -85,13 +85,13 @@ const Login = () => {
             navigate('/login');
           }
         } catch (error) {
-          message.error(error)
+          message.error({content: 'Error', duration: 3})
           console.error('Error checking email:', error);
         }
       }
       // }
     } catch (error) {
-      message.error([error.message])
+      message.error({content: 'Error occured', duration: 3})
       console.error('Authentication error:', error);
     }
   };

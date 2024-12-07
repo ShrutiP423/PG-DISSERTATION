@@ -33,12 +33,12 @@ const TaskCards = ({ selectedDay, data, fetchData, fetchDayData }) => {
       });
 
       if (response.ok) {
-        message.success('Deleted successfully!')
+        message.success({content: 'Deleted successfully!', duration: 3})
       } else {
-        message.error('Failed to delete event');
+        message.error({content: 'Failed to delete event', duration: 3});
       }
     } catch (error) {
-      message.error('Error deleting event:', error);
+      console.error('Error deleting event:', error);
     }
   };
 
@@ -52,12 +52,12 @@ const TaskCards = ({ selectedDay, data, fetchData, fetchDayData }) => {
         }
       });
       fetchDayData(selectedDay)
-      message.success('Event done!')
+      message.success({content: 'Event done!', duration: 3})
       if (!response.ok) {
-        message.error('Failed to mark event as done');
+        message.error({content: 'Failed to mark event as done', duration: 3});
       }
     } catch (error) {
-      message.error('Error marking note as done:', error);
+      console.error('Error marking note as done:', error);
     }
   };
 
@@ -70,12 +70,12 @@ const TaskCards = ({ selectedDay, data, fetchData, fetchDayData }) => {
         }
       });
       fetchDayData(selectedDay)
-      message.success('Event done!')
+      message.success({content:'Event done!', duration: 3})
       if (!response.ok) {
-        message.error('Failed to mark note as done');
+        message.error({content: 'Failed to mark note as done', duration: 3});
       }
     } catch (error) {
-      message.error('Error marking note as done:', error);
+      console.error('Error marking note as done:', error);
     }
   };
 
@@ -106,13 +106,13 @@ const TaskCards = ({ selectedDay, data, fetchData, fetchDayData }) => {
 
       if (response.ok) {
         fetchDayData(selectedDay)
-        message.success('Updates successfully!')
+        message.success({content: 'Updates successfully!', duration: 3})
         setEditNote(null);
       } else {
-        message.error('Failed to update item');
+        message.error({content: 'Failed to update item', duration: 3});
       }
     } catch (error) {
-      message.error('Error updating item:', error);
+      console.error('Error updating item:', error);
     }
   };
 

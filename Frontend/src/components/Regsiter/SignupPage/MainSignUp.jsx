@@ -25,13 +25,13 @@ const MainSignUp = () => {
 
       if (!reg_pwd.test(values.password)) {
         console.error('Password should contain at least 8 characters including one lowercase letter, one uppercase letter, one digit, and one special character.');
-        message.error('Password should contain at least 8 characters including one lowercase letter, one uppercase letter, one digit, and one special character.');
+        message.error({content:'Password should contain at least 8 characters including one lowercase letter, one uppercase letter, one digit, and one special character.', duration: 3});
         return;
       }
 
       if (values.password !== values.confirmPassword) {
         console.error('Password and confirm password do not match.');
-        message.error('Password and confirm password do not match.');
+        message.error({content:'Password and confirm password do not match.', duration: 3});
         return;
       }
 
@@ -56,7 +56,7 @@ const MainSignUp = () => {
         }
       } else {
         console.log('Unexpected error status:', response.status);
-        message.error('Unexpected error occurred. Please try again.');
+        message.error({content:'Unexpected error occurred. Please try again.', duration: 3});
       }
 
       // console.log('Response data:', response.data);
@@ -64,13 +64,13 @@ const MainSignUp = () => {
     } catch (error) {
       if (error.response) {
         console.error('Server responded with error:', error.response.data.message);
-        message.error(error.response.data.message || 'An unexpected error occurred. Please try again.');
+        message.error({content: 'An unexpected error occurred. Please try again.', duration:3});
       } else if (error.request) {
         console.error('No response received:', error.request);
-        message.error('No response received from server. Please try again.');
+        message.error({content: 'No response received from server. Please try again.', duration: 3});
       } else {
         console.error('Error setting up request:', error.message);
-        message.error('An unexpected error occurred. Please try again.');
+        message.error({content: 'An unexpected error occurred. Please try again.', duration: 3});
       }
 
     }
@@ -185,23 +185,23 @@ const MainSignUp = () => {
               </div>
             </Form.Item>
 
-            <Form.Item className='signup-remember-me'>
+            {/* <Form.Item className='signup-remember-me'>
               <Form.Item name="remember" valuePropName="checked" noStyle>
                 <Checkbox className='remember' style={{ color: '#8230C6', fontWeight: '500' }}>Remember me</Checkbox>
               </Form.Item>
-            </Form.Item>
+            </Form.Item> */}
 
             <Form.Item className='signup-btn'>
               <Button type="primary" htmlType="submit" className="signup-button">
                 Sign Up
               </Button>
             </Form.Item>
-            <span className='signup-or'>- OR -</span>
+            {/* <span className='signup-or'>- OR -</span>
             <Form.Item className='signup-btn'>
               <Button type="primary" htmlType="submit" className="google-button">
                 Continue with Google
               </Button>
-            </Form.Item>
+            </Form.Item> */}
 
 
           </Form>

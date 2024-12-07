@@ -40,7 +40,7 @@ console.log(userId)
       console.log(formData);
       const response = await axios.post(`http://localhost:5000/${collegeId}/departments/addDepartment`, formData);
       if (response.status == 200) {
-        message.success('Task added successfully');
+        message.success({content: 'Task added successfully', duration: 3});
         navigate(`/${userId}/templates/add`)
       }
     } catch (err) {

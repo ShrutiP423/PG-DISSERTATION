@@ -93,7 +93,7 @@ const ReserveTools = () => {
         try {
             const response = await axios.put(`http://localhost:5000/${userId}/reservations/${id}/editStatus`, formData)
             if (response.status === 200) {
-                message.success('Update successful')
+                message.success({content: 'Update successful', duration: 3})
             }
 
         } catch (error) {

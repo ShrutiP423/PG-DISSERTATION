@@ -30,9 +30,9 @@ export default function ShowMeetings() {
         try {
             const textToCopy = `Link: ${link}<br>Meeting Number: ${id}<br>Password: ${pwd}`;
             await navigator.clipboard.writeText(textToCopy);
-            message.success('Link, ID, and Password copied to clipboard!');
+            message.success({content: 'Link, ID, and Password copied to clipboard!', duration: 3});
         } catch (err) {
-            message.error('Failed to copy');
+            message.error({content: 'Failed to copy', duration: 3});
         }
     };
 

@@ -41,7 +41,7 @@ const GuideSignUp = () => {
     const file = e.target.files[0]
     if (file) {
       if (file.size > MAX_FILE_SIZE) {
-        message.error('File size exceeds the 1MB limit. Please select a smaller file.');
+        message.error({content: 'File size exceeds the 1MB limit. Please select a smaller file.', duration: 3});
         return; // Exit the function to prevent further processing
       }
       console.log(file);
@@ -81,7 +81,7 @@ const GuideSignUp = () => {
         const collegeResponse = await axios.get(`http://localhost:5000/show/colleges`);
         setCollege(collegeResponse.data)
       } catch (error) {
-        message.error('Failed to fetch colleges');
+        console.error('Failed to fetch colleges');
         console.error('Error fetching data:', error);
       }
     };
@@ -96,7 +96,7 @@ const GuideSignUp = () => {
       const departmentResponse = await axios.get(`http://localhost:5000/${value}/show/departments`);
       setDepartments(departmentResponse.data);
     } catch (error) {
-      message.error('Failed to fetch departments');
+      console.error('Failed to fetch departments');
       console.error(error);
     } finally {
       setLoading(false);

@@ -89,7 +89,7 @@ const Progress = () => {
 
       } catch (error) {
         console.error('Error fetching progress report:', error);
-        message.error('Error fetching progress report');
+        // console.error('Error fetching progress report');
       }
       setLoading(false)
     };

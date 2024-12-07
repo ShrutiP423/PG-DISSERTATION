@@ -86,7 +86,7 @@ const TemplateForm = () => {
     const file = e.target.files[0];
     if (file) {
       if (file.size > MAX_FILE_SIZE) {
-        message.error('File size exceeds the 1MB limit. Please select a smaller file.');
+        message.error({content: 'File size exceeds the 1MB limit. Please select a smaller file.', duration:3});
         return; // Exit the function to prevent further processing
       }
 
@@ -114,7 +114,7 @@ const TemplateForm = () => {
 
       const response = await axios.post(`http://localhost:5000/${userId}/templates/add`, formData);
       if (response.status === 200) {
-        message.success('Template added successfully');
+        message.success({content: 'Template added successfully', duration: 3});
         navigate(-1);
       }
     } catch (err) {

@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import axios from 'axios';
-import "./AllotTask.css"
+import "./AllotTask.css";
+import { message } from 'antd';
 import { useAuth } from '../../../AuthContext';
+import { duration } from '@mui/material';
 
 function UpdateAllotedTask() {
   const [formData, setFormData] = useState({
@@ -75,11 +77,11 @@ function UpdateAllotedTask() {
     try {
       const res = await axios.put(`http://localhost:5000/allottask/${studentId}/update/${taskId}`, formData);
       if (res.status === 200) {
-        message.success('Updated Successfully!')
+        message.success({content: 'Updated Successfully!', duration: 3})
         navigate(`/${userId}/mentorprofile/ongoing/allottask/${studentId}`)
       }
     } catch (error) {
-      message.error('Update Unsuccessfull. Retry!')   
+      message.error({content: 'Update Unsuccessfull. Retry!', duration: 3})   
       console.error("Error in updating task", error);
     }
   };

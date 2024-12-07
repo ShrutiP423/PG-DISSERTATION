@@ -57,14 +57,14 @@ const RequestForm = () => {
       const response = await axios.post(url, payload);
 
       if (response.status === 200) {
-        message.success(isEditing ? 'Dissertation updated successfully' : 'Dissertation added successfully');
+        message.success({content: 'Success', duration:3});
         if (!isEditing) {
           navigate(`/${userId}/studentdashboard/requestguidepage`);
         }
       }
     } catch (err) {
       console.error('Error:', err);
-      message.error('Failed to save dissertation details');
+      message.error({content: 'Failed to save dissertation details', duration: 3});
     }
   };
 

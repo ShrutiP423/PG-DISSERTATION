@@ -42,7 +42,7 @@ function UpdateForm() {
         }
       } catch (error) {
         console.error('Error fetching submission:', error);
-        message.error('Error fetching submission data');
+        message.error({content: 'Error fetching submission data', duration: 3});
       } finally {
         setLoading(false);
       }

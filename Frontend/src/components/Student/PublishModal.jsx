@@ -28,7 +28,7 @@ const PublishModal = ({ isOpen, closeModal, id, name }) => {
         const file = e.target.files[0]
         if (file) {
             if (file.size > MAX_FILE_SIZE) {
-                message.error('File size exceeds the 1MB limit. Please select a smaller file.');
+                message.error({content: 'File size exceeds the 1MB limit. Please select a smaller file.', duration: 3});
                 return; // Exit the function to prevent further processing
             }
             console.log(file);
@@ -58,7 +58,7 @@ const PublishModal = ({ isOpen, closeModal, id, name }) => {
     };
 
     const onFinishFailed = (errorInfo) => {
-        message.error(`Failed ${errorInfo}`);
+        message.error({content:`Failed ${errorInfo}`, duration: 3});
     };
     if (!isOpen) return null; // If modal is closed, render nothing
 

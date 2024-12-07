@@ -102,15 +102,15 @@ export default function Schedule() {
 
       if (response.ok) {
         // console.log('Event added successfully!');
-        message.success('Event added successfully!')
+        message.success({content: 'Event added successfully!', duration: 3})
         setSelectedDay(new Date());
         await fetchData(new Date());
         setEventDetails({ title: '', date: '', From: '', to: '', description: '' });
       } else {
-        message.error('Failed to add event');
+        message.error({content: 'Failed to add event', duration: 3});
       }
     } catch (error) {
-      message.error('Error adding event:', error);
+      console.error('Error adding event:', error);
     }
   };
 
@@ -130,14 +130,14 @@ export default function Schedule() {
       });
 
       if (response.ok) {
-        message.success('Note added successfully!')
+        message.success({content: 'Note added successfully!', duration: 3})
         await fetchDayData(selectedDay);
         setNote('');
       } else {
-        message.error('Failed to add note');
+        message.error({content: 'Failed to add note', duration: 3});
       }
     } catch (error) {
-      message.error('Error adding note:', error);
+      console.error('Error adding note:', error);
     }
 
   };

@@ -56,7 +56,7 @@ function AllotTask() {
           userId,
           data: { msg, type, link,receiver },
         }); 
-        message.success('Added Successfully!')
+        message.success({content: 'Added Successfully!', duration: 3})
         navigate(`/${userId}/mentorprofile/ongoing/allottask/${studentId}`)
         setFormData({
           taskName: '',
@@ -68,7 +68,7 @@ function AllotTask() {
         });
       }
     } catch (err) {
-      message.error('Error occurred! Retry')
+      message.error({content: 'Error occurred! Retry', duration: 3})
       console.error('Error: ', err);
     }
   };

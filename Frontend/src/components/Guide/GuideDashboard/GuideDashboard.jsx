@@ -9,6 +9,7 @@ import { useAuth } from '../../../AuthContext';
 import { FaChevronRight, FaCaretRight } from "react-icons/fa";
 import { Link } from 'react-router-dom';
 import axios from 'axios';
+import { message } from 'antd';
 
 const GuideDashboard = () => {
   const [students, setStudents] = useState([]); // Single useState for all student info (names and progress)
@@ -102,7 +103,7 @@ const GuideDashboard = () => {
       setTasks(response.data)
       console.log(response.data)
     } catch (error) {
-      message.error('Error fetching day data:', error);
+      console.error('Error fetching day data:', error);
     }
   };
 

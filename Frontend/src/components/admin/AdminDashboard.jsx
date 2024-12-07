@@ -74,7 +74,7 @@ const AdminDashboard = () => {
     try {
       const response = await axios.post(`http://localhost:5000/${uid}/promote`);
       if (response.status === 200) {
-        message.success('Promoted to admin!', 3);
+        message.success({content: 'Promoted to admin!', duration: 3});
       }
     } catch (error) {
       console.error('Error promoting guide: ', error);

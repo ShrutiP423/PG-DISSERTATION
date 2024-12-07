@@ -83,7 +83,7 @@ function ResearchWorkForm() {
       setPlagiarismChecked(true);
     } catch (error) {
       console.error('Error checking plagiarism', error);
-      message.error('An error occurred while checking plagiarism.');
+      message.error({content: 'An error occurred while checking plagiarism.', duration: 3});
     } finally {
       setLoading(false);
     }
@@ -93,21 +93,21 @@ function ResearchWorkForm() {
     e.preventDefault();
 
     if (!plagiarismChecked) {
-      message.error('Please check for plagiarism before submitting.');
+      message.error({content: 'Please check for plagiarism before submitting.', duration: 3});
       return;
     }
 
     const highestPercentage = Math.max(...plagiarismResult.map(result => result.percentage));
 
     if (highestPercentage > 50) {
-      message.error('Plagiarism found! Submission blocked.');
+      message.error({content: 'Plagiarism found! Submission blocked.', duration: 3});
       return;
     }
 
     const formDataToSend = {
       title: formData.title,
       description: formData.abstract,
-      fileURL: fileUrl ? fileUrl : 'https://firebasestorage.googleapis.com/v0/b/pg-dissertation.appspot.com/o/files%2FProject_report-2.pdf_99b5e001-3474-4900-93fe-3e681307671f?alt=media&token=81b9fd38-a7bf-48aa-ada0-c02cb6aa21f5',
+      fileURL: fileUrl ,
       filename: filename
     };
 
@@ -163,7 +163,7 @@ function ResearchWorkForm() {
   // Custom click handler to show message when the button is disabled
   const handleDisabledSubmitClick = () => {
     if (highestPercentage > 50) {
-      message.error('Plagiarism found! You cannot submit this work.');
+      message.error({content: 'Plagiarism found! You cannot submit this work.', duration: 3});
     }
   };
 

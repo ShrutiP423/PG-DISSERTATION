@@ -60,7 +60,7 @@ const Profile = () => {
       setDissertation(dissertationResponse.data[0]);
 
     } catch (error) {
-      message.error({content:'Error fetching data:', duration: 3});
+      message.error({content:'Error fetching data', duration: 3});
     }
     setLoading(false)
   };
@@ -82,7 +82,7 @@ const Profile = () => {
       setTasks(response.data)
       console.log(response.data)
     } catch (error) {
-      message.error('Error fetching day data:', error);
+      console.error('Error fetching day data:', error);
     }
   };
 
@@ -91,7 +91,7 @@ const Profile = () => {
       const progressRes = await axios.get(`http://localhost:5000/progress/${userId}`)
       setProgress(progressRes.data[0])
     } catch (error) {
-      message.error(error)
+      console.error(error)
     }
   }
 

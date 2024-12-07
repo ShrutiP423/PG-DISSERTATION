@@ -107,7 +107,7 @@ const MyContacts = () => {
                 throw new Error(res.statusText);
             }
         } catch (error) {
-            message.error(error)
+            console.error(error)
         }
     }
 

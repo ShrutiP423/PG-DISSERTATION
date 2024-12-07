@@ -43,7 +43,7 @@ function ReservationForm() {
                 }
             } catch (err) {
                 console.error(err);
-                message.error('Failed to fetch tool data.');
+                message.error({content: 'Failed to fetch tool data.', duration: 3});
             }
         };
         fetchTool();
@@ -67,7 +67,7 @@ function ReservationForm() {
     const checkAvailabilityForSlot = async (index) => {
         const slot = timeSlots[index];
         if (!slot.reservationDate || !slot.returnDate) {
-            return message.warning('Please provide both reservation and return dates.');
+            return message.warning({content: 'Please provide both reservation and return dates.', duration: 3});
         }
 
         try {
@@ -95,11 +95,11 @@ function ReservationForm() {
                     return updatedSlots;
                 });
 
-                message.success('Availability checked successfully.');
+                message.success({content: 'Availability checked successfully.', duration: 3});
             }
         } catch (error) {
             console.error(error);
-            message.error('Failed to check availability.');
+            message.error({content: 'Failed to check availability.', duration: 3});
         }
     };
 
@@ -167,7 +167,7 @@ function ReservationForm() {
                 console.error(result.error);
             }
         } catch (error) {
-            message.error('An unexpected error occurred')
+            message.error({content: 'An unexpected error occurred', duration: 3})
             console.log(error)
         }
     };

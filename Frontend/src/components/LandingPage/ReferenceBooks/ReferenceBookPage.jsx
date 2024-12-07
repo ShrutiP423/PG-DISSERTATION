@@ -51,7 +51,7 @@ const ReferenceBookPage = () => {
             setReferences(bookData);
         } catch (error) {
             console.log(error);
-            message.error('Error fetching recommendations');
+            message.error({content: 'Error fetching recommendations', duration: 3});
         }
     };
 
@@ -71,7 +71,7 @@ const ReferenceBookPage = () => {
                 domain
             });
             if (!res) {
-                message.error('Something went wrong');
+                message.error({content: 'Something went wrong', duration: 3});
             }
         } catch (error) {
             console.log(error);

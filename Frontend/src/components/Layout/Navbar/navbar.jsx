@@ -11,7 +11,7 @@ import { AdvancedImage } from '@cloudinary/react'
 import { byRadius } from "@cloudinary/url-gen/actions/roundCorners";
 import { IoIosNotifications } from 'react-icons/io';
 import io from 'socket.io-client';
-
+import { message } from 'antd';
 // Connect to Socket.IO on the backend (port 3000)
 let socket
 
@@ -161,7 +161,7 @@ const Navbar = () => {
                 logout();
             } else {
                 // Handle logout error
-                message.error('Logout failed')
+                message.error({content: 'Logout failed', duration: 3})
                 console.error('Logout failed:', response.statusText);
                 // Optionally, you can display an error message to the user
             }
