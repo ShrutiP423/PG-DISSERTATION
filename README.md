@@ -1,5 +1,5 @@
-# ThesisHub
--> THESIS HUB is a comprehensive platform that empowers students and researchers to achieve academic excellence. By providing a structured approach to research, writing, and collaboration, it offers a transformative solution for navigating the complexities of higher education.
+# Dissertation Hub
+-> DISSERTATION HUB is a comprehensive platform that empowers students and researchers to achieve academic excellence. By providing a structured approach to research, writing, and collaboration, it offers a transformative solution for navigating the complexities of higher education.
 
 -> This system simplifies the entire process, from proposal submission to final evaluation, ensuring a seamless experience for both students and guides.
 
