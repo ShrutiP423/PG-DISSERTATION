@@ -5,7 +5,7 @@
 
 # Objectives:
 
-The main objective of ThesisHub (PG Dissertation Management System) is to optimize and modernize the management of UG, PG, PhD dissertation, aiming to improve efficiency, collaboration and overall effectiveness in the dissertation process. 
+The main objective of Dissertation Hub (PG Dissertation Management System) is to optimize and modernize the management of UG, PG, PhD dissertation, aiming to improve efficiency, collaboration and overall effectiveness in the dissertation process. 
 
 - User Management: Ensure secure access and role-based permissions for different users (students, guides).
 - Project Management: Provide comprehensive management of dissertation projects, including creation, uploading, storing, accessing of project-related documents, and tracking. 
